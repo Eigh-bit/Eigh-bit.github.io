@@ -1,0 +1,43 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition {
+    background: #102540;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 460ms;
+  }
+
+  ::view-transition-old(root) {
+    animation: navigation-recede 340ms cubic-bezier(.3, .08, .4, 1) both;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: navigation-reveal 460ms cubic-bezier(.2, .72, .28, 1) both;
+    mix-blend-mode: normal;
+  }
+
+  @keyframes navigation-recede {
+    to {
+      opacity: .32;
+      transform: translateY(-12px) scale(.985);
+    }
+  }
+
+  @keyframes navigation-reveal {
+    from {
+      opacity: .2;
+      transform: translateY(28px) scale(.99);
+      clip-path: inset(7% 0 0 round 20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      clip-path: inset(0 round 0);
+    }
+  }
+}

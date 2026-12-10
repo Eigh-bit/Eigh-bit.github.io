@@ -20,18 +20,22 @@ const base = import.meta.env.BASE_URL;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="theme-color" content={homeBackground ? "#0b1428" : "#f5f4ef"} />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="stylesheet" href={`${base}navigation.css`} />
     <title>{title}</title>
   </head>
-  <body class:list={{ 'home-wallpaper': homeBackground }}>
+  <body
+    class:list={{ 'home-wallpaper': homeBackground }}
+    style={homeBackground ? { '--ocean-background': `url("${base}media/ocean-background.webp")` } : undefined}
+  >
     <slot name="background" />
     <div class="site-shell">
       <header class="site-header">
-        <a class="site-mark" href={base} aria-label="Shiyao Chen，返回首页">
-          <span>Shiyao Chen</span>
-          <span class="site-mark__chinese">陈仕尧</span>
+        <a class="site-mark" href={base} aria-label={homeBackground ? 'Eigh-bit，返回首页' : 'Shiyao Chen，返回首页'}>
+          <span>{homeBackground ? 'Eigh-bit' : 'Shiyao Chen'}</span>
+          {!homeBackground && <span class="site-mark__chinese">陈仕尧</span>}
         </a>
       </header>
 

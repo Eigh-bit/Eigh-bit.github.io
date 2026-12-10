@@ -16,55 +16,42 @@ const base = import.meta.env.BASE_URL;
   ></video>
   <div class="home-backdrop__shade"></div>
 </div>
-<button class="background-toggle" type="button" aria-label="播放背景动画" disabled>播放背景</button>
 
 <script>
   const video = document.querySelector<HTMLVideoElement>('.home-backdrop__video');
-  const toggle = document.querySelector<HTMLButtonElement>('.background-toggle');
-  if (video && toggle) {
+
+  if (video) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    let requested = !reducedMotion.matches && !connection?.saveData;
-    let loading: Promise<void> | undefined;
-    const label = () => {
-      toggle.textContent = requested ? '暂停背景' : '播放背景';
-      toggle.setAttribute('aria-label', requested ? '暂停背景动画' : '播放背景动画');
-    };
-    const sync = async () => {
-      label();
-      if (!requested || document.hidden) {
+
+    function syncPlayback(video: HTMLVideoElement) {
+      if (reducedMotion.matches || connection?.saveData) {
+        video.pause();
+        video.classList.remove('is-ready');
+        return;
+      }
+
+      if (document.hidden) {
         video.pause();
         return;
       }
-      if (!video.getAttribute('src')) {
-        video.src = (window.matchMedia('(max-width: 760px)').matches ? video.dataset.mobile : video.dataset.desktop) || '';
+
+      if (!video.hasAttribute('src')) {
+        const mobile = window.matchMedia('(max-width: 760px)').matches;
+        const source = mobile ? video.dataset.mobile : video.dataset.desktop;
+        if (!source) return;
+        video.src = source;
         video.muted = true;
       }
-      if (!loading) {
-        loading = video.play().catch(() => {
-          requested = false;
-          label();
-        }).finally(() => {
-          loading = undefined;
-          if (!requested || document.hidden) video.pause();
-        });
-      }
-      await loading;
-    };
+
+      // The poster stays visible if the browser blocks autoplay.
+      void video.play().catch(() => {});
+    }
+
     video.addEventListener('playing', () => video.classList.add('is-ready'));
-    video.addEventListener('error', () => {
-      requested = false;
-      video.classList.remove('is-ready');
-      label();
-    });
-    toggle.disabled = false;
-    toggle.addEventListener('click', () => { requested = !requested; void sync(); });
-    document.addEventListener('visibilitychange', () => { void sync(); });
-    reducedMotion.addEventListener('change', () => {
-      requested = !reducedMotion.matches && !connection?.saveData;
-      if (reducedMotion.matches) video.classList.remove('is-ready');
-      void sync();
-    });
-    void sync();
+    video.addEventListener('error', () => video.classList.remove('is-ready'));
+    document.addEventListener('visibilitychange', () => syncPlayback(video));
+    reducedMotion.addEventListener('change', () => syncPlayback(video));
+    syncPlayback(video);
   }
 </script>

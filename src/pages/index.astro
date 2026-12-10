@@ -5,20 +5,48 @@ import '../styles/home-background.css';
 
 const base = import.meta.env.BASE_URL;
 
+const quoteLetters = [
+  { letter: '旅', x: 6, y: 50, size: 1.11, tilt: -16, delay: -1.4 },
+  { letter: '行', x: 17, y: 24, size: .9, tilt: 12, delay: -4.2 },
+  { letter: '的', x: 27, y: 66, size: .73, tilt: -21, delay: -2.6 },
+  { letter: '话', x: 38, y: 41, size: 1.16, tilt: 15, delay: -.4 },
+  { letter: '，', x: 47, y: 65, size: .74, tilt: -13, delay: -3.7 },
+  { letter: '你', x: 56, y: 24, size: 1.05, tilt: -11, delay: -5.2 },
+  { letter: '想', x: 68, y: 56, size: .93, tilt: 17, delay: -2.1 },
+  { letter: '去', x: 80, y: 32, size: .81, tilt: -19, delay: -3.4 },
+  { letter: '哪', x: 94, y: 64, size: 1.08, tilt: 13, delay: -.9 },
+];
+
+const quote = quoteLetters.map(({ letter }) => letter).join('');
+
 const spaces = [
   {
-    number: '01',
+    id: 'academic',
+    icon: 'planet',
     title: 'Academic',
-    subtitle: '学术主页',
+    subtitle: '学术',
     description: 'Research & Projects',
-    href: `${base}academic/`,
   },
   {
-    number: '02',
+    id: 'bookshelf',
+    icon: 'books',
     title: 'Bookshelf',
-    subtitle: '我的书架',
+    subtitle: '书架',
     description: 'Books & Reading Notes',
-    href: `${base}bookshelf/`,
+  },
+  {
+    id: 'memory',
+    icon: 'hourglass-medium',
+    title: 'Memory',
+    subtitle: '记忆',
+    description: 'Moments & Notes',
+  },
+  {
+    id: 'gallery',
+    icon: 'images-square',
+    title: 'Gallery',
+    subtitle: '画廊',
+    description: 'Photos & Artwork',
   },
 ] as const;
 ---
@@ -31,32 +59,44 @@ const spaces = [
   <div class="home-page">
     <section class="introduction" aria-labelledby="welcome-heading">
       <HomeBackground />
-      <div class="introduction__copy">
-        <p class="section-label"><span aria-hidden="true"></span> Personal homepage</p>
-        <h1 id="welcome-heading">你好，我是陈仕尧。</h1>
-        <p class="introduction__text">
-          平时读书、做研究，也留意日常生活里值得记录的事情。这里是学术主页与私人书架的入口。
-        </p>
-      </div>
-
+      <h1 id="welcome-heading"><span>欢迎来到</span><span>「巴比特的记忆海洋」</span></h1>
+      <p class="introduction__quote">
+        <span class="introduction__quote-text">{quote}</span>
+        {quoteLetters.map(({ letter, x, y, size, tilt, delay }) => (
+          <span
+            class="introduction__quote-letter"
+            aria-hidden="true"
+            style={{
+              '--letter-x': `${x}%`,
+              '--letter-y': `${y}%`,
+              '--letter-size': size,
+              '--letter-tilt': `${tilt}deg`,
+              '--letter-delay': `${delay}s`,
+            }}
+          >{letter}</span>
+        ))}
+      </p>
     </section>
 
-    <div class="home-links">
     <nav class="space-grid" aria-label="个人空间">
       {spaces.map((space) => (
-        <a class="space-card" href={space.href}>
-          <span class="space-card__topline">
-            <span class="space-card__number">{space.number}</span>
-            <span class="space-card__arrow" aria-hidden="true">↗</span>
+        <a class:list={['space-card', `space-card--${space.id}`]} href={`${base}${space.id}/`}>
+          <span class="space-card__subtitle">{space.subtitle}</span>
+          <span class="space-card__title" lang="en">
+            <span class="space-card__title-text">{space.title}</span>
+            <span class="space-card__title-fragment" aria-hidden="true">{space.title}</span>
           </span>
-          <span class="space-card__main">
-            <span class="space-card__title">{space.title}</span>
-            <span class="space-card__subtitle" lang="zh-CN">{space.subtitle}</span>
-          </span>
-          <span class="space-card__description">{space.description}</span>
+          <span class="space-card__description" lang="en">{space.description}</span>
+          <img
+            class="space-card__art"
+            src={`${base}media/cards/${space.icon}.webp`}
+            alt=""
+            width="256"
+            height="256"
+            decoding="async"
+          />
         </a>
       ))}
     </nav>
-    </div>
   </div>
 </SiteLayout>

@@ -1,21 +1,96 @@
-/* Homepage only: AcadHomepage and Bookshelf retain their existing appearance. */
-body.home-wallpaper {
-  --ink: #f5f8ff;
-  --muted: #d6e3f4;
-  --line: rgba(221, 236, 255, .24);
-  --moss: #a8e7fa;
-  --card: #162451;
-  background: #101747;
-  isolation: isolate;
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("../assets/fonts/fusion-pixel-heading.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorant-garamond-cards.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("../assets/fonts/noto-serif-sc-cards.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+body.home-wallpaper {
+  color-scheme: dark;
+  --ink: #f2f5ff;
+  --muted: #9eafca;
+  --line: rgb(175 199 245 / 21%);
+  --moss: #abdbff;
+  --home-bg: #0b1428;
+  --home-width: 1080px;
+  --home-gap: clamp(12px, 1.5vw, 20px);
+  --home-radius: clamp(16px, 2vw, 24px);
+  --home-sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  position: relative;
+  isolation: isolate;
+  background: var(--home-bg);
+  font-family: var(--home-sans);
+}
+
+body.home-wallpaper::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ocean-background) center top / cover no-repeat;
+  opacity: .5;
+  pointer-events: none;
+  content: "";
+}
+
+.home-wallpaper .site-shell { padding-inline: clamp(16px, 5vw, 56px); }
+
+.home-wallpaper .site-header,
+.home-wallpaper .site-main,
+.home-wallpaper .site-footer { width: min(100%, var(--home-width)); }
+
+.home-wallpaper .site-header {
+  min-height: 84px;
+  border-bottom: 0;
+}
+
+.home-wallpaper .site-mark {
+  gap: 10px;
+  font-family: var(--home-sans);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.home-wallpaper .site-main { flex: none; }
+.home-wallpaper .home-page { margin: 0; padding: 0; }
+
+.home-wallpaper .introduction {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: clamp(340px, 45vw, 440px);
+  align-items: flex-end;
+  margin: 0;
+  padding: clamp(24px, 5vw, 62px);
+  overflow: hidden;
+  border: 1px solid rgb(151 193 255 / 36%);
+  border-radius: var(--home-radius);
+  background: #102050;
+}
+
 .home-backdrop {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  overflow: hidden;
+  z-index: -1;
   pointer-events: none;
-  background: #101747;
 }
+
 .home-backdrop__poster,
 .home-backdrop__video {
   position: absolute;
@@ -23,78 +98,336 @@ body.home-wallpaper {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 38%;
 }
+
 .home-backdrop__video { opacity: 0; }
 .home-backdrop__video.is-ready { opacity: 1; }
+
 .home-backdrop__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(3, 9, 31, .2) 0%, rgba(3, 9, 31, .3) 60%, #101747 100%);
+  background:
+    linear-gradient(90deg, rgb(4 12 34 / 28%), transparent 76%),
+    linear-gradient(0deg, rgb(4 12 34 / 95%), rgb(4 12 34 / 50%) 32%, transparent 77%);
 }
-.home-wallpaper .site-shell { position: relative; padding: 0; }
-.home-wallpaper .site-header {
+
+.home-wallpaper .introduction h1 {
+  position: relative;
+  max-width: 100%;
+  margin: 0;
+  color: #bfffe5;
+  font-family: "Fusion Pixel", "Microsoft YaHei", sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: 2px;
+  text-shadow: 0 0 14px rgb(107 255 202 / 25%), 0 3px 12px #020b23;
+}
+
+.introduction__quote {
+  --quote-size: clamp(34px, 5.3vw, 68px);
   position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 72px), 1040px);
-  z-index: 2;
+  inset: 11% 24% 33% 6%;
+  margin: 0;
+  pointer-events: none;
 }
-.home-wallpaper .site-main { width: 100%; max-width: none; }
-.home-wallpaper .home-page { margin: 0; padding: 0; }
-.home-wallpaper .introduction {
+
+.introduction__quote-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.introduction__quote-letter {
+  position: absolute;
+  top: var(--letter-y);
+  left: var(--letter-x);
+  color: #d1f6ff;
+  font-size: calc(var(--quote-size) * var(--letter-size));
+  font-weight: 650;
+  line-height: 1;
+  text-shadow:
+    0 0 .22em rgb(111 226 255 / 54%),
+    0 .04em .18em rgb(4 17 47 / 88%);
+  pointer-events: auto;
+  transform: translate(-50%, -50%) rotate(var(--letter-tilt));
+  transition: opacity 280ms ease;
+}
+
+.introduction__quote::before,
+.introduction__quote::after {
+  position: absolute;
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  border: 1px solid rgb(188 242 255 / 58%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 27% 24%, rgb(229 253 255 / 84%), rgb(149 221 250 / 18%) 25%, transparent 53%);
+  box-shadow: inset -2px -3px 6px rgb(130 221 253 / 25%), 0 0 12px rgb(83 222 252 / 18%);
+  content: "";
+}
+
+.introduction__quote::before {
+  --bubble-size: clamp(10px, 1.5vw, 19px);
+  top: 10%;
+  left: 38%;
+}
+
+.introduction__quote::after {
+  --bubble-size: clamp(6px, .8vw, 11px);
+  top: 37%;
+  left: 89%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .introduction__quote-letter {
+    animation: quote-drift 6.8s var(--letter-delay) ease-in-out infinite;
+  }
+
+  .introduction__quote::before { animation: quote-drift 5.5s -1s ease-in-out infinite; }
+  .introduction__quote::after { animation: quote-drift 7.5s -3s ease-in-out infinite; }
+}
+
+@media (hover: hover) {
+  .introduction__quote-letter:hover {
+    opacity: .42;
+    animation-play-state: paused;
+  }
+}
+
+@keyframes quote-drift {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  30% { translate: 3px -8px; rotate: 4deg; }
+  66% { translate: -3px 7px; rotate: -4deg; }
+}
+
+.home-wallpaper .space-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--home-gap);
+  margin-top: var(--home-gap);
+}
+
+.home-wallpaper .space-card {
+  --tile-ink: #18364f;
+  --tile-muted: #3e596e;
+  --tile-light: #edf7fc;
+  --tile-deep: #cbdfea;
+  --facet-angle: 154deg;
+  --art-scale: 1;
+  --art-angle: -8deg;
+  --art-opacity: .41;
+  --art-blur: 1.25px;
   position: relative;
   isolation: isolate;
-  display: flex;
-  min-height: clamp(500px, 64svh, 720px);
+  min-height: 174px;
   justify-content: center;
-  align-items: center;
-  padding: 125px 36px 100px;
-  margin: 0;
+  padding: 24px clamp(24px, 3vw, 38px);
+  overflow: hidden;
+  border: 1px solid rgb(249 253 255 / 78%);
+  border-radius: var(--home-radius);
+  background:
+    radial-gradient(ellipse at 12% 10%, #fbfdff, transparent 72%),
+    linear-gradient(135deg, var(--tile-light) 0%, var(--tile-deep) 100%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 62%), 0 9px 26px rgb(4 19 45 / 15%);
+  color: var(--tile-ink);
+  transition: border-color 200ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
-.home-wallpaper .introduction__copy {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 680px;
-  text-align: center;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, .65);
+
+.home-wallpaper .space-card--academic {
+  --tile-light: #eef8ff;
+  --tile-deep: #c9e0f1;
+  --facet-upper: polygon(47% 0%, 92% 0%, 67% 39%, 46% 48%, 18% 72%);
+  --facet-lower: polygon(100% 17%, 100% 100%, 42% 100%, 65% 56%);
+  --art-scale: 1.05;
+  --art-angle: -12deg;
 }
-.home-wallpaper .section-label { justify-content: center; }
-.home-wallpaper .introduction__text { margin: 0 auto; max-width: 36em; text-wrap: balance; }
-.home-wallpaper .introduction h1 { color: var(--ink); }
-.home-links { padding: 44px 36px 60px; background: #101747; }
-.home-wallpaper .space-grid { width: min(100%, 1040px); margin: 0 auto; }
-.home-wallpaper .space-card { border-color: rgba(221, 236, 255, .28); }
-.home-wallpaper .space-card:hover { background: #1d315e; border-color: #b4def4; }
-.home-wallpaper .space-card__number,
-.home-wallpaper .space-card__description,
-.home-wallpaper .site-footer p { color: var(--muted); }
-.home-wallpaper .site-footer { width: min(calc(100% - 72px), 1040px); }
-.background-toggle {
+
+.home-wallpaper .space-card--bookshelf {
+  --tile-light: #fcf8ee;
+  --tile-deep: #e9dcc6;
+  --facet-angle: 106deg;
+  --facet-upper: polygon(40% 0%, 87% 0%, 76% 93%, 43% 74%, 23% 33%);
+  --facet-lower: polygon(91% 0%, 100% 6%, 100% 100%, 81% 94%);
+  --art-scale: .91;
+  --art-angle: 5deg;
+}
+
+.home-wallpaper .space-card--memory {
+  --tile-light: #f9f5ff;
+  --tile-deep: #dcd3ea;
+  --facet-angle: 172deg;
+  --facet-upper: polygon(44% 0%, 100% 0%, 100% 44%, 72% 49%, 31% 29%);
+  --facet-lower: polygon(22% 72%, 67% 52%, 100% 66%, 94% 100%, 53% 100%);
+  --art-scale: .88;
+  --art-angle: -18deg;
+  --art-opacity: .36;
+  --art-blur: 1.65px;
+}
+
+.home-wallpaper .space-card--gallery {
+  --tile-light: #eafaf8;
+  --tile-deep: #c4e6e1;
+  --facet-angle: 134deg;
+  --facet-upper: polygon(34% 0%, 100% 0%, 66% 43%, 35% 43%, 15% 67%);
+  --facet-lower: polygon(100% 24%, 100% 100%, 26% 100%, 49% 67%, 79% 56%);
+  --art-scale: 1.11;
+  --art-angle: 5deg;
+}
+
+@media (min-width: 861px) {
+  .home-wallpaper .space-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .home-wallpaper .space-card { grid-column: span 5; }
+
+  .home-wallpaper .space-card--academic,
+  .home-wallpaper .space-card--gallery { grid-column: span 7; }
+}
+
+.space-card::before,
+.space-card::after {
   position: absolute;
-  right: max(36px, calc((100% - 1040px) / 2));
-  bottom: 23px;
-  z-index: 2;
-  min-height: 38px;
-  padding: 8px 13px;
-  border: 1px solid rgba(221, 236, 255, .36);
-  border-radius: 4px;
-  background: #122347;
-  color: #edf5ff;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
+  z-index: -2;
+  inset: 0 0 0 38%;
+  pointer-events: none;
+  content: "";
 }
-.background-toggle:hover { background: #1e365f; }
-.background-toggle:focus-visible { outline: 2px solid #b9f2ff; outline-offset: 4px; }
-.background-toggle:disabled { display: none; }
-@media (max-width: 760px) {
-  .home-wallpaper .site-header, .home-wallpaper .site-footer { width: calc(100% - 46px); }
-  .home-wallpaper .introduction { min-height: 560px; padding: 116px 23px 100px; }
-  .home-links { padding: 32px 23px 44px; }
-  .home-backdrop__poster, .home-backdrop__video { object-position: 66% center; }
-  .home-backdrop__shade { background: linear-gradient(180deg, rgba(3, 9, 31, .3), rgba(3, 9, 31, .4) 60%, #101747 100%); }
-  .background-toggle { right: 23px; bottom: 20px; }
+
+.space-card::before {
+  background:
+    linear-gradient(var(--facet-angle), rgb(247 252 255 / 75%), color-mix(in srgb, var(--tile-deep) 54%, transparent)),
+    var(--ocean-background) 75% top / auto 160%;
+  clip-path: var(--facet-upper);
+  opacity: .45;
+}
+
+.space-card::after {
+  background: linear-gradient(142deg, var(--tile-deep), rgb(250 254 255 / 83%) 62%, var(--tile-light));
+  clip-path: var(--facet-lower);
+}
+
+.home-wallpaper .space-card:hover,
+.home-wallpaper .space-card:focus-visible {
+  border-color: #effbff;
+  box-shadow: inset 0 1px rgb(255 255 255 / 78%), 0 12px 28px rgb(3 14 38 / 32%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-wallpaper .space-card:hover { transform: translateY(-3px); }
+  .home-wallpaper .space-card:active { transform: scale(.985); }
+}
+
+.home-wallpaper .space-card__subtitle {
+  color: var(--tile-muted);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .13em;
+}
+
+.home-wallpaper .space-card__title {
+  --fissure-angle: 169deg;
+  position: relative;
+  align-self: flex-start;
+  margin-top: 4px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(42px, 4.9vw, 62px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.025em;
+}
+
+.space-card__title-text {
+  display: block;
+  mask-image: linear-gradient(var(--fissure-angle),
+    #000 0 45%, transparent 46% 51%, #000 52%);
+}
+
+.space-card__title-fragment {
+  display: none;
+  position: absolute;
+  inset: 0;
+  color: #486d87;
+  mask-image: linear-gradient(var(--fissure-angle),
+    transparent 44%, #000 46% 51%, transparent 53%);
+  opacity: .61;
+  pointer-events: none;
+  transform: translate(3px, -1px);
+}
+
+@supports (mask-image: linear-gradient(#000, transparent)) {
+  .space-card__title-fragment { display: block; }
+}
+
+.home-wallpaper .space-card__description {
+  margin-top: 10px;
+  color: var(--tile-muted);
+  font-size: 13px;
+}
+
+.space-card__art {
+  position: absolute;
+  z-index: -1;
+  top: 52%;
+  right: -8px;
+  width: calc(clamp(116px, 18vw, 198px) * var(--art-scale));
+  height: auto;
+  opacity: var(--art-opacity);
+  filter: blur(var(--art-blur));
+  mask-image: linear-gradient(134deg,
+    transparent 6%, #000 24% 43%, transparent 49% 55%, #000 61% 78%, transparent 96%);
+  pointer-events: none;
+  transform: translateY(-50%) rotate(var(--art-angle));
+  transition: opacity 220ms ease;
+}
+
+.space-card:hover .space-card__art,
+.space-card:focus-visible .space-card__art { opacity: .57; }
+
+.home-wallpaper .site-footer {
+  min-height: 64px;
+  margin-top: clamp(22px, 3vw, 36px);
+}
+
+.home-wallpaper .site-footer p {
+  color: var(--muted);
+  font: 12px var(--home-sans);
+}
+
+@media (max-width: 880px) {
+  .home-wallpaper .introduction h1 { font-size: clamp(34px, 5.2vw, 36px); }
+}
+
+@media (max-width: 650px) {
+  .home-wallpaper .site-header { min-height: 64px; }
+  .home-wallpaper .introduction {
+    min-height: clamp(270px, 48svh, 360px);
+    padding: 24px 20px 40px;
+  }
+
+  .home-wallpaper .introduction h1 { font-size: 24px; }
+  .home-wallpaper .introduction h1 span { display: block; }
+
+  .introduction__quote {
+    --quote-size: clamp(25px, 8.2vw, 41px);
+    inset: 14% 7% 31%;
+  }
+  .home-backdrop__poster,
+  .home-backdrop__video { object-position: 92% center; }
+
+  .home-wallpaper .space-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-wallpaper .space-card { min-height: 132px; padding: 19px 22px; }
+  .home-wallpaper .space-card__title { font-size: clamp(39px, 11.5vw, 47px); }
+  .home-wallpaper .space-card__description { margin-top: 7px; }
+  .space-card__art { right: -6px; width: calc(clamp(128px, 37vw, 170px) * var(--art-scale)); }
+}
+
+@media (max-width: 380px) {
+  .home-wallpaper .introduction h1 { letter-spacing: 0; }
 }
