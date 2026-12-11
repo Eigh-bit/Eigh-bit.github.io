@@ -218,6 +218,7 @@ body.home-wallpaper::before {
 .home-backdrop__shade {
   position: absolute;
   inset: 0;
+  box-shadow: inset 0 0 70px 6px rgb(5 14 38 / 46%), inset 0 1px 0 rgb(226 245 255 / 10%);
   background:
     linear-gradient(90deg, rgb(4 12 34 / 28%), transparent 76%),
     linear-gradient(0deg, rgb(13 31 57 / 93%), rgb(9 20 45 / 35%) 34%, transparent 75%);
@@ -351,7 +352,7 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--academic {
   --tarot-x: 62%;
-  --tarot-scale: 1.05;
+  --tarot-scale: 1;
   --tarot-water: 38%;
   --tarot-accent: #acf0ff;
   --tile-light: #548bb9;
@@ -362,7 +363,7 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--bookshelf {
   --tarot-x: 65%;
-  --tarot-scale: .89;
+  --tarot-scale: 1;
   --tarot-water: 76%;
   --tarot-accent: #c8dce9;
   --tile-light: #6d839b;
@@ -374,7 +375,7 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--memory {
   --tarot-x: 60%;
-  --tarot-scale: .91;
+  --tarot-scale: 1;
   --tarot-water: 19%;
   --tarot-echo-direction: 1;
   --tarot-echo-height: .85;
@@ -395,7 +396,7 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--gallery {
   --tarot-x: 64%;
-  --tarot-scale: 1.11;
+  --tarot-scale: 1;
   --tarot-water: 86%;
   --tarot-accent: #a2f1df;
   --tile-light: #4e929b;
@@ -430,7 +431,7 @@ body.home-wallpaper::before {
     linear-gradient(var(--facet-angle), rgb(201 233 255 / 34%), color-mix(in srgb, var(--tile-light) 48%, transparent)),
     var(--ocean-background) 75% top / auto 160%;
   clip-path: var(--facet-upper);
-  opacity: var(--facet-upper-opacity, .45);
+  opacity: calc(var(--facet-upper-opacity, .45) * .62);
 }
 
 .space-card::after {
@@ -440,7 +441,7 @@ body.home-wallpaper::before {
       rgb(245 252 255 / 54%) 48%, transparent 55%) 5% 50% / 190% 100%,
     linear-gradient(142deg, color-mix(in srgb, var(--tile-light) 65%, transparent), rgb(179 223 250 / 18%) 62%, transparent);
   clip-path: var(--facet-lower);
-  opacity: var(--facet-lower-opacity, .66);
+  opacity: calc(var(--facet-lower-opacity, .66) * .62);
   transition: opacity 260ms ease, background-position 540ms ease;
 }
 
@@ -455,7 +456,7 @@ body.home-wallpaper::before {
 
 .space-card:is(:hover, :focus-visible)::after {
   background-position: var(--glint-position), 0 0;
-  opacity: var(--glint-opacity);
+  opacity: calc(var(--glint-opacity) * .72);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -503,8 +504,13 @@ body.home-wallpaper::before {
 
 .space-card__title-text {
   display: block;
-  mask-image: linear-gradient(var(--fissure-angle),
-    #000 0 45%, transparent 46% 51%, #000 52%);
+  padding-right: .08em;
+  background: linear-gradient(180deg, #f6fbff 30%,
+    color-mix(in srgb, var(--tarot-accent) 55%, #eef7ff) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
 }
 
 .space-card__title-fragment {
@@ -519,9 +525,7 @@ body.home-wallpaper::before {
   transform: translate(3px, -1px);
 }
 
-@supports (mask-image: linear-gradient(#000, transparent)) {
-  .space-card__title-fragment { display: block; }
-}
+
 
 .home-wallpaper .space-card__description {
   margin-top: 10px;
@@ -729,8 +733,18 @@ body.home-wallpaper::before {
 }
 
 .home-wallpaper .site-footer {
+  position: relative;
   min-height: 64px;
   margin-top: clamp(22px, 3vw, 36px);
+  border-top: 0;
+}
+
+.home-wallpaper .site-footer::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(175 210 245 / 26%) 20%, rgb(175 210 245 / 26%) 80%, transparent);
+  content: "";
 }
 
 .home-wallpaper .site-footer p {
@@ -741,7 +755,7 @@ body.home-wallpaper::before {
 
 @media (max-width: 920px) {
   .home-wallpaper .introduction h1 { font-size: clamp(34px, 5.2vw, 36px); }
-  .space-card__tarot { width: 50%; }
+  .space-card__tarot { --tarot-height: 78%; width: 50%; }
 }
 
 @media (max-width: 650px) {
