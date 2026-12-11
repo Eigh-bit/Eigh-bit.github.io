@@ -1,20 +1,28 @@
 ---
-// The bookshelf proper: one glass cabinet per category. Every work stands on
-// a plank as the object it would be — a book with its spine and page edges, a
-// boxed series, a leaning film poster, a game cartridge. Hovering lifts it off
-// the plank; clicking opens its record in a dialog.
+// The bookshelf: one glass cabinet underwater. Tabs along its top choose a
+// shelf (anime, films, books…); each view holds a fixed number of works on
+// three planks and pages through the rest. Every work stands as the object it
+// would be — a book with spine and page edges, a boxed series, a framed
+// poster, a game cartridge. Hover lifts it; click opens its record.
 import { sections, shelf, stateLabel, type ShelfItem } from '../data/shelf';
 
 const base = import.meta.env.BASE_URL;
-const bySection = sections
-  .map((section) => ({ ...section, items: shelf.filter((item) => item.category === section.id) }));
+const tabs = [
+  { id: 'all', label: '全部', title: 'Everything', count: shelf.length },
+  ...sections.map((section) => ({
+    id: section.id,
+    label: section.label,
+    title: section.title,
+    count: shelf.filter((item) => item.category === section.id).length,
+  })),
+];
 
-const counts = {
-  all: shelf.length,
-  done: shelf.filter((item) => item.state === 'done').length,
-  doing: shelf.filter((item) => item.state === 'doing').length,
-  wish: shelf.filter((item) => item.state === 'wish').length,
-};
+const states = [
+  { id: 'all', label: '全部' },
+  { id: 'done', label: '已阅' },
+  { id: 'doing', label: '进行中' },
+  { id: 'wish', label: '想要' },
+];
 
 // Only what the dialog needs, keyed by id.
 const records = Object.fromEntries(shelf.map((item) => [item.id, item]));
@@ -23,81 +31,93 @@ const label = (item: ShelfItem) => stateLabel[item.state][item.format];
 const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].slice(0, 4).join('');
 ---
 
-<div class="shelf" data-shelf>
-  <div class="shelf-bar" role="toolbar" aria-label="筛选书架">
-    <div class="shelf-bar__group" data-filter="section">
-      <button type="button" class="shelf-chip" aria-pressed="true" data-value="all">全部<span>{counts.all}</span></button>
-      {bySection.map((section) => (
-        <button type="button" class="shelf-chip" aria-pressed="false" data-value={section.id}>
-          {section.label}<span>{section.items.length}</span>
+<section class="shelf" data-shelf aria-label="书架">
+  <nav class="shelf-tabs" aria-label="分类">
+    <div class="shelf-tabs__list" role="tablist">
+      {tabs.map((tab, index) => (
+        <button
+          type="button"
+          role="tab"
+          class="shelf-tab"
+          id={`shelf-tab-${tab.id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-controls="shelf-cabinet"
+          tabindex={index === 0 ? 0 : -1}
+          data-tab={tab.id}
+          data-title={tab.title}
+        >
+          <span class="shelf-tab__label">{tab.label}</span>
+          <span class="shelf-tab__count">{tab.count}</span>
         </button>
       ))}
+      <span class="shelf-tabs__glow" aria-hidden="true"></span>
     </div>
-    <div class="shelf-bar__group shelf-bar__group--end">
-      <div class="shelf-bar__group" data-filter="state">
-        <button type="button" class="shelf-chip shelf-chip--quiet" aria-pressed="true" data-value="all">全部</button>
-        <button type="button" class="shelf-chip shelf-chip--quiet" aria-pressed="false" data-value="done">已阅<span>{counts.done}</span></button>
-        <button type="button" class="shelf-chip shelf-chip--quiet" aria-pressed="false" data-value="doing">进行中<span>{counts.doing}</span></button>
-        <button type="button" class="shelf-chip shelf-chip--quiet" aria-pressed="false" data-value="wish">想要<span>{counts.wish}</span></button>
-      </div>
-      <label class="shelf-search">
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-        <span class="visually-hidden">搜索书架</span>
-        <input type="search" placeholder="寻找…" autocomplete="off" data-search />
-      </label>
-    </div>
-  </div>
+  </nav>
 
-  {bySection.map((section) => (
-    <section class="shelf-unit" data-section={section.id} aria-labelledby={`shelf-${section.id}`}>
-      <header class="shelf-unit__head">
-        <h2 id={`shelf-${section.id}`}>
-          <span class="shelf-unit__label">{section.label}</span>
-          <span class="shelf-unit__title" lang="en">{section.title}</span>
-        </h2>
-        <span class="shelf-unit__count" data-count>{section.items.length}</span>
-      </header>
-      <div class="shelf-unit__rows">
-        {section.items.map((item, index) => (
-          <button
-            type="button"
-            class:list={['shelf-item', `shelf-item--${item.format}`, `shelf-item--${item.state}`]}
-            data-id={item.id}
-            data-state={item.state}
-            data-search={[item.title, ...item.aka, ...item.creators].join(' ').toLowerCase()}
-            style={index < 28 ? `--i: ${index}` : undefined}
-            aria-label={`${item.title}，${label(item)}`}
-          >
-            <span class="shelf-item__body">
-              <span class="shelf-item__object">
-                {item.cover
-                  ? <img src={`${base}${item.cover}`} alt="" loading="lazy" decoding="async" width="240" height="340" />
-                  : <span class="shelf-item__blank" lang="zh-CN">{initial(item.title)}</span>}
-              </span>
-              {item.state === 'doing' && item.progress && (
-                <span class="shelf-item__progress" style={`--progress: ${Math.min(1, item.progress.value / item.progress.all)}`}></span>
-              )}
-            </span>
-            <span class="shelf-item__tag" aria-hidden="true">
-              <span class="shelf-item__name">{item.title}</span>
-              {item.rating && <span class="shelf-stars" style={`--rating: ${item.rating}`}></span>}
-            </span>
-          </button>
-        ))}
+  <div class="shelf-cabinet" id="shelf-cabinet" role="tabpanel" aria-labelledby="shelf-tab-all">
+    <header class="shelf-cabinet__head">
+      <h2 class="shelf-cabinet__title">
+        <span class="shelf-cabinet__label" data-heading-label>全部</span>
+        <span class="shelf-cabinet__en" lang="en" data-heading-title>Everything</span>
+      </h2>
+      <div class="shelf-cabinet__tools">
+        <div class="shelf-states" role="group" aria-label="状态">
+          {states.map((state, index) => (
+            <button type="button" class="shelf-state" aria-pressed={index === 0 ? 'true' : 'false'} data-state-filter={state.id}>
+              {state.label}
+            </button>
+          ))}
+        </div>
+        <label class="shelf-search">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+          <span class="visually-hidden">搜索</span>
+          <input type="search" placeholder="寻找作品、作者…" autocomplete="off" data-search />
+        </label>
       </div>
-      {section.items.length > 24 && (
-        <button type="button" class="shelf-unit__more" data-more aria-expanded="false">
-          <span data-more-label>展开全部 {section.items.length}</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6"/></svg>
+    </header>
+
+    <div class="shelf-planks" data-planks aria-live="polite">
+      {shelf.map((item) => (
+        <button
+          type="button"
+          class:list={['shelf-item', `shelf-item--${item.format}`, `shelf-item--${item.state}`]}
+          data-id={item.id}
+          data-category={item.category}
+          data-state={item.state}
+          data-search={[item.title, ...item.aka, ...item.creators].join(' ').toLowerCase()}
+          aria-label={`${item.title}，${label(item)}${item.rating ? `，${item.rating} 星` : ''}`}
+          hidden
+        >
+          <span class="shelf-item__body">
+            <span class="shelf-item__object">
+              {item.cover
+                ? <img src={`${base}${item.cover}`} alt="" loading="lazy" decoding="async" width="240" height="340" />
+                : <span class="shelf-item__blank">{initial(item.title)}</span>}
+            </span>
+            {item.state === 'doing' && item.progress && (
+              <span class="shelf-item__progress" style={`--progress: ${Math.min(1, item.progress.value / item.progress.all)}`}></span>
+            )}
+          </span>
+          <span class="shelf-item__tag" aria-hidden="true">
+            <span class="shelf-item__name">{item.title}</span>
+            {item.rating && <span class="shelf-stars" style={`--rating: ${item.rating}`}></span>}
+          </span>
         </button>
-      )}
-      {section.items.length === 0 && (
-        <p class="shelf-unit__empty">这一层还空着。</p>
-      )}
-      <p class="shelf-unit__empty" data-none hidden>没有找到符合条件的作品。</p>
-    </section>
-  ))}
-</div>
+      ))}
+      <p class="shelf-empty" data-empty hidden></p>
+    </div>
+
+    <footer class="shelf-pager" data-pager>
+      <button type="button" class="shelf-pager__step" data-step="-1" aria-label="上一页">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+      </button>
+      <ol class="shelf-pager__pages" data-pages></ol>
+      <button type="button" class="shelf-pager__step" data-step="1" aria-label="下一页">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+      </button>
+    </footer>
+  </div>
+</section>
 
 <dialog class="shelf-detail" data-detail aria-labelledby="shelf-detail-title">
   <div class="shelf-detail__panel">
@@ -126,13 +146,12 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
 </dialog>
 
 <script type="application/json" id="shelf-records" set:html={JSON.stringify(records)} />
-<script type="application/json" id="shelf-meta" set:html={JSON.stringify({ base, sections, stateLabel })} />
+<script type="application/json" id="shelf-meta" set:html={JSON.stringify({ sections, stateLabel })} />
 
 <script>
   import type { ShelfItem, ShelfSection, ShelfState } from '../data/shelf';
 
   type Meta = {
-    base: string;
     sections: ShelfSection[];
     stateLabel: Record<ShelfState, Record<ShelfItem['format'], string>>;
   };
@@ -141,60 +160,253 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
   const dialog = document.querySelector<HTMLDialogElement>('[data-detail]');
   const records: Record<string, ShelfItem> = JSON.parse(document.getElementById('shelf-records')?.textContent ?? '{}');
   const meta: Meta = JSON.parse(document.getElementById('shelf-meta')?.textContent ?? '{}');
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (root && dialog) {
-    const filters = { section: 'all', state: 'all', query: '' };
-    const items = [...root.querySelectorAll<HTMLButtonElement>('.shelf-item')];
-    const units = [...root.querySelectorAll<HTMLElement>('.shelf-unit')];
+    const cabinet = root.querySelector<HTMLElement>('.shelf-cabinet')!;
+    const planks = root.querySelector<HTMLElement>('[data-planks]')!;
+    const items = [...planks.querySelectorAll<HTMLButtonElement>('.shelf-item')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const glow = root.querySelector<HTMLElement>('.shelf-tabs__glow')!;
+    const pages = root.querySelector<HTMLOListElement>('[data-pages]')!;
+    const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-step]')];
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const search = root.querySelector<HTMLInputElement>('[data-search]')!;
 
-    const apply = () => {
-      const filtering = filters.state !== 'all' || filters.query !== '';
-      root.classList.toggle('is-filtering', filtering);
-      for (const item of items) {
-        item.hidden = (filters.state !== 'all' && item.dataset.state !== filters.state)
-          || (filters.query !== '' && !item.dataset.search?.includes(filters.query));
-      }
-      for (const unit of units) {
-        const visible = unit.querySelectorAll('.shelf-item:not([hidden])').length;
-        const total = unit.querySelectorAll('.shelf-item').length;
-        unit.hidden = filters.section === 'all' ? total === 0 || (visible === 0 && filters.query !== '') : unit.dataset.section !== filters.section;
-        const count = unit.querySelector('[data-count]');
-        if (count) count.textContent = String(visible);
-        const none = unit.querySelector<HTMLElement>('[data-none]');
-        if (none) none.hidden = visible > 0 || total === 0;
-      }
+    const params = new URLSearchParams(location.search);
+    const view = {
+      tab: tabs.some((tab) => tab.dataset.tab === params.get('shelf')) ? params.get('shelf')! : 'all',
+      state: 'all',
+      query: '',
+      page: Math.max(0, Number(params.get('page') ?? 1) - 1) || 0,
     };
 
-    for (const group of root.querySelectorAll<HTMLElement>('[data-filter]')) {
-      group.addEventListener('click', (event) => {
-        const chip = (event.target as Element).closest<HTMLButtonElement>('.shelf-chip');
-        if (!chip) return;
-        for (const other of group.querySelectorAll('.shelf-chip')) other.setAttribute('aria-pressed', String(other === chip));
-        filters[group.dataset.filter as 'section' | 'state'] = chip.dataset.value ?? 'all';
-        apply();
-      });
-    }
+    /** Works per view: three planks of however many columns the layout has. */
+    const perPage = () => {
+      const columns = getComputedStyle(planks).gridTemplateColumns.split(' ').length;
+      return columns * 3;
+    };
 
-    root.querySelector<HTMLInputElement>('[data-search]')?.addEventListener('input', (event) => {
-      filters.query = (event.target as HTMLInputElement).value.trim().toLowerCase();
-      apply();
+    const matching = () => items.filter((item) =>
+      (view.tab === 'all' || item.dataset.category === view.tab)
+      && (view.state === 'all' || item.dataset.state === view.state)
+      && (view.query === '' || item.dataset.search!.includes(view.query)));
+
+    let shown: HTMLButtonElement[] = [];
+    let busy: Promise<unknown> = Promise.resolve();
+
+    const placeGlow = () => {
+      const active = tabs.find((tab) => tab.dataset.tab === view.tab);
+      if (!active) return;
+      glow.style.setProperty('--x', `${active.offsetLeft}px`);
+      glow.style.setProperty('--w', `${active.offsetWidth}px`);
+    };
+
+    const renderPager = (count: number) => {
+      const total = Math.max(1, Math.ceil(count / perPage()));
+      const current = view.page;
+      const wanted = new Set([0, total - 1, current - 1, current, current + 1]);
+      if (current <= 2) [1, 2, 3].forEach((page) => wanted.add(page));
+      if (current >= total - 3) [total - 2, total - 3, total - 4].forEach((page) => wanted.add(page));
+      const list = [...wanted].filter((page) => page >= 0 && page < total).sort((a, b) => a - b);
+
+      pages.replaceChildren();
+      list.forEach((page, index) => {
+        if (index > 0 && page - list[index - 1] > 1) {
+          const gap = document.createElement('li');
+          gap.className = 'shelf-pager__gap';
+          gap.textContent = '·  ·  ·';
+          pages.append(gap);
+        }
+        const li = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'shelf-pager__page';
+        button.dataset.page = String(page);
+        button.textContent = String(page + 1).padStart(2, '0');
+        button.setAttribute('aria-label', `第 ${page + 1} 页，共 ${total} 页`);
+        if (page === current) button.setAttribute('aria-current', 'page');
+        li.append(button);
+        pages.append(li);
+      });
+      steps[0].disabled = current === 0;
+      steps[1].disabled = current >= total - 1;
+      root.querySelector<HTMLElement>('[data-pager]')!.hidden = total <= 1;
+    };
+
+    const syncUrl = () => {
+      const url = new URL(location.href);
+      if (view.tab === 'all') url.searchParams.delete('shelf'); else url.searchParams.set('shelf', view.tab);
+      if (view.page === 0) url.searchParams.delete('page'); else url.searchParams.set('page', String(view.page + 1));
+      history.replaceState(history.state, '', url);
+    };
+
+    /**
+     * Turning a page is moving through water: going on (deeper), the works
+     * we leave drift up and away and the new ones rise into place from below;
+     * going back, the reverse.
+     */
+    const animateOut = (direction: number) => {
+      if (reduced() || shown.length === 0) return Promise.resolve();
+      return Promise.all(shown.map((item, index) => item.animate([
+        { opacity: 1, translate: '0 0', filter: 'blur(0)' },
+        { opacity: 0, translate: `0 ${-26 * direction}px`, filter: 'blur(5px)' },
+      ], { duration: 260, delay: index * 6, easing: 'cubic-bezier(.4, 0, .8, .4)', fill: 'forwards' }).finished));
+    };
+
+    const animateIn = (direction: number, delay = 0) => {
+      if (reduced()) return;
+      shown.forEach((item, index) => {
+        const column = index % (perPage() / 3);
+        const row = Math.floor(index / (perPage() / 3));
+        item.animate([
+          { opacity: 0, translate: `0 ${34 * direction}px`, filter: 'blur(6px)' },
+          { opacity: 1, translate: '0 0', filter: 'blur(0)' },
+        ], {
+          duration: 760,
+          delay: delay + row * 70 + column * 26,
+          easing: 'cubic-bezier(.2, .8, .25, 1)',
+          fill: 'backwards',
+        });
+      });
+    };
+
+    const render = ({ direction = 1, animate = true, delay = 0 } = {}) => {
+      const list = matching();
+      const size = perPage();
+      const total = Math.max(1, Math.ceil(list.length / size));
+      view.page = Math.min(view.page, total - 1);
+
+      const run = async () => {
+        if (animate) await animateOut(direction);
+        for (const item of shown) {
+          item.hidden = true;
+          item.getAnimations().forEach((animation) => animation.cancel());
+        }
+        shown = list.slice(view.page * size, view.page * size + size);
+        for (const item of shown) item.hidden = false;
+
+        empty.hidden = shown.length > 0;
+        if (!shown.length) {
+          empty.textContent = view.query || view.state !== 'all' ? '没有找到符合条件的作品。' : '这一层还空着。';
+        }
+        renderPager(list.length);
+        syncUrl();
+        if (animate) animateIn(direction, delay);
+      };
+      busy = busy.then(run, run);
+      return busy;
+    };
+
+    const selectTab = (tab: HTMLButtonElement, focus = false) => {
+      if (tab.dataset.tab === view.tab) return;
+      const from = tabs.findIndex((entry) => entry.dataset.tab === view.tab);
+      const to = tabs.indexOf(tab);
+      view.tab = tab.dataset.tab!;
+      view.page = 0;
+      for (const entry of tabs) {
+        const selected = entry === tab;
+        entry.setAttribute('aria-selected', String(selected));
+        entry.tabIndex = selected ? 0 : -1;
+      }
+      if (focus) tab.focus();
+      cabinet.setAttribute('aria-labelledby', tab.id);
+      placeGlow();
+      const label = root.querySelector('[data-heading-label]')!;
+      const title = root.querySelector('[data-heading-title]')!;
+      label.textContent = tab.querySelector('.shelf-tab__label')!.textContent;
+      title.textContent = tab.dataset.title ?? '';
+      if (!reduced()) {
+        root.querySelector('.shelf-cabinet__title')!.animate(
+          [{ opacity: 0, translate: '0 10px', filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],
+          { duration: 560, easing: 'cubic-bezier(.2, .8, .25, 1)' },
+        );
+      }
+      render({ direction: to >= from ? 1 : -1 });
+    };
+
+    const turn = (page: number) => {
+      if (page === view.page) return;
+      const direction = page > view.page ? 1 : -1;
+      view.page = page;
+      render({ direction });
+    };
+
+    root.querySelector('[role="tablist"]')!.addEventListener('click', (event) => {
+      const tab = (event.target as Element).closest<HTMLButtonElement>('[data-tab]');
+      if (tab) selectTab(tab);
     });
 
-    // Long shelves start folded to their first few rows.
-    for (const unit of units) {
-      const more = unit.querySelector<HTMLButtonElement>('[data-more]');
-      if (!more) continue;
-      unit.classList.add('is-folded');
-      more.addEventListener('click', () => {
-        const folded = unit.classList.toggle('is-folded');
-        more.setAttribute('aria-expanded', String(!folded));
-        const text = more.querySelector('[data-more-label]');
-        if (text) text.textContent = folded ? `展开全部 ${unit.querySelectorAll('.shelf-item').length}` : '收起';
-        if (folded) unit.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    root.querySelector('[role="tablist"]')!.addEventListener('keydown', (event) => {
+      const key = (event as KeyboardEvent).key;
+      const index = tabs.findIndex((tab) => tab.dataset.tab === view.tab);
+      const next = key === 'ArrowRight' ? index + 1 : key === 'ArrowLeft' ? index - 1
+        : key === 'Home' ? 0 : key === 'End' ? tabs.length - 1 : null;
+      if (next === null) return;
+      event.preventDefault();
+      selectTab(tabs[(next + tabs.length) % tabs.length], true);
+    });
+
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-state-filter]')) {
+      button.addEventListener('click', () => {
+        if (button.dataset.stateFilter === view.state) return;
+        for (const other of root.querySelectorAll('[data-state-filter]')) other.setAttribute('aria-pressed', String(other === button));
+        view.state = button.dataset.stateFilter!;
+        view.page = 0;
+        render();
       });
     }
 
-    apply();
+    let typing = 0;
+    search.addEventListener('input', () => {
+      window.clearTimeout(typing);
+      typing = window.setTimeout(() => {
+        view.query = search.value.trim().toLowerCase();
+        view.page = 0;
+        render();
+      }, 180);
+    });
+
+    pages.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-page]');
+      if (button) turn(Number(button.dataset.page));
+    });
+    for (const step of steps) step.addEventListener('click', () => turn(view.page + Number(step.dataset.step)));
+
+    // Arrow keys turn pages when nothing else wants them.
+    document.addEventListener('keydown', (event) => {
+      if (dialog.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target as Element;
+      if (target.closest('input, textarea, [role="tablist"]')) return;
+      if (event.key === 'ArrowRight' && !steps[1].disabled) turn(view.page + 1);
+      if (event.key === 'ArrowLeft' && !steps[0].disabled) turn(view.page - 1);
+    });
+
+    // The number of columns can change with the window; keep pages whole.
+    let lastSize = perPage();
+    new ResizeObserver(() => {
+      placeGlow();
+      const size = perPage();
+      if (size === lastSize) return;
+      const first = view.page * lastSize;
+      lastSize = size;
+      view.page = Math.floor(first / size);
+      render({ animate: false });
+    }).observe(planks);
+
+    // First arrival: wait for the page to settle out of the dive.
+    const initial = tabs.find((tab) => tab.dataset.tab === view.tab)!;
+    if (view.tab !== 'all') {
+      for (const entry of tabs) {
+        entry.setAttribute('aria-selected', String(entry === initial));
+        entry.tabIndex = entry === initial ? 0 : -1;
+      }
+      root.querySelector('[data-heading-label]')!.textContent = initial.querySelector('.shelf-tab__label')!.textContent;
+      root.querySelector('[data-heading-title]')!.textContent = initial.dataset.title ?? '';
+    }
+    placeGlow();
+    document.fonts?.ready.then(placeGlow);
+    render({ delay: document.documentElement.dataset.enter ? 900 : 200 });
 
     // ---- detail dialog ----
     const $ = <T extends Element = HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
@@ -213,18 +425,17 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
       const section = meta.sections.find((entry) => entry.id === item.category);
       opener = button;
 
-      // Cover: a copy of the shelf object, at a larger size.
       const cover = $('[data-cover]');
       cover.className = `shelf-detail__cover shelf-item--${item.format}`;
       cover.replaceChildren(button.querySelector('.shelf-item__object')!.cloneNode(true));
       const image = cover.querySelector('img');
       if (image) image.loading = 'eager';
 
-      $('[data-kicker]').textContent = [section?.label, item.year].filter(Boolean).join(' · ');
+      $('[data-kicker]').textContent = [section?.label, item.year].filter(Boolean).join('  ·  ');
       $('[data-title]').textContent = item.title;
       $('[data-aka]').textContent = item.aka.join(' / ');
       $('[data-aka]').hidden = item.aka.length === 0;
-      $('[data-state]').textContent = `${meta.stateLabel[item.state][item.format]} · ${item.date.replaceAll('-', '.')}`;
+      $('[data-state]').textContent = `${meta.stateLabel[item.state][item.format]}  ·  ${item.date.replaceAll('-', '.')}`;
       $('[data-state]').dataset.state = item.state;
       const rating = $('[data-rating]');
       rating.hidden = !item.rating;
@@ -245,8 +456,9 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
         [item.format === 'print' ? '页数' : '集数',
           item.length && item.format !== 'film' ? `${item.length} ${section?.unit ?? ''}` : null],
       ];
-      const list = $('[data-meta]');
-      list.replaceChildren(...rows.filter(([, value]) => value).flatMap(([term, value]) => [el('dt', '', term), el('dd', '', value!)]));
+      $('[data-meta]').replaceChildren(
+        ...rows.filter(([, value]) => value).flatMap(([term, value]) => [el('dt', '', term), el('dd', '', value!)]),
+      );
 
       $('[data-chips]').replaceChildren(
         ...item.genres.map((genre) => el('span', 'shelf-detail__chip', genre)),
@@ -260,7 +472,7 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
         for (const note of item.notes) {
           const block = el('blockquote');
           for (const paragraph of note.text.split(/\n+/)) block.append(el('p', '', paragraph));
-          block.append(el('footer', '', [note.ref, note.date.replaceAll('-', '.')].filter(Boolean).join(' · ')));
+          block.append(el('footer', '', [note.ref, note.date.replaceAll('-', '.')].filter(Boolean).join('  ·  ')));
           notes.append(block);
         }
       }
@@ -273,15 +485,14 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
       dialog.showModal();
     };
 
-    root.addEventListener('click', (event) => {
+    planks.addEventListener('click', (event) => {
       const button = (event.target as Element).closest<HTMLButtonElement>('.shelf-item');
       if (button) open(button);
     });
 
     const close = () => {
       if (!dialog.open || dialog.classList.contains('is-closing')) return;
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) {
+      if (reduced()) {
         dialog.close();
         return;
       }

@@ -1,16 +1,35 @@
 ---
-import SpacePage from '../../components/SpacePage.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import Bookshelf from '../../components/Bookshelf.astro';
+import { spaceById } from '../../data/spaces';
 import { shelf } from '../../data/shelf';
+import '../../styles/home-background.css';
 import '../../styles/bookshelf.css';
 
+const space = spaceById('bookshelf');
+const base = import.meta.env.BASE_URL;
 const done = shelf.filter((item) => item.state === 'done').length;
-const latest = shelf.find((item) => item.state === 'done');
 ---
 
-<SpacePage id="bookshelf" compact>
-  <p slot="status" class="space-page__status shelf-summary">
-    收藏 <strong>{shelf.length}</strong> 部 · 阅毕 <strong>{done}</strong> 部{latest && <><br />最近：<em>{latest.title}</em></>}
-  </p>
-  <Bookshelf />
-</SpacePage>
+<SiteLayout
+  title={`${space.subtitle} ${space.title} | Shiyao Chen`}
+  description={`${space.subtitle}：看过、读过、玩过的作品。`}
+  homeBackground
+>
+  <div class="shelf-page space-page--bookshelf">
+    <header class="shelf-masthead">
+      <a class="shelf-masthead__back" href={base} aria-label="返回首页">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+      </a>
+      <h1 class="shelf-masthead__title">
+        <span class="shelf-masthead__cn">书架</span>
+        <span class="shelf-masthead__en" lang="en">Bookshelf</span>
+      </h1>
+      <p class="shelf-masthead__stat">
+        <span><strong>{shelf.length}</strong>收藏</span>
+        <span><strong>{done}</strong>阅毕</span>
+      </p>
+    </header>
+    <Bookshelf />
+  </div>
+</SiteLayout>
