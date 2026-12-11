@@ -2,7 +2,13 @@
 // Owner-only editing: the key button in the masthead, its status menu,
 // the token dialog and the undo toast. Everything is inert until the
 // owner logs in with a GitHub token; visitors only see the key.
+import { sections } from '../lib/shelf/catalog';
 ---
+
+<button class="shelf-masthead__add" type="button" data-add aria-label="添加作品">
+  <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12" /></svg>
+  <span>添加</span>
+</button>
 
 <div class="shelf-key" data-key>
   <button class="shelf-masthead__key" type="button" data-key-button aria-label="编辑书架" aria-haspopup="true" aria-expanded="false">
@@ -45,6 +51,104 @@
   </form>
 </dialog>
 
+<dialog class="shelf-form" data-form aria-labelledby="shelf-form-title">
+  <form class="shelf-form__panel" method="dialog" novalidate data-form-form>
+    <header class="shelf-form__head">
+      <h2 id="shelf-form-title" class="shelf-form__title" data-form-title>添加作品</h2>
+      <button type="button" class="shelf-detail__close" data-form-cancel aria-label="关闭">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+      </button>
+    </header>
+    <div class="shelf-form__body">
+      <div class="shelf-form__cover">
+        <div class="shelf-form__drop" data-cover-drop tabindex="0" role="button" aria-label="选择封面图片">
+          <img data-cover-preview alt="" hidden />
+          <span class="shelf-form__drop-text" data-cover-text>拖入、粘贴或点击<br />选择封面</span>
+        </div>
+        <input type="file" accept="image/*" data-cover-file hidden />
+        <div class="shelf-form__cover-url">
+          <input type="url" placeholder="或粘贴图片链接" data-cover-url aria-label="封面图片链接" />
+          <button type="button" class="shelf-edit__button" data-cover-fetch>读取</button>
+        </div>
+        <p class="shelf-form__note" data-cover-error role="alert" hidden></p>
+      </div>
+      <div class="shelf-form__fields">
+        <label class="shelf-form__field shelf-form__field--wide">
+          <span>标题 *</span>
+          <input name="title" required autocomplete="off" />
+          <em data-error="title"></em>
+        </label>
+        <label class="shelf-form__field">
+          <span>分类</span>
+          <select name="category">
+            {sections.map((section) => <option value={section.id}>{section.label}</option>)}
+          </select>
+          <em data-error="category"></em>
+        </label>
+        <label class="shelf-form__field">
+          <span>年份</span>
+          <input name="year" inputmode="numeric" autocomplete="off" />
+          <em data-error="year"></em>
+        </label>
+        <label class="shelf-form__field shelf-form__field--wide">
+          <span>又名</span>
+          <input name="aka" autocomplete="off" placeholder="多个用顿号或逗号分开" />
+        </label>
+        <label class="shelf-form__field">
+          <span data-creator-label>作者 / 导演</span>
+          <input name="creators" autocomplete="off" />
+        </label>
+        <label class="shelf-form__field" data-field-cast>
+          <span>主演</span>
+          <input name="cast" autocomplete="off" />
+        </label>
+        <label class="shelf-form__field" data-field-press>
+          <span>出版</span>
+          <input name="press" autocomplete="off" />
+        </label>
+        <label class="shelf-form__field">
+          <span data-length-label>集数</span>
+          <input name="length" inputmode="numeric" autocomplete="off" />
+          <em data-error="length"></em>
+        </label>
+        <label class="shelf-form__field">
+          <span>类型</span>
+          <input name="genres" autocomplete="off" placeholder="如 科幻、悬疑" />
+        </label>
+        <label class="shelf-form__field">
+          <span>我的标签</span>
+          <input name="tags" autocomplete="off" />
+        </label>
+        <label class="shelf-form__field shelf-form__field--wide">
+          <span>来源链接</span>
+          <input name="source" type="url" autocomplete="off" placeholder="豆瓣 / Bangumi 条目地址" />
+          <em data-error="source"></em>
+        </label>
+        <fieldset class="shelf-form__field shelf-form__field--wide shelf-form__new" data-form-new>
+          <legend>状态</legend>
+          <div class="shelf-edit__states" role="radiogroup">
+            <label class="shelf-form__radio"><input type="radio" name="state" value="done" /><span>已阅</span></label>
+            <label class="shelf-form__radio"><input type="radio" name="state" value="doing" /><span>进行中</span></label>
+            <label class="shelf-form__radio"><input type="radio" name="state" value="wish" checked /><span>想要</span></label>
+          </div>
+          <label class="shelf-form__rating">
+            <span>评分</span>
+            <select name="rating">
+              <option value="">不评分</option>
+              {[5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, 0.5].map((value) => <option value={value}>{'★'.repeat(Math.floor(value))}{value % 1 ? '½' : ''}  {value}</option>)}
+            </select>
+          </label>
+        </fieldset>
+      </div>
+    </div>
+    <p class="shelf-login__error" data-form-error role="alert" hidden></p>
+    <footer class="shelf-form__actions">
+      <button type="button" class="shelf-edit__button" data-form-cancel>取消</button>
+      <button type="submit" class="shelf-edit__button shelf-edit__button--primary" data-form-submit>保存</button>
+    </footer>
+  </form>
+</dialog>
+
 <div class="shelf-toast" data-toast role="status" aria-live="polite" hidden>
   <span data-toast-text></span>
   <button type="button" class="shelf-toast__action" data-toast-action hidden>撤销</button>
@@ -52,9 +156,15 @@
 
 <script>
   import { mountEditor } from '../scripts/shelf-editor';
+  import { mountForm } from '../scripts/shelf-form';
   import type { ShelfApp } from '../scripts/shelf-app';
 
-  const start = (app: ShelfApp) => mountEditor(app);
+  const start = (app: ShelfApp) => {
+    const editor = mountEditor(app);
+    const form = mountForm(app, editor);
+    Object.assign(window, { shelfEditor: editor, shelfForm: form });
+    document.dispatchEvent(new CustomEvent('shelf:editor-ready', { detail: { editor, form } }));
+  };
   const ready = (window as unknown as { shelfApp?: ShelfApp }).shelfApp;
   if (ready) start(ready);
   else document.addEventListener('shelf:ready', (event) => start((event as CustomEvent<ShelfApp>).detail), { once: true });
