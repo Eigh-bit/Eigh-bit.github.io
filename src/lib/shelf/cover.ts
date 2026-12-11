@@ -2,7 +2,7 @@
 // a 240 px wide webp, as base64 for the commit and a data URL to show
 // until the deploy serves the file.
 
-import { PROXIED_IMAGE_HOSTS, PROXY_BASE } from './config';
+import { PROXIED_IMAGE_HOSTS, PROXY_BASE } from './config.ts';
 
 export interface Cover { base64: string; dataUrl: string }
 

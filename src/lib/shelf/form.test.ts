@@ -54,3 +54,16 @@ test('newItemId and coverPath', () => {
   assert.match(newItemId(Date.UTC(2026, 11, 11)), /^m[0-9a-z]+$/);
   assert.equal(coverPath('m1'), 'media/shelf/m1.webp');
 });
+
+test('valuesFromDetails prefills the form from a search pick', async () => {
+  const { valuesFromDetails } = await import('./form.ts');
+  const values = valuesFromDetails({
+    title: '三体', category: 'book', year: 2008, aka: [], creators: ['刘慈欣'], press: '重庆出版社', length: 302,
+    genres: [], source: 'https://book.douban.com/subject/2567698/', coverUrl: 'https://img3.doubanio.com/x.jpg',
+  });
+  assert.deepEqual(values, {
+    title: '三体', category: 'book', year: '2008', aka: '', creators: '刘慈欣', cast: '', press: '重庆出版社',
+    length: '302', genres: '', tags: '', source: 'https://book.douban.com/subject/2567698/',
+  });
+  assert.deepEqual(parseForm(values).errors, {});
+});

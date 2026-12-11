@@ -1,0 +1,5 @@
+# Douban proxy for the bookshelf editor. Deploy: npx wrangler deploy (from this folder).
+name = "shelf-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true

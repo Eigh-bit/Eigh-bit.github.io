@@ -56,3 +56,20 @@ export interface ShelfItem {
   /** Date of the last change; the shelf sorts by it. */
   updated: string;
 }
+
+/** One search result from Douban or Bangumi. */
+export interface SourceHit {
+  source: 'douban' | 'bangumi';
+  /** Shelf id the work would get: db<douban id> or bgm<bangumi id>. */
+  id: string;
+  title: string;
+  subtitle: string | null;
+  year: number | null;
+  cover: string | null;
+  kind: Category;
+  url: string;
+}
+
+/** Details fetched for a picked hit, ready to prefill the add form. */
+export type SourceDetails = Partial<Pick<ShelfItem,
+  'title' | 'category' | 'year' | 'aka' | 'creators' | 'cast' | 'press' | 'length' | 'genres' | 'source'>> & { coverUrl: string | null };

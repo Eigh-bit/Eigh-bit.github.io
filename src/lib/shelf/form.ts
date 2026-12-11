@@ -1,7 +1,7 @@
 // The add/edit form's data: string values in, checked item fields out.
 // Kept free of the DOM so it can be tested directly.
 
-import type { Category, ShelfItem } from './types.ts';
+import type { Category, ShelfItem, SourceDetails } from './types.ts';
 import type { DetailsPatch } from './model.ts';
 
 export const CATEGORIES: Category[] = ['anime', 'tv', 'movie', 'variety', 'game', 'book', 'comic'];
@@ -92,6 +92,23 @@ export function formValues(item: ShelfItem): FormValues {
     genres: item.genres.join('、'),
     tags: item.tags.join('、'),
     source: item.source ?? '',
+  };
+}
+
+/** Prefill values from a picked search result. */
+export function valuesFromDetails(details: SourceDetails): FormValues {
+  return {
+    title: details.title ?? '',
+    category: details.category ?? 'anime',
+    year: details.year ? String(details.year) : '',
+    aka: (details.aka ?? []).join('、'),
+    creators: (details.creators ?? []).join('、'),
+    cast: (details.cast ?? []).join('、'),
+    press: details.press ?? '',
+    length: details.length ? String(details.length) : '',
+    genres: (details.genres ?? []).join('、'),
+    tags: '',
+    source: details.source ?? '',
   };
 }
 

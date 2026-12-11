@@ -51,6 +51,32 @@ import { sections } from '../lib/shelf/catalog';
   </form>
 </dialog>
 
+<dialog class="shelf-form shelf-finder" data-finder aria-labelledby="shelf-finder-title">
+  <div class="shelf-form__panel">
+    <header class="shelf-form__head">
+      <h2 id="shelf-finder-title" class="shelf-form__title">添加作品</h2>
+      <button type="button" class="shelf-detail__close" data-finder-close aria-label="关闭">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+      </button>
+    </header>
+    <form class="shelf-finder__bar" data-finder-form role="search">
+      <select name="category" aria-label="分类" data-finder-category>
+        {sections.map((section) => <option value={section.id}>{section.label}</option>)}
+      </select>
+      <input name="q" type="search" placeholder="搜索标题，如 艾尔登法环" autocomplete="off" aria-label="搜索作品" data-finder-query />
+      <button type="submit" class="shelf-edit__button shelf-edit__button--primary">搜索</button>
+    </form>
+    <div class="shelf-finder__results" data-finder-results aria-live="polite"></div>
+    <footer class="shelf-finder__foot">
+      <form class="shelf-finder__paste" data-finder-paste>
+        <input type="text" inputmode="url" placeholder="或粘贴豆瓣条目链接" aria-label="豆瓣条目链接" data-finder-url />
+        <button type="submit" class="shelf-edit__button">读取</button>
+      </form>
+      <button type="button" class="shelf-edit__button" data-finder-manual>手动添加</button>
+    </footer>
+  </div>
+</dialog>
+
 <dialog class="shelf-form" data-form aria-labelledby="shelf-form-title">
   <form class="shelf-form__panel" method="dialog" novalidate data-form-form>
     <header class="shelf-form__head">
@@ -157,11 +183,13 @@ import { sections } from '../lib/shelf/catalog';
 <script>
   import { mountEditor } from '../scripts/shelf-editor';
   import { mountForm } from '../scripts/shelf-form';
+  import { mountFinder } from '../scripts/shelf-finder';
   import type { ShelfApp } from '../scripts/shelf-app';
 
   const start = (app: ShelfApp) => {
     const editor = mountEditor(app);
     const form = mountForm(app, editor);
+    mountFinder(app, editor, form);
     Object.assign(window, { shelfEditor: editor, shelfForm: form });
     document.dispatchEvent(new CustomEvent('shelf:editor-ready', { detail: { editor, form } }));
   };
