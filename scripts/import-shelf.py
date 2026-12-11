@@ -7,9 +7,9 @@ every cover as a small webp under public/media/shelf/.
 
 Usage:  python -I scripts/import-shelf.py <export.db> [--refresh-covers]
 
-Entries the old app could not hold (games, mostly) go in
-src/data/shelf-extra.json by hand, in the same shape; the page merges both,
-so re-running this import never touches them.
+This was the one-time import. The live data is src/data/shelf.json, edited
+from the page; this script now writes src/data/shelf.imported.json instead,
+in the old flat shape (scripts/migrate-shelf.mjs converts it to rounds).
 
 The page's Chinese serif (src/assets/fonts/shelf-serif-*.woff2) is Noto
 Serif SC cut down to the characters in the data at import time. After
@@ -31,7 +31,9 @@ import urllib.request
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "src" / "data" / "shelf.json"
+# Never overwrite the live shelf: src/data/shelf.json is now edited on the
+# page. Re-imports land beside it, to be merged by hand if ever needed.
+OUT = ROOT / "src" / "data" / "shelf.imported.json"
 COVERS = ROOT / "public" / "media" / "shelf"
 COVER_WIDTH = 240
 

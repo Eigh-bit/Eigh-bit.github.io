@@ -1,0 +1,58 @@
+// The shape of one work on the bookshelf, as stored in src/data/shelf.json.
+
+export type State = 'done' | 'doing' | 'wish';
+/** The physical object a work becomes on the shelf. */
+export type Format = 'series' | 'film' | 'print' | 'game';
+export type Category = 'anime' | 'tv' | 'movie' | 'variety' | 'book' | 'comic' | 'game';
+export type Unit = '集' | '页' | '小时' | '%';
+
+export interface Progress {
+  value: number;
+  /** Null while the total is unknown; the slider then waits for it. */
+  all: number | null;
+  unit: Unit;
+}
+
+export interface Note {
+  id: string;
+  text: string;
+  /** Where in the work it was written, e.g. 第43集. */
+  ref: string | null;
+  date: string;
+}
+
+/** One time through a work: 一刷, 二刷… Rating, progress and notes belong to it. */
+export interface Round {
+  state: State;
+  start: string | null;
+  end: string | null;
+  /** 0.5–5 in half steps, or null. */
+  rating: number | null;
+  progress: Progress | null;
+  notes: Note[];
+}
+
+export interface ShelfItem {
+  id: string;
+  title: string;
+  category: Category;
+  format: Format;
+  year: number | null;
+  aka: string[];
+  creators: string[];
+  cast: string[];
+  press: string | null;
+  /** Episodes or pages, from the source. */
+  length: number | null;
+  /** Genres from the source. */
+  genres: string[];
+  /** The owner's own tags. */
+  tags: string[];
+  source: string | null;
+  /** Path under public/, or null for a lettered stand-in. */
+  cover: string | null;
+  /** Oldest first; the last one is the current round. */
+  rounds: Round[];
+  /** Date of the last change; the shelf sorts by it. */
+  updated: string;
+}

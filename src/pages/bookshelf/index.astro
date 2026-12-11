@@ -2,13 +2,13 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Bookshelf from '../../components/Bookshelf.astro';
 import { spaceById } from '../../data/spaces';
-import { shelf } from '../../data/shelf';
+import { current, shelf } from '../../data/shelf';
 import '../../styles/home-background.css';
 import '../../styles/bookshelf.css';
 
 const space = spaceById('bookshelf');
 const base = import.meta.env.BASE_URL;
-const done = shelf.filter((item) => item.state === 'done').length;
+const done = shelf.filter((item) => current(item).state === 'done').length;
 ---
 
 <SiteLayout

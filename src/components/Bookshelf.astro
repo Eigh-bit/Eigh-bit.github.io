@@ -4,7 +4,7 @@
 // three planks and pages through the rest. Every work stands as the object it
 // would be — a book with spine and page edges, a boxed series, a framed
 // poster, a game cartridge. Hover lifts it; click opens its record.
-import { sections, shelf, stateLabel, type ShelfItem } from '../data/shelf';
+import { current, sections, shelf, stateLabel, type ShelfItem } from '../data/shelf';
 
 const base = import.meta.env.BASE_URL;
 const tabs = [
@@ -25,9 +25,13 @@ const states = [
 ];
 
 // Only what the dialog needs, keyed by id.
-const records = Object.fromEntries(shelf.map((item) => [item.id, item]));
+const records = Object.fromEntries(shelf.map((item) => {
+  const round = current(item);
+  return [item.id, { ...item, state: round.state, rating: round.rating, progress: round.progress,
+    date: round.end ?? round.start ?? item.updated, notes: item.rounds.flatMap((r) => r.notes) }];
+}));
 
-const label = (item: ShelfItem) => stateLabel[item.state][item.format];
+const label = (item: ShelfItem) => stateLabel[current(item).state][item.format];
 const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].slice(0, 4).join('');
 ---
 
@@ -77,15 +81,15 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
     </header>
 
     <div class="shelf-planks" data-planks aria-live="polite">
-      {shelf.map((item) => (
+      {shelf.map((item) => { const round = current(item); return (
         <button
           type="button"
-          class:list={['shelf-item', `shelf-item--${item.format}`, `shelf-item--${item.state}`]}
+          class:list={['shelf-item', `shelf-item--${item.format}`, `shelf-item--${round.state}`]}
           data-id={item.id}
           data-category={item.category}
-          data-state={item.state}
+          data-state={round.state}
           data-search={[item.title, ...item.aka, ...item.creators].join(' ').toLowerCase()}
-          aria-label={`${item.title}，${label(item)}${item.rating ? `，${item.rating} 星` : ''}`}
+          aria-label={`${item.title}，${label(item)}${round.rating ? `，${round.rating} 星` : ''}`}
           hidden
         >
           <span class="shelf-item__body">
@@ -94,16 +98,16 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
                 ? <img src={`${base}${item.cover}`} alt="" loading="lazy" decoding="async" width="240" height="340" />
                 : <span class="shelf-item__blank">{initial(item.title)}</span>}
             </span>
-            {item.state === 'doing' && item.progress && (
-              <span class="shelf-item__progress" style={`--progress: ${Math.min(1, item.progress.value / item.progress.all)}`}></span>
+            {round.state === 'doing' && round.progress?.all && (
+              <span class="shelf-item__progress" style={`--progress: ${Math.min(1, round.progress.value / round.progress.all)}`}></span>
             )}
           </span>
           <span class="shelf-item__tag" aria-hidden="true">
             <span class="shelf-item__name">{item.title}</span>
-            {item.rating && <span class="shelf-stars" style={`--rating: ${item.rating}`}></span>}
+            {round.rating && <span class="shelf-stars" style={`--rating: ${round.rating}`}></span>}
           </span>
         </button>
-      ))}
+      ); })}
       <p class="shelf-empty" data-empty hidden></p>
     </div>
 
@@ -149,7 +153,10 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
 <script type="application/json" id="shelf-meta" set:html={JSON.stringify({ sections, stateLabel })} />
 
 <script>
-  import type { ShelfItem, ShelfSection, ShelfState } from '../data/shelf';
+  import type { Note, Progress, ShelfItem, ShelfSection, ShelfState } from '../data/shelf';
+
+  // Flattened view of the current round, built in the frontmatter (replaced in Task 3).
+  type LegacyRecord = ShelfItem & { state: ShelfState; rating: number | null; progress: Progress | null; date: string; notes: Note[] };
 
   type Meta = {
     sections: ShelfSection[];
@@ -158,7 +165,7 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
 
   const root = document.querySelector<HTMLElement>('[data-shelf]');
   const dialog = document.querySelector<HTMLDialogElement>('[data-detail]');
-  const records: Record<string, ShelfItem> = JSON.parse(document.getElementById('shelf-records')?.textContent ?? '{}');
+  const records: Record<string, LegacyRecord> = JSON.parse(document.getElementById('shelf-records')?.textContent ?? '{}');
   const meta: Meta = JSON.parse(document.getElementById('shelf-meta')?.textContent ?? '{}');
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -443,9 +450,9 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
       rating.setAttribute('aria-label', item.rating ? `评分 ${item.rating} / 5` : '');
 
       const progress = $('[data-progress]');
-      progress.hidden = !item.progress;
-      if (item.progress) {
-        const unit = item.progress.unit === 'Page' ? '页' : '集';
+      progress.hidden = !item.progress?.all;
+      if (item.progress?.all) {
+        const unit = item.progress.unit;
         progress.style.setProperty('--progress', String(Math.min(1, item.progress.value / item.progress.all)));
         progress.querySelector('em')!.textContent = `${item.progress.value} / ${item.progress.all} ${unit}`;
       }
