@@ -352,6 +352,8 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--academic,
 .home-wallpaper .space-page--academic {
+  --fissure-at: 58%;
+  --fissure-delay: 0s;
   --tarot-x: 62%;
   --tarot-scale: 1;
   --tarot-water: 38%;
@@ -364,6 +366,8 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--bookshelf,
 .home-wallpaper .space-page--bookshelf {
+  --fissure-at: 41%;
+  --fissure-delay: -2.6s;
   --tarot-x: 65%;
   --tarot-scale: 1;
   --tarot-water: 76%;
@@ -377,6 +381,8 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--memory,
 .home-wallpaper .space-page--memory {
+  --fissure-at: 52%;
+  --fissure-delay: -5.1s;
   --tarot-x: 60%;
   --tarot-scale: 1;
   --tarot-water: 19%;
@@ -399,6 +405,8 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--gallery,
 .home-wallpaper .space-page--gallery {
+  --fissure-at: 46%;
+  --fissure-delay: -3.8s;
   --tarot-x: 64%;
   --tarot-scale: 1;
   --tarot-water: 86%;
@@ -494,7 +502,6 @@ body.home-wallpaper::before {
 }
 
 .home-wallpaper .space-card__title {
-  --fissure-angle: 169deg;
   position: relative;
   align-self: flex-start;
   margin-top: 4px;
@@ -506,7 +513,18 @@ body.home-wallpaper::before {
   letter-spacing: -.025em;
 }
 
-.space-card__title-text {
+.space-card__title,
+.space-page__title {
+  --fissure-angle: 104deg;
+}
+
+/*
+ * Fractured title. A hairline, near-vertical crack splits the word in two:
+ * the left half stays put, the right half drifts a few pixels and back,
+ * like a reflection seen through moving water.
+ */
+.space-card__title-text,
+.space-card__title-fragment {
   display: block;
   padding-right: .08em;
   background: linear-gradient(180deg, #f6fbff 30%,
@@ -517,19 +535,31 @@ body.home-wallpaper::before {
   text-shadow: none;
 }
 
-.space-card__title-fragment {
-  display: none;
-  position: absolute;
-  inset: 0;
-  color: color-mix(in srgb, var(--ocean-glow) 64%, #e9f5ff);
-  mask-image: linear-gradient(var(--fissure-angle),
-    transparent 44%, #000 46% 51%, transparent 53%);
-  opacity: .61;
-  pointer-events: none;
-  transform: translate(3px, -1px);
+.space-card__title-text {
+  mask-image: linear-gradient(var(--fissure-angle), #000 var(--fissure-at), transparent var(--fissure-at));
 }
 
+.space-card__title-fragment {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg,
+    color-mix(in srgb, var(--tarot-accent) 8%, #f6fbff) 30%,
+    color-mix(in srgb, var(--tarot-accent) 60%, #eef7ff) 100%);
+  mask-image: linear-gradient(var(--fissure-angle), transparent var(--fissure-at), #000 var(--fissure-at));
+  pointer-events: none;
+  translate: .02em -.01em;
+}
 
+@media (prefers-reduced-motion: no-preference) {
+  .space-card__title-fragment {
+    animation: title-drift 7.5s var(--fissure-delay, 0s) ease-in-out infinite;
+  }
+}
+
+@keyframes title-drift {
+  0%, 100% { translate: .012em -.006em; opacity: 1; }
+  50% { translate: .042em -.024em; opacity: .95; }
+}
 
 .home-wallpaper .space-card__description {
   margin-top: 10px;

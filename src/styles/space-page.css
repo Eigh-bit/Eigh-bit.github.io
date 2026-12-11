@@ -58,6 +58,7 @@
 }
 
 .space-page__title {
+  position: relative;
   margin: .14em 0 .22em;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(64px, 9vw, 128px);
