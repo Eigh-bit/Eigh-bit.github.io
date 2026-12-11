@@ -843,9 +843,6 @@
   --shelf-serif: "Shelf Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
   --shelf-display: "Shelf Display", "Cormorant Garamond", Georgia, serif;
   position: relative;
-  display: grid;
-  grid-template-columns: 232px 1fr;
-  gap: clamp(24px, 4vw, 48px);
   max-height: inherit;
   padding: clamp(26px, 4vw, 46px);
   overflow: auto;
@@ -1029,6 +1026,133 @@
   color: var(--shelf-gold);
 }
 
+.shelf-detail__body {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+/* ---- rounds: 一刷, 二刷… newest first ---- */
+
+.shelf-rounds {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.shelf-round {
+  position: relative;
+}
+
+.shelf-rounds:has(.shelf-round + .shelf-round) .shelf-round {
+  padding-left: 18px;
+}
+
+/* A thread linking the rounds, like a line of bubbles. */
+.shelf-rounds:has(.shelf-round + .shelf-round) .shelf-round::before {
+  position: absolute;
+  top: 9px;
+  bottom: -22px;
+  left: 3px;
+  width: 1px;
+  background: linear-gradient(to bottom, rgb(143 214 245 / 40%), rgb(143 214 245 / 8%));
+  content: "";
+}
+
+.shelf-rounds:has(.shelf-round + .shelf-round) .shelf-round:last-child::before { display: none; }
+
+.shelf-rounds:has(.shelf-round + .shelf-round) .shelf-round::after {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--shelf-glow);
+  box-shadow: 0 0 8px var(--shelf-glow);
+  content: "";
+}
+
+.shelf-round__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.shelf-round__label {
+  color: var(--shelf-glow);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+
+.shelf-round__notes { margin-top: 12px; }
+
+.shelf-note {
+  margin: 0 0 10px;
+  padding: 14px 18px;
+  border-left: 2px solid rgb(143 214 245 / 50%);
+  border-radius: 0 12px 12px 0;
+  background: rgb(4 14 30 / 32%);
+  color: #e6f0f8;
+  font-size: 15.5px;
+  line-height: 1.9;
+}
+
+.shelf-note p { margin: 0 0 .55em; }
+
+.shelf-note footer {
+  color: var(--shelf-muted);
+  font-size: 12.5px;
+  letter-spacing: .08em;
+}
+
+/* 二刷 on the shelf: a small glowing tab at the top of the object. */
+.shelf-item__round {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  z-index: 1;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgb(10 26 48 / 92%);
+  box-shadow: inset 0 0 0 1px rgb(143 214 245 / 45%), 0 0 10px rgb(143 214 245 / 25%);
+  color: #dff4ff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.5;
+}
+
+/* Tag filter beside the state filter. */
+.shelf-tagfilter[hidden] { display: none; }
+
+.shelf-tagfilter select {
+  height: 36px;
+  max-width: 180px;
+  padding: 0 32px 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%239fb8cc' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center / 14px no-repeat,
+    rgb(4 14 30 / 32%);
+  box-shadow: inset 0 0 0 1px rgb(200 228 255 / 10%);
+  color: var(--shelf-ink);
+  font: 500 13px/1 var(--shelf-serif);
+  letter-spacing: .06em;
+  appearance: none;
+  cursor: pointer;
+}
+
+.shelf-tagfilter select:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--shelf-glow) 80%, #fff);
+  outline-offset: 3px;
+}
+
+.shelf-tagfilter option { background: #12243c; color: #f1f8ff; }
+
 .shelf-detail__notes h3 {
   margin: 30px 0 12px;
   color: var(--shelf-muted);
@@ -1149,7 +1273,7 @@
   .shelf-pager__page,
   .shelf-pager__step { min-width: 34px; height: 34px; }
 
-  .shelf-detail__panel { grid-template-columns: 1fr; }
+  .shelf-detail__body { grid-template-columns: 1fr; }
 
   .shelf-detail__cover {
     position: static;

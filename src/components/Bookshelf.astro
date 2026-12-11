@@ -4,18 +4,8 @@
 // three planks and pages through the rest. Every work stands as the object it
 // would be — a book with spine and page edges, a boxed series, a framed
 // poster, a game cartridge. Hover lifts it; click opens its record.
-import { current, sections, shelf, stateLabel, type ShelfItem } from '../data/shelf';
-
-const base = import.meta.env.BASE_URL;
-const tabs = [
-  { id: 'all', label: '全部', title: 'Everything', count: shelf.length },
-  ...sections.map((section) => ({
-    id: section.id,
-    label: section.label,
-    title: section.title,
-    count: shelf.filter((item) => item.category === section.id).length,
-  })),
-];
+// The shelf itself is drawn by src/scripts/shelf-app.ts from the embedded data.
+import { shelf } from '../data/shelf';
 
 const states = [
   { id: 'all', label: '全部' },
@@ -23,42 +13,16 @@ const states = [
   { id: 'doing', label: '进行中' },
   { id: 'wish', label: '想要' },
 ];
-
-// Only what the dialog needs, keyed by id.
-const records = Object.fromEntries(shelf.map((item) => {
-  const round = current(item);
-  return [item.id, { ...item, state: round.state, rating: round.rating, progress: round.progress,
-    date: round.end ?? round.start ?? item.updated, notes: item.rounds.flatMap((r) => r.notes) }];
-}));
-
-const label = (item: ShelfItem) => stateLabel[current(item).state][item.format];
-const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].slice(0, 4).join('');
 ---
 
 <section class="shelf" data-shelf aria-label="书架">
   <nav class="shelf-tabs" aria-label="分类">
     <div class="shelf-tabs__list" role="tablist">
-      {tabs.map((tab, index) => (
-        <button
-          type="button"
-          role="tab"
-          class="shelf-tab"
-          id={`shelf-tab-${tab.id}`}
-          aria-selected={index === 0 ? 'true' : 'false'}
-          aria-controls="shelf-cabinet"
-          tabindex={index === 0 ? 0 : -1}
-          data-tab={tab.id}
-          data-title={tab.title}
-        >
-          <span class="shelf-tab__label">{tab.label}</span>
-          <span class="shelf-tab__count">{tab.count}</span>
-        </button>
-      ))}
       <span class="shelf-tabs__glow" aria-hidden="true"></span>
     </div>
   </nav>
 
-  <div class="shelf-cabinet" id="shelf-cabinet" role="tabpanel" aria-labelledby="shelf-tab-all">
+  <div class="shelf-cabinet" id="shelf-cabinet" role="tabpanel">
     <header class="shelf-cabinet__head">
       <h2 class="shelf-cabinet__title">
         <span class="shelf-cabinet__label" data-heading-label>全部</span>
@@ -72,6 +36,10 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
             </button>
           ))}
         </div>
+        <label class="shelf-tagfilter" hidden>
+          <span class="visually-hidden">标签</span>
+          <select data-tag-filter></select>
+        </label>
         <label class="shelf-search">
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
           <span class="visually-hidden">搜索</span>
@@ -81,37 +49,10 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
     </header>
 
     <div class="shelf-planks" data-planks aria-live="polite">
-      {shelf.map((item) => { const round = current(item); return (
-        <button
-          type="button"
-          class:list={['shelf-item', `shelf-item--${item.format}`, `shelf-item--${round.state}`]}
-          data-id={item.id}
-          data-category={item.category}
-          data-state={round.state}
-          data-search={[item.title, ...item.aka, ...item.creators].join(' ').toLowerCase()}
-          aria-label={`${item.title}，${label(item)}${round.rating ? `，${round.rating} 星` : ''}`}
-          hidden
-        >
-          <span class="shelf-item__body">
-            <span class="shelf-item__object">
-              {item.cover
-                ? <img src={`${base}${item.cover}`} alt="" loading="lazy" decoding="async" width="240" height="340" />
-                : <span class="shelf-item__blank">{initial(item.title)}</span>}
-            </span>
-            {round.state === 'doing' && round.progress?.all && (
-              <span class="shelf-item__progress" style={`--progress: ${Math.min(1, round.progress.value / round.progress.all)}`}></span>
-            )}
-          </span>
-          <span class="shelf-item__tag" aria-hidden="true">
-            <span class="shelf-item__name">{item.title}</span>
-            {round.rating && <span class="shelf-stars" style={`--rating: ${round.rating}`}></span>}
-          </span>
-        </button>
-      ); })}
       <p class="shelf-empty" data-empty hidden></p>
     </div>
 
-    <footer class="shelf-pager" data-pager>
+    <footer class="shelf-pager" data-pager hidden>
       <button type="button" class="shelf-pager__step" data-step="-1" aria-label="上一页">
         <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
       </button>
@@ -128,395 +69,21 @@ const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].s
     <button type="button" class="shelf-detail__close" data-close aria-label="关闭">
       <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 4 8 8M12 4l-8 8"/></svg>
     </button>
-    <div class="shelf-detail__cover" data-cover></div>
-    <div class="shelf-detail__info">
-      <p class="shelf-detail__kicker" data-kicker></p>
-      <h2 id="shelf-detail-title" class="shelf-detail__title" data-title></h2>
-      <p class="shelf-detail__aka" data-aka></p>
-      <div class="shelf-detail__status">
-        <span class="shelf-detail__state" data-state></span>
-        <span class="shelf-stars shelf-stars--large" data-rating></span>
-      </div>
-      <div class="shelf-detail__progress" data-progress hidden><span></span><em></em></div>
-      <dl class="shelf-detail__meta" data-meta></dl>
-      <div class="shelf-detail__chips" data-chips></div>
-      <div class="shelf-detail__notes" data-notes></div>
-      <a class="shelf-detail__source" data-source target="_blank" rel="noopener noreferrer">
-        豆瓣条目
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 4h6v6M12 4l-7.5 7.5"/></svg>
-      </a>
-    </div>
+    <div class="shelf-detail__body" data-detail-body></div>
   </div>
 </dialog>
 
-<script type="application/json" id="shelf-records" set:html={JSON.stringify(records)} />
-<script type="application/json" id="shelf-meta" set:html={JSON.stringify({ sections, stateLabel })} />
+<script type="application/json" id="shelf-data" set:html={JSON.stringify(shelf).replaceAll('<', '\\u003c')} />
 
 <script>
-  import type { Note, Progress, ShelfItem, ShelfSection, ShelfState } from '../data/shelf';
-
-  // Flattened view of the current round, built in the frontmatter (replaced in Task 3).
-  type LegacyRecord = ShelfItem & { state: ShelfState; rating: number | null; progress: Progress | null; date: string; notes: Note[] };
-
-  type Meta = {
-    sections: ShelfSection[];
-    stateLabel: Record<ShelfState, Record<ShelfItem['format'], string>>;
-  };
+  import { mountShelf } from '../scripts/shelf-app';
+  import type { ShelfItem } from '../lib/shelf/types';
 
   const root = document.querySelector<HTMLElement>('[data-shelf]');
-  const dialog = document.querySelector<HTMLDialogElement>('[data-detail]');
-  const records: Record<string, LegacyRecord> = JSON.parse(document.getElementById('shelf-records')?.textContent ?? '{}');
-  const meta: Meta = JSON.parse(document.getElementById('shelf-meta')?.textContent ?? '{}');
-  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (root && dialog) {
-    const cabinet = root.querySelector<HTMLElement>('.shelf-cabinet')!;
-    const planks = root.querySelector<HTMLElement>('[data-planks]')!;
-    const items = [...planks.querySelectorAll<HTMLButtonElement>('.shelf-item')];
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
-    const glow = root.querySelector<HTMLElement>('.shelf-tabs__glow')!;
-    const pages = root.querySelector<HTMLOListElement>('[data-pages]')!;
-    const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-step]')];
-    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
-    const search = root.querySelector<HTMLInputElement>('[data-search]')!;
-
-    const params = new URLSearchParams(location.search);
-    const view = {
-      tab: tabs.some((tab) => tab.dataset.tab === params.get('shelf')) ? params.get('shelf')! : 'all',
-      state: 'all',
-      query: '',
-      page: Math.max(0, Number(params.get('page') ?? 1) - 1) || 0,
-    };
-
-    /** Works per view: three planks of however many columns the layout has. */
-    const perPage = () => {
-      const columns = getComputedStyle(planks).gridTemplateColumns.split(' ').length;
-      return columns * 3;
-    };
-
-    const matching = () => items.filter((item) =>
-      (view.tab === 'all' || item.dataset.category === view.tab)
-      && (view.state === 'all' || item.dataset.state === view.state)
-      && (view.query === '' || item.dataset.search!.includes(view.query)));
-
-    let shown: HTMLButtonElement[] = [];
-    let busy: Promise<unknown> = Promise.resolve();
-
-    const placeGlow = () => {
-      const active = tabs.find((tab) => tab.dataset.tab === view.tab);
-      if (!active) return;
-      glow.style.setProperty('--x', `${active.offsetLeft}px`);
-      glow.style.setProperty('--w', `${active.offsetWidth}px`);
-    };
-
-    const renderPager = (count: number) => {
-      const total = Math.max(1, Math.ceil(count / perPage()));
-      const current = view.page;
-      const wanted = new Set([0, total - 1, current - 1, current, current + 1]);
-      if (current <= 2) [1, 2, 3].forEach((page) => wanted.add(page));
-      if (current >= total - 3) [total - 2, total - 3, total - 4].forEach((page) => wanted.add(page));
-      const list = [...wanted].filter((page) => page >= 0 && page < total).sort((a, b) => a - b);
-
-      pages.replaceChildren();
-      list.forEach((page, index) => {
-        if (index > 0 && page - list[index - 1] > 1) {
-          const gap = document.createElement('li');
-          gap.className = 'shelf-pager__gap';
-          gap.textContent = '·  ·  ·';
-          pages.append(gap);
-        }
-        const li = document.createElement('li');
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'shelf-pager__page';
-        button.dataset.page = String(page);
-        button.textContent = String(page + 1).padStart(2, '0');
-        button.setAttribute('aria-label', `第 ${page + 1} 页，共 ${total} 页`);
-        if (page === current) button.setAttribute('aria-current', 'page');
-        li.append(button);
-        pages.append(li);
-      });
-      steps[0].disabled = current === 0;
-      steps[1].disabled = current >= total - 1;
-      root.querySelector<HTMLElement>('[data-pager]')!.hidden = total <= 1;
-    };
-
-    const syncUrl = () => {
-      const url = new URL(location.href);
-      if (view.tab === 'all') url.searchParams.delete('shelf'); else url.searchParams.set('shelf', view.tab);
-      if (view.page === 0) url.searchParams.delete('page'); else url.searchParams.set('page', String(view.page + 1));
-      history.replaceState(history.state, '', url);
-    };
-
-    /**
-     * Turning a page is moving through water: going on (deeper), the works
-     * we leave drift up and away and the new ones rise into place from below;
-     * going back, the reverse.
-     */
-    const animateOut = (direction: number) => {
-      if (reduced() || shown.length === 0) return Promise.resolve();
-      return Promise.all(shown.map((item, index) => item.animate([
-        { opacity: 1, translate: '0 0', filter: 'blur(0)' },
-        { opacity: 0, translate: `0 ${-26 * direction}px`, filter: 'blur(5px)' },
-      ], { duration: 260, delay: index * 6, easing: 'cubic-bezier(.4, 0, .8, .4)', fill: 'forwards' }).finished));
-    };
-
-    const animateIn = (direction: number, delay = 0) => {
-      if (reduced()) return;
-      shown.forEach((item, index) => {
-        const column = index % (perPage() / 3);
-        const row = Math.floor(index / (perPage() / 3));
-        item.animate([
-          { opacity: 0, translate: `0 ${34 * direction}px`, filter: 'blur(6px)' },
-          { opacity: 1, translate: '0 0', filter: 'blur(0)' },
-        ], {
-          duration: 760,
-          delay: delay + row * 70 + column * 26,
-          easing: 'cubic-bezier(.2, .8, .25, 1)',
-          fill: 'backwards',
-        });
-      });
-    };
-
-    const render = ({ direction = 1, animate = true, delay = 0 } = {}) => {
-      const list = matching();
-      const size = perPage();
-      const total = Math.max(1, Math.ceil(list.length / size));
-      view.page = Math.min(view.page, total - 1);
-
-      const run = async () => {
-        if (animate) await animateOut(direction);
-        for (const item of shown) {
-          item.hidden = true;
-          item.getAnimations().forEach((animation) => animation.cancel());
-        }
-        shown = list.slice(view.page * size, view.page * size + size);
-        for (const item of shown) item.hidden = false;
-
-        empty.hidden = shown.length > 0;
-        if (!shown.length) {
-          empty.textContent = view.query || view.state !== 'all' ? '没有找到符合条件的作品。' : '这一层还空着。';
-        }
-        renderPager(list.length);
-        syncUrl();
-        if (animate) animateIn(direction, delay);
-      };
-      busy = busy.then(run, run);
-      return busy;
-    };
-
-    const selectTab = (tab: HTMLButtonElement, focus = false) => {
-      if (tab.dataset.tab === view.tab) return;
-      const from = tabs.findIndex((entry) => entry.dataset.tab === view.tab);
-      const to = tabs.indexOf(tab);
-      view.tab = tab.dataset.tab!;
-      view.page = 0;
-      for (const entry of tabs) {
-        const selected = entry === tab;
-        entry.setAttribute('aria-selected', String(selected));
-        entry.tabIndex = selected ? 0 : -1;
-      }
-      if (focus) tab.focus();
-      cabinet.setAttribute('aria-labelledby', tab.id);
-      placeGlow();
-      const label = root.querySelector('[data-heading-label]')!;
-      const title = root.querySelector('[data-heading-title]')!;
-      label.textContent = tab.querySelector('.shelf-tab__label')!.textContent;
-      title.textContent = tab.dataset.title ?? '';
-      if (!reduced()) {
-        root.querySelector('.shelf-cabinet__title')!.animate(
-          [{ opacity: 0, translate: '0 10px', filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],
-          { duration: 560, easing: 'cubic-bezier(.2, .8, .25, 1)' },
-        );
-      }
-      render({ direction: to >= from ? 1 : -1 });
-    };
-
-    const turn = (page: number) => {
-      if (page === view.page) return;
-      const direction = page > view.page ? 1 : -1;
-      view.page = page;
-      render({ direction });
-    };
-
-    root.querySelector('[role="tablist"]')!.addEventListener('click', (event) => {
-      const tab = (event.target as Element).closest<HTMLButtonElement>('[data-tab]');
-      if (tab) selectTab(tab);
-    });
-
-    root.querySelector('[role="tablist"]')!.addEventListener('keydown', (event) => {
-      const key = (event as KeyboardEvent).key;
-      const index = tabs.findIndex((tab) => tab.dataset.tab === view.tab);
-      const next = key === 'ArrowRight' ? index + 1 : key === 'ArrowLeft' ? index - 1
-        : key === 'Home' ? 0 : key === 'End' ? tabs.length - 1 : null;
-      if (next === null) return;
-      event.preventDefault();
-      selectTab(tabs[(next + tabs.length) % tabs.length], true);
-    });
-
-    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-state-filter]')) {
-      button.addEventListener('click', () => {
-        if (button.dataset.stateFilter === view.state) return;
-        for (const other of root.querySelectorAll('[data-state-filter]')) other.setAttribute('aria-pressed', String(other === button));
-        view.state = button.dataset.stateFilter!;
-        view.page = 0;
-        render();
-      });
-    }
-
-    let typing = 0;
-    search.addEventListener('input', () => {
-      window.clearTimeout(typing);
-      typing = window.setTimeout(() => {
-        view.query = search.value.trim().toLowerCase();
-        view.page = 0;
-        render();
-      }, 180);
-    });
-
-    pages.addEventListener('click', (event) => {
-      const button = (event.target as Element).closest<HTMLButtonElement>('[data-page]');
-      if (button) turn(Number(button.dataset.page));
-    });
-    for (const step of steps) step.addEventListener('click', () => turn(view.page + Number(step.dataset.step)));
-
-    // Arrow keys turn pages when nothing else wants them.
-    document.addEventListener('keydown', (event) => {
-      if (dialog.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-      const target = event.target as Element;
-      if (target.closest('input, textarea, [role="tablist"]')) return;
-      if (event.key === 'ArrowRight' && !steps[1].disabled) turn(view.page + 1);
-      if (event.key === 'ArrowLeft' && !steps[0].disabled) turn(view.page - 1);
-    });
-
-    // The number of columns can change with the window; keep pages whole.
-    let lastSize = perPage();
-    new ResizeObserver(() => {
-      placeGlow();
-      const size = perPage();
-      if (size === lastSize) return;
-      const first = view.page * lastSize;
-      lastSize = size;
-      view.page = Math.floor(first / size);
-      render({ animate: false });
-    }).observe(planks);
-
-    // First arrival: wait for the page to settle out of the dive.
-    const initial = tabs.find((tab) => tab.dataset.tab === view.tab)!;
-    if (view.tab !== 'all') {
-      for (const entry of tabs) {
-        entry.setAttribute('aria-selected', String(entry === initial));
-        entry.tabIndex = entry === initial ? 0 : -1;
-      }
-      root.querySelector('[data-heading-label]')!.textContent = initial.querySelector('.shelf-tab__label')!.textContent;
-      root.querySelector('[data-heading-title]')!.textContent = initial.dataset.title ?? '';
-    }
-    placeGlow();
-    document.fonts?.ready.then(placeGlow);
-    render({ delay: document.documentElement.dataset.enter ? 900 : 200 });
-
-    // ---- detail dialog ----
-    const $ = <T extends Element = HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
-    const el = (tag: string, className?: string, text?: string) => {
-      const node = document.createElement(tag);
-      if (className) node.className = className;
-      if (text !== undefined) node.textContent = text;
-      return node;
-    };
-
-    let opener: HTMLButtonElement | null = null;
-
-    const open = (button: HTMLButtonElement) => {
-      const item = records[button.dataset.id ?? ''];
-      if (!item) return;
-      const section = meta.sections.find((entry) => entry.id === item.category);
-      opener = button;
-
-      const cover = $('[data-cover]');
-      cover.className = `shelf-detail__cover shelf-item--${item.format}`;
-      cover.replaceChildren(button.querySelector('.shelf-item__object')!.cloneNode(true));
-      const image = cover.querySelector('img');
-      if (image) image.loading = 'eager';
-
-      $('[data-kicker]').textContent = [section?.label, item.year].filter(Boolean).join('  ·  ');
-      $('[data-title]').textContent = item.title;
-      $('[data-aka]').textContent = item.aka.join(' / ');
-      $('[data-aka]').hidden = item.aka.length === 0;
-      $('[data-state]').textContent = `${meta.stateLabel[item.state][item.format]}  ·  ${item.date.replaceAll('-', '.')}`;
-      $('[data-state]').dataset.state = item.state;
-      const rating = $('[data-rating]');
-      rating.hidden = !item.rating;
-      rating.style.setProperty('--rating', String(item.rating ?? 0));
-      rating.setAttribute('aria-label', item.rating ? `评分 ${item.rating} / 5` : '');
-
-      const progress = $('[data-progress]');
-      progress.hidden = !item.progress?.all;
-      if (item.progress?.all) {
-        const unit = item.progress.unit;
-        progress.style.setProperty('--progress', String(Math.min(1, item.progress.value / item.progress.all)));
-        progress.querySelector('em')!.textContent = `${item.progress.value} / ${item.progress.all} ${unit}`;
-      }
-
-      const rows: [string, string | null][] = [
-        [section?.creatorRole ?? '主创', item.creators.join('、') || null],
-        [item.format === 'print' ? '出版' : '主演', item.format === 'print' ? item.press : item.cast.join('、') || null],
-        [item.format === 'print' ? '页数' : '集数',
-          item.length && item.format !== 'film' ? `${item.length} ${section?.unit ?? ''}` : null],
-      ];
-      $('[data-meta]').replaceChildren(
-        ...rows.filter(([, value]) => value).flatMap(([term, value]) => [el('dt', '', term), el('dd', '', value!)]),
-      );
-
-      $('[data-chips]').replaceChildren(
-        ...item.genres.map((genre) => el('span', 'shelf-detail__chip', genre)),
-        ...item.tags.map((tag) => el('span', 'shelf-detail__chip shelf-detail__chip--mine', `# ${tag}`)),
-      );
-
-      const notes = $('[data-notes]');
-      notes.replaceChildren();
-      if (item.notes.length) {
-        notes.append(el('h3', '', '我的记录'));
-        for (const note of item.notes) {
-          const block = el('blockquote');
-          for (const paragraph of note.text.split(/\n+/)) block.append(el('p', '', paragraph));
-          block.append(el('footer', '', [note.ref, note.date.replaceAll('-', '.')].filter(Boolean).join('  ·  ')));
-          notes.append(block);
-        }
-      }
-
-      const source = $<HTMLAnchorElement>('[data-source]');
-      source.hidden = !item.source;
-      if (item.source) source.href = item.source;
-
-      dialog.querySelector('.shelf-detail__panel')!.scrollTop = 0;
-      dialog.showModal();
-    };
-
-    planks.addEventListener('click', (event) => {
-      const button = (event.target as Element).closest<HTMLButtonElement>('.shelf-item');
-      if (button) open(button);
-    });
-
-    const close = () => {
-      if (!dialog.open || dialog.classList.contains('is-closing')) return;
-      if (reduced()) {
-        dialog.close();
-        return;
-      }
-      dialog.classList.add('is-closing');
-      window.setTimeout(() => {
-        dialog.classList.remove('is-closing');
-        dialog.close();
-      }, 260);
-    };
-
-    dialog.addEventListener('cancel', (event) => {
-      event.preventDefault();
-      close();
-    });
-    dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog || (event.target as Element).closest('[data-close]')) close();
-    });
+  const data: ShelfItem[] = JSON.parse(document.getElementById('shelf-data')?.textContent ?? '[]');
+  if (root) {
+    const app = mountShelf(root, data, { base: import.meta.env.BASE_URL });
+    (window as unknown as { shelfApp: typeof app }).shelfApp = app;
+    document.dispatchEvent(new CustomEvent('shelf:ready', { detail: app }));
   }
 </script>

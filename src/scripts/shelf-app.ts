@@ -1,0 +1,428 @@
+// The bookshelf page: tabs, filters, search, pages, the detail dialog.
+// Everything is drawn from the item list, so edits (and the owner's fresh
+// copy loaded at login) show immediately via replace().
+
+import type { ShelfItem } from '../lib/shelf/types';
+import type { Op } from '../lib/shelf/ops';
+import { applyOps } from '../lib/shelf/ops';
+import { current } from '../lib/shelf/model';
+import { sections } from '../lib/shelf/catalog';
+import { renderDetail, renderItem, searchText, tabCounts } from '../lib/shelf/render';
+
+export interface ShelfApp {
+  items(): ShelfItem[];
+  /** Swap in a new list and redraw, keeping tab, page and filters. */
+  replace(items: ShelfItem[]): void;
+  /** Apply an edit locally and redraw. */
+  apply(op: Op): void;
+  openDetail(id: string): void;
+  setEditing(on: boolean): void;
+  /** Called after the detail has been drawn, to add edit controls. */
+  onDetail(handler: (item: ShelfItem, info: HTMLElement) => void): void;
+  /** Override a cover with a local URL until the deploy serves the file. */
+  setLocalCover(id: string, url: string): void;
+}
+
+interface View {
+  tab: string;
+  state: string;
+  tag: string;
+  query: string;
+  page: number;
+}
+
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base: string }): ShelfApp {
+  let items = initial;
+  let editing = false;
+  const localCovers = new Map<string, string>();
+  const detailHandlers: ((item: ShelfItem, info: HTMLElement) => void)[] = [];
+
+  const cabinet = root.querySelector<HTMLElement>('.shelf-cabinet')!;
+  const planks = root.querySelector<HTMLElement>('[data-planks]')!;
+  const tabList = root.querySelector<HTMLElement>('[role="tablist"]')!;
+  const glow = root.querySelector<HTMLElement>('.shelf-tabs__glow')!;
+  const pagesList = root.querySelector<HTMLOListElement>('[data-pages]')!;
+  const pager = root.querySelector<HTMLElement>('[data-pager]')!;
+  const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-step]')];
+  const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+  const search = root.querySelector<HTMLInputElement>('[data-search]')!;
+  const tagFilter = root.querySelector<HTMLSelectElement>('[data-tag-filter]')!;
+  const dialog = document.querySelector<HTMLDialogElement>('[data-detail]')!;
+  const detailBody = dialog.querySelector<HTMLElement>('[data-detail-body]')!;
+
+  const params = new URLSearchParams(location.search);
+  const view: View = {
+    tab: params.get('shelf') ?? 'all',
+    state: 'all',
+    tag: params.get('tag') ?? '',
+    query: '',
+    page: Math.max(0, Number(params.get('page') ?? 1) - 1) || 0,
+  };
+
+  // Elements per item, rebuilt when the item changes.
+  const nodes = new Map<string, { item: ShelfItem; node: HTMLButtonElement; search: string }>();
+  const withCover = (item: ShelfItem) => (localCovers.has(item.id) ? { ...item, cover: localCovers.get(item.id)! } : item);
+  const nodeFor = (item: ShelfItem) => {
+    const cached = nodes.get(item.id);
+    if (cached && cached.item === item) return cached;
+    const entry = { item, node: renderItem(document, withCover(item), opts.base), search: searchText(item) };
+    nodes.set(item.id, entry);
+    return entry;
+  };
+
+  let tabs: HTMLButtonElement[] = [];
+
+  const drawTabs = () => {
+    const counts = tabCounts(items);
+    const defs = [
+      { id: 'all', label: '全部', title: 'Everything', count: counts.all },
+      ...sections.filter((section) => counts[section.id] > 0)
+        .map((section) => ({ id: section.id, label: section.label, title: section.title, count: counts[section.id] })),
+    ];
+    if (!defs.some((def) => def.id === view.tab)) view.tab = 'all';
+    tabs = defs.map((def) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'shelf-tab';
+      tab.id = `shelf-tab-${def.id}`;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', 'shelf-cabinet');
+      tab.dataset.tab = def.id;
+      tab.dataset.title = def.title;
+      const label = document.createElement('span');
+      label.className = 'shelf-tab__label';
+      label.textContent = def.label;
+      const count = document.createElement('span');
+      count.className = 'shelf-tab__count';
+      count.textContent = String(def.count);
+      tab.append(label, count);
+      const selected = def.id === view.tab;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      return tab;
+    });
+    tabList.replaceChildren(...tabs, glow);
+    const active = tabs.find((tab) => tab.dataset.tab === view.tab)!;
+    cabinet.setAttribute('aria-labelledby', active.id);
+    root.querySelector('[data-heading-label]')!.textContent = active.querySelector('.shelf-tab__label')!.textContent;
+    root.querySelector('[data-heading-title]')!.textContent = active.dataset.title ?? '';
+    placeGlow();
+  };
+
+  const drawTagFilter = () => {
+    const counts = new Map<string, number>();
+    for (const item of items) for (const tag of item.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    if (view.tag && !counts.has(view.tag)) view.tag = '';
+    const options = [new Option('全部标签', '')];
+    for (const [tag, count] of [...counts].sort((a, b) => b[1] - a[1])) options.push(new Option(`# ${tag}  ${count}`, tag));
+    tagFilter.replaceChildren(...options);
+    tagFilter.value = view.tag;
+    tagFilter.closest<HTMLElement>('.shelf-tagfilter')!.hidden = counts.size === 0;
+  };
+
+  const placeGlow = () => {
+    const active = tabs.find((tab) => tab.dataset.tab === view.tab);
+    if (!active) return;
+    glow.style.setProperty('--x', `${active.offsetLeft}px`);
+    glow.style.setProperty('--w', `${active.offsetWidth}px`);
+  };
+
+  /** Works per view: three planks of however many columns fit. */
+  const perPage = () => getComputedStyle(planks).gridTemplateColumns.split(' ').length * 3;
+
+  const matching = () => items.filter((item) => {
+    const round = current(item);
+    return (view.tab === 'all' || item.category === view.tab)
+      && (view.state === 'all' || round.state === view.state)
+      && (!view.tag || item.tags.includes(view.tag))
+      && (!view.query || nodeFor(item).search.includes(view.query));
+  });
+
+  let shown: HTMLButtonElement[] = [];
+  let busy: Promise<unknown> = Promise.resolve();
+
+  const renderPager = (count: number) => {
+    const total = Math.max(1, Math.ceil(count / perPage()));
+    const at = view.page;
+    const wanted = new Set([0, total - 1, at - 1, at, at + 1]);
+    if (at <= 2) [1, 2, 3].forEach((page) => wanted.add(page));
+    if (at >= total - 3) [total - 2, total - 3, total - 4].forEach((page) => wanted.add(page));
+    const list = [...wanted].filter((page) => page >= 0 && page < total).sort((a, b) => a - b);
+    pagesList.replaceChildren();
+    list.forEach((page, index) => {
+      if (index > 0 && page - list[index - 1] > 1) {
+        const gap = document.createElement('li');
+        gap.className = 'shelf-pager__gap';
+        gap.textContent = '·  ·  ·';
+        pagesList.append(gap);
+      }
+      const li = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'shelf-pager__page';
+      button.dataset.page = String(page);
+      button.textContent = String(page + 1).padStart(2, '0');
+      button.setAttribute('aria-label', `第 ${page + 1} 页，共 ${total} 页`);
+      if (page === at) button.setAttribute('aria-current', 'page');
+      li.append(button);
+      pagesList.append(li);
+    });
+    steps[0].disabled = at === 0;
+    steps[1].disabled = at >= total - 1;
+    pager.hidden = total <= 1;
+  };
+
+  const syncUrl = () => {
+    const url = new URL(location.href);
+    const set = (key: string, value: string | null) => (value ? url.searchParams.set(key, value) : url.searchParams.delete(key));
+    set('shelf', view.tab === 'all' ? null : view.tab);
+    set('page', view.page === 0 ? null : String(view.page + 1));
+    set('tag', view.tag || null);
+    history.replaceState(history.state, '', url);
+  };
+
+  /**
+   * Turning a page is moving through water: going on, the works we leave
+   * drift up and away and the new ones rise into place from below; going
+   * back, the reverse.
+   */
+  const animateOut = (direction: number) => {
+    if (reduced() || shown.length === 0) return Promise.resolve();
+    return Promise.all(shown.map((node, index) => node.animate([
+      { opacity: 1, translate: '0 0', filter: 'blur(0)' },
+      { opacity: 0, translate: `0 ${-26 * direction}px`, filter: 'blur(5px)' },
+    ], { duration: 260, delay: index * 6, easing: 'cubic-bezier(.4, 0, .8, .4)', fill: 'forwards' }).finished));
+  };
+
+  const animateIn = (direction: number, delay = 0) => {
+    if (reduced()) return;
+    const columns = perPage() / 3;
+    shown.forEach((node, index) => {
+      node.animate([
+        { opacity: 0, translate: `0 ${34 * direction}px`, filter: 'blur(6px)' },
+        { opacity: 1, translate: '0 0', filter: 'blur(0)' },
+      ], {
+        duration: 760,
+        delay: delay + Math.floor(index / columns) * 70 + (index % columns) * 26,
+        easing: 'cubic-bezier(.2, .8, .25, 1)',
+        fill: 'backwards',
+      });
+    });
+  };
+
+  const render = ({ direction = 1, animate = true, delay = 0 } = {}) => {
+    const run = async () => {
+      const list = matching();
+      const size = perPage();
+      const total = Math.max(1, Math.ceil(list.length / size));
+      view.page = Math.min(view.page, total - 1);
+      if (animate) await animateOut(direction);
+      const next = list.slice(view.page * size, view.page * size + size).map((item) => nodeFor(item).node);
+      for (const node of next) node.getAnimations().forEach((animation) => animation.cancel());
+      planks.replaceChildren(...next, empty);
+      shown = next;
+      empty.hidden = shown.length > 0;
+      if (!shown.length) {
+        empty.textContent = view.query || view.state !== 'all' || view.tag ? '没有找到符合条件的作品。' : '这一层还空着。';
+      }
+      renderPager(list.length);
+      syncUrl();
+      if (animate) animateIn(direction, delay);
+    };
+    busy = busy.then(run, run);
+    return busy;
+  };
+
+  const selectTab = (tab: HTMLButtonElement, focus = false) => {
+    if (tab.dataset.tab === view.tab) return;
+    const from = tabs.findIndex((entry) => entry.dataset.tab === view.tab);
+    const to = tabs.indexOf(tab);
+    view.tab = tab.dataset.tab!;
+    view.page = 0;
+    for (const entry of tabs) {
+      const selected = entry === tab;
+      entry.setAttribute('aria-selected', String(selected));
+      entry.tabIndex = selected ? 0 : -1;
+    }
+    if (focus) tab.focus();
+    cabinet.setAttribute('aria-labelledby', tab.id);
+    placeGlow();
+    root.querySelector('[data-heading-label]')!.textContent = tab.querySelector('.shelf-tab__label')!.textContent;
+    root.querySelector('[data-heading-title]')!.textContent = tab.dataset.title ?? '';
+    if (!reduced()) {
+      root.querySelector('.shelf-cabinet__title')!.animate(
+        [{ opacity: 0, translate: '0 10px', filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],
+        { duration: 560, easing: 'cubic-bezier(.2, .8, .25, 1)' },
+      );
+    }
+    render({ direction: to >= from ? 1 : -1 });
+  };
+
+  const turn = (page: number) => {
+    if (page === view.page) return;
+    const direction = page > view.page ? 1 : -1;
+    view.page = page;
+    render({ direction });
+  };
+
+  tabList.addEventListener('click', (event) => {
+    const tab = (event.target as Element).closest<HTMLButtonElement>('[data-tab]');
+    if (tab) selectTab(tab);
+  });
+
+  tabList.addEventListener('keydown', (event) => {
+    const index = tabs.findIndex((tab) => tab.dataset.tab === view.tab);
+    const next = event.key === 'ArrowRight' ? index + 1 : event.key === 'ArrowLeft' ? index - 1
+      : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : null;
+    if (next === null) return;
+    event.preventDefault();
+    selectTab(tabs[(next + tabs.length) % tabs.length], true);
+  });
+
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-state-filter]')) {
+    button.addEventListener('click', () => {
+      if (button.dataset.stateFilter === view.state) return;
+      for (const other of root.querySelectorAll('[data-state-filter]')) other.setAttribute('aria-pressed', String(other === button));
+      view.state = button.dataset.stateFilter!;
+      view.page = 0;
+      render();
+    });
+  }
+
+  tagFilter.addEventListener('change', () => {
+    view.tag = tagFilter.value;
+    view.page = 0;
+    render();
+  });
+
+  let typing = 0;
+  search.addEventListener('input', () => {
+    window.clearTimeout(typing);
+    typing = window.setTimeout(() => {
+      view.query = search.value.trim().toLowerCase();
+      view.page = 0;
+      render();
+    }, 180);
+  });
+
+  pagesList.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('[data-page]');
+    if (button) turn(Number(button.dataset.page));
+  });
+  for (const step of steps) step.addEventListener('click', () => turn(view.page + Number(step.dataset.step)));
+
+  // Arrow keys turn pages when nothing else wants them.
+  document.addEventListener('keydown', (event) => {
+    if (document.querySelector('dialog[open]') || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if ((event.target as Element).closest('input, textarea, select, [role="tablist"]')) return;
+    if (event.key === 'ArrowRight' && !steps[1].disabled) turn(view.page + 1);
+    if (event.key === 'ArrowLeft' && !steps[0].disabled) turn(view.page - 1);
+  });
+
+  // The number of columns changes with the window; keep pages whole.
+  let lastSize = perPage();
+  new ResizeObserver(() => {
+    placeGlow();
+    const size = perPage();
+    if (size === lastSize) return;
+    const first = view.page * lastSize;
+    lastSize = size;
+    view.page = Math.floor(first / size);
+    render({ animate: false });
+  }).observe(planks);
+
+  // ---- detail dialog ----
+  let openId: string | null = null;
+  let opener: HTMLElement | null = null;
+
+  const drawDetail = () => {
+    const item = items.find((entry) => entry.id === openId);
+    if (!item) return;
+    renderDetail(document, detailBody, withCover(item), { base: opts.base, editing });
+    const info = detailBody.querySelector<HTMLElement>('.shelf-detail__info')!;
+    if (editing) for (const handler of detailHandlers) handler(item, info);
+  };
+
+  const openDetail = (id: string) => {
+    openId = id;
+    drawDetail();
+    dialog.querySelector('.shelf-detail__panel')!.scrollTop = 0;
+    if (!dialog.open) dialog.showModal();
+  };
+
+  planks.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('.shelf-item');
+    if (!button) return;
+    opener = button;
+    openDetail(button.dataset.id!);
+  });
+
+  const close = () => {
+    if (!dialog.open || dialog.classList.contains('is-closing')) return;
+    if (reduced()) {
+      dialog.close();
+      return;
+    }
+    dialog.classList.add('is-closing');
+    window.setTimeout(() => {
+      dialog.classList.remove('is-closing');
+      dialog.close();
+    }, 260);
+  };
+
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    close();
+  });
+  dialog.addEventListener('close', () => {
+    openId = null;
+    const node = opener?.dataset.id ? nodes.get(opener.dataset.id)?.node : null;
+    (node?.isConnected ? node : null)?.focus({ preventScroll: true });
+  });
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog || (event.target as Element).closest('[data-close]')) close();
+  });
+
+  const redraw = () => {
+    drawTabs();
+    drawTagFilter();
+    render({ animate: false });
+    if (openId && dialog.open) {
+      if (items.some((item) => item.id === openId)) drawDetail(); else close();
+    }
+  };
+
+  // First arrival: wait for the page to settle out of the dive.
+  drawTabs();
+  drawTagFilter();
+  document.fonts?.ready.then(placeGlow);
+  render({ delay: document.documentElement.dataset.enter ? 900 : 200 });
+
+  return {
+    items: () => items,
+    replace(next) {
+      items = next;
+      redraw();
+    },
+    apply(op) {
+      items = applyOps(items, [op]);
+      redraw();
+    },
+    openDetail,
+    setEditing(on) {
+      editing = on;
+      root.closest('.shelf-page')?.classList.toggle('is-editing', on);
+      if (openId) drawDetail();
+    },
+    onDetail(handler) {
+      detailHandlers.push(handler);
+    },
+    setLocalCover(id, url) {
+      localCovers.set(id, url);
+      nodes.delete(id);
+      redraw();
+    },
+  };
+}
