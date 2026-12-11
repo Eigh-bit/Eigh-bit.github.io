@@ -1,0 +1,40 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import TarotCard from './TarotCard.astro';
+import { spaceById, type SpaceId } from '../data/spaces';
+import '../styles/home-background.css';
+import '../styles/space-page.css';
+
+interface Props {
+  id: SpaceId;
+  message?: string;
+}
+
+const { id, message = '内容筹备中。' } = Astro.props;
+const space = spaceById(id);
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title={`${space.subtitle} ${space.title} | Shiyao Chen`}
+  description={`${space.subtitle}：${space.description}`}
+  homeBackground
+>
+  <section class:list={['space-page', `space-page--${space.id}`]} aria-labelledby="page-title">
+    <div class="space-page__copy">
+      <p class="space-page__subtitle">{space.subtitle}</p>
+      <h1 id="page-title" class="space-page__title" lang="en">
+        <span class="space-card__title-text">{space.title}</span>
+      </h1>
+      <p class="space-page__description" lang="en">{space.description}</p>
+      <span class="space-page__rule" aria-hidden="true"></span>
+      <p class="space-page__status">{message}</p>
+      <a class="space-page__back" href={base}>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+        返回首页
+      </a>
+    </div>
+    <TarotCard space={space} />
+    <span class="space-card__rim" aria-hidden="true"></span>
+  </section>
+</SiteLayout>

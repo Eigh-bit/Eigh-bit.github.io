@@ -1,0 +1,178 @@
+/* Space pages (Bookshelf, Memory, Gallery): one large glass panel in the homepage style. */
+
+.home-wallpaper .site-main:has(.space-page) {
+  display: flex;
+  flex: 1;
+}
+
+.space-page {
+  --tile-ink: #eff8ff;
+  --tile-muted: #c1d6e5;
+  --tarot-echo-direction: -1;
+  --tarot-echo-height: .92;
+  --tarot-x: 54%;
+  --tarot-scale: 1;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  min-height: clamp(440px, 66svh, 640px);
+  align-items: center;
+  padding: clamp(32px, 6vw, 88px);
+  overflow: hidden;
+  border-radius: var(--home-radius);
+  background:
+    radial-gradient(ellipse at 97% 2%, color-mix(in srgb, var(--tile-light) 60%, transparent), transparent 70%),
+    linear-gradient(137deg, color-mix(in srgb, var(--tile-deep) 90%, transparent),
+      color-mix(in srgb, var(--tile-light) 52%, transparent));
+  box-shadow:
+    inset 0 0 0 1px rgb(200 228 255 / 8%),
+    inset 0 1px 0 rgb(236 248 255 / 14%),
+    0 26px 60px -34px rgb(2 9 28 / 80%);
+  color: var(--tile-ink);
+}
+
+/* The panel's card sits near the right edge, so every ghost card fans to the left. */
+.home-wallpaper .space-page--memory {
+  --tarot-echo-direction: -1;
+  --tarot-echo-height: .92;
+  --tarot-echo-y: 51%;
+}
+
+.space-page__copy {
+  position: relative;
+  display: flex;
+  max-width: 30rem;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.space-page__subtitle {
+  margin: 0;
+  color: var(--tile-muted);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .3em;
+}
+
+.space-page__title {
+  margin: .14em 0 .22em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(64px, 9vw, 128px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: .96;
+  letter-spacing: -.025em;
+}
+
+.space-page__description {
+  margin: 0;
+  color: var(--tile-muted);
+  font-size: 15px;
+  letter-spacing: .04em;
+}
+
+.space-page__rule {
+  width: 48px;
+  height: 1px;
+  margin: 34px 0 18px;
+  background: color-mix(in srgb, var(--tarot-accent) 45%, transparent);
+}
+
+.space-page__status {
+  margin: 0 0 30px;
+  color: var(--tile-muted);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 14px;
+  letter-spacing: .12em;
+}
+
+.space-page__back {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 18px 0 13px;
+  border: 1px solid color-mix(in srgb, var(--tarot-accent) 34%, transparent);
+  border-radius: 999px;
+  color: var(--tile-ink);
+  font-size: 14px;
+  letter-spacing: .08em;
+  transition: background-color 240ms ease, border-color 240ms ease;
+}
+
+.space-page__back svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 240ms ease;
+}
+
+.space-page__back:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--tarot-accent) 62%, transparent);
+  background: color-mix(in srgb, var(--tarot-accent) 10%, transparent);
+}
+
+.space-page__back:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--tarot-accent) 80%, #fff);
+  outline-offset: 3px;
+}
+
+.space-page .space-card__tarot {
+  --tarot-offset: clamp(54px, 6.4vw, 92px);
+  --tarot-height: 74%;
+  inset: 0 3% 0 auto;
+  width: min(50%, 560px);
+  perspective: 1100px;
+}
+
+.space-page .space-card__tarot-card { border-radius: 12px; }
+
+/* Arriving from the homepage, where the card turned to its face: turn it back. */
+@media (prefers-reduced-motion: no-preference) {
+  .space-page .space-card__tarot-turn {
+    animation: space-card-return 1100ms cubic-bezier(.2, .7, .2, 1) 150ms both;
+  }
+
+  .space-page .space-card__tarot-card--echo {
+    animation: space-card-echo 700ms ease 700ms both;
+  }
+}
+
+@keyframes space-card-return {
+  from { transform: rotateY(180deg); }
+  to { transform: rotateY(0deg); }
+}
+
+@keyframes space-card-echo {
+  from { opacity: 0; translate: calc(-14px * var(--tarot-echo-direction)) 0; }
+}
+
+@media (max-width: 760px) {
+  .space-page {
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 0 24px 34px;
+  }
+
+  .space-page .space-card__tarot {
+    --tarot-height: 82%;
+    --tarot-x: 56%;
+    --tarot-offset: clamp(42px, 13vw, 58px);
+    position: relative;
+    inset: auto;
+    order: -1;
+    width: 100%;
+    height: clamp(260px, 72vw, 340px);
+  }
+
+  .space-page__title { font-size: clamp(56px, 17vw, 76px); }
+}

@@ -350,7 +350,8 @@ body.home-wallpaper::before {
   transition: box-shadow 220ms ease, transform 220ms ease;
 }
 
-.home-wallpaper .space-card--academic {
+.home-wallpaper .space-card--academic,
+.home-wallpaper .space-page--academic {
   --tarot-x: 62%;
   --tarot-scale: 1;
   --tarot-water: 38%;
@@ -361,7 +362,8 @@ body.home-wallpaper::before {
   --facet-lower: polygon(100% 17%, 100% 100%, 42% 100%, 65% 56%);
 }
 
-.home-wallpaper .space-card--bookshelf {
+.home-wallpaper .space-card--bookshelf,
+.home-wallpaper .space-page--bookshelf {
   --tarot-x: 65%;
   --tarot-scale: 1;
   --tarot-water: 76%;
@@ -373,7 +375,8 @@ body.home-wallpaper::before {
   --facet-lower: polygon(91% 0%, 100% 6%, 100% 100%, 81% 94%);
 }
 
-.home-wallpaper .space-card--memory {
+.home-wallpaper .space-card--memory,
+.home-wallpaper .space-page--memory {
   --tarot-x: 60%;
   --tarot-scale: 1;
   --tarot-water: 19%;
@@ -394,7 +397,8 @@ body.home-wallpaper::before {
   --facet-lower: polygon(70.7% 0%, 100% 0%, 100% 100%, 53.7% 100%, 63.7% 67%, 60.7% 54%);
 }
 
-.home-wallpaper .space-card--gallery {
+.home-wallpaper .space-card--gallery,
+.home-wallpaper .space-page--gallery {
   --tarot-x: 64%;
   --tarot-scale: 1;
   --tarot-water: 86%;
