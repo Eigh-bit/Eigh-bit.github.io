@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/ocean-transit.css';
 
 interface Props {
   title?: string;
@@ -13,6 +14,17 @@ const {
   homeBackground = false,
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
+
+// Bubbles for the dive / surface transition: x (vw), size (px), start depth (vh),
+// sideways sway (px), duration (ms) and delay (ms). Fixed so the build is stable.
+const bubbles = [
+  [6, 9, 4, -14, 1300, 40], [11, 4, 22, 8, 1100, 160], [17, 14, 10, 18, 1500, 0],
+  [24, 6, 30, -10, 1200, 260], [31, 10, 2, 12, 1400, 120], [37, 5, 18, -6, 1050, 340],
+  [44, 16, 8, -20, 1600, 60], [50, 7, 26, 10, 1250, 200], [56, 11, 14, 16, 1450, 20],
+  [62, 4, 34, -8, 1000, 380], [68, 13, 6, -16, 1550, 140], [74, 6, 20, 12, 1150, 300],
+  [80, 9, 12, -12, 1350, 80], [86, 5, 28, 6, 1100, 240], [91, 12, 4, 14, 1500, 180],
+  [96, 7, 16, -10, 1250, 320],
+] as const;
 ---
 
 <!doctype html>
@@ -24,6 +36,26 @@ const base = import.meta.env.BASE_URL;
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="stylesheet" href={`${base}navigation.css`} />
+    {homeBackground && (
+      <script is:inline define:vars={{ base }}>
+        // Decide before first paint how this page is entered: rising to the
+        // homepage from a space page ("surface"), otherwise sinking in ("dive").
+        (() => {
+          const here = location.pathname;
+          const isHome = here === base || here === `${base}index.html`;
+          let from = '';
+          try { from = navigation.activation?.from?.url || ''; } catch {}
+          if (!from) from = document.referrer;
+          let fromSpace = false;
+          try {
+            const url = new URL(from);
+            fromSpace = url.origin === location.origin && url.pathname !== base &&
+              url.pathname !== `${base}index.html` && url.pathname.startsWith(base);
+          } catch {}
+          document.documentElement.dataset.enter = isHome && fromSpace ? 'surface' : 'dive';
+        })();
+      </script>
+    )}
     <title>{title}</title>
   </head>
   <body
@@ -31,6 +63,24 @@ const base = import.meta.env.BASE_URL;
     style={homeBackground ? { '--ocean-background': `url("${base}media/ocean-background.webp")` } : undefined}
   >
     <slot name="background" />
+    {homeBackground && (
+      <div class="ocean-transit" aria-hidden="true">
+        <span class="ocean-transit__veil"></span>
+        {bubbles.map(([x, size, depth, sway, duration, delay]) => (
+          <span
+            class="ocean-transit__bubble"
+            style={{
+              '--x': `${x}vw`,
+              '--size': `${size}px`,
+              '--depth': `${depth}vh`,
+              '--sway': `${sway}px`,
+              '--duration': `${duration}ms`,
+              '--delay': `${delay}ms`,
+            }}
+          ></span>
+        ))}
+      </div>
+    )}
     <div class="site-shell">
       <header class="site-header">
         <a class="site-mark" href={base} aria-label={homeBackground ? 'Eigh-bit，返回首页' : 'Shiyao Chen，返回首页'}>

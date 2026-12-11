@@ -2,7 +2,6 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HomeBackground from '../components/HomeBackground.astro';
 import TarotCard from '../components/TarotCard.astro';
-import ShatteredTitle from '../components/ShatteredTitle.astro';
 import { spaces } from '../data/spaces';
 import '../styles/home-background.css';
 
@@ -56,7 +55,7 @@ const quote = quoteLetters.map(({ letter }) => letter).join('');
         <a class:list={['space-card', `space-card--${space.id}`]} href={`${base}${space.id}/`}>
           <span class="space-card__subtitle">{space.subtitle}</span>
           <span class="space-card__title" lang="en">
-            <ShatteredTitle text={space.title} />
+            <span class="space-card__title-text">{space.title}</span>
           </span>
           <span class="space-card__description" lang="en">{space.description}</span>
           <span class="space-card__spot" aria-hidden="true"></span>

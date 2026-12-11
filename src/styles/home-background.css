@@ -352,7 +352,6 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--academic,
 .home-wallpaper .space-page--academic {
-  --crack-shift: 4%;
   --tarot-x: 62%;
   --tarot-scale: 1;
   --tarot-water: 38%;
@@ -365,7 +364,6 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--bookshelf,
 .home-wallpaper .space-page--bookshelf {
-  --crack-shift: -5%;
   --tarot-x: 65%;
   --tarot-scale: 1;
   --tarot-water: 76%;
@@ -379,7 +377,6 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--memory,
 .home-wallpaper .space-page--memory {
-  --crack-shift: 1%;
   --tarot-x: 60%;
   --tarot-scale: 1;
   --tarot-water: 19%;
@@ -402,7 +399,6 @@ body.home-wallpaper::before {
 
 .home-wallpaper .space-card--gallery,
 .home-wallpaper .space-page--gallery {
-  --crack-shift: -2%;
   --tarot-x: 64%;
   --tarot-scale: 1;
   --tarot-water: 86%;
@@ -509,93 +505,14 @@ body.home-wallpaper::before {
   letter-spacing: -.025em;
 }
 
-.space-card__title,
-.space-page__title {
-  isolation: isolate;
-}
-
-/*
- * Shattered title. Three jagged cracks break the word into four glass shards.
- * Every shard drifts on its own slow cycle, so the cracks open and close
- * unevenly across the whole word, and each shard catches slightly different
- * light, like broken glass resting under moving water.
- */
-.shattered__text {
+.space-card__title-text {
   display: block;
-  padding-right: .08em;
-  color: transparent;
-}
-
-.shattered__shard {
-  position: absolute;
-  inset: 0;
   padding-right: .08em;
   background: linear-gradient(180deg, #f6fbff 30%,
     color-mix(in srgb, var(--tarot-accent) 55%, #eef7ff) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  pointer-events: none;
-  translate: var(--rest);
-  filter: brightness(var(--facet));
-}
-
-.shattered__shard--1 {
-  --rest: -.024em .008em;
-  --drift: -.04em .02em;
-  --tilt: -.5deg;
-  --facet: 1;
-  --drift-time: 7.2s;
-  --drift-delay: -1.1s;
-  clip-path: polygon(-12% -30%, calc(29% + var(--crack-shift, 0%)) -30%, calc(26% + var(--crack-shift, 0%)) 30%, calc(28.5% + var(--crack-shift, 0%)) 48%, calc(25% + var(--crack-shift, 0%)) 72%, calc(27% + var(--crack-shift, 0%)) 130%, -12% 130%);
-  transform-origin: 20% 50%;
-}
-
-.shattered__shard--2 {
-  --rest: -.008em -.012em;
-  --drift: -.012em -.032em;
-  --tilt: .55deg;
-  --facet: .86;
-  --drift-time: 8.6s;
-  --drift-delay: -4.3s;
-  clip-path: polygon(calc(29% + var(--crack-shift, 0%)) -30%, calc(26% + var(--crack-shift, 0%)) 30%, calc(28.5% + var(--crack-shift, 0%)) 48%, calc(25% + var(--crack-shift, 0%)) 72%, calc(27% + var(--crack-shift, 0%)) 130%, calc(54% + var(--crack-shift, 0%)) 130%, calc(57% + var(--crack-shift, 0%)) 63%, calc(53% + var(--crack-shift, 0%)) 44%, calc(55.5% + var(--crack-shift, 0%)) 26%, calc(52% + var(--crack-shift, 0%)) -30%);
-  transform-origin: 40% 50%;
-}
-
-.shattered__shard--3 {
-  --rest: .012em .01em;
-  --drift: .028em .03em;
-  --tilt: -.6deg;
-  --facet: 1.1;
-  --drift-time: 6.8s;
-  --drift-delay: -2.7s;
-  clip-path: polygon(calc(52% + var(--crack-shift, 0%)) -30%, calc(55.5% + var(--crack-shift, 0%)) 26%, calc(53% + var(--crack-shift, 0%)) 44%, calc(57% + var(--crack-shift, 0%)) 63%, calc(54% + var(--crack-shift, 0%)) 130%, calc(78% + var(--crack-shift, 0%)) 130%, calc(81% + var(--crack-shift, 0%)) 58%, calc(77% + var(--crack-shift, 0%)) 38%, calc(80% + var(--crack-shift, 0%)) -30%);
-  transform-origin: 66% 50%;
-}
-
-.shattered__shard--4 {
-  --rest: .028em -.008em;
-  --drift: .048em -.024em;
-  --tilt: .45deg;
-  --facet: .92;
-  --drift-time: 9.4s;
-  --drift-delay: -6.2s;
-  clip-path: polygon(calc(80% + var(--crack-shift, 0%)) -30%, calc(77% + var(--crack-shift, 0%)) 38%, calc(81% + var(--crack-shift, 0%)) 58%, calc(78% + var(--crack-shift, 0%)) 130%, 112% 130%, 112% -30%);
-  transform-origin: 90% 50%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .shattered__shard {
-    animation: shard-drift var(--drift-time) var(--drift-delay) ease-in-out infinite alternate;
-  }
-}
-
-@keyframes shard-drift {
-  to {
-    translate: var(--drift);
-    rotate: var(--tilt);
-    filter: brightness(calc(var(--facet) * 1.06));
-  }
 }
 
 .home-wallpaper .space-card__description {

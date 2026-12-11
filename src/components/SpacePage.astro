@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import TarotCard from './TarotCard.astro';
-import ShatteredTitle from './ShatteredTitle.astro';
 import { spaceById, type SpaceId } from '../data/spaces';
 import '../styles/home-background.css';
 import '../styles/space-page.css';
@@ -25,7 +24,7 @@ const base = import.meta.env.BASE_URL;
     <div class="space-page__copy">
       <p class="space-page__subtitle">{space.subtitle}</p>
       <h1 id="page-title" class="space-page__title" lang="en">
-        <ShatteredTitle text={space.title} />
+        <span class="space-card__title-text">{space.title}</span>
       </h1>
       <p class="space-page__description" lang="en">{space.description}</p>
       <span class="space-page__rule" aria-hidden="true"></span>
