@@ -1,0 +1,155 @@
+// Pure edits on a shelf item. Every function returns a new item (never
+// mutates) and stamps `updated` with the given date.
+
+import type { Category, Format, Note, Progress, Round, ShelfItem, State, Unit } from './types.ts';
+
+export const current = (item: ShelfItem): Round => item.rounds[item.rounds.length - 1];
+
+const NUMERALS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+/** 0 → 一刷, 1 → 二刷 … 9 → 十刷, then 第11刷. */
+export function roundLabel(index: number): string {
+  return index < NUMERALS.length ? `${NUMERALS[index]}刷` : `第${index + 1}刷`;
+}
+
+export function formatFor(category: Category): Format {
+  switch (category) {
+    case 'movie': return 'film';
+    case 'book':
+    case 'comic': return 'print';
+    case 'game': return 'game';
+    default: return 'series';
+  }
+}
+
+const UNIT_FOR: Record<Format, Unit> = { series: '集', film: '%', print: '页', game: '小时' };
+
+function freshProgress(item: Pick<ShelfItem, 'format' | 'length'>): Progress {
+  const unit = UNIT_FOR[item.format];
+  if (unit === '%') return { value: 0, all: 100, unit };
+  return { value: 0, all: item.length && item.length > 0 ? item.length : null, unit };
+}
+
+function withRound(item: ShelfItem, round: Round, today: string): ShelfItem {
+  return { ...item, rounds: [...item.rounds.slice(0, -1), round], updated: today };
+}
+
+/** Change state, following the round rules. */
+export function setState(item: ShelfItem, to: State, today: string): ShelfItem {
+  const round = current(item);
+  if (round.state === to) return item;
+
+  if (round.state === 'done') {
+    // Going back to something already finished: a new round.
+    const next: Round = {
+      state: to,
+      start: to === 'doing' ? today : null,
+      end: null,
+      rating: null,
+      progress: to === 'doing' ? freshProgress(item) : null,
+      notes: [],
+    };
+    return { ...item, rounds: [...item.rounds, next], updated: today };
+  }
+
+  if (to === 'done') {
+    return withRound(item, { ...round, state: 'done', end: today }, today);
+  }
+
+  if (to === 'doing') {
+    return withRound(item, {
+      ...round,
+      state: 'doing',
+      start: round.start ?? today,
+      progress: round.progress ?? freshProgress(item),
+    }, today);
+  }
+
+  // doing → wish: put it back on the wish list, same round.
+  return withRound(item, { ...round, state: 'wish' }, today);
+}
+
+/** Move progress; reaching the total finishes the round. */
+export function setProgress(item: ShelfItem, value: number, today: string): ShelfItem {
+  let next = current(item).state === 'doing' ? item : setState(item, 'doing', today);
+  const round = current(next);
+  const progress = round.progress ?? freshProgress(next);
+  const all = progress.all;
+  const clamped = Math.max(0, all ? Math.min(value, all) : value);
+  next = withRound(next, { ...round, progress: { ...progress, value: Number.isFinite(clamped) ? clamped : 0 } }, today);
+  if (all && clamped >= all) next = setState(next, 'done', today);
+  return next;
+}
+
+export function setProgressTotal(item: ShelfItem, all: number | null, unit: Unit, today: string): ShelfItem {
+  const round = current(item);
+  const total = all && all > 0 ? all : null;
+  const progress = round.progress ?? freshProgress(item);
+  const value = total ? Math.min(progress.value, total) : progress.value;
+  return withRound(item, { ...round, progress: { value, all: total, unit } }, today);
+}
+
+export function setRating(item: ShelfItem, rating: number | null, today: string): ShelfItem {
+  const value = !rating || rating <= 0 ? null : Math.min(5, Math.max(0.5, Math.round(rating * 2) / 2));
+  return withRound(item, { ...current(item), rating: value }, today);
+}
+
+function nextNoteId(item: ShelfItem): string {
+  const max = item.rounds
+    .flatMap((round) => round.notes)
+    .reduce((top, note) => Math.max(top, Number(note.id.replace(/^n/, '')) || 0), 0);
+  return `n${max + 1}`;
+}
+
+export function addNote(item: ShelfItem, text: string, ref: string | null, today: string): ShelfItem {
+  const body = text.trim();
+  if (!body) return item;
+  const note: Note = { id: nextNoteId(item), text: body, ref: ref?.trim() || null, date: today };
+  const round = current(item);
+  return withRound(item, { ...round, notes: [...round.notes, note] }, today);
+}
+
+function mapNotes(item: ShelfItem, map: (notes: Note[]) => Note[], today: string): ShelfItem {
+  return { ...item, rounds: item.rounds.map((round) => ({ ...round, notes: map(round.notes) })), updated: today };
+}
+
+export function editNote(item: ShelfItem, id: string, text: string, today: string): ShelfItem {
+  const body = text.trim();
+  if (!body) return deleteNote(item, id, today);
+  return mapNotes(item, (notes) => notes.map((note) => (note.id === id ? { ...note, text: body } : note)), today);
+}
+
+export function deleteNote(item: ShelfItem, id: string, today: string): ShelfItem {
+  return mapNotes(item, (notes) => notes.filter((note) => note.id !== id), today);
+}
+
+export function setTags(item: ShelfItem, tags: string[], today: string): ShelfItem {
+  const clean = [...new Set(tags.map((tag) => tag.trim()).filter(Boolean))];
+  return { ...item, tags: clean, updated: today };
+}
+
+export type DetailsPatch = Partial<Pick<ShelfItem,
+  'title' | 'category' | 'format' | 'year' | 'aka' | 'creators' | 'cast' | 'press' | 'length' | 'genres' | 'source' | 'cover'>>;
+
+export function updateDetails(item: ShelfItem, patch: DetailsPatch, today: string): ShelfItem {
+  const next = { ...item, ...patch, updated: today };
+  if (patch.category && !patch.format) next.format = formatFor(patch.category);
+  return next;
+}
+
+export type NewItemFields = Omit<ShelfItem, 'rounds' | 'updated' | 'tags' | 'format'> & { tags?: string[]; format?: Format };
+
+export function createItem(fields: NewItemFields, state: State, today: string): ShelfItem {
+  const format = fields.format ?? formatFor(fields.category);
+  const base = { ...fields, format, tags: fields.tags ?? [] };
+  const round: Round = {
+    state,
+    start: state === 'wish' ? null : today,
+    end: state === 'done' ? today : null,
+    rating: null,
+    progress: state === 'doing' ? freshProgress(base) : null,
+    notes: [],
+  };
+  if (state === 'done') round.start = null;
+  return { ...base, rounds: [round], updated: today };
+}
