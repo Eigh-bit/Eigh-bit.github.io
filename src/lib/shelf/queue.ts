@@ -26,7 +26,9 @@ export interface SaveQueueOptions {
   onRemote: (items: ShelfItem[]) => void;
 }
 
-interface Saved { ops: Op[]; files: QueueFile[] }
+/** A queued op; `uid` tells tabs sharing the storage which ops are the same. */
+interface Entry { uid: string; op: Op }
+interface Saved { ops: Entry[]; files: QueueFile[] }
 
 export const QUEUE_KEY = 'shelf-queue-v1';
 const MAX_POLLS = 60;
@@ -51,36 +53,79 @@ export function commitMessage(ops: Op[], before: ShelfItem[], after: ShelfItem[]
   return `Shelf: ${ids.size} 项更新 (${KIND_LABEL[first.kind]} ${title}${ids.size > 1 ? '…' : ''})`;
 }
 
+const newUid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+
+/** Older saves kept bare ops; give them uids. */
+function toEntry(value: unknown): Entry | null {
+  if (!value || typeof value !== 'object') return null;
+  const record = value as Partial<Entry> & { kind?: string };
+  if (typeof record.uid === 'string' && record.op) return record as Entry;
+  if (typeof record.kind === 'string') return { uid: newUid(), op: value as Op };
+  return null;
+}
+
+/**
+ * The queue lives in localStorage, which every open tab shares. Each tab
+ * merges with it before reading or writing, so an op queued in one tab is
+ * never dropped by another, and ops a tab committed are removed for all.
+ * Two tabs may both commit the same op; ops are safe to apply twice, and a
+ * commit that changes nothing is skipped.
+ */
 export class SaveQueue {
   private opts: Required<Omit<SaveQueueOptions, 'onStatus' | 'onRemote' | 'store' | 'storage'>> & SaveQueueOptions;
-  private ops: Op[] = [];
+  private entries: Entry[] = [];
   private files: QueueFile[] = [];
+  /** Uids and file contents this tab committed, so a merge does not bring them back. */
+  private committed = new Set<string>();
   private timer: ReturnType<typeof setTimeout> | null = null;
   private saving: Promise<void> | null = null;
   private pollToken = 0;
 
   constructor(opts: SaveQueueOptions) {
     this.opts = { delayMs: 2000, pollMs: 15000, ...opts };
-    const saved = this.load();
-    this.ops = saved.ops;
-    this.files = saved.files;
+    this.sync();
   }
 
   private load(): Saved {
     try {
       const raw = this.opts.storage.getItem(QUEUE_KEY);
       if (!raw) return { ops: [], files: [] };
-      const data = JSON.parse(raw) as Partial<Saved>;
-      return { ops: Array.isArray(data.ops) ? data.ops : [], files: Array.isArray(data.files) ? data.files : [] };
+      const data = JSON.parse(raw) as { ops?: unknown[]; files?: QueueFile[] };
+      const ops = Array.isArray(data.ops) ? data.ops.map(toEntry).filter((entry): entry is Entry => !!entry) : [];
+      return { ops, files: Array.isArray(data.files) ? data.files : [] };
     } catch {
       return { ops: [], files: [] };
     }
   }
 
+  private fileKey(file: QueueFile): string {
+    return `${file.path}\n${file.base64}`;
+  }
+
+  /** Merge with what other tabs stored, minus what this tab already committed. */
+  private sync(): void {
+    const stored = this.load();
+    const seen = new Set<string>();
+    const entries: Entry[] = [];
+    for (const entry of [...stored.ops, ...this.entries]) {
+      if (seen.has(entry.uid) || this.committed.has(entry.uid)) continue;
+      seen.add(entry.uid);
+      entries.push(entry);
+    }
+    this.entries = entries;
+    // Files: one per path; this tab's own copy wins over a stored one.
+    const byPath = new Map<string, QueueFile>();
+    for (const file of [...stored.files, ...this.files]) {
+      if (!this.committed.has(this.fileKey(file))) byPath.set(file.path, file);
+    }
+    this.files = [...byPath.values()];
+  }
+
   private persist(): void {
+    this.sync();
     try {
-      if (this.ops.length || this.files.length) {
-        this.opts.storage.setItem(QUEUE_KEY, JSON.stringify({ ops: this.ops, files: this.files }));
+      if (this.entries.length || this.files.length) {
+        this.opts.storage.setItem(QUEUE_KEY, JSON.stringify({ ops: this.entries, files: this.files }));
       } else {
         this.opts.storage.removeItem(QUEUE_KEY);
       }
@@ -91,15 +136,16 @@ export class SaveQueue {
 
   /** Ops still waiting for a commit, e.g. after a reload. */
   restore(): Op[] {
-    return [...this.ops];
+    this.sync();
+    return this.entries.map((entry) => entry.op);
   }
 
   get size(): number {
-    return this.ops.length;
+    return this.entries.length;
   }
 
   push(op: Op, files: QueueFile[] = []): void {
-    this.ops.push(op);
+    this.entries.push({ uid: newUid(), op });
     for (const file of files) {
       this.files = this.files.filter((existing) => existing.path !== file.path);
       this.files.push(file);
@@ -119,7 +165,8 @@ export class SaveQueue {
   async flush(): Promise<void> {
     if (this.timer) { clearTimeout(this.timer); this.timer = null; }
     while (this.saving) await this.saving;
-    if (!this.ops.length && !this.files.length) return;
+    this.sync();
+    if (!this.entries.length && !this.files.length) return;
     this.saving = this.save().finally(() => { this.saving = null; });
     await this.saving;
   }
@@ -129,7 +176,8 @@ export class SaveQueue {
   }
 
   private async save(): Promise<void> {
-    const ops = [...this.ops];
+    const entries = [...this.entries];
+    const ops = entries.map((entry) => entry.op);
     const files = [...this.files];
     this.opts.onStatus('saving');
     let merged: ShelfItem[] | null = null;
@@ -138,6 +186,11 @@ export class SaveQueue {
       for (let attempt = 0; attempt < 2 && !merged; attempt += 1) {
         const remote = await this.opts.store.read();
         const next = applyOps(remote.items, coalesce(ops));
+        if (!files.length && JSON.stringify(next) === JSON.stringify(remote.items)) {
+          // Already there: an earlier commit landed, or another tab saved these ops.
+          merged = next;
+          break;
+        }
         try {
           sha = await this.opts.store.commit(next, files, commitMessage(ops, remote.items, next), remote.head);
           merged = next;
@@ -153,19 +206,22 @@ export class SaveQueue {
     if (!merged) return;
 
     // Drop what was committed; anything pushed during the save stays queued.
-    this.ops = this.ops.slice(ops.length);
+    for (const entry of entries) this.committed.add(entry.uid);
+    for (const file of files) this.committed.add(this.fileKey(file));
+    this.entries = this.entries.filter((entry) => !this.committed.has(entry.uid));
     this.files = this.files.filter((file) => !files.includes(file));
     this.persist();
-    this.opts.onRemote(this.ops.length ? applyOps(merged, this.ops) : merged);
+    const rest = this.entries.map((entry) => entry.op);
+    this.opts.onRemote(rest.length ? applyOps(merged, rest) : merged);
 
-    if (this.ops.length) {
+    if (rest.length) {
       this.opts.onStatus('pending');
       this.schedule();
       return;
     }
-    void this.watchDeploy(sha);
+    if (sha) void this.watchDeploy(sha);
+    else this.opts.onStatus('idle');
   }
-
   private async watchDeploy(sha: string): Promise<void> {
     const token = ++this.pollToken;
     this.opts.onStatus('deploying');

@@ -68,7 +68,7 @@ test('debounces: three pushes within delay → one commit', async () => {
   const { queue, statuses } = makeQueue(store);
   queue.push(rate('a', 3));
   queue.push(rate('a', 4));
-  queue.push({ kind: 'tags', id: 'b', tags: ['x'], at: '2026-12-11' });
+  queue.push({ kind: 'tags', id: 'b', add: ['x'], remove: [], at: '2026-12-11' });
   await wait(80);
   assert.equal(store.commits.length, 1);
   const committed = store.commits[0].items;
@@ -153,4 +153,44 @@ test('files travel with the commit', async () => {
   queue.push({ kind: 'details', id: 'a', patch: { cover: 'media/shelf/a.webp' }, at: '2026-12-11' }, [{ path: 'public/media/shelf/a.webp', base64: 'AAAA' }]);
   await queue.flush();
   assert.deepEqual(store.commits[0].files.map((file) => file.path), ['public/media/shelf/a.webp']);
+});
+
+test('a commit that lands but whose reply is lost is not applied twice', async () => {
+  const start = item('a');
+  start.rounds[0] = { state: 'doing', start: null, end: null, rating: null, progress: { value: 3, all: 12, unit: '页' }, notes: [] };
+  const store = new FakeStore([start]);
+  const realCommit = store.commit.bind(store);
+  let lose = true;
+  store.commit = async (...args) => {
+    const sha = await realCommit(...args);
+    if (lose) { lose = false; throw new Error('network'); }
+    return sha;
+  };
+  const { queue, statuses } = makeQueue(store);
+  queue.push({ kind: 'note-add', id: 'a', noteId: 'nk1', text: 'hi', ref: null, at: '2026-12-11' });
+  queue.push({ kind: 'progress', id: 'a', value: 12, rounds: 1, at: '2026-12-11' });
+  await queue.flush();
+  assert.equal(statuses.at(-1), 'error');
+  await queue.retry();
+  const a = store.remote[0];
+  assert.deepEqual(a.rounds.map((round) => round.state), ['done']);
+  assert.equal(a.rounds[0].notes.length, 1);
+  assert.equal(store.commits.length, 1, 'nothing changed, so no second commit');
+  assert.equal(queue.size, 0);
+});
+
+test('two tabs sharing storage neither lose nor double-apply ops', async () => {
+  const storage = memoryStorage();
+  const store = new FakeStore([item('a'), item('b')]);
+  const make = () => new SaveQueue({ store, storage, delayMs: 60_000, pollMs: 5, onStatus: () => {}, onRemote: () => {} });
+  const tabA = make();
+  tabA.push(rate('a', 3));
+  const tabB = make();
+  tabA.push(rate('b', 4)); // pushed after B loaded
+  await tabB.flush();
+  assert.equal(store.commits.length, 1);
+  assert.equal(store.remote.find((it) => it.id === 'b')!.rounds[0].rating, 4, 'B saw A\'s later op');
+  await tabA.flush();
+  assert.equal(store.commits.length, 1, 'A has nothing new to commit');
+  assert.equal(storage.getItem('shelf-queue-v1'), null);
 });

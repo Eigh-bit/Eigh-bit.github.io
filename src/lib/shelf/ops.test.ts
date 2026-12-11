@@ -28,7 +28,7 @@ test('applyOp dispatches each kind', () => {
     { kind: 'note-add', id: 'a', text: 'hi', ref: null, at },
     { kind: 'note-delete', id: 'a', noteId: 'n1', at },
   ])).notes.length, 0);
-  assert.deepEqual(get([{ kind: 'tags', id: 'a', tags: ['x'], at }]).tags, ['x']);
+  assert.deepEqual(get([{ kind: 'tags', id: 'a', add: ['x'], remove: [], at }]).tags, ['x']);
   assert.equal(get([{ kind: 'details', id: 'a', patch: { title: 'B' }, at }]).title, 'B');
   const created = applyOps(items, [{ kind: 'create', item: item('b', at) }]);
   assert.deepEqual(created.map((x) => x.id), ['b', 'a']);
@@ -85,8 +85,8 @@ test('coalesce gives the same result as applying every op', () => {
   const ops: Op[] = [
     { kind: 'progress', id: 'a', value: 1, at },
     { kind: 'progress', id: 'a', value: 2, at },
-    { kind: 'tags', id: 'b', tags: ['x'], at },
-    { kind: 'tags', id: 'b', tags: ['x', 'y'], at },
+    { kind: 'tags', id: 'b', add: ['x'], remove: [], at },
+    { kind: 'tags', id: 'b', add: ['y'], remove: [], at },
   ];
   assert.deepEqual(applyOps(items, coalesce(ops)), applyOps(items, ops));
 });
@@ -107,4 +107,58 @@ test('reopen op applies', async () => {
   const [out] = applyOp([it], { kind: 'reopen', id: 'r', at: '2026-02-02' });
   assert.equal(out.rounds.length, 1);
   assert.equal(out.rounds[0].state, 'doing');
+});
+
+// ---- replay safety: ops carry what they assumed, so replaying them is harmless ----
+
+const at3of12 = (): ShelfItem => {
+  const it = item('p', '2026-01-01');
+  it.rounds[0].progress = { value: 3, all: 12, unit: '集' };
+  return it;
+};
+
+test('replaying a progress op onto a finished round does nothing', () => {
+  const op: Op = { kind: 'progress', id: 'p', value: 12, rounds: 1, at };
+  const once = applyOps([at3of12()], [op]);
+  const twice = applyOps(once, [op]);
+  assert.deepEqual(twice[0].rounds.map((round) => round.state), ['done']);
+});
+
+test('state op is skipped when the work moved on elsewhere', () => {
+  const done = applyOps([at3of12()], [{ kind: 'state', id: 'p', to: 'done', at }]);
+  // A stale tab still saw "doing" and asked for "wish".
+  const stale = applyOps(done, [{ kind: 'state', id: 'p', to: 'wish', from: 'doing', rounds: 1, at }]);
+  assert.equal(current(stale[0]).state, 'done');
+  // Starting a rewatch twice gives one new round, not two.
+  const rewatch: Op = { kind: 'state', id: 'p', to: 'doing', from: 'done', rounds: 1, at };
+  assert.equal(applyOps(done, [rewatch, rewatch])[0].rounds.length, 2);
+});
+
+test('rating and total ops stay on the round they were made for', () => {
+  const two = applyOps([at3of12()], [{ kind: 'state', id: 'p', to: 'done', at }, { kind: 'state', id: 'p', to: 'doing', at }]);
+  const rated = applyOps(two, [{ kind: 'rating', id: 'p', rating: 4, rounds: 1, at }]);
+  assert.deepEqual(rated[0].rounds.map((round) => round.rating), [null, null]);
+  const totalled = applyOps(two, [{ kind: 'total', id: 'p', all: 24, unit: '集', rounds: 1, at }]);
+  assert.equal(current(totalled[0]).progress?.all, 12);
+});
+
+test('note-add carries its id: replay does not duplicate', () => {
+  const op: Op = { kind: 'note-add', id: 'a', noteId: 'nkx1', text: 'hi', ref: null, at };
+  const out = applyOps([item('a', '2026-01-01')], [op, op]);
+  assert.deepEqual(current(out[0]).notes.map((note) => note.id), ['nkx1']);
+});
+
+test('deleting a note made on this device cannot hit another device\'s note', () => {
+  const remote = applyOps([item('a', '2026-01-01')], [{ kind: 'note-add', id: 'a', noteId: 'nA', text: 'A note', ref: null, at }]);
+  const out = applyOps(remote, [
+    { kind: 'note-add', id: 'a', noteId: 'nB', text: 'B note', ref: null, at },
+    { kind: 'note-delete', id: 'a', noteId: 'nB', at },
+  ]);
+  assert.deepEqual(current(out[0]).notes.map((note) => note.text), ['A note']);
+});
+
+test('tags ops are deltas, so a tag added elsewhere survives', () => {
+  const remote = applyOps([item('a', '2026-01-01')], [{ kind: 'tags', id: 'a', add: ['z', 'old'], remove: [], at }]);
+  const out = applyOps(remote, [{ kind: 'tags', id: 'a', add: ['x'], remove: ['old'], at }]);
+  assert.deepEqual(out[0].tags, ['z', 'x']);
 });

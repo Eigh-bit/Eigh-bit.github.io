@@ -70,10 +70,17 @@ jobs:
 
       - name: Cut the bookshelf serif from current shelf data
         shell: bash
+        # Pinned source. If anything here fails, keep the committed fonts so a
+        # font problem never blocks publishing an edit made on the site.
         run: |
-          pip install fonttools brotli
-          curl -fL -o /tmp/NotoSerifSC.ttf "https://github.com/google/fonts/raw/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf"
-          python scripts/subset-fonts.py /tmp/NotoSerifSC.ttf
+          if pip install 'fonttools==4.*' 'brotli==1.*' \
+            && curl -fL --retry 3 -o /tmp/NotoSerifSC.ttf "https://raw.githubusercontent.com/google/fonts/2e61f4355afd22b801791b0df176065082423b87/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf" \
+            && python scripts/subset-fonts.py /tmp/NotoSerifSC.ttf; then
+            echo "Fonts re-cut from current shelf data."
+          else
+            git checkout -- src/assets/fonts/
+            echo "::warning::Font subsetting failed; using the committed fonts. New characters may fall back to system serif."
+          fi
 
       - name: Build static site
         run: npm run build

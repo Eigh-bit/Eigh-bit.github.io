@@ -108,10 +108,17 @@ function nextNoteId(item: ShelfItem): string {
   return `n${max + 1}`;
 }
 
-export function addNote(item: ShelfItem, text: string, ref: string | null, today: string): ShelfItem {
+/** A note id made where the note is written, so two devices never pick the same one. */
+export function newNoteId(now = Date.now(), random = Math.random()): string {
+  return `n${now.toString(36)}${Math.floor(random * 36 ** 4).toString(36).padStart(4, '0')}`;
+}
+
+/** Add a note. With an `id` already on the item, nothing changes (a replayed add). */
+export function addNote(item: ShelfItem, text: string, ref: string | null, today: string, id?: string): ShelfItem {
   const body = text.trim();
   if (!body) return item;
-  const note: Note = { id: nextNoteId(item), text: body, ref: ref?.trim() || null, date: today };
+  if (id && item.rounds.some((round) => round.notes.some((note) => note.id === id))) return item;
+  const note: Note = { id: id ?? nextNoteId(item), text: body, ref: ref?.trim() || null, date: today };
   const round = current(item);
   return withRound(item, { ...round, notes: [...round.notes, note] }, today);
 }

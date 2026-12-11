@@ -1,23 +1,30 @@
 // Serialisable edits. The page records each edit as an Op, applies it at
 // once, and the save queue replays the same ops onto the latest copy of
 // shelf.json before committing, so edits from two devices both survive.
+//
+// A replay can meet a shelf that already has the op (a commit that landed
+// but whose reply was lost, or a second tab) or one another device moved on
+// (a work finished elsewhere). So ops say what they assumed: `rounds` is the
+// round count when the edit was made, `from` the state it was made from.
+// An op whose assumption no longer holds is dropped, and every op is safe to
+// apply twice.
 
 import type { ShelfItem, State, Unit } from './types.ts';
 import {
-  addNote, deleteNote, editNote, reopen, setProgress, setProgressTotal, setRating, setState, setTags, updateDetails,
+  addNote, current, deleteNote, editNote, reopen, setProgress, setProgressTotal, setRating, setState, setTags, updateDetails,
   type DetailsPatch,
 } from './model.ts';
 
 export type Op =
-  | { kind: 'state'; id: string; to: State; at: string }
-  | { kind: 'reopen'; id: string; at: string }
-  | { kind: 'progress'; id: string; value: number; at: string }
-  | { kind: 'total'; id: string; all: number | null; unit: Unit; at: string }
-  | { kind: 'rating'; id: string; rating: number | null; at: string }
-  | { kind: 'note-add'; id: string; text: string; ref: string | null; at: string }
+  | { kind: 'state'; id: string; to: State; from?: State; rounds?: number; at: string }
+  | { kind: 'reopen'; id: string; rounds?: number; at: string }
+  | { kind: 'progress'; id: string; value: number; rounds?: number; at: string }
+  | { kind: 'total'; id: string; all: number | null; unit: Unit; rounds?: number; at: string }
+  | { kind: 'rating'; id: string; rating: number | null; rounds?: number; at: string }
+  | { kind: 'note-add'; id: string; noteId?: string; text: string; ref: string | null; at: string }
   | { kind: 'note-edit'; id: string; noteId: string; text: string; at: string }
   | { kind: 'note-delete'; id: string; noteId: string; at: string }
-  | { kind: 'tags'; id: string; tags: string[]; at: string }
+  | { kind: 'tags'; id: string; add: string[]; remove: string[]; at: string }
   | { kind: 'details'; id: string; patch: Record<string, unknown>; at: string }
   | { kind: 'create'; item: ShelfItem }
   | { kind: 'delete'; id: string };
@@ -30,17 +37,33 @@ function cleanPatch(patch: Record<string, unknown>): DetailsPatch {
   return out as DetailsPatch;
 }
 
-function edit(item: ShelfItem, op: Exclude<Op, { kind: 'create' | 'delete' }>): ShelfItem {
+type EditOp = Exclude<Op, { kind: 'create' | 'delete' }>;
+
+/** True when the shelf no longer looks the way it did when the op was made. */
+function stale(item: ShelfItem, op: EditOp): boolean {
+  if ('rounds' in op && op.rounds !== undefined && item.rounds.length !== op.rounds) return true;
+  const state = current(item).state;
+  if (op.kind === 'state') return state === op.to || (op.from !== undefined && state !== op.from);
+  // Progress is only edited on an unfinished round.
+  if (op.kind === 'progress') return state === 'done';
+  return false;
+}
+
+function edit(item: ShelfItem, op: EditOp): ShelfItem {
+  if (stale(item, op)) return item;
   switch (op.kind) {
     case 'state': return setState(item, op.to, op.at);
     case 'reopen': return reopen(item, op.at);
     case 'progress': return setProgress(item, op.value, op.at);
     case 'total': return setProgressTotal(item, op.all, op.unit, op.at);
     case 'rating': return setRating(item, op.rating, op.at);
-    case 'note-add': return addNote(item, op.text, op.ref, op.at);
+    case 'note-add': return addNote(item, op.text, op.ref, op.at, op.noteId);
     case 'note-edit': return editNote(item, op.noteId, op.text, op.at);
     case 'note-delete': return deleteNote(item, op.noteId, op.at);
-    case 'tags': return setTags(item, op.tags, op.at);
+    case 'tags': {
+      const removed = new Set(op.remove);
+      return setTags(item, [...item.tags.filter((tag) => !removed.has(tag)), ...op.add], op.at);
+    }
     case 'details': return updateDetails(item, cleanPatch(op.patch), op.at);
   }
 }
@@ -68,7 +91,7 @@ export function applyOps(items: ShelfItem[], ops: Op[]): ShelfItem[] {
 }
 
 /** Ops where only the last of a run on the same item matters. */
-const SQUASHABLE = new Set<Op['kind']>(['progress', 'rating', 'tags', 'total']);
+const SQUASHABLE = new Set<Op['kind']>(['progress', 'rating', 'total']);
 
 /**
  * Collapse consecutive runs of the same squashable kind on the same item to

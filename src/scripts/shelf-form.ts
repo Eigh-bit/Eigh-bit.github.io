@@ -248,9 +248,10 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
     if (Object.keys(patch).length) {
       editor.emit({ kind: 'details', id, patch, at }, cover ? [{ path: `public/${coverPath(id)}`, base64: cover.base64 }] : []);
     }
-    if (JSON.stringify(fields.tags) !== JSON.stringify(editing.tags)) {
-      editor.emit({ kind: 'tags', id, tags: fields.tags, at });
-    }
+    const before = editing.tags;
+    const add = fields.tags.filter((tag) => !before.includes(tag));
+    const remove = before.filter((tag) => !fields.tags.includes(tag));
+    if (add.length || remove.length) editor.emit({ kind: 'tags', id, add, remove, at });
     close();
   });
 

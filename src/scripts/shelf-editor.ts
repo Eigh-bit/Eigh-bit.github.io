@@ -6,7 +6,7 @@ import type { ShelfApp } from './shelf-app';
 import type { Op } from '../lib/shelf/ops';
 import type { ShelfItem, Unit } from '../lib/shelf/types';
 import { applyOps } from '../lib/shelf/ops';
-import { current } from '../lib/shelf/model';
+import { current, newNoteId } from '../lib/shelf/model';
 import { AuthError, GitHubStore } from '../lib/shelf/github';
 import { SaveQueue, type QueueFile, type SaveStatus, type ShelfStore } from '../lib/shelf/queue';
 
@@ -207,6 +207,22 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     if (pending.length && status !== 'auth') void queue.flush();
   };
 
+  // A tab left open (common on phones) refreshes from the repository when it
+  // comes back, so new edits start from what other devices saved meanwhile.
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible' || !editing || !queue || queue.size) return;
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token && !fakeMode) return;
+    try {
+      const remote = await (await storeFor(token ?? '')).read();
+      if (queue?.size) return; // an edit started while reading; the save will bring it up to date
+      if (!sameItems(remote.items, app.items())) app.replace(remote.items);
+      refreshStats();
+    } catch {
+      // Offline: keep what is shown; the next save re-reads anyway.
+    }
+  });
+
   // ---- edits ----
   const refreshStats = () => {
     const items = app.items();
@@ -246,10 +262,11 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   const progressTo = (item: ShelfItem, value: number) => {
     if (!Number.isFinite(value)) return;
     const wasDone = current(item).state === 'done';
-    emit({ kind: 'progress', id: item.id, value, at: today() });
+    emit({ kind: 'progress', id: item.id, value, rounds: item.rounds.length, at: today() });
     const after = itemById(item.id);
     if (after && !wasDone && current(after).state === 'done') {
-      showToast(`《${after.title}》已归入已阅`, () => emit({ kind: 'reopen', id: item.id, at: today() }));
+      const rounds = after.rounds.length;
+      showToast(`《${after.title}》已归入已阅`, () => emit({ kind: 'reopen', id: item.id, rounds, at: today() }));
     }
   };
 
@@ -282,9 +299,9 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     input.value = '';
     drafts.tag = '';
     if (!added.length) return;
-    const tags = [...new Set([...item.tags, ...added])];
-    if (tags.length === item.tags.length) return;
-    emit({ kind: 'tags', id: item.id, tags, at: today() });
+    const add = [...new Set(added)].filter((tag) => !item.tags.includes(tag));
+    if (!add.length) return;
+    emit({ kind: 'tags', id: item.id, add, remove: [], at: today() });
   };
 
   const editNoteInline = (item: ShelfItem, noteId: string) => {
@@ -327,16 +344,17 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     switch (target.dataset.edit) {
       case 'state': {
         const to = target.dataset.value as 'done' | 'doing' | 'wish';
-        if (current(item).state !== to) emit({ kind: 'state', id: item.id, to, at });
+        const from = current(item).state;
+        if (from !== to) emit({ kind: 'state', id: item.id, to, from, rounds: item.rounds.length, at });
         break;
       }
       case 'rating': {
         const value = Number(target.dataset.value);
-        emit({ kind: 'rating', id: item.id, rating: current(item).rating === value ? null : value, at });
+        emit({ kind: 'rating', id: item.id, rating: current(item).rating === value ? null : value, rounds: item.rounds.length, at });
         break;
       }
       case 'tag-remove':
-        emit({ kind: 'tags', id: item.id, tags: item.tags.filter((tag) => tag !== target.dataset.value), at });
+        emit({ kind: 'tags', id: item.id, add: [], remove: [target.dataset.value!], at });
         break;
       case 'note-add': {
         const text = detailBody.querySelector<HTMLTextAreaElement>('[data-edit="note-text"]')!.value.trim();
@@ -347,7 +365,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         }
         drafts.text = '';
         drafts.ref = '';
-        emit({ kind: 'note-add', id: item.id, text, ref: ref || null, at });
+        emit({ kind: 'note-add', id: item.id, noteId: newNoteId(), text, ref: ref || null, at });
         break;
       }
       case 'note-edit':
@@ -404,7 +422,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         const box = target.closest<HTMLElement>('.shelf-edit__progress')!;
         const total = box.querySelector<HTMLInputElement>('[data-edit="total"]')!.value;
         const unit = box.querySelector<HTMLSelectElement>('[data-edit="unit"]')!.value as Unit;
-        emit({ kind: 'total', id: item.id, all: total ? Number(total) : null, unit, at });
+        emit({ kind: 'total', id: item.id, all: total ? Number(total) : null, unit, rounds: item.rounds.length, at });
         break;
       }
     }
