@@ -520,8 +520,9 @@ body.home-wallpaper::before {
 
 /*
  * Fractured title. A hairline, near-vertical crack splits the word in two:
- * the left half stays put, the right half drifts a few pixels and back,
- * like a reflection seen through moving water.
+ * the left half stays put, the right half sits slightly offset with a faint
+ * accent fringe along the crack, and drifts further and back, like a
+ * reflection seen through moving water.
  */
 .space-card__title-text,
 .space-card__title-fragment {
@@ -546,8 +547,9 @@ body.home-wallpaper::before {
     color-mix(in srgb, var(--tarot-accent) 8%, #f6fbff) 30%,
     color-mix(in srgb, var(--tarot-accent) 60%, #eef7ff) 100%);
   mask-image: linear-gradient(var(--fissure-angle), transparent var(--fissure-at), #000 var(--fissure-at));
+  filter: drop-shadow(-.018em 0 0 color-mix(in srgb, var(--tarot-accent) 42%, transparent));
   pointer-events: none;
-  translate: .02em -.01em;
+  translate: .035em -.016em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -557,8 +559,8 @@ body.home-wallpaper::before {
 }
 
 @keyframes title-drift {
-  0%, 100% { translate: .012em -.006em; opacity: 1; }
-  50% { translate: .042em -.024em; opacity: .95; }
+  0%, 100% { translate: .035em -.016em; opacity: 1; }
+  50% { translate: .085em -.04em; opacity: .92; }
 }
 
 .home-wallpaper .space-card__description {
