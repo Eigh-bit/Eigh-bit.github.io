@@ -53,8 +53,6 @@
   --glass:
     radial-gradient(ellipse 70% 90% at 6% -20%, rgb(140 204 236 / 15%), transparent 70%),
     linear-gradient(168deg, rgb(34 56 84 / 80%), rgb(12 24 42 / 88%));
-  /* Light from the surface, netted by the waves: thin bright lines. */
-  --caustics: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.006 .01' numOctaves='1' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .95 0 0 0 0 1 -45 0 0 0 1.7'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.16'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --glass-edge:
     inset 0 0 0 1px rgb(200 228 255 / 8%),
     inset 0 1px 0 rgb(236 248 255 / 13%),
@@ -446,9 +444,6 @@
     0 0 / 100% var(--row),
     /* light passing through each shelf onto the back below it */
     radial-gradient(ellipse 50% 30px at 50% 0, rgb(150 220 240 / 12%), transparent) 0 0 / 100% var(--row),
-    /* light from the surface moving on the back, two layers at different speeds */
-    var(--caustics) var(--cx) var(--cy) / 480px 480px,
-    var(--caustics) calc(var(--cx) * -.7 + 120px) calc(var(--cy) * 1.3) / 620px 620px,
     /* the back, lit from behind */
     radial-gradient(ellipse 60% 70% at 50% 40%, rgb(60 130 170 / 34%), transparent 75%),
     linear-gradient(180deg, #0b2036, #07162a 60%, #051020);
@@ -459,7 +454,6 @@
     inset 2px 0 0 rgb(200 240 255 / 14%),
     inset -2px 0 0 rgb(200 240 255 / 14%),
     0 0 0 1px rgb(180 230 250 / 22%);
-  animation: shelf-caustics 60s linear infinite;
 }
 
 /* The front pane: one faint reflection across the whole case. */
@@ -473,17 +467,6 @@
       transparent 70%, rgb(255 255 255 / 3%) 73%, transparent 77%);
   pointer-events: none;
   content: "";
-}
-
-@property --cx { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --cy { syntax: "<length>"; inherits: false; initial-value: 0px; }
-
-@keyframes shelf-caustics {
-  to { --cx: 480px; --cy: 240px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shelf-planks { animation: none; }
 }
 
 .shelf-empty {
