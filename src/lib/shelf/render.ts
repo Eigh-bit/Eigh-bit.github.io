@@ -2,9 +2,9 @@
 // attributes, never in markup. Each builder takes the document so tests can
 // pass a small fake.
 
-import type { Category, Round, ShelfItem } from './types.ts';
+import type { Category, Round, ShelfItem, State, Unit } from './types.ts';
 import { current, roundLabel } from './model.ts';
-import { sectionById, stateLabel } from './catalog.ts';
+import { sectionById, stateLabel, stateNames } from './catalog.ts';
 
 type Doc = Pick<Document, 'createElement'>;
 
@@ -93,6 +93,8 @@ export function tabCounts(items: ShelfItem[]): TabCounts {
 export interface DetailContext {
   base: string;
   editing: boolean;
+  /** Every tag on the shelf, offered while typing a new one. */
+  allTags?: string[];
 }
 
 /** Text of a round's span: "2026.02.01 — 2026.03.01", or one end. */
@@ -101,20 +103,39 @@ function roundDates(round: Round): string {
   return formatDate(round.end ?? round.start);
 }
 
-function renderNotes(doc: Doc, round: Round): HTMLElement {
+/** A button that the editor script handles by its data-edit kind. */
+function action(doc: Doc, kind: string, text: string, className = 'shelf-edit__button', value?: string): HTMLButtonElement {
+  const button = el(doc, 'button', className, text);
+  button.type = 'button';
+  button.dataset.edit = kind;
+  if (value !== undefined) button.dataset.value = value;
+  return button;
+}
+
+function renderNotes(doc: Doc, round: Round, editing: boolean): HTMLElement {
   const list = el(doc, 'div', 'shelf-round__notes');
   for (const note of round.notes) {
     const block = el(doc, 'blockquote', 'shelf-note');
     block.dataset.noteId = note.id;
     for (const paragraph of note.text.split(/\n+/)) block.append(el(doc, 'p', '', paragraph));
-    block.append(el(doc, 'footer', '', [note.ref, formatDate(note.date)].filter(Boolean).join('  ·  ')));
+    const footer = el(doc, 'footer', '', [note.ref, formatDate(note.date)].filter(Boolean).join('  ·  '));
+    if (editing) {
+      const tools = el(doc, 'span', 'shelf-note__tools');
+      for (const [kind, label] of [['note-edit', '编辑'], ['note-delete', '删除']]) {
+        const button = action(doc, kind, label, 'shelf-note__tool');
+        button.dataset.noteId = note.id;
+        tools.append(button);
+      }
+      footer.append(tools);
+    }
+    block.append(footer);
     list.append(block);
   }
   return list;
 }
 
 /** One round: label, state and dates, its stars, progress and notes. */
-export function renderRound(doc: Doc, item: ShelfItem, index: number, showLabel: boolean): HTMLElement {
+export function renderRound(doc: Doc, item: ShelfItem, index: number, showLabel: boolean, editing = false): HTMLElement {
   const round = item.rounds[index];
   const node = el(doc, 'section', 'shelf-round');
   node.dataset.round = String(index);
@@ -126,7 +147,7 @@ export function renderRound(doc: Doc, item: ShelfItem, index: number, showLabel:
   if (round.rating) head.append(stars(doc, round.rating, 'large'));
   node.append(head);
 
-  if (round.progress && round.state === 'doing') {
+  if (round.progress && round.state === 'doing' && !editing) {
     const progress = el(doc, 'div', 'shelf-detail__progress');
     const bar = el(doc, 'span');
     progress.style.setProperty('--progress', String(round.progress.all ? Math.min(1, round.progress.value / round.progress.all) : 0));
@@ -134,7 +155,7 @@ export function renderRound(doc: Doc, item: ShelfItem, index: number, showLabel:
       round.progress.all ? `${round.progress.value} / ${round.progress.all} ${round.progress.unit}` : `${round.progress.value} ${round.progress.unit}`));
     node.append(progress);
   }
-  if (round.notes.length) node.append(renderNotes(doc, round));
+  if (round.notes.length) node.append(renderNotes(doc, round, editing));
   return node;
 }
 
@@ -165,12 +186,14 @@ export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: 
 
   const chips = el(doc, 'div', 'shelf-detail__chips');
   for (const genre of item.genres) chips.append(el(doc, 'span', 'shelf-detail__chip', genre));
-  for (const tag of item.tags) chips.append(el(doc, 'span', 'shelf-detail__chip shelf-detail__chip--mine', `# ${tag}`));
+  if (!ctx.editing) for (const tag of item.tags) chips.append(el(doc, 'span', 'shelf-detail__chip shelf-detail__chip--mine', `# ${tag}`));
   if (chips.children.length) info.append(chips);
+
+  if (ctx.editing) info.append(renderEditPanel(doc, item, ctx.allTags ?? []));
 
   const rounds = el(doc, 'div', 'shelf-rounds');
   const many = item.rounds.length > 1;
-  for (let index = item.rounds.length - 1; index >= 0; index -= 1) rounds.append(renderRound(doc, item, index, many));
+  for (let index = item.rounds.length - 1; index >= 0; index -= 1) rounds.append(renderRound(doc, item, index, many, ctx.editing));
   info.append(rounds);
 
   if (item.source) {
@@ -181,5 +204,147 @@ export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: 
     info.append(link);
   }
 
+  if (ctx.editing) {
+    const actions = el(doc, 'div', 'shelf-edit__actions');
+    actions.append(action(doc, 'details', '编辑信息'), action(doc, 'delete-item', '删除作品', 'shelf-edit__button shelf-edit__button--danger'));
+    info.append(actions);
+  }
+
   root.replaceChildren(cover, info);
+}
+
+const UNITS: Unit[] = ['集', '页', '小时', '%'];
+
+function field(doc: Doc, label: string, control: HTMLElement, className = 'shelf-edit__field'): HTMLElement {
+  const wrap = el(doc, 'div', className);
+  wrap.append(el(doc, 'span', 'shelf-edit__label', label), control);
+  return wrap;
+}
+
+/** Controls for the current round and the work's tags and notes. */
+export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[]): HTMLElement {
+  const round = current(item);
+  const panel = el(doc, 'div', 'shelf-edit');
+
+  // State: one segmented control.
+  const states = el(doc, 'div', 'shelf-edit__states');
+  states.setAttribute('role', 'group');
+  states.setAttribute('aria-label', '状态');
+  for (const state of ['done', 'doing', 'wish'] as State[]) {
+    const button = action(doc, 'state', stateLabel[state][item.format], 'shelf-edit__state', state);
+    button.dataset.state = state;
+    button.setAttribute('aria-pressed', String(round.state === state));
+    button.title = stateNames[state];
+    states.append(button);
+  }
+  panel.append(states);
+  if (round.state === 'done') {
+    panel.append(el(doc, 'p', 'shelf-edit__hint', `改为${stateLabel.doing[item.format]}/${stateLabel.wish[item.format]}将开始${roundLabel(item.rounds.length)}`));
+  }
+
+  // Progress, while the round is under way (or wished for: dragging starts it).
+  if (round.state !== 'done') {
+    const progress = round.progress ?? { value: 0, all: item.format === 'film' ? 100 : item.length, unit: ({ series: '集', film: '%', print: '页', game: '小时' } as const)[item.format] };
+    const box = el(doc, 'div', 'shelf-edit__progress');
+    box.style.setProperty('--progress', String(progress.all ? Math.min(1, progress.value / progress.all) : 0));
+    const range = el(doc, 'input', 'shelf-edit__range');
+    range.type = 'range';
+    range.dataset.edit = 'progress';
+    range.setAttribute('min', '0');
+    range.setAttribute('max', String(progress.all ?? 1));
+    range.setAttribute('step', progress.unit === '小时' ? '0.5' : '1');
+    range.setAttribute('aria-label', '进度');
+    range.value = String(progress.value);
+    range.disabled = !progress.all;
+    box.append(range);
+
+    const numbers = el(doc, 'div', 'shelf-edit__numbers');
+    const value = el(doc, 'input', 'shelf-edit__number');
+    value.type = 'number';
+    value.dataset.edit = 'progress-number';
+    value.setAttribute('min', '0');
+    value.setAttribute('aria-label', '当前进度');
+    value.value = String(progress.value);
+    const total = el(doc, 'input', 'shelf-edit__number');
+    total.type = 'number';
+    total.dataset.edit = 'total';
+    total.setAttribute('min', '1');
+    total.setAttribute('placeholder', '设置总数');
+    total.setAttribute('aria-label', '总数');
+    total.value = progress.all ? String(progress.all) : '';
+    const unit = el(doc, 'select', 'shelf-edit__unit');
+    unit.dataset.edit = 'unit';
+    unit.setAttribute('aria-label', '单位');
+    for (const option of UNITS) {
+      const node = el(doc, 'option', '', option);
+      node.value = option;
+      if (option === progress.unit) node.setAttribute('selected', '');
+      unit.append(node);
+    }
+    unit.value = progress.unit;
+    numbers.append(value, el(doc, 'span', 'shelf-edit__slash', '/'), total, unit);
+    box.append(numbers);
+    panel.append(field(doc, '进度', box, 'shelf-edit__field shelf-edit__field--progress'));
+  }
+
+  // Stars: ten half-star targets over one star strip.
+  const rating = el(doc, 'div', 'shelf-edit__stars');
+  rating.style.setProperty('--rating', String(round.rating ?? 0));
+  rating.setAttribute('role', 'group');
+  rating.setAttribute('aria-label', round.rating ? `评分 ${round.rating} / 5` : '未评分');
+  rating.append(stars(doc, round.rating, 'large'));
+  const hits = el(doc, 'span', 'shelf-edit__star-hits');
+  for (let half = 1; half <= 10; half += 1) {
+    const button = action(doc, 'rating', '', 'shelf-edit__star-hit', String(half / 2));
+    button.setAttribute('aria-label', `${half / 2} 星`);
+    button.setAttribute('aria-pressed', String(round.rating === half / 2));
+    hits.append(button);
+  }
+  rating.append(hits);
+  panel.append(field(doc, item.rounds.length > 1 ? `${roundLabel(item.rounds.length - 1)}评分` : '评分', rating));
+
+  // Tags.
+  const tags = el(doc, 'div', 'shelf-edit__tags');
+  for (const tag of item.tags) {
+    const chip = el(doc, 'span', 'shelf-edit__tag', `# ${tag}`);
+    const remove = action(doc, 'tag-remove', '×', 'shelf-edit__tag-remove', tag);
+    remove.setAttribute('aria-label', `移除标签 ${tag}`);
+    chip.append(remove);
+    tags.append(chip);
+  }
+  const input = el(doc, 'input', 'shelf-edit__tag-input');
+  input.type = 'text';
+  input.dataset.edit = 'tag-input';
+  input.setAttribute('placeholder', '添加标签，回车确认');
+  input.setAttribute('list', 'shelf-edit-tags');
+  input.setAttribute('aria-label', '添加标签');
+  const list = el(doc, 'datalist');
+  list.id = 'shelf-edit-tags';
+  for (const tag of allTags) {
+    if (item.tags.includes(tag)) continue;
+    const option = el(doc, 'option');
+    option.value = tag;
+    list.append(option);
+  }
+  tags.append(input, list);
+  panel.append(field(doc, '标签', tags, 'shelf-edit__field shelf-edit__field--tags'));
+
+  // A new note for the current round.
+  const note = el(doc, 'div', 'shelf-edit__note');
+  const text = el(doc, 'textarea', 'shelf-edit__textarea');
+  text.dataset.edit = 'note-text';
+  text.setAttribute('rows', '3');
+  text.setAttribute('placeholder', '写点什么……');
+  text.setAttribute('aria-label', '评语');
+  const ref = el(doc, 'input', 'shelf-edit__ref');
+  ref.type = 'text';
+  ref.dataset.edit = 'note-ref';
+  ref.setAttribute('placeholder', `位置（如 第43${({ series: '集', film: '分钟', print: '页', game: '章' } as const)[item.format]}），可不填`);
+  ref.setAttribute('aria-label', '位置');
+  const row = el(doc, 'div', 'shelf-edit__note-row');
+  row.append(ref, action(doc, 'note-add', '添加评语', 'shelf-edit__button shelf-edit__button--primary'));
+  note.append(text, row);
+  panel.append(field(doc, item.rounds.length > 1 ? `${roundLabel(item.rounds.length - 1)}评语` : '评语', note, 'shelf-edit__field shelf-edit__field--note'));
+
+  return panel;
 }

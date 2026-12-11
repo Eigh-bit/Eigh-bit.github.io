@@ -94,3 +94,48 @@ test('empty categories are hidden from tabs', () => {
   assert.equal(counts.game, 0);
   assert.equal(tabCounts([item(), item({ id: 'g', category: 'game', format: 'game' })]).game, 1);
 });
+
+const doingItem = (all: number | null) => item({
+  rounds: [{ state: 'doing', start: '2026-01-01', end: null, rating: 3, progress: { value: 2, all, unit: '集' }, notes: [{ id: 'n1', text: '好看', ref: '第2集', date: '2026-01-02' }] }],
+});
+
+test('editing detail shows controls only when editing', () => {
+  const view = new FakeElement('div');
+  renderDetail(fakeDocument, view as unknown as HTMLElement, doingItem(12), ctx);
+  assert.equal(view.findAll((el) => 'edit' in el.dataset).length, 0);
+  assert.equal(view.byClass('shelf-edit'), null);
+
+  const edit = new FakeElement('div');
+  renderDetail(fakeDocument, edit as unknown as HTMLElement, doingItem(12), { base: '/', editing: true, allTags: ['治愈'] });
+  const kinds = new Set(edit.findAll((el) => 'edit' in el.dataset).map((el) => el.dataset.edit));
+  for (const kind of ['state', 'progress', 'total', 'unit', 'rating', 'tag-input', 'note-text', 'note-ref', 'note-add', 'note-edit', 'note-delete', 'details', 'delete-item']) {
+    assert.ok(kinds.has(kind), `missing ${kind}`);
+  }
+  const pressed = edit.findAll((el) => el.dataset.edit === 'state' && el.getAttribute('aria-pressed') === 'true');
+  assert.deepEqual(pressed.map((el) => el.dataset.value), ['doing']);
+  assert.equal(edit.findAll((el) => el.dataset.edit === 'rating').length, 10);
+  assert.ok(edit.find((el) => el.tagName === 'datalist')?.textContent === '' );
+  assert.equal(edit.find((el) => el.tagName === 'option' && el.value === '治愈')?.value, '治愈');
+});
+
+test('state control hint mentions 二刷 when done', () => {
+  const root = new FakeElement('div');
+  renderDetail(fakeDocument, root as unknown as HTMLElement, item(), { base: '/', editing: true });
+  assert.match(root.byClass('shelf-edit__hint')!.textContent, /二刷/);
+  assert.equal(root.find((el) => el.dataset.edit === 'progress'), null);
+});
+
+test('progress range disabled without total', () => {
+  const root = new FakeElement('div');
+  renderDetail(fakeDocument, root as unknown as HTMLElement, doingItem(null), { base: '/', editing: true });
+  const range = root.find((el) => el.dataset.edit === 'progress')!;
+  assert.equal(range.disabled, true);
+  assert.equal(root.find((el) => el.dataset.edit === 'total')!.getAttribute('placeholder'), '设置总数');
+
+  const set = new FakeElement('div');
+  renderDetail(fakeDocument, set as unknown as HTMLElement, doingItem(12), { base: '/', editing: true });
+  const live = set.find((el) => el.dataset.edit === 'progress')!;
+  assert.equal(live.disabled, false);
+  assert.equal(live.getAttribute('max'), '12');
+  assert.equal(live.value, '2');
+});

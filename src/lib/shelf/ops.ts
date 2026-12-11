@@ -4,12 +4,13 @@
 
 import type { ShelfItem, State, Unit } from './types.ts';
 import {
-  addNote, deleteNote, editNote, setProgress, setProgressTotal, setRating, setState, setTags, updateDetails,
+  addNote, deleteNote, editNote, reopen, setProgress, setProgressTotal, setRating, setState, setTags, updateDetails,
   type DetailsPatch,
 } from './model.ts';
 
 export type Op =
   | { kind: 'state'; id: string; to: State; at: string }
+  | { kind: 'reopen'; id: string; at: string }
   | { kind: 'progress'; id: string; value: number; at: string }
   | { kind: 'total'; id: string; all: number | null; unit: Unit; at: string }
   | { kind: 'rating'; id: string; rating: number | null; at: string }
@@ -32,6 +33,7 @@ function cleanPatch(patch: Record<string, unknown>): DetailsPatch {
 function edit(item: ShelfItem, op: Exclude<Op, { kind: 'create' | 'delete' }>): ShelfItem {
   switch (op.kind) {
     case 'state': return setState(item, op.to, op.at);
+    case 'reopen': return reopen(item, op.at);
     case 'progress': return setProgress(item, op.value, op.at);
     case 'total': return setProgressTotal(item, op.all, op.unit, op.at);
     case 'rating': return setRating(item, op.rating, op.at);

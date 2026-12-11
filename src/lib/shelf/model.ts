@@ -81,6 +81,13 @@ export function setProgress(item: ShelfItem, value: number, today: string): Shel
   return next;
 }
 
+/** Undo a finish: the current round goes back to doing, keeping its progress. */
+export function reopen(item: ShelfItem, today: string): ShelfItem {
+  const round = current(item);
+  if (round.state !== 'done') return item;
+  return withRound(item, { ...round, state: 'doing', end: null, start: round.start ?? today }, today);
+}
+
 export function setProgressTotal(item: ShelfItem, all: number | null, unit: Unit, today: string): ShelfItem {
   const round = current(item);
   const total = all && all > 0 ? all : null;

@@ -188,3 +188,20 @@ test('createItem done sets end, film progress is percent', () => {
   const doing = setState(done, 'doing', today);
   assert.deepEqual(current(doing).progress, { value: 0, all: 100, unit: '%' });
 });
+
+test('reopen undoes a finish without starting a new round', async () => {
+  const { reopen, setProgress } = await import('./model.ts');
+  const base = {
+    id: 'x', title: 'x', category: 'anime', format: 'series', year: null, aka: [], creators: [], cast: [], press: null,
+    length: 12, genres: [], tags: [], source: null, cover: null, updated: '2026-01-01',
+    rounds: [{ state: 'doing', start: '2026-01-01', end: null, rating: null, progress: { value: 11, all: 12, unit: '集' }, notes: [] }],
+  } as import('./types.ts').ShelfItem;
+  const done = setProgress(base, 12, '2026-02-01');
+  assert.equal(done.rounds.at(-1)!.state, 'done');
+  const back = reopen(done, '2026-02-01');
+  assert.equal(back.rounds.length, 1);
+  assert.equal(back.rounds[0].state, 'doing');
+  assert.equal(back.rounds[0].end, null);
+  assert.equal(back.rounds[0].progress!.value, 12);
+  assert.equal(reopen(base, '2026-02-01'), base);
+});

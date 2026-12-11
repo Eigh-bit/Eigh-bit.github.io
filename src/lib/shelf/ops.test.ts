@@ -96,3 +96,15 @@ test('ops survive JSON round trip', () => {
   const op: Op = { kind: 'note-add', id: 'a', text: '神作，刀死我了 😴 <b>"x"</b>', ref: '第43集', at };
   assert.deepEqual(applyOp(items, JSON.parse(JSON.stringify(op))), applyOp(items, op));
 });
+
+test('reopen op applies', async () => {
+  const { applyOp } = await import('./ops.ts');
+  const it = {
+    id: 'r', title: 'r', category: 'book', format: 'print', year: null, aka: [], creators: [], cast: [], press: null,
+    length: null, genres: [], tags: [], source: null, cover: null, updated: '2026-01-01',
+    rounds: [{ state: 'done', start: null, end: '2026-01-01', rating: null, progress: null, notes: [] }],
+  } as import('./types.ts').ShelfItem;
+  const [out] = applyOp([it], { kind: 'reopen', id: 'r', at: '2026-02-02' });
+  assert.equal(out.rounds.length, 1);
+  assert.equal(out.rounds[0].state, 'doing');
+});

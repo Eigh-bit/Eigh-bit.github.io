@@ -32,7 +32,7 @@ export const QUEUE_KEY = 'shelf-queue-v1';
 const MAX_POLLS = 60;
 
 const KIND_LABEL: Record<Op['kind'], string> = {
-  state: '状态', progress: '进度', total: '总数', rating: '评分', 'note-add': '评语', 'note-edit': '评语',
+  state: '状态', reopen: '状态', progress: '进度', total: '总数', rating: '评分', 'note-add': '评语', 'note-edit': '评语',
   'note-delete': '删评语', tags: '标签', details: '信息', create: '添加', delete: '删除',
 };
 

@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Bookshelf from '../../components/Bookshelf.astro';
+import ShelfEditor from '../../components/ShelfEditor.astro';
 import { spaceById } from '../../data/spaces';
 import { current, shelf } from '../../data/shelf';
 import '../../styles/home-background.css';
@@ -26,9 +27,10 @@ const done = shelf.filter((item) => current(item).state === 'done').length;
         <span class="shelf-masthead__en" lang="en">Bookshelf</span>
       </h1>
       <p class="shelf-masthead__stat">
-        <span><strong>{shelf.length}</strong>收藏</span>
-        <span><strong>{done}</strong>阅毕</span>
+        <span><strong data-stat="total">{shelf.length}</strong>收藏</span>
+        <span><strong data-stat="done">{done}</strong>阅毕</span>
       </p>
+      <ShelfEditor />
     </header>
     <Bookshelf />
   </div>

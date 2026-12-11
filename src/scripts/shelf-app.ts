@@ -16,6 +16,8 @@ export interface ShelfApp {
   /** Apply an edit locally and redraw. */
   apply(op: Op): void;
   openDetail(id: string): void;
+  /** The work open in the detail dialog, if any. */
+  detailId(): string | null;
   setEditing(on: boolean): void;
   /** Called after the detail has been drawn, to add edit controls. */
   onDetail(handler: (item: ShelfItem, info: HTMLElement) => void): void;
@@ -340,7 +342,9 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   const drawDetail = () => {
     const item = items.find((entry) => entry.id === openId);
     if (!item) return;
-    renderDetail(document, detailBody, withCover(item), { base: opts.base, editing });
+    const allTags = editing ? [...new Set(items.flatMap((entry) => entry.tags))] : [];
+    detailBody.dataset.id = item.id;
+    renderDetail(document, detailBody, withCover(item), { base: opts.base, editing, allTags });
     const info = detailBody.querySelector<HTMLElement>('.shelf-detail__info')!;
     if (editing) for (const handler of detailHandlers) handler(item, info);
   };
@@ -411,6 +415,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       redraw();
     },
     openDetail,
+    detailId: () => (dialog.open ? openId : null),
     setEditing(on) {
       editing = on;
       root.closest('.shelf-page')?.classList.toggle('is-editing', on);

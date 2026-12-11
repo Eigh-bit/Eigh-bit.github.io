@@ -1,0 +1,61 @@
+---
+// Owner-only editing: the key button in the masthead, its status menu,
+// the token dialog and the undo toast. Everything is inert until the
+// owner logs in with a GitHub token; visitors only see the key.
+---
+
+<div class="shelf-key" data-key>
+  <button class="shelf-masthead__key" type="button" data-key-button aria-label="编辑书架" aria-haspopup="true" aria-expanded="false">
+    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <circle cx="6.5" cy="10" r="3.6" />
+      <path d="M10 10h8M15 10v3M17.5 10v2.4" />
+    </svg>
+    <span class="shelf-key__label" data-key-label>编辑</span>
+  </button>
+  <div class="shelf-key__menu" data-key-menu hidden>
+    <p class="shelf-key__detail" data-key-detail></p>
+    <button type="button" class="shelf-key__item" data-key-retry hidden>重试保存</button>
+    <button type="button" class="shelf-key__item" data-key-relogin hidden>重新输入令牌</button>
+    <button type="button" class="shelf-key__item" data-key-logout>登出</button>
+  </div>
+</div>
+
+<dialog class="shelf-login" data-login aria-labelledby="shelf-login-title">
+  <form class="shelf-login__panel" method="dialog" data-login-form>
+    <h2 id="shelf-login-title" class="shelf-login__title">打开书架编辑</h2>
+    <p class="shelf-login__help">
+      用 GitHub 的细粒度令牌登录。修改会直接提交到仓库，几分钟后网站更新。
+    </p>
+    <ol class="shelf-login__steps">
+      <li>
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">新建一个令牌</a>
+      </li>
+      <li>仅授权 Eigh-bit.github.io 仓库，Contents 读写</li>
+      <li>把令牌粘贴到下面。它只保存在这个浏览器里。</li>
+    </ol>
+    <label class="shelf-login__field">
+      <span>令牌</span>
+      <input type="password" name="token" autocomplete="off" spellcheck="false" required placeholder="github_pat_…" data-login-token />
+    </label>
+    <p class="shelf-login__error" data-login-error role="alert" hidden></p>
+    <div class="shelf-login__actions">
+      <button type="button" class="shelf-edit__button" data-login-cancel>取消</button>
+      <button type="submit" class="shelf-edit__button shelf-edit__button--primary" data-login-submit>登录</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="shelf-toast" data-toast role="status" aria-live="polite" hidden>
+  <span data-toast-text></span>
+  <button type="button" class="shelf-toast__action" data-toast-action hidden>撤销</button>
+</div>
+
+<script>
+  import { mountEditor } from '../scripts/shelf-editor';
+  import type { ShelfApp } from '../scripts/shelf-app';
+
+  const start = (app: ShelfApp) => mountEditor(app);
+  const ready = (window as unknown as { shelfApp?: ShelfApp }).shelfApp;
+  if (ready) start(ready);
+  else document.addEventListener('shelf:ready', (event) => start((event as CustomEvent<ShelfApp>).detail), { once: true });
+</script>
