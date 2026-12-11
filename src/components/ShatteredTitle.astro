@@ -1,0 +1,15 @@
+---
+// A title split into four glass shards along jagged cracks. The plain text
+// stays in the layout (transparent) for screen readers and sizing; the shards
+// paint over it and drift independently.
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<span class="shattered__text">{text}</span>
+{[1, 2, 3, 4].map((n) => (
+  <span class:list={['shattered__shard', `shattered__shard--${n}`]} aria-hidden="true">{text}</span>
+))}
