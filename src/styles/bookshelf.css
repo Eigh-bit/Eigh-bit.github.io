@@ -53,6 +53,8 @@
   --glass:
     radial-gradient(ellipse 70% 90% at 6% -20%, rgb(140 204 236 / 15%), transparent 70%),
     linear-gradient(168deg, rgb(34 56 84 / 80%), rgb(12 24 42 / 88%));
+  /* Light from the surface, netted by the waves: thin bright lines. */
+  --caustics: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.006 .01' numOctaves='1' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .95 0 0 0 0 1 -45 0 0 0 1.7'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.16'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --glass-edge:
     inset 0 0 0 1px rgb(200 228 255 / 8%),
     inset 0 1px 0 rgb(236 248 255 / 13%),
@@ -250,24 +252,48 @@
 
 /* ---------- cabinet ---------- */
 
+/* One thick pane of glass. No frame: the edge shows the thickness. */
 .shelf-cabinet {
+  --plank-top: 14px;
+  --plank-front: 9px;
   position: relative;
   isolation: isolate;
   padding: clamp(20px, 2.4vw, 30px) clamp(20px, 3.6vw, 52px) clamp(16px, 1.8vw, 22px);
-  border-radius: var(--home-radius);
-  background: var(--glass);
-  box-shadow: var(--glass-edge);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgb(150 210 240 / 18%), transparent 70%),
+    linear-gradient(168deg, rgb(32 60 92 / 78%), rgb(10 24 44 / 88%));
+  box-shadow:
+    inset 0 12px 18px -10px rgb(0 0 0 / 45%),
+    0 44px 80px -34px rgb(0 6 22 / 95%),
+    0 0 50px -20px rgb(150 210 240 / 16%);
+  backdrop-filter: blur(6px);
 }
 
-/* Light falling through water onto the back wall. */
+/* The glass edge: its thickness lit from above, fading where it turns away. */
 .shelf-cabinet::before {
   position: absolute;
   inset: 0;
   z-index: -1;
+  padding: 5px;
   border-radius: inherit;
-  background:
-    linear-gradient(103deg, transparent 14%, rgb(170 222 250 / 5%) 19%, transparent 27%,
-      transparent 56%, rgb(170 222 250 / 4%) 61%, transparent 68%);
+  background: linear-gradient(180deg, rgb(230 250 255 / 42%), rgb(150 215 235 / 12%) 14%, rgb(90 170 200 / 6%) 60%, rgb(170 230 245 / 20%));
+  mask: linear-gradient(#000, #000) content-box exclude, linear-gradient(#000, #000);
+  pointer-events: none;
+  content: "";
+}
+
+/* Hairlines where the edge meets the air and the face, and a glint on top. */
+.shelf-cabinet::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: linear-gradient(118deg, rgb(255 255 255 / 14%), transparent 22%) 0 0 / 100% 5px no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgb(235 252 255 / 34%),
+    inset 0 0 0 5px transparent,
+    inset 0 0 0 6px rgb(235 252 255 / 12%);
   pointer-events: none;
   content: "";
 }
@@ -391,38 +417,73 @@
 }
 
 /*
- * Three planks, always. Each grid row is a plank painted by one repeat of the
- * background: a lit top edge, a glassy front, the dark under it.
+ * Three glass shelves, always. Each grid row is one shelf, painted by one
+ * repeat of the background over the lit back of the case.
  */
 .shelf-planks {
-  --plank-top: 3px;
-  --plank-front: 12px;
+  --plank-top: 14px;
+  --plank-front: 9px;
   position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--item-w), 1fr));
   grid-template-rows: repeat(3, var(--row));
   column-gap: var(--gap);
-  margin: 0 -12px;
-  padding: 0 12px;
+  margin: 12px -6px 0;
+  padding: 0 14px;
+  border-radius: 6px;
   background:
+    /* the glass shelf: its pale top, a bright green-cyan front edge, the lip below */
     linear-gradient(to bottom,
       transparent calc(var(--row) - var(--plank-top) - var(--plank-front)),
-      rgb(222 242 255 / 48%) calc(var(--row) - var(--plank-top) - var(--plank-front)),
-      rgb(156 202 230 / 24%) calc(var(--row) - var(--plank-front)),
-      rgb(46 76 108 / 72%) calc(var(--row) - var(--plank-front)),
-      rgb(14 28 48 / 90%) var(--row))
-    0 0 / 100% var(--row);
+      rgb(190 236 250 / 10%) calc(var(--row) - var(--plank-top) - var(--plank-front)),
+      rgb(200 240 255 / 22%) calc(var(--row) - var(--plank-front) - 1px),
+      rgb(240 255 255 / 85%) calc(var(--row) - var(--plank-front) - 1px),
+      rgb(150 230 220 / 60%) calc(var(--row) - var(--plank-front)),
+      rgb(70 160 170 / 45%) calc(var(--row) - 2px),
+      rgb(210 250 255 / 70%) calc(var(--row) - 2px),
+      rgb(210 250 255 / 70%) calc(var(--row) - 1px),
+      transparent calc(var(--row) - 1px))
+    0 0 / 100% var(--row),
+    /* light passing through each shelf onto the back below it */
+    radial-gradient(ellipse 50% 30px at 50% 0, rgb(150 220 240 / 12%), transparent) 0 0 / 100% var(--row),
+    /* light from the surface moving on the back, two layers at different speeds */
+    var(--caustics) var(--cx) var(--cy) / 480px 480px,
+    var(--caustics) calc(var(--cx) * -.7 + 120px) calc(var(--cy) * 1.3) / 620px 620px,
+    /* the back, lit from behind */
+    radial-gradient(ellipse 60% 70% at 50% 40%, rgb(60 130 170 / 34%), transparent 75%),
+    linear-gradient(180deg, #0b2036, #07162a 60%, #051020);
+  box-shadow:
+    inset 0 16px 22px -12px rgb(0 0 0 / 75%),
+    inset 20px 0 22px -16px rgb(0 0 0 / 55%),
+    inset -20px 0 22px -16px rgb(0 0 0 / 55%),
+    inset 2px 0 0 rgb(200 240 255 / 14%),
+    inset -2px 0 0 rgb(200 240 255 / 14%),
+    0 0 0 1px rgb(180 230 250 / 22%);
+  animation: shelf-caustics 60s linear infinite;
 }
 
-/* Soft light pooling on each plank. */
+/* The front pane: one faint reflection across the whole case. */
 .shelf-planks::before {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  border-radius: inherit;
   background:
-    radial-gradient(ellipse 50% 22px at 50% calc(var(--row) - var(--plank-front) - 6px), rgb(143 214 245 / 12%), transparent)
-    0 0 / 100% var(--row);
+    linear-gradient(112deg, transparent 8%, rgb(255 255 255 / 5%) 12%, rgb(255 255 255 / 2%) 22%, transparent 24%,
+      transparent 70%, rgb(255 255 255 / 3%) 73%, transparent 77%);
   pointer-events: none;
   content: "";
+}
+
+@property --cx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --cy { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes shelf-caustics {
+  to { --cx: 480px; --cy: 240px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf-planks { animation: none; }
 }
 
 .shelf-empty {
@@ -528,7 +589,7 @@
   align-self: end;
   width: min(100%, calc(var(--h) * .7));
   justify-self: center;
-  margin: 0 0 calc(var(--plank-top) + var(--plank-front) - 1px);
+  margin: 0 0 calc(var(--plank-front) + var(--plank-top) * .4);
   padding: 0;
   border: 0;
   border-radius: 3px;
@@ -544,10 +605,10 @@
 /* Contact shadow on the plank; it spreads and fades as the work lifts. */
 .shelf-item::before {
   position: absolute;
-  inset: auto 4% -5px;
-  height: 9px;
+  inset: auto 6% -4px;
+  height: 7px;
   border-radius: 50%;
-  background: rgb(0 6 18 / 75%);
+  background: rgb(0 8 20 / 65%);
   filter: blur(3px);
   transition: opacity 420ms ease, scale 420ms ease, filter 420ms ease;
   content: "";
@@ -574,6 +635,16 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* A cold reflection on every front. */
+.shelf-item__object::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(160deg, rgb(255 255 255 / 12%), rgb(255 255 255 / 0%) 30%, rgb(0 10 30 / 0%) 72%, rgb(0 10 30 / 26%));
+  pointer-events: none;
+  content: "";
 }
 
 /* Lettered stand-in for a missing cover. */
@@ -695,8 +766,8 @@
   inset: auto 6px 5px;
   height: 3px;
   border-radius: 2px;
-  background: linear-gradient(to right, var(--shelf-glow) calc(var(--progress) * 100%), rgb(255 255 255 / 22%) 0);
-  box-shadow: 0 0 6px rgb(143 214 245 / 60%);
+  background: linear-gradient(to right, #a6f0e6 calc(var(--progress) * 100%), rgb(255 255 255 / 22%) 0);
+  box-shadow: 0 0 6px rgb(166 240 230 / 55%);
 }
 
 /* The name tag that surfaces under a lifted work. */
