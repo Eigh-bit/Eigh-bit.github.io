@@ -85,6 +85,8 @@ export function mountFinder(app: ShelfApp, editor: ShelfEditor, form: ShelfForm)
     const src = thumb(hit.cover);
     if (src) {
       const img = document.createElement('img');
+      // The Worker only answers requests that carry the site's Origin.
+      if (PROXY_BASE && src.startsWith(PROXY_BASE)) img.crossOrigin = 'anonymous';
       img.src = src;
       img.alt = '';
       img.loading = 'lazy';
