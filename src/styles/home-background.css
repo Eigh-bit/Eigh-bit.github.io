@@ -22,15 +22,33 @@
   font-display: swap;
 }
 
+@property --ocean-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #76c8ed;
+}
+
+@property --ocean-glow-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 52%;
+}
+
+@property --ocean-glow-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 59%;
+}
+
 body.home-wallpaper {
   color-scheme: dark;
   --ink: #f2f5ff;
   --muted: #9eafca;
   --line: rgb(175 199 245 / 21%);
   --moss: #abdbff;
-  --home-bg: #0b1428;
-  --home-width: 1080px;
-  --home-gap: clamp(12px, 1.5vw, 20px);
+  --home-bg: #101e35;
+  --home-width: clamp(1280px, 80vw, 1440px);
+  --home-gap: clamp(10px, 1.2vw, 17px);
   --home-radius: clamp(16px, 2vw, 24px);
   --home-sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   position: relative;
@@ -45,18 +63,19 @@ body.home-wallpaper::before {
   z-index: -1;
   background: var(--ocean-background) center top / cover no-repeat;
   opacity: .5;
+  filter: brightness(1.14);
   pointer-events: none;
   content: "";
 }
 
-.home-wallpaper .site-shell { padding-inline: clamp(16px, 5vw, 56px); }
+.home-wallpaper .site-shell { padding-inline: clamp(12px, 4.3vw, 54px); }
 
 .home-wallpaper .site-header,
 .home-wallpaper .site-main,
 .home-wallpaper .site-footer { width: min(100%, var(--home-width)); }
 
 .home-wallpaper .site-header {
-  min-height: 84px;
+  min-height: 74px;
   border-bottom: 0;
 }
 
@@ -68,20 +87,97 @@ body.home-wallpaper::before {
 }
 
 .home-wallpaper .site-main { flex: none; }
-.home-wallpaper .home-page { margin: 0; padding: 0; }
+.home-wallpaper .home-page {
+  --ocean-glow: #76c8ed;
+  --ocean-glow-x: 52%;
+  --ocean-glow-y: 59%;
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 0;
+}
+
+.home-page::before,
+.home-page::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.home-page::before {
+  inset: 0;
+  background: radial-gradient(ellipse 40% 33% at var(--ocean-glow-x) var(--ocean-glow-y),
+    color-mix(in srgb, var(--ocean-glow) 23%, transparent), transparent 94%);
+}
+
+.home-page::after {
+  inset: 38% 0 -2%;
+  background: var(--ocean-background) center 8% / cover;
+  mask-image: radial-gradient(ellipse 51% 34% at var(--ocean-glow-x) 34%, #000, transparent 94%);
+  opacity: .42;
+  mix-blend-mode: screen;
+}
+
+.home-page:has(.space-card--academic:is(:hover, :focus-visible)) {
+  --ocean-glow: #8bddff;
+  --ocean-glow-x: 27%;
+  --ocean-glow-y: 67%;
+}
+
+.home-page:has(.space-card--bookshelf:is(:hover, :focus-visible)) {
+  --ocean-glow: #edcb9e;
+  --ocean-glow-x: 78%;
+  --ocean-glow-y: 67%;
+}
+
+.home-page:has(.space-card--memory:is(:hover, :focus-visible)) {
+  --ocean-glow: #bfafff;
+  --ocean-glow-x: 25%;
+  --ocean-glow-y: 87%;
+}
+
+.home-page:has(.space-card--gallery:is(:hover, :focus-visible)) {
+  --ocean-glow: #85efd7;
+  --ocean-glow-x: 74%;
+  --ocean-glow-y: 87%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-wallpaper .home-page {
+    transition: --ocean-glow 440ms ease, --ocean-glow-x 560ms ease, --ocean-glow-y 560ms ease;
+  }
+}
 
 .home-wallpaper .introduction {
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: clamp(340px, 45vw, 440px);
+  min-height: clamp(355px, 43vw, 486px);
   align-items: flex-end;
   margin: 0;
   padding: clamp(24px, 5vw, 62px);
   overflow: hidden;
-  border: 1px solid rgb(151 193 255 / 36%);
+  border: 1px solid rgb(161 209 255 / 23%);
   border-radius: var(--home-radius);
   background: #102050;
+}
+
+.home-wallpaper .introduction::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: clamp(40px, 10vw, 104px);
+  background:
+    radial-gradient(ellipse 28% 70% at var(--ocean-glow-x) 0%,
+      color-mix(in srgb, var(--ocean-glow) 37%, transparent), transparent 92%),
+    var(--ocean-background) center top / cover;
+  mask-image: radial-gradient(ellipse 40% 88% at var(--ocean-glow-x) 0%, #000 11%, transparent 93%);
+  opacity: .45;
+  mix-blend-mode: screen;
+  transform: scaleY(-1);
+  pointer-events: none;
+  content: "";
 }
 
 .home-backdrop {
@@ -109,7 +205,7 @@ body.home-wallpaper::before {
   inset: 0;
   background:
     linear-gradient(90deg, rgb(4 12 34 / 28%), transparent 76%),
-    linear-gradient(0deg, rgb(4 12 34 / 95%), rgb(4 12 34 / 50%) 32%, transparent 77%);
+    linear-gradient(0deg, rgb(13 31 57 / 93%), rgb(9 20 45 / 35%) 34%, transparent 75%);
 }
 
 .home-wallpaper .introduction h1 {
@@ -211,70 +307,87 @@ body.home-wallpaper::before {
 }
 
 .home-wallpaper .space-card {
-  --tile-ink: #18364f;
-  --tile-muted: #3e596e;
-  --tile-light: #edf7fc;
-  --tile-deep: #cbdfea;
+  --tile-ink: #eff8ff;
+  --tile-muted: #c1d6e5;
+  --tile-light: #4073a2;
+  --tile-deep: #102b47;
   --facet-angle: 154deg;
-  --art-scale: 1;
-  --art-angle: -8deg;
-  --art-opacity: .41;
-  --art-blur: 1.25px;
+  --glint-angle: 128deg;
+  --glint-position: 80% 50%;
+  --glint-opacity: 1;
+  --tarot-echo-direction: -1;
+  --tarot-echo-height: .92;
   position: relative;
   isolation: isolate;
-  min-height: 174px;
+  min-height: 164px;
   justify-content: center;
   padding: 24px clamp(24px, 3vw, 38px);
   overflow: hidden;
-  border: 1px solid rgb(249 253 255 / 78%);
+  border: 1px solid transparent;
   border-radius: var(--home-radius);
   background:
-    radial-gradient(ellipse at 12% 10%, #fbfdff, transparent 72%),
-    linear-gradient(135deg, var(--tile-light) 0%, var(--tile-deep) 100%);
-  box-shadow: inset 0 1px rgb(255 255 255 / 62%), 0 9px 26px rgb(4 19 45 / 15%);
+    radial-gradient(ellipse at 97% 2%, color-mix(in srgb, var(--tile-light) 67%, transparent), transparent 72%),
+    linear-gradient(137deg, color-mix(in srgb, var(--tile-deep) 88%, transparent),
+      color-mix(in srgb, var(--tile-light) 61%, transparent));
+  box-shadow: inset 0 1px 5px rgb(221 244 255 / 6%), 0 7px 24px rgb(3 12 34 / 20%);
   color: var(--tile-ink);
-  transition: border-color 200ms ease, box-shadow 220ms ease, transform 220ms ease;
+  transition: box-shadow 220ms ease, transform 220ms ease;
 }
 
 .home-wallpaper .space-card--academic {
-  --tile-light: #eef8ff;
-  --tile-deep: #c9e0f1;
+  --tarot-x: 62%;
+  --tarot-scale: 1.05;
+  --tarot-water: 38%;
+  --tarot-accent: #acf0ff;
+  --tile-light: #548bb9;
+  --tile-deep: #183959;
   --facet-upper: polygon(47% 0%, 92% 0%, 67% 39%, 46% 48%, 18% 72%);
   --facet-lower: polygon(100% 17%, 100% 100%, 42% 100%, 65% 56%);
-  --art-scale: 1.05;
-  --art-angle: -12deg;
 }
 
 .home-wallpaper .space-card--bookshelf {
-  --tile-light: #fcf8ee;
-  --tile-deep: #e9dcc6;
+  --tarot-x: 65%;
+  --tarot-scale: .89;
+  --tarot-water: 76%;
+  --tarot-accent: #c8dce9;
+  --tile-light: #6d839b;
+  --tile-deep: #303f53;
   --facet-angle: 106deg;
   --facet-upper: polygon(40% 0%, 87% 0%, 76% 93%, 43% 74%, 23% 33%);
   --facet-lower: polygon(91% 0%, 100% 6%, 100% 100%, 81% 94%);
-  --art-scale: .91;
-  --art-angle: 5deg;
 }
 
 .home-wallpaper .space-card--memory {
-  --tile-light: #f9f5ff;
-  --tile-deep: #dcd3ea;
+  --tarot-x: 60%;
+  --tarot-scale: .91;
+  --tarot-water: 19%;
+  --tarot-echo-direction: 1;
+  --tarot-echo-height: .85;
+  --tarot-echo-y: 54%;
+  --tarot-accent: #d9c8ff;
+  --tile-light: #6975a4;
+  --tile-deep: #2c3559;
   --facet-angle: 172deg;
-  --facet-upper: polygon(44% 0%, 100% 0%, 100% 44%, 72% 49%, 31% 29%);
-  --facet-lower: polygon(22% 72%, 67% 52%, 100% 66%, 94% 100%, 53% 100%);
-  --art-scale: .88;
-  --art-angle: -18deg;
-  --art-opacity: .36;
-  --art-blur: 1.65px;
+  /* Layer the glint just inside the shard to leave a narrow bevel. */
+  --glint-angle: 112deg;
+  --glint-position: 43% 48%;
+  --glint-opacity: .64;
+  --facet-upper-opacity: .31;
+  --facet-lower-opacity: .47;
+  --facet-upper: polygon(70% 0%, 100% 0%, 100% 100%, 53% 100%, 63% 67%, 60% 54%);
+  --facet-lower: polygon(70.7% 0%, 100% 0%, 100% 100%, 53.7% 100%, 63.7% 67%, 60.7% 54%);
 }
 
 .home-wallpaper .space-card--gallery {
-  --tile-light: #eafaf8;
-  --tile-deep: #c4e6e1;
+  --tarot-x: 64%;
+  --tarot-scale: 1.11;
+  --tarot-water: 86%;
+  --tarot-accent: #a2f1df;
+  --tile-light: #4e929b;
+  --tile-deep: #183d4c;
   --facet-angle: 134deg;
   --facet-upper: polygon(34% 0%, 100% 0%, 66% 43%, 35% 43%, 15% 67%);
   --facet-lower: polygon(100% 24%, 100% 100%, 26% 100%, 49% 67%, 79% 56%);
-  --art-scale: 1.11;
-  --art-angle: 5deg;
 }
 
 @media (min-width: 861px) {
@@ -299,27 +412,53 @@ body.home-wallpaper::before {
 
 .space-card::before {
   background:
-    linear-gradient(var(--facet-angle), rgb(247 252 255 / 75%), color-mix(in srgb, var(--tile-deep) 54%, transparent)),
+    linear-gradient(var(--facet-angle), rgb(201 233 255 / 34%), color-mix(in srgb, var(--tile-light) 48%, transparent)),
     var(--ocean-background) 75% top / auto 160%;
   clip-path: var(--facet-upper);
-  opacity: .45;
+  opacity: var(--facet-upper-opacity, .45);
 }
 
 .space-card::after {
-  background: linear-gradient(142deg, var(--tile-deep), rgb(250 254 255 / 83%) 62%, var(--tile-light));
+  background:
+    linear-gradient(var(--glint-angle), transparent 25%, rgb(209 239 255 / 18%) 38%,
+      color-mix(in srgb, var(--ocean-glow) 50%, transparent) 46%,
+      rgb(245 252 255 / 54%) 48%, transparent 55%) 5% 50% / 190% 100%,
+    linear-gradient(142deg, color-mix(in srgb, var(--tile-light) 65%, transparent), rgb(179 223 250 / 18%) 62%, transparent);
   clip-path: var(--facet-lower);
+  opacity: var(--facet-lower-opacity, .66);
+  transition: opacity 260ms ease, background-position 540ms ease;
 }
 
 .home-wallpaper .space-card:hover,
 .home-wallpaper .space-card:focus-visible {
-  border-color: #effbff;
-  box-shadow: inset 0 1px rgb(255 255 255 / 78%), 0 12px 28px rgb(3 14 38 / 32%);
+  box-shadow: inset 0 1px 5px rgb(222 245 255 / 11%), 0 8px 28px rgb(3 12 34 / 29%);
+}
+
+.space-card:is(:hover, :focus-visible)::after {
+  background-position: var(--glint-position), 0 0;
+  opacity: var(--glint-opacity);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .home-wallpaper .space-card:hover { transform: translateY(-3px); }
   .home-wallpaper .space-card:active { transform: scale(.985); }
 }
+
+.space-card__rim {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--ocean-glow) 50%, transparent);
+  border-radius: inherit;
+  filter: blur(.75px);
+  mask-image:
+    radial-gradient(ellipse 58% 54% at 12% 0%, #000 15%, transparent 89%),
+    radial-gradient(ellipse 42% 63% at 99% 100%, #000 9%, transparent 84%);
+  opacity: .68;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.space-card:is(:hover, :focus-visible) .space-card__rim { opacity: .93; }
 
 .home-wallpaper .space-card__subtitle {
   color: var(--tile-muted);
@@ -353,7 +492,7 @@ body.home-wallpaper::before {
   display: none;
   position: absolute;
   inset: 0;
-  color: #486d87;
+  color: color-mix(in srgb, var(--ocean-glow) 64%, #e9f5ff);
   mask-image: linear-gradient(var(--fissure-angle),
     transparent 44%, #000 46% 51%, transparent 53%);
   opacity: .61;
@@ -371,24 +510,109 @@ body.home-wallpaper::before {
   font-size: 13px;
 }
 
-.space-card__art {
+.space-card__tarot {
+  --tarot-offset: clamp(32px, 4.1vw, 60px);
+  --tarot-height: min(87%, calc(80% * var(--tarot-scale)));
   position: absolute;
   z-index: -1;
-  top: 52%;
-  right: -8px;
-  width: calc(clamp(116px, 18vw, 198px) * var(--art-scale));
-  height: auto;
-  opacity: var(--art-opacity);
-  filter: blur(var(--art-blur));
-  mask-image: linear-gradient(134deg,
-    transparent 6%, #000 24% 43%, transparent 49% 55%, #000 61% 78%, transparent 96%);
+  inset: 0 4% 0 auto;
+  width: min(58%, 410px);
+  perspective: 650px;
   pointer-events: none;
-  transform: translateY(-50%) rotate(var(--art-angle));
-  transition: opacity 220ms ease;
 }
 
-.space-card:hover .space-card__art,
-.space-card:focus-visible .space-card__art { opacity: .57; }
+.space-card__tarot::before {
+  position: absolute;
+  inset: 0 -4% 0 -16%;
+  background: var(--ocean-background) var(--tarot-water) 3% / cover;
+  mask-image: radial-gradient(ellipse 66% 44% at var(--tarot-x) 37%, #000 14%, transparent 94%);
+  opacity: .55;
+  content: "";
+}
+
+.space-card__tarot-card {
+  position: absolute;
+  top: 50%;
+  left: var(--tarot-x);
+  height: var(--tarot-height);
+  aspect-ratio: .59;
+  border-radius: 9px;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+}
+
+.space-card__tarot-card--echo {
+  top: var(--tarot-echo-y, 51%);
+  left: calc(var(--tarot-x) + var(--tarot-offset) * var(--tarot-echo-direction) * var(--tarot-scale) * .91);
+  height: calc(var(--tarot-height) * var(--tarot-echo-height));
+  border: 1px solid color-mix(in srgb, var(--tarot-accent) 32%, transparent);
+  background:
+    linear-gradient(152deg, color-mix(in srgb, var(--tile-light) 28%, transparent),
+      color-mix(in srgb, var(--tile-deep) 80%, transparent) 82%),
+    var(--ocean-background) var(--tarot-water) 5% / auto 160%;
+  box-shadow: inset 0 0 0 3px rgb(215 243 255 / 5%);
+  opacity: .56;
+  transition: translate 420ms ease, opacity 320ms ease;
+}
+
+.space-card__tarot-turn {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-style: preserve-3d;
+}
+
+.space-card__tarot-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tarot-accent) 50%, transparent);
+  border-radius: inherit;
+  box-shadow: 0 7px 22px rgb(3 12 34 / 34%);
+  backface-visibility: hidden;
+}
+
+.space-card__tarot-face--back {
+  background:
+    linear-gradient(152deg, color-mix(in srgb, var(--tile-light) 46%, transparent),
+      color-mix(in srgb, var(--tile-deep) 90%, transparent) 73%),
+    var(--ocean-background) var(--tarot-water) top / auto 139%;
+  box-shadow: inset 0 0 0 4px rgb(220 243 255 / 7%), 0 7px 21px rgb(3 12 34 / 42%);
+}
+
+.space-card__tarot-face--revealed {
+  isolation: isolate;
+  background: linear-gradient(145deg, #577d9c, #203f60);
+  transform: rotateY(180deg);
+}
+
+.space-card__tarot-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) contrast(.91);
+  mix-blend-mode: luminosity;
+  opacity: .82;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .space-card:is(:hover, :focus-visible) .space-card__tarot-card--lead { translate: 0 -4px; }
+
+  .space-card:is(:hover, :focus-visible) .space-card__tarot-card--echo {
+    translate: calc(5px * var(--tarot-echo-direction)) 3px;
+    opacity: .67;
+  }
+
+  .space-card:is(:hover, :focus-visible):not([data-turning]) .space-card__tarot-card--lead {
+    animation: tarot-float 2.3s ease-in-out infinite;
+  }
+}
+
+@keyframes tarot-float {
+  0%, 100% { translate: 0 -4px; }
+  50% { translate: 0 -9px; }
+}
 
 .home-wallpaper .site-footer {
   min-height: 64px;
@@ -400,15 +624,16 @@ body.home-wallpaper::before {
   font: 12px var(--home-sans);
 }
 
-@media (max-width: 880px) {
+@media (max-width: 920px) {
   .home-wallpaper .introduction h1 { font-size: clamp(34px, 5.2vw, 36px); }
+  .space-card__tarot { width: 50%; }
 }
 
 @media (max-width: 650px) {
   .home-wallpaper .site-header { min-height: 64px; }
   .home-wallpaper .introduction {
     min-height: clamp(270px, 48svh, 360px);
-    padding: 24px 20px 40px;
+    padding: 24px 18px 35px;
   }
 
   .home-wallpaper .introduction h1 { font-size: 24px; }
@@ -425,7 +650,11 @@ body.home-wallpaper::before {
   .home-wallpaper .space-card { min-height: 132px; padding: 19px 22px; }
   .home-wallpaper .space-card__title { font-size: clamp(39px, 11.5vw, 47px); }
   .home-wallpaper .space-card__description { margin-top: 7px; }
-  .space-card__art { right: -6px; width: calc(clamp(128px, 37vw, 170px) * var(--art-scale)); }
+  .space-card__tarot {
+    --tarot-offset: clamp(33px, 10.5vw, 43px);
+    --tarot-height: calc(75% * var(--tarot-scale));
+    width: 48%;
+  }
 }
 
 @media (max-width: 380px) {

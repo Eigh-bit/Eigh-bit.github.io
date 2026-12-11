@@ -1,0 +1,7 @@
+Public-domain Rider–Waite–Smith tarot art, c. 1909.
+Card illustrations by Pamela Colman Smith.
+
+star.webp: https://commons.wikimedia.org/wiki/File:RWS_Tarot_17_Star.jpg
+moon.webp: https://commons.wikimedia.org/wiki/File:RWS_Tarot_18_Moon.jpg
+hermit.webp: https://commons.wikimedia.org/wiki/File:RWS_Tarot_09_Hermit.jpg
+wheel.webp: https://commons.wikimedia.org/wiki/File:RWS_Tarot_10_Wheel_of_Fortune.jpg

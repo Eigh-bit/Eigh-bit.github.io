@@ -19,31 +19,30 @@ const quoteLetters = [
 
 const quote = quoteLetters.map(({ letter }) => letter).join('');
 
+const tarot = `${base}media/tarot/`;
+const tarotFaces = ['star', 'hermit', 'moon', 'wheel'] as const;
+
 const spaces = [
   {
     id: 'academic',
-    icon: 'planet',
     title: 'Academic',
     subtitle: '学术',
     description: 'Research & Projects',
   },
   {
     id: 'bookshelf',
-    icon: 'books',
     title: 'Bookshelf',
     subtitle: '书架',
     description: 'Books & Reading Notes',
   },
   {
     id: 'memory',
-    icon: 'hourglass-medium',
     title: 'Memory',
     subtitle: '记忆',
     description: 'Moments & Notes',
   },
   {
     id: 'gallery',
-    icon: 'images-square',
     title: 'Gallery',
     subtitle: '画廊',
     description: 'Photos & Artwork',
@@ -79,7 +78,7 @@ const spaces = [
     </section>
 
     <nav class="space-grid" aria-label="个人空间">
-      {spaces.map((space) => (
+      {spaces.map((space, index) => (
         <a class:list={['space-card', `space-card--${space.id}`]} href={`${base}${space.id}/`}>
           <span class="space-card__subtitle">{space.subtitle}</span>
           <span class="space-card__title" lang="en">
@@ -87,16 +86,68 @@ const spaces = [
             <span class="space-card__title-fragment" aria-hidden="true">{space.title}</span>
           </span>
           <span class="space-card__description" lang="en">{space.description}</span>
-          <img
-            class="space-card__art"
-            src={`${base}media/cards/${space.icon}.webp`}
-            alt=""
-            width="256"
-            height="256"
-            decoding="async"
-          />
+          <span class="space-card__tarot" aria-hidden="true">
+            <span class="space-card__tarot-card space-card__tarot-card--echo"></span>
+            <span class="space-card__tarot-card space-card__tarot-card--lead">
+              <span class="space-card__tarot-turn">
+                <span class="space-card__tarot-face space-card__tarot-face--back"></span>
+                <span class="space-card__tarot-face space-card__tarot-face--revealed">
+                  <img
+                    class="space-card__tarot-art"
+                    src={`${tarot}${tarotFaces[index]}.webp`}
+                    alt=""
+                    width="300"
+                    height="510"
+                    decoding="async"
+                  />
+                </span>
+              </span>
+            </span>
+          </span>
+          <span class="space-card__rim" aria-hidden="true"></span>
         </a>
       ))}
     </nav>
   </div>
 </SiteLayout>
+
+
+<script>
+  const grid = document.querySelector('.space-grid');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let turning: HTMLAnchorElement | undefined;
+  let flip: Animation | undefined;
+
+  function resetCard() {
+    turning?.removeAttribute('data-turning');
+    turning = undefined;
+    flip?.cancel();
+    flip = undefined;
+  }
+
+  grid?.addEventListener('click', async (event) => {
+    if (!(event instanceof MouseEvent) || !(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a.space-card');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.altKey ||
+      event.ctrlKey || event.metaKey || event.shiftKey || reducedMotion.matches) return;
+
+    const card = link.querySelector('.space-card__tarot-turn');
+    if (!card?.animate) return;
+
+    event.preventDefault();
+    if (turning) return;
+    turning = link;
+    link.setAttribute('data-turning', '');
+    flip = card.animate(
+      [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }],
+      { duration: 365, easing: 'cubic-bezier(.16, .65, .34, 1)', fill: 'both' },
+    );
+    await flip.finished.catch(() => {});
+    if (turning === link) window.location.assign(link.href);
+  });
+
+  window.addEventListener('pageshow', resetCard);
+  window.addEventListener('hashchange', () => {
+    if (!window.location.hash || window.location.hash === '#home') resetCard();
+  });
+</script>
