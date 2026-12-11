@@ -6,8 +6,9 @@
  *
  * The outgoing page is animated through the cross-document view transition
  * (styled here because the incoming page owns the transition pseudo-elements).
- * The incoming page runs its own entrance: a water veil that clears, bubbles
- * streaming past, and content settling in from below (dive) or above (surface).
+ * The incoming page gets a water veil that clears and bubbles streaming past;
+ * both are added by ocean-transit.js. Each site animates its own content in.
+ * Shared by the homepage, the space pages and the academic site.
  * Nothing here runs when reduced motion is requested.
  */
 
@@ -49,7 +50,7 @@
     display: block;
     overflow: hidden;
     pointer-events: none;
-    animation: ocean-transit-done 0s 1900ms both;
+    animation: ocean-transit-done 0s 2600ms both;
   }
 
   @keyframes ocean-transit-done {
@@ -88,12 +89,13 @@
   .ocean-transit__bubble {
     position: absolute;
     left: var(--x);
-    width: calc(var(--size) * 1.5);
-    height: calc(var(--size) * 1.5);
+    width: var(--size);
+    height: var(--size);
     border: 1px solid rgb(190 240 255 / 55%);
     border-radius: 50%;
     background: radial-gradient(circle at 30% 26%, rgb(235 252 255 / 85%), rgb(150 220 250 / 16%) 28%, transparent 56%);
     box-shadow: inset -1px -2px 4px rgb(130 220 252 / 22%), 0 0 10px rgb(90 210 250 / 16%);
+    filter: blur(var(--blur, 0px));
     opacity: 0;
   }
 
@@ -111,66 +113,15 @@
 
   @keyframes ocean-bubble-rise {
     0% { opacity: 0; transform: translate(0, 0); }
-    12% { opacity: .95; }
-    70% { opacity: .7; }
+    12% { opacity: var(--peak, .9); }
+    70% { opacity: calc(var(--peak, .9) * .75); }
     100% { opacity: 0; transform: translate(var(--sway), calc(-100vh - 30vh - var(--depth))); }
   }
 
   @keyframes ocean-bubble-fall {
     0% { opacity: 0; transform: translate(0, 0); }
-    12% { opacity: .9; }
-    70% { opacity: .6; }
+    12% { opacity: var(--peak, .9); }
+    70% { opacity: calc(var(--peak, .9) * .65); }
     100% { opacity: 0; transform: translate(var(--sway), calc(100vh + 30vh + var(--depth))); }
   }
-
-  /* Incoming page: content settles in from the direction of travel. */
-  html[data-enter] .home-wallpaper .site-header,
-  html[data-enter] .home-wallpaper .site-footer {
-    animation: ocean-fade-in 700ms 500ms ease both;
-  }
-
-  html[data-enter="dive"] .home-wallpaper .introduction,
-  html[data-enter="dive"] .home-wallpaper .space-page {
-    animation: ocean-settle-up 1000ms 260ms cubic-bezier(.16, .8, .24, 1) both;
-  }
-
-  html[data-enter="surface"] .home-wallpaper .introduction {
-    animation: ocean-settle-down 1000ms 260ms cubic-bezier(.16, .8, .24, 1) both;
-  }
-
-  @keyframes ocean-fade-in {
-    from { opacity: 0; }
-  }
-
-  @keyframes ocean-settle-up {
-    from { opacity: 0; translate: 0 56px; filter: blur(6px) brightness(.7); }
-  }
-
-  @keyframes ocean-settle-down {
-    from { opacity: 0; translate: 0 -56px; filter: blur(6px) brightness(1.25); }
-  }
-
-  /*
-   * Homepage cards cut in one by one from their own side and lock together.
-   * Fill mode is backwards only, so the clip and offset are gone once a card
-   * has landed and hover shadows are not clipped.
-   */
-  html[data-enter] .home-wallpaper .space-card {
-    animation: ocean-card-in 820ms var(--card-delay) cubic-bezier(.18, .85, .22, 1) backwards;
-  }
-
-  html[data-enter] .home-wallpaper .space-card--academic { --card-from: -64px 0; --card-clip: inset(0 100% 0 0 round var(--home-radius)); --card-delay: 520ms; }
-  html[data-enter] .home-wallpaper .space-card--bookshelf { --card-from: 64px 0; --card-clip: inset(0 0 0 100% round var(--home-radius)); --card-delay: 620ms; }
-  html[data-enter] .home-wallpaper .space-card--memory { --card-from: -64px 0; --card-clip: inset(0 100% 0 0 round var(--home-radius)); --card-delay: 720ms; }
-  html[data-enter] .home-wallpaper .space-card--gallery { --card-from: 64px 0; --card-clip: inset(0 0 0 100% round var(--home-radius)); --card-delay: 820ms; }
-
-  @keyframes ocean-card-in {
-    0% { opacity: 0; translate: var(--card-from); clip-path: var(--card-clip); }
-    35% { opacity: 1; }
-    100% { opacity: 1; translate: 0 0; clip-path: inset(0 0 0 0 round var(--home-radius)); }
-  }
-
-  /* Space page: the card turns back once the panel has arrived. */
-  html[data-enter] .space-page .space-card__tarot-turn { animation-delay: 620ms; }
-  html[data-enter] .space-page .space-card__tarot-card--echo { animation-delay: 1150ms; }
 }

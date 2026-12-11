@@ -2,3 +2,14 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="{{ '/assets/css/academicons.css' | relative_url }}">
 <link rel="stylesheet" href="{{ site.personal_home | append: 'navigation.css' | escape }}">
+<link rel="stylesheet" href="{{ site.personal_home | append: 'ocean-transit.css' | escape }}">
+<script src="{{ site.personal_home | append: 'ocean-transit.js' | escape }}"></script>
+<style>
+  /* Content rises into view after the dive from the personal homepage. */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-enter="dive"] .masthead { animation: academic-ocean-fade 700ms 600ms ease both; }
+    html[data-enter="dive"] #main { animation: academic-ocean-settle 1100ms 260ms cubic-bezier(.16, .8, .24, 1) both; }
+    @keyframes academic-ocean-fade { from { opacity: 0; } }
+    @keyframes academic-ocean-settle { from { opacity: 0; translate: 0 60px; filter: blur(7px); } }
+  }
+</style>

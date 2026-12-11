@@ -1,0 +1,83 @@
+/*
+ * How the deep-sea pages settle in after the ocean transition
+ * (veil, bubbles and the outgoing page are in public/ocean-transit.css).
+ *
+ * Dive: we are sinking, so everything comes up into view from below, out of
+ * darker, hazier water, and settles with a small buoyant overshoot.
+ * Surface: we are rising, so it all comes down into view from above, out of
+ * brighter water.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-enter] .home-wallpaper .site-header,
+  html[data-enter] .home-wallpaper .site-footer {
+    animation: ocean-fade-in 700ms 600ms ease both;
+  }
+
+  html[data-enter] .home-wallpaper :is(.introduction, .space-page) {
+    animation: ocean-settle 1100ms 260ms cubic-bezier(.16, .8, .24, 1) both;
+  }
+
+  /*
+   * Homepage cards surface one at a time, nearest row first, each from its
+   * own depth and with a slight tilt that rights itself, like objects
+   * drifting up through water and coming to rest. The tarot cards inside lag
+   * a beat behind their tile, which reads as parallax depth.
+   * Fill mode is backwards only, so nothing lingers on the tile after it has
+   * landed (no stray filter or offset under the hover effects).
+   */
+  html[data-enter] .home-wallpaper .space-card {
+    animation: ocean-card-emerge 1250ms var(--card-delay) cubic-bezier(.2, .75, .25, 1) backwards;
+  }
+
+  html[data-enter] .home-wallpaper .space-card .space-card__tarot {
+    animation: ocean-tarot-emerge 1500ms calc(var(--card-delay) + 140ms) cubic-bezier(.2, .75, .25, 1) backwards;
+  }
+
+  html[data-enter] .home-wallpaper .space-card--academic { --card-delay: 560ms; --card-depth: 96px; --card-tilt: -1.4deg; }
+  html[data-enter] .home-wallpaper .space-card--bookshelf { --card-delay: 680ms; --card-depth: 128px; --card-tilt: 1.2deg; }
+  html[data-enter] .home-wallpaper .space-card--memory { --card-delay: 820ms; --card-depth: 112px; --card-tilt: 1.6deg; }
+  html[data-enter] .home-wallpaper .space-card--gallery { --card-delay: 940ms; --card-depth: 144px; --card-tilt: -1.1deg; }
+
+  /* Rising: things above us come down into view. */
+  html[data-enter="surface"] .home-wallpaper { --sink: -1; --haze: 1.3; }
+  html[data-enter="dive"] .home-wallpaper { --sink: 1; --haze: .55; }
+
+  @keyframes ocean-fade-in {
+    from { opacity: 0; }
+  }
+
+  @keyframes ocean-settle {
+    from {
+      opacity: 0;
+      translate: 0 calc(60px * var(--sink));
+      filter: blur(7px) brightness(var(--haze));
+    }
+  }
+
+  @keyframes ocean-card-emerge {
+    0% {
+      opacity: 0;
+      translate: 0 calc(var(--card-depth) * var(--sink));
+      rotate: var(--card-tilt);
+      filter: blur(9px) brightness(var(--haze)) saturate(.75);
+    }
+    45% { opacity: 1; filter: blur(1.5px) brightness(1) saturate(1); }
+    72% {
+      translate: 0 calc(-7px * var(--sink));
+      rotate: calc(var(--card-tilt) * -.3);
+      filter: none;
+    }
+    100% { translate: 0 0; rotate: 0deg; filter: none; }
+  }
+
+  @keyframes ocean-tarot-emerge {
+    0% { opacity: 0; translate: 0 calc(44px * var(--sink)); }
+    40% { opacity: 1; }
+    100% { translate: 0 0; }
+  }
+
+  /* Space page: the card turns back once the panel has arrived. */
+  html[data-enter] .space-page .space-card__tarot-turn { animation-delay: 680ms; }
+  html[data-enter] .space-page .space-card__tarot-card--echo { animation-delay: 1200ms; }
+}
