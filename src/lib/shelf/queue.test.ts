@@ -1,0 +1,156 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { AuthError, ConflictError } from './github.ts';
+import { SaveQueue, type SaveStatus, type ShelfStore } from './queue.ts';
+import type { Op } from './ops.ts';
+import type { ShelfItem } from './types.ts';
+
+function item(id: string, title = id): ShelfItem {
+  return {
+    id, title, category: 'book', format: 'print', year: null, aka: [], creators: [], cast: [], press: null,
+    length: null, genres: [], tags: [], source: null, cover: null,
+    rounds: [{ state: 'wish', start: null, end: null, rating: null, progress: null, notes: [] }],
+    updated: '2026-01-01',
+  };
+}
+
+function memoryStorage(): Storage {
+  const map = new Map<string, string>();
+  return {
+    get length() { return map.size; },
+    clear: () => map.clear(),
+    getItem: (key) => map.get(key) ?? null,
+    key: (index) => [...map.keys()][index] ?? null,
+    removeItem: (key) => { map.delete(key); },
+    setItem: (key, value) => { map.set(key, String(value)); },
+  };
+}
+
+class FakeStore implements ShelfStore {
+  remote: ShelfItem[];
+  head = 'H0';
+  commits: { items: ShelfItem[]; files: { path: string }[]; message: string; parent: string }[] = [];
+  failures: Error[] = [];
+  beforeRead: (() => void) | null = null;
+  constructor(items: ShelfItem[]) { this.remote = items; }
+  async read() {
+    this.beforeRead?.();
+    return { items: structuredClone(this.remote), head: this.head };
+  }
+  async commit(items: ShelfItem[], files: { path: string; base64: string }[], message: string, parent: string) {
+    const failure = this.failures.shift();
+    if (failure) throw failure;
+    if (parent !== this.head) throw new ConflictError();
+    this.commits.push({ items, files, message, parent });
+    this.remote = items;
+    this.head = `H${this.commits.length}`;
+    return this.head;
+  }
+  async runState() { return 'success' as const; }
+}
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const rate = (id: string, rating: number): Op => ({ kind: 'rating', id, rating, at: '2026-12-11' });
+
+function makeQueue(store: ShelfStore, storage = memoryStorage()) {
+  const statuses: SaveStatus[] = [];
+  const remotes: ShelfItem[][] = [];
+  const queue = new SaveQueue({
+    store, storage, delayMs: 20, pollMs: 5,
+    onStatus: (status) => statuses.push(status),
+    onRemote: (items) => remotes.push(items),
+  });
+  return { queue, statuses, remotes, storage };
+}
+
+test('debounces: three pushes within delay → one commit', async () => {
+  const store = new FakeStore([item('a'), item('b')]);
+  const { queue, statuses } = makeQueue(store);
+  queue.push(rate('a', 3));
+  queue.push(rate('a', 4));
+  queue.push({ kind: 'tags', id: 'b', tags: ['x'], at: '2026-12-11' });
+  await wait(80);
+  assert.equal(store.commits.length, 1);
+  const committed = store.commits[0].items;
+  assert.equal(committed.find((it) => it.id === 'a')!.rounds[0].rating, 4);
+  assert.deepEqual(committed.find((it) => it.id === 'b')!.tags, ['x']);
+  assert.match(store.commits[0].message, /^Shelf: 2 项更新/);
+  assert.doesNotMatch(store.commits[0].message, /Co-Authored/);
+  assert.ok(statuses.includes('saving'));
+  assert.equal(statuses.at(-1), 'idle');
+});
+
+test('rebases queued ops onto newer remote', async () => {
+  const store = new FakeStore([item('a')]);
+  const { queue, remotes } = makeQueue(store);
+  // Another device commits between our read and our commit.
+  let first = true;
+  store.beforeRead = () => {
+    if (!first) return;
+    first = false;
+    queueMicrotask(() => { store.remote = [...store.remote, item('remote')]; store.head = 'H-other'; });
+  };
+  queue.push(rate('a', 5));
+  await queue.flush();
+  assert.equal(store.commits.length, 1);
+  const ids = store.commits[0].items.map((it) => it.id).sort();
+  assert.deepEqual(ids, ['a', 'remote']);
+  assert.equal(store.commits[0].items.find((it) => it.id === 'a')!.rounds[0].rating, 5);
+  assert.equal(store.commits[0].parent, 'H-other');
+  assert.deepEqual(remotes.at(-1)!.map((it) => it.id).sort(), ['a', 'remote']);
+});
+
+test('auth failure keeps queue', async () => {
+  const store = new FakeStore([item('a')]);
+  store.failures.push(new AuthError());
+  const { queue, statuses, storage } = makeQueue(store);
+  queue.push(rate('a', 2));
+  await queue.flush();
+  assert.equal(statuses.at(-1), 'auth');
+  assert.equal(store.commits.length, 0);
+  assert.equal(JSON.parse(storage.getItem('shelf-queue-v1')!).ops.length, 1);
+  await queue.retry();
+  assert.equal(store.commits.length, 1);
+  assert.equal(storage.getItem('shelf-queue-v1'), null);
+});
+
+test('a second conflict ends in error and keeps the ops', async () => {
+  const store = new FakeStore([item('a')]);
+  store.failures.push(new ConflictError(), new ConflictError());
+  const { queue, statuses, storage } = makeQueue(store);
+  queue.push(rate('a', 2));
+  await queue.flush();
+  assert.equal(statuses.at(-1), 'error');
+  assert.equal(JSON.parse(storage.getItem('shelf-queue-v1')!).ops.length, 1);
+});
+
+test('restores pending ops from storage', () => {
+  const storage = memoryStorage();
+  const store = new FakeStore([item('a')]);
+  const first = makeQueue(store, storage).queue;
+  first.push(rate('a', 1));
+  first.push(rate('a', 2), [{ path: 'public/media/shelf/a.webp', base64: 'AAAA' }]);
+  const second = makeQueue(store, storage).queue;
+  assert.equal(second.restore().length, 2);
+});
+
+test('ops pushed while saving are kept for the next commit', async () => {
+  const store = new FakeStore([item('a'), item('b')]);
+  const { queue } = makeQueue(store);
+  queue.push(rate('a', 3));
+  const saving = queue.flush();
+  queue.push(rate('b', 4));
+  await saving;
+  await queue.flush();
+  assert.equal(store.commits.length, 2);
+  assert.equal(store.commits[1].items.find((it) => it.id === 'b')!.rounds[0].rating, 4);
+  assert.equal(queue.restore().length, 0);
+});
+
+test('files travel with the commit', async () => {
+  const store = new FakeStore([item('a')]);
+  const { queue } = makeQueue(store);
+  queue.push({ kind: 'details', id: 'a', patch: { cover: 'media/shelf/a.webp' }, at: '2026-12-11' }, [{ path: 'public/media/shelf/a.webp', base64: 'AAAA' }]);
+  await queue.flush();
+  assert.deepEqual(store.commits[0].files.map((file) => file.path), ['public/media/shelf/a.webp']);
+});
