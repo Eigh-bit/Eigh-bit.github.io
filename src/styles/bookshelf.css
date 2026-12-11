@@ -6,10 +6,12 @@
  */
 
 /* Noto Serif SC cut down to the characters this page uses (titles, names,
-   notes, UI), at two real weights instead of the browser faking them. */
+   notes, UI), at two real weights instead of the browser faking them.
+   scripts/subset-fonts.py re-cuts both on every deploy; an installed
+   Noto Serif SC is used first. */
 @font-face {
   font-family: "Shelf Serif";
-  src: url("../assets/fonts/shelf-serif-500.woff2") format("woff2");
+  src: local("Noto Serif SC Medium"), local("NotoSerifSC-Medium"), url("../assets/fonts/shelf-serif-500.woff2") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
@@ -17,7 +19,7 @@
 
 @font-face {
   font-family: "Shelf Serif";
-  src: url("../assets/fonts/shelf-serif-600.woff2") format("woff2");
+  src: local("Noto Serif SC SemiBold"), local("NotoSerifSC-SemiBold"), url("../assets/fonts/shelf-serif-600.woff2") format("woff2");
   font-weight: 600 700;
   font-style: normal;
   font-display: swap;

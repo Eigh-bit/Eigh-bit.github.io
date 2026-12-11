@@ -63,6 +63,18 @@ jobs:
           bundler-cache: true
           working-directory: academic-site
 
+      - name: Set up Python for font subsetting
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cut the bookshelf serif from current shelf data
+        shell: bash
+        run: |
+          pip install fonttools brotli
+          curl -fL -o /tmp/NotoSerifSC.ttf "https://github.com/google/fonts/raw/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf"
+          python scripts/subset-fonts.py /tmp/NotoSerifSC.ttf
+
       - name: Build static site
         run: npm run build
 

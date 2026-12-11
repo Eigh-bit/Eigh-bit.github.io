@@ -11,11 +11,8 @@ This was the one-time import. The live data is src/data/shelf.json, edited
 from the page; this script now writes src/data/shelf.imported.json instead,
 in the old flat shape (scripts/migrate-shelf.mjs converts it to rounds).
 
-The page's Chinese serif (src/assets/fonts/shelf-serif-*.woff2) is Noto
-Serif SC cut down to the characters in the data at import time. After
-importing new entries, cut it again so new titles and notes do not fall back
-to the system font: instantiate NotoSerifSC-VF at wght 500 (full text) and
-600 (UI words and titles), save, reopen, and subset with fontTools to woff2.
+The page's Chinese serif is re-cut from shelf.json on every deploy by
+scripts/subset-fonts.py.
 """
 
 import base64
