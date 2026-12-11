@@ -1,5 +1,16 @@
 ---
 import SpacePage from '../../components/SpacePage.astro';
+import Bookshelf from '../../components/Bookshelf.astro';
+import { shelf } from '../../data/shelf';
+import '../../styles/bookshelf.css';
+
+const done = shelf.filter((item) => item.state === 'done').length;
+const latest = shelf.find((item) => item.state === 'done');
 ---
 
-<SpacePage id="bookshelf" />
+<SpacePage id="bookshelf" compact>
+  <p slot="status" class="space-page__status shelf-summary">
+    收藏 <strong>{shelf.length}</strong> 部 · 阅毕 <strong>{done}</strong> 部{latest && <><br />最近：<em>{latest.title}</em></>}
+  </p>
+  <Bookshelf />
+</SpacePage>

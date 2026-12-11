@@ -5,6 +5,23 @@
   flex: 1;
 }
 
+/* A page with its own content below the panel (the bookshelf). */
+.home-wallpaper .site-main:has(.space-page--compact) {
+  flex-direction: column;
+  gap: var(--home-gap);
+}
+
+.space-page--compact {
+  flex: none;
+  min-height: clamp(300px, 38svh, 380px);
+  padding-block: clamp(28px, 4vw, 52px);
+}
+
+.space-page--compact .space-page__title { font-size: clamp(56px, 7vw, 96px); }
+.space-page--compact .space-page__rule { margin: 24px 0 14px; }
+.space-page--compact .space-page__status { margin-bottom: 22px; }
+.space-page--compact .space-card__tarot { --tarot-height: 80%; }
+
 .space-page {
   --tile-ink: #eff8ff;
   --tile-muted: #c1d6e5;

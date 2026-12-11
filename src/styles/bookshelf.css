@@ -1,0 +1,932 @@
+/*
+ * The bookshelf: glass cabinets underwater. Each category is one cabinet,
+ * its rows are planks of pale, lit glass, and every work stands on them as
+ * the object it would be. Hover lifts a work off the plank and it keeps
+ * drifting there; things I only want to see are faint, not yet arrived.
+ */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.shelf-summary strong {
+  color: var(--tile-ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.3em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.shelf-summary em {
+  color: var(--tile-ink);
+  font-style: normal;
+}
+
+.shelf {
+  --shelf-ink: #eef7ff;
+  --shelf-muted: #a9c0d3;
+  --shelf-accent: #c8dce9;
+  --shelf-glow: #8fd6f5;
+  --row: 192px;
+  --item-w: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-gap);
+  color: var(--shelf-ink);
+}
+
+/* ---------- filter bar ---------- */
+
+.shelf-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgb(14 30 52 / 62%);
+  box-shadow:
+    inset 0 0 0 1px rgb(200 228 255 / 9%),
+    inset 0 1px 0 rgb(236 248 255 / 10%),
+    0 18px 40px -26px rgb(2 9 28 / 90%);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
+.shelf-bar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.shelf-bar__group--end { gap: 14px; }
+
+.shelf-chip {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: baseline;
+  gap: 5px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--shelf-muted);
+  font: 500 14px/1.4 "Noto Serif SC", "Songti SC", SimSun, serif;
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.shelf-chip span {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0;
+  opacity: .7;
+}
+
+.shelf-chip:hover { color: var(--shelf-ink); }
+
+.shelf-chip[aria-pressed="true"] {
+  background: rgb(200 228 255 / 11%);
+  box-shadow: inset 0 0 0 1px rgb(200 228 255 / 16%);
+  color: var(--shelf-ink);
+}
+
+.shelf-chip--quiet {
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+
+.shelf-chip:focus-visible,
+.shelf-item:focus-visible,
+.shelf-unit__more:focus-visible,
+.shelf-detail__close:focus-visible,
+.shelf-detail__source:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--shelf-glow) 80%, #fff);
+  outline-offset: 3px;
+}
+
+.shelf-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 168px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgb(4 14 30 / 38%);
+  box-shadow: inset 0 0 0 1px rgb(200 228 255 / 10%);
+  transition: box-shadow 200ms ease, width 300ms ease;
+}
+
+.shelf-search:focus-within {
+  width: 210px;
+  box-shadow: inset 0 0 0 1px rgb(200 228 255 / 30%);
+}
+
+.shelf-search svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: var(--shelf-muted);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.shelf-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--shelf-ink);
+  font: 14px/1 var(--home-sans);
+  outline: 0;
+}
+
+.shelf-search input::placeholder { color: rgb(169 192 211 / 70%); }
+.shelf-search input::-webkit-search-cancel-button { filter: invert(.8); }
+
+/* ---------- cabinets ---------- */
+
+.shelf-unit {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(22px, 3vw, 36px) clamp(18px, 3.4vw, 48px) clamp(18px, 2.4vw, 30px);
+  overflow: hidden;
+  border-radius: var(--home-radius);
+  background:
+    radial-gradient(ellipse 60% 80% at 8% -10%, rgb(132 196 230 / 16%), transparent 70%),
+    linear-gradient(170deg, rgb(32 52 78 / 78%), rgb(12 24 42 / 84%));
+  box-shadow:
+    inset 0 0 0 1px rgb(200 228 255 / 8%),
+    inset 0 1px 0 rgb(236 248 255 / 12%),
+    0 26px 60px -34px rgb(2 9 28 / 80%);
+}
+
+/* Light falling through water onto the back wall. */
+.shelf-unit::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(104deg, transparent 18%, rgb(170 222 250 / 5%) 22%, transparent 30%,
+      transparent 52%, rgb(170 222 250 / 4%) 57%, transparent 63%);
+  pointer-events: none;
+  content: "";
+}
+
+.shelf-unit[hidden] { display: none; }
+
+.shelf-unit__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.shelf-unit__head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.shelf-unit__label {
+  color: var(--shelf-muted);
+  font: 500 14px/1.4 "Noto Serif SC", "Songti SC", SimSun, serif;
+  letter-spacing: .3em;
+}
+
+.shelf-unit__title {
+  background: linear-gradient(180deg, #f6fbff 30%, color-mix(in srgb, var(--shelf-accent) 55%, #eef7ff));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: italic 500 clamp(30px, 3.2vw, 42px)/1 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -.01em;
+}
+
+.shelf-unit__count {
+  color: var(--shelf-muted);
+  font: italic 500 20px/1 "Cormorant Garamond", Georgia, serif;
+}
+
+.shelf-unit__empty {
+  margin: 10px 0 6px;
+  color: var(--shelf-muted);
+  font: 14px/1.6 "Noto Serif SC", "Songti SC", SimSun, serif;
+  letter-spacing: .12em;
+}
+
+.shelf-unit__empty[hidden] { display: none; }
+
+/*
+ * Each grid row is one plank. The plank is painted by the rows' background
+ * (one repeat per row): a lit top edge, a glassy front, a shadow under it.
+ */
+.shelf-unit__rows {
+  --plank-top: 3px;
+  --plank-front: 11px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--item-w), 1fr));
+  grid-auto-rows: var(--row);
+  column-gap: clamp(12px, 1.6vw, 22px);
+  margin-inline: -10px;
+  padding-inline: 10px;
+  background:
+    linear-gradient(to bottom,
+      transparent calc(var(--row) - var(--plank-top) - var(--plank-front)),
+      rgb(214 238 255 / 42%) calc(var(--row) - var(--plank-top) - var(--plank-front)),
+      rgb(150 196 226 / 22%) calc(var(--row) - var(--plank-front)),
+      rgb(42 70 100 / 70%) calc(var(--row) - var(--plank-front)),
+      rgb(14 28 48 / 86%) var(--row))
+    0 0 / 100% var(--row);
+  transition: max-height 600ms cubic-bezier(.3, .7, .2, 1);
+}
+
+.shelf-unit.is-folded .shelf-unit__rows {
+  max-height: calc(var(--row) * 2 + 90px);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
+}
+
+.shelf.is-filtering .shelf-unit.is-folded .shelf-unit__rows {
+  max-height: none;
+  mask-image: none;
+}
+
+.shelf.is-filtering .shelf-unit__more { display: none; }
+
+.shelf-unit__more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px auto 0;
+  padding: 7px 18px;
+  border: 1px solid rgb(200 228 255 / 18%);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--shelf-muted);
+  font: 500 13px/1.4 "Noto Serif SC", "Songti SC", SimSun, serif;
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+.shelf-unit__more:hover {
+  border-color: rgb(200 228 255 / 36%);
+  background: rgb(200 228 255 / 6%);
+  color: var(--shelf-ink);
+}
+
+.shelf-unit__more svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 300ms ease;
+}
+
+.shelf-unit__more[aria-expanded="true"] svg { rotate: 180deg; }
+
+/* ---------- objects on the shelf ---------- */
+
+.shelf-item {
+  --w: var(--item-w);
+  --h: 132px;
+  position: relative;
+  display: block;
+  align-self: end;
+  justify-self: center;
+  width: var(--w);
+  margin: 0 0 calc(var(--plank-top) + var(--plank-front) - 1px);
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shelf-item[hidden] { display: none; }
+
+/* Contact shadow on the plank; it spreads and fades as the work lifts. */
+.shelf-item::before {
+  position: absolute;
+  inset: auto 6% -5px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(0 6 18 / 70%);
+  filter: blur(3px);
+  transition: opacity 400ms ease, scale 400ms ease, filter 400ms ease;
+  content: "";
+}
+
+.shelf-item__body {
+  position: relative;
+  display: block;
+  transition: transform 480ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.shelf-item__object {
+  position: relative;
+  display: block;
+  height: var(--h);
+  overflow: hidden;
+  border-radius: inherit;
+  background: #1a2c44;
+}
+
+.shelf-item__object img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Lettered stand-in for a missing cover. */
+.shelf-item__blank {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background:
+    radial-gradient(circle at 50% 30%, rgb(150 210 240 / 22%), transparent 60%),
+    linear-gradient(160deg, #2b4260, #142338);
+  color: #dcecf8;
+  font: 500 17px/1.2 "Noto Serif SC", "Songti SC", SimSun, serif;
+  letter-spacing: .16em;
+  text-align: center;
+  writing-mode: vertical-rl;
+}
+
+/* Sheen across every object's front. */
+.shelf-item__object::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgb(255 255 255 / 0%) 35%, rgb(255 255 255 / 15%) 48%, rgb(255 255 255 / 0%) 60%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  pointer-events: none;
+  transition: background-position 900ms ease;
+  content: "";
+}
+
+/* Book: cloth spine on the left, a block of page edges on the right. */
+.shelf-item--print {
+  --h: 132px;
+  border-radius: 2px 4px 4px 2px;
+}
+
+.shelf-item--print .shelf-item__object {
+  box-shadow:
+    inset 4px 0 0 rgb(255 255 255 / 12%),
+    inset 9px 0 8px -5px rgb(0 0 0 / 45%);
+}
+
+.shelf-item--print .shelf-item__object img { mix-blend-mode: normal; }
+
+.shelf-item--print .shelf-item__body::before {
+  position: absolute;
+  inset: 3px -4px 2px auto;
+  width: 6px;
+  border-radius: 0 2px 2px 0;
+  background: repeating-linear-gradient(to bottom, #e6e0cf 0 1px, #c9c2b0 1px 2px);
+  content: "";
+}
+
+/* Series: a boxed set, with a thick plastic case and spine. */
+.shelf-item--series {
+  --h: 134px;
+  border-radius: 4px;
+}
+
+.shelf-item--series .shelf-item__object {
+  border: 1px solid rgb(206 232 252 / 26%);
+  box-shadow: inset 7px 0 0 rgb(8 18 34 / 55%), inset 8px 0 0 rgb(210 236 255 / 18%);
+}
+
+.shelf-item--series .shelf-item__body::before {
+  position: absolute;
+  inset: -3px auto -1px -5px;
+  width: 6px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(to right, rgb(20 36 58), rgb(60 88 118));
+  box-shadow: inset 1px 0 0 rgb(210 236 255 / 25%);
+  content: "";
+}
+
+/* Film: a poster in a slim lightbox frame, the tallest thing on the shelf. */
+.shelf-item--film {
+  --h: 146px;
+  border-radius: 2px;
+}
+
+.shelf-item--film .shelf-item__object {
+  padding: 4px;
+  background: linear-gradient(160deg, #23364f, #0d1828);
+  box-shadow: inset 0 0 0 1px rgb(206 232 252 / 22%);
+}
+
+.shelf-item--film .shelf-item__object img {
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 40%), 0 0 12px rgb(150 214 245 / 18%);
+}
+
+/* Game: a cartridge, ridged on top, its cover a label set into the shell. */
+.shelf-item--game {
+  --h: 120px;
+  border-radius: 6px 6px 4px 4px;
+}
+
+.shelf-item--game .shelf-item__object {
+  padding: 18px 8px 10px;
+  background:
+    repeating-linear-gradient(to right, transparent 0 5px, rgb(0 0 0 / 22%) 5px 6px) 12px 4px / calc(100% - 24px) 9px no-repeat,
+    linear-gradient(170deg, #3b4d64, #1b2738);
+  box-shadow: inset 0 1px 0 rgb(220 238 255 / 25%), inset 0 -3px 0 rgb(0 0 0 / 30%);
+}
+
+.shelf-item--game .shelf-item__object img,
+.shelf-item--game .shelf-item__object .shelf-item__blank {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 35%);
+}
+
+/* What I only want to see: faint, not yet arrived. */
+.shelf-item--wish .shelf-item__body {
+  opacity: .46;
+  filter: saturate(.35) brightness(.85);
+  transition: transform 480ms cubic-bezier(.2, .8, .2, 1), opacity 400ms ease, filter 400ms ease;
+}
+
+.shelf-item--wish::before { opacity: .35; }
+
+/* What I am in the middle of: a thread of progress at the foot. */
+.shelf-item__progress {
+  position: absolute;
+  inset: auto 6px 5px;
+  height: 3px;
+  border-radius: 2px;
+  background:
+    linear-gradient(to right, var(--shelf-glow) calc(var(--progress) * 100%), rgb(255 255 255 / 22%) 0);
+  box-shadow: 0 0 6px rgb(143 214 245 / 60%);
+}
+
+/* The name tag that surfaces above a lifted work. */
+.shelf-item__tag {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  width: max-content;
+  max-width: 180px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px 7px;
+  border-radius: 10px;
+  background: rgb(10 24 44 / 88%);
+  box-shadow: inset 0 0 0 1px rgb(200 228 255 / 16%), 0 10px 24px -10px rgb(0 0 0 / 70%);
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% -6px;
+  transition: opacity 260ms ease, translate 360ms cubic-bezier(.2, .8, .2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.shelf-item__name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--shelf-ink);
+  font: 500 13px/1.35 "Noto Serif SC", "Songti SC", SimSun, serif;
+  letter-spacing: .04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Stars: a mask of five, filled to the rating. */
+.shelf-stars {
+  --size: 10px;
+  display: block;
+  width: calc(var(--size) * 5);
+  height: var(--size);
+  background: linear-gradient(to right, #f2d79a calc(var(--rating, 0) * 20%), rgb(200 228 255 / 25%) 0);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.8l2.4 5.3 5.8.6-4.3 3.9 1.2 5.7L10 14.4l-5.1 2.9 1.2-5.7L1.8 7.7l5.8-.6z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x;
+}
+
+.shelf-stars--large { --size: 15px; }
+.shelf-stars[hidden] { display: none; }
+
+/* ---------- lift and drift ---------- */
+
+.shelf-item:is(:hover, :focus-visible) { z-index: 2; }
+
+.shelf-item:is(:hover, :focus-visible) .shelf-item__body {
+  opacity: 1;
+  filter: none;
+  transform: translateY(-16px) scale(1.07);
+}
+
+.shelf-item:is(:hover, :focus-visible)::before {
+  opacity: .5;
+  scale: .8 1;
+  filter: blur(6px);
+}
+
+.shelf-item:is(:hover, :focus-visible) .shelf-item__object {
+  box-shadow: 0 16px 28px -12px rgb(0 0 0 / 70%), 0 0 22px rgb(143 214 245 / 22%);
+}
+
+.shelf-item--print:is(:hover, :focus-visible) .shelf-item__object {
+  box-shadow:
+    inset 4px 0 0 rgb(255 255 255 / 12%),
+    inset 9px 0 8px -5px rgb(0 0 0 / 45%),
+    0 16px 28px -12px rgb(0 0 0 / 70%),
+    0 0 22px rgb(143 214 245 / 22%);
+}
+
+.shelf-item:is(:hover, :focus-visible) .shelf-item__object::after { background-position: 0 0; }
+
+.shelf-item:is(:hover, :focus-visible) .shelf-item__tag {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Once lifted, it keeps drifting, as if held by the water. */
+  .shelf-item:hover .shelf-item__object {
+    animation: shelf-drift 3.4s 480ms ease-in-out infinite;
+  }
+
+  /* The first rows rise onto their planks after the panel has settled. */
+  .shelf-item[style] {
+    animation: shelf-arrive 900ms calc(700ms + var(--i) * 32ms) cubic-bezier(.2, .8, .25, 1) backwards;
+  }
+
+  .shelf-bar,
+  .shelf-unit {
+    animation: shelf-unit-in 1000ms 520ms cubic-bezier(.16, .8, .24, 1) backwards;
+  }
+}
+
+@keyframes shelf-drift {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  30% { translate: 0 -4px; rotate: -.8deg; }
+  70% { translate: 0 2px; rotate: .6deg; }
+}
+
+@keyframes shelf-arrive {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+    filter: blur(4px);
+  }
+}
+
+@keyframes shelf-unit-in {
+  from {
+    opacity: 0;
+    translate: 0 50px;
+    filter: blur(6px);
+  }
+}
+
+/* ---------- detail ---------- */
+
+.shelf-detail {
+  width: min(820px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(86svh, 720px);
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--shelf-ink, #eef7ff);
+}
+
+.shelf-detail::backdrop {
+  background: radial-gradient(ellipse at 50% 40%, rgb(8 24 46 / 55%), rgb(2 8 20 / 82%));
+  backdrop-filter: blur(6px);
+}
+
+.shelf-detail__panel {
+  --shelf-ink: #eef7ff;
+  --shelf-muted: #a9c0d3;
+  --shelf-glow: #8fd6f5;
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: clamp(22px, 4vw, 44px);
+  max-height: inherit;
+  padding: clamp(24px, 4vw, 44px);
+  overflow: auto;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 70% 60% at 0% 0%, rgb(132 196 230 / 18%), transparent 70%),
+    linear-gradient(160deg, rgb(34 56 84 / 94%), rgb(10 22 40 / 96%));
+  box-shadow:
+    inset 0 0 0 1px rgb(200 228 255 / 12%),
+    inset 0 1px 0 rgb(236 248 255 / 16%),
+    0 40px 90px -30px rgb(0 4 14 / 90%);
+  font-family: var(--home-sans, system-ui, sans-serif);
+  scrollbar-color: rgb(200 228 255 / 25%) transparent;
+  scrollbar-width: thin;
+}
+
+.shelf-detail__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(200 228 255 / 8%);
+  cursor: pointer;
+  transition: background-color 200ms ease, rotate 300ms ease;
+}
+
+.shelf-detail__close:hover {
+  background: rgb(200 228 255 / 16%);
+  rotate: 90deg;
+}
+
+.shelf-detail__close svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--shelf-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* The work itself, held up larger and drifting. */
+.shelf-detail__cover {
+  --w: 100%;
+  align-self: start;
+  position: sticky;
+  top: 0;
+}
+
+.shelf-detail__cover .shelf-item__object {
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  box-shadow: 0 26px 46px -18px rgb(0 0 0 / 80%), 0 0 40px rgb(143 214 245 / 16%);
+}
+
+.shelf-detail__cover.shelf-item--print .shelf-item__object { aspect-ratio: 5 / 7.2; }
+.shelf-detail__cover.shelf-item--film .shelf-item__object { padding: 7px; }
+.shelf-detail__cover.shelf-item--game .shelf-item__object { aspect-ratio: 4 / 5; padding: 30px 14px 16px; }
+.shelf-detail__cover .shelf-item__blank { font-size: 30px; }
+
+.shelf-detail__info { min-width: 0; }
+
+.shelf-detail__kicker {
+  margin: 4px 0 6px;
+  color: var(--shelf-muted);
+  font: 500 13px/1.4 "Noto Serif SC", "Songti SC", SimSun, serif;
+  letter-spacing: .26em;
+}
+
+.shelf-detail__title {
+  margin: 0 40px 6px 0;
+  font: 600 clamp(24px, 3vw, 32px)/1.25 "Noto Serif SC", "Songti SC", SimSun, serif;
+  letter-spacing: .02em;
+}
+
+.shelf-detail__aka {
+  margin: 0;
+  color: var(--shelf-muted);
+  font: italic 500 17px/1.4 "Cormorant Garamond", Georgia, serif;
+}
+
+.shelf-detail__aka[hidden] { display: none; }
+
+.shelf-detail__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 0;
+}
+
+.shelf-detail__state {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgb(143 214 245 / 13%);
+  box-shadow: inset 0 0 0 1px rgb(143 214 245 / 26%);
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+
+.shelf-detail__state[data-state="wish"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(200 228 255 / 24%);
+  color: var(--shelf-muted);
+}
+
+.shelf-detail__progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.shelf-detail__progress[hidden] { display: none; }
+
+.shelf-detail__progress span {
+  width: 160px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--shelf-glow) calc(var(--progress) * 100%), rgb(255 255 255 / 14%) 0);
+  box-shadow: 0 0 8px rgb(143 214 245 / 40%);
+}
+
+.shelf-detail__progress em {
+  color: var(--shelf-muted);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.shelf-detail__meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 18px;
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgb(200 228 255 / 10%);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.shelf-detail__meta:empty { display: none; }
+
+.shelf-detail__meta dt {
+  color: var(--shelf-muted);
+  letter-spacing: .2em;
+}
+
+.shelf-detail__meta dd { margin: 0; }
+
+.shelf-detail__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.shelf-detail__chips:empty { display: none; }
+
+.shelf-detail__chip {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgb(200 228 255 / 7%);
+  color: var(--shelf-muted);
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+.shelf-detail__chip--mine {
+  background: rgb(242 215 154 / 10%);
+  color: #f2d79a;
+}
+
+.shelf-detail__notes h3 {
+  margin: 26px 0 10px;
+  color: var(--shelf-muted);
+  font: 500 13px/1.4 "Noto Serif SC", "Songti SC", SimSun, serif;
+  letter-spacing: .3em;
+}
+
+.shelf-detail__notes blockquote {
+  margin: 0 0 12px;
+  padding: 14px 18px;
+  border-left: 2px solid rgb(143 214 245 / 45%);
+  border-radius: 0 10px 10px 0;
+  background: rgb(4 14 30 / 30%);
+  font: 15px/1.85 "Noto Serif SC", "Songti SC", SimSun, serif;
+}
+
+.shelf-detail__notes p { margin: 0 0 .5em; }
+
+.shelf-detail__notes footer {
+  color: var(--shelf-muted);
+  font: 12px/1.4 var(--home-sans, system-ui, sans-serif);
+  letter-spacing: .06em;
+}
+
+.shelf-detail__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 22px;
+  color: var(--shelf-muted);
+  font-size: 13px;
+  letter-spacing: .1em;
+  transition: color 200ms ease;
+}
+
+.shelf-detail__source:hover { color: var(--shelf-ink); }
+.shelf-detail__source[hidden] { display: none; }
+
+.shelf-detail__source svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shelf-detail[open] .shelf-detail__panel { animation: shelf-detail-rise 560ms cubic-bezier(.2, .8, .2, 1); }
+  .shelf-detail[open]::backdrop { animation: shelf-fade 400ms ease; }
+  .shelf-detail[open] .shelf-detail__cover .shelf-item__object { animation: shelf-drift 5s 600ms ease-in-out infinite; }
+  .shelf-detail.is-closing .shelf-detail__panel { animation: shelf-detail-sink 260ms ease-in forwards; }
+  .shelf-detail.is-closing::backdrop { animation: shelf-fade 260ms ease reverse forwards; }
+}
+
+@keyframes shelf-detail-rise {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    scale: .97;
+    filter: blur(6px);
+  }
+}
+
+@keyframes shelf-detail-sink {
+  to {
+    opacity: 0;
+    translate: 0 24px;
+    filter: blur(4px);
+  }
+}
+
+@keyframes shelf-fade {
+  from { opacity: 0; }
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 760px) {
+  .shelf {
+    --row: 150px;
+    --item-w: 66px;
+  }
+
+  .shelf-unit { padding-inline: 14px; }
+  .shelf-unit__rows { column-gap: 10px; }
+
+  .shelf-bar {
+    position: static;
+    border-radius: 18px;
+  }
+
+  .shelf-bar__group--end { width: 100%; justify-content: space-between; }
+  .shelf-search,
+  .shelf-search:focus-within { width: 100%; }
+  .shelf-chip { padding: 5px 10px; letter-spacing: .08em; }
+
+  .shelf-item { --h: 96px; }
+  .shelf-item--film { --h: 104px; }
+  .shelf-item--series { --h: 96px; }
+  .shelf-item--game { --h: 88px; }
+
+  .shelf-detail__panel { grid-template-columns: 1fr; }
+
+  .shelf-detail__cover {
+    position: static;
+    width: 46%;
+    margin: 0 auto;
+  }
+}
