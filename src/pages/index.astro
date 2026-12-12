@@ -96,9 +96,11 @@ const quote = quoteLetters.map(({ letter }) => letter).join('');
     link.setAttribute('data-turning', '');
     flip = card.animate(
       [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }],
-      { duration: 365, easing: 'cubic-bezier(.16, .65, .34, 1)', fill: 'both' },
+      { duration: 520, easing: 'cubic-bezier(.16, .65, .34, 1)', fill: 'both' },
     );
     await flip.finished.catch(() => {});
+    // Leave the face up long enough to be seen before the page changes.
+    await new Promise((resolve) => setTimeout(resolve, 260));
     if (turning === link) window.location.assign(link.href);
   });
 

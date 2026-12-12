@@ -14,23 +14,22 @@ const base = import.meta.env.BASE_URL;
   <span class="space-card__tarot-card space-card__tarot-card--lead">
     <span class="space-card__tarot-turn">
       <span class="space-card__tarot-face space-card__tarot-face--back">
-        <svg class="space-card__tarot-sigil" viewBox="0 0 100 170" focusable="false">
-          <rect class="frame-outer" x="5" y="5" width="90" height="160" rx="4.5"/>
-          <rect class="frame-inner" x="9.5" y="9.5" width="81" height="151" rx="2"/>
-          <path class="glyph-spark" d="M50 6.6 L52 9.5 L50 12.4 L48 9.5Z M50 157.6 L52 160.5 L50 163.4 L48 160.5Z"/>
-          <circle class="halo" cx="50" cy="72" r="26"/>
-          <g class="glyph" set:html={space.emblem} />
-          <path class="frame-inner" d="M38 134 H62"/>
-          <text x="50" y="149" text-anchor="middle">{space.numeral}</text>
-        </svg>
+        <img
+          class="space-card__tarot-art"
+          src={`${base}media/tarot/back.webp`}
+          alt=""
+          width="600"
+          height="845"
+          decoding="async"
+        />
       </span>
       <span class="space-card__tarot-face space-card__tarot-face--revealed">
         <img
           class="space-card__tarot-art"
           src={`${base}media/tarot/${space.face}.webp`}
           alt=""
-          width="300"
-          height="510"
+          width="600"
+          height="845"
           decoding="async"
         />
       </span>

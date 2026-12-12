@@ -77,7 +77,6 @@
     100% { translate: 0 0; }
   }
 
-  /* Space page: the card turns back once the panel has arrived. */
-  html[data-enter] .space-page .space-card__tarot-turn { animation-delay: 680ms; }
+  /* Space page: the ghost card fans out once the panel has arrived. */
   html[data-enter] .space-page .space-card__tarot-card--echo { animation-delay: 1200ms; }
 }

@@ -570,7 +570,7 @@ body.home-wallpaper::before {
   top: 50%;
   left: var(--tarot-x);
   height: var(--tarot-height);
-  aspect-ratio: 100 / 170;
+  aspect-ratio: 600 / 845;
   border-radius: 7px;
   transform: translate(-50%, -50%) rotate(var(--tarot-tilt));
   transform-style: preserve-3d;
@@ -612,99 +612,35 @@ body.home-wallpaper::before {
 
 .space-card__tarot-face--back {
   --sheen: 130%;
-  background:
-    radial-gradient(ellipse 70% 42% at 50% 42%,
-      color-mix(in srgb, var(--tarot-accent) 24%, transparent), transparent 70%),
-    linear-gradient(168deg,
-      color-mix(in srgb, var(--tile-light) 55%, #0a1a30),
-      color-mix(in srgb, var(--tile-deep) 92%, #050d1c) 62%);
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--tarot-accent) 38%, transparent),
-    inset 0 1px 0 1px rgb(235 248 255 / 14%),
     0 10px 26px -6px rgb(2 9 26 / 62%),
     0 0 22px -4px color-mix(in srgb, var(--tarot-accent) 32%, transparent);
 }
 
-/* Caustic water texture inside the card, then a foil sheen that sweeps on hover. */
-.space-card__tarot-face--back::before,
+.space-card__tarot-face--revealed { transform: rotateY(180deg); }
+
+.space-card__tarot-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A foil sheen sweeps across the card back on hover. */
 .space-card__tarot-face--back::after {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  content: "";
-}
-
-.space-card__tarot-face--back::before {
-  background: var(--ocean-background) var(--tarot-water) 0 / auto 150%;
-  mix-blend-mode: soft-light;
-  opacity: .55;
-}
-
-.space-card__tarot-face--back::after {
   background: linear-gradient(112deg, transparent 38%,
     color-mix(in srgb, var(--tarot-accent) 26%, transparent) 46%,
     rgb(255 255 255 / 38%) 50%,
     color-mix(in srgb, var(--tarot-accent) 22%, transparent) 54%, transparent 62%)
     var(--sheen) 0 / 260% 100% no-repeat;
   mix-blend-mode: screen;
+  pointer-events: none;
+  content: "";
   transition: background-position 900ms cubic-bezier(.3, .6, .2, 1);
 }
 
 .space-card:is(:hover, :focus-visible) .space-card__tarot-face--back::after { background-position: -30% 0; }
-
-.space-card__tarot-sigil {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  color: color-mix(in srgb, var(--tarot-accent) 82%, #fff);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.15;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.space-card__tarot-sigil .frame-outer { stroke-opacity: .62; }
-.space-card__tarot-sigil .frame-inner { stroke-opacity: .26; stroke-width: .8; }
-.space-card__tarot-sigil .halo { stroke-opacity: .28; stroke-width: .8; stroke-dasharray: 1.4 2.6; }
-
-.space-card__tarot-sigil .glyph {
-  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--tarot-accent) 75%, transparent));
-}
-
-.space-card__tarot-sigil .glyph-fill { fill: currentColor; fill-opacity: .14; }
-.space-card__tarot-sigil .glyph-spark { fill: currentColor; stroke: none; }
-
-.space-card__tarot-sigil text {
-  fill: currentColor;
-  fill-opacity: .78;
-  stroke: none;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 12.5px;
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: .08em;
-}
-
-.space-card__tarot-face--revealed {
-  isolation: isolate;
-  background: linear-gradient(145deg, #577d9c, #203f60);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tarot-accent) 50%, transparent);
-  transform: rotateY(180deg);
-}
-
-.space-card__tarot-art {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: grayscale(1) contrast(.91);
-  mix-blend-mode: luminosity;
-  opacity: .82;
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .space-card__tarot-card--lead {

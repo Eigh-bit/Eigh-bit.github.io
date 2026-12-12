@@ -1,7 +1,10 @@
-Public-domain Rider–Waite–Smith tarot art, c. 1909.
-Card illustrations by Pamela Colman Smith.
+Persona 3/4 arcana cards. Card design copyright ATLUS; high resolution redraws by two fans.
+No redistribution licence was stated on the source pages. Not covered by this site's source-code licence.
 
-star.webp: https://commons.wikimedia.org/wiki/File:RWS_Tarot_17_Star.jpg
-moon.webp: https://commons.wikimedia.org/wiki/File:RWS_Tarot_18_Moon.jpg
-hermit.webp: https://commons.wikimedia.org/wiki/File:RWS_Tarot_09_Hermit.jpg
-wheel.webp: https://commons.wikimedia.org/wiki/File:RWS_Tarot_10_Wheel_of_Fortune.jpg
+star.webp: Enetirnel, https://www.deviantart.com/enetirnel/art/Persona-3-4-Tarot-Card-Deck-HR---The-Star-Arcana-419492262
+hermit.webp: Enetirnel, https://www.deviantart.com/enetirnel/art/Persona-3-4-Tarot-Card-Deck-HR---Hermit-Arcana-419493927
+moon.webp: Enetirnel, https://www.deviantart.com/enetirnel/art/Persona-3-4-Tarot-Card-Deck-HR---The-Moon-Arcana-419492098
+wheel.webp: Enetirnel, https://www.deviantart.com/enetirnel/art/Persona-3-4-Tarot-Card-Deck-HR---Fortune-Arcana-419493278
+back.webp: The-Stein, https://www.deviantart.com/the-stein/art/Persona-Tarot-Card-HD---Back-283261532
+
+Resized to 600 x 845 and converted to WebP.

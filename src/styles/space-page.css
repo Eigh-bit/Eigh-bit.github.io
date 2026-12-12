@@ -135,20 +135,13 @@
 
 .space-page .space-card__tarot-card { border-radius: 12px; }
 
-/* Arriving from the homepage, where the card turned to its face: turn it back. */
-@media (prefers-reduced-motion: no-preference) {
-  .space-page .space-card__tarot-turn {
-    animation: space-card-return 1100ms cubic-bezier(.2, .7, .2, 1) 150ms both;
-  }
+/* The card was turned over on the homepage, so here it rests face up. */
+.space-page .space-card__tarot-turn { transform: rotateY(180deg); }
 
+@media (prefers-reduced-motion: no-preference) {
   .space-page .space-card__tarot-card--echo {
     animation: space-card-echo 700ms ease 700ms both;
   }
-}
-
-@keyframes space-card-return {
-  from { transform: rotateY(180deg); }
-  to { transform: rotateY(0deg); }
 }
 
 @keyframes space-card-echo {
