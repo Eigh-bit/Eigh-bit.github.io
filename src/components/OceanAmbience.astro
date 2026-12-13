@@ -1,0 +1,114 @@
+---
+// Homepage water: light shafts from above, depth that darkens toward the
+// bottom, and fine motes drifting upward in two layers (behind and in front
+// of the content, moving at different speeds when the page scrolls).
+---
+
+<div class="ocean-depth" aria-hidden="true"></div>
+<div class="ocean-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<canvas class="ocean-motes ocean-motes--far" aria-hidden="true"></canvas>
+<canvas class="ocean-motes ocean-motes--mid" aria-hidden="true"></canvas>
+
+<script>
+  type Layer = { canvas: HTMLCanvasElement; count: number; r: [number, number]; a: [number, number]; v: [number, number]; parallax: number };
+  type Mote = { layer: Layer; x: number; y: number; r: number; a: number; v: number; sway: number; phase: number };
+
+  const far = document.querySelector<HTMLCanvasElement>('.ocean-motes--far');
+  const mid = document.querySelector<HTMLCanvasElement>('.ocean-motes--mid');
+
+  if (far && mid) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const between = (low: number, high: number) => low + Math.random() * (high - low);
+    const layers: Layer[] = [
+      { canvas: far, count: 55, r: [.6, 1.4], a: [.3, .65], v: [3, 8], parallax: .12 },
+      { canvas: mid, count: 18, r: [1.1, 2], a: [.4, .75], v: [6, 13], parallax: .3 },
+    ];
+
+    // One soft dot, drawn once and stamped for every mote.
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 32;
+    const spriteContext = sprite.getContext('2d');
+    if (spriteContext) {
+      const glow = spriteContext.createRadialGradient(16, 16, 0, 16, 16, 16);
+      glow.addColorStop(0, 'rgba(220, 245, 255, 1)');
+      glow.addColorStop(1, 'rgba(220, 245, 255, 0)');
+      spriteContext.fillStyle = glow;
+      spriteContext.fillRect(0, 0, 32, 32);
+    }
+
+    // Narrow screens get fewer motes.
+    const density = Math.min(1, window.innerWidth / 1200) * .6 + .4;
+    const motes: Mote[] = layers.flatMap((layer) => Array.from({ length: Math.round(layer.count * density) }, () => ({
+      layer,
+      x: Math.random(),
+      y: Math.random(),
+      r: between(...layer.r),
+      a: between(...layer.a),
+      v: between(...layer.v),
+      sway: between(6, 22),
+      phase: between(0, Math.PI * 2),
+    })));
+
+    let width = 0;
+    let height = 0;
+    function resize() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      for (const { canvas } of layers) {
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        canvas.getContext('2d')?.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+    }
+
+    function draw(time: number) {
+      for (const { canvas } of layers) canvas.getContext('2d')?.clearRect(0, 0, width, height);
+      const span = height * 1.1;
+      for (const mote of motes) {
+        const context = mote.layer.canvas.getContext('2d');
+        if (!context) continue;
+        let y = (mote.y * span - window.scrollY * mote.layer.parallax) % span;
+        if (y < 0) y += span;
+        const x = mote.x * width + Math.sin(time / 3000 + mote.phase) * mote.sway;
+        const size = mote.r * 4.4;
+        context.globalAlpha = mote.a;
+        context.drawImage(sprite, x - size / 2, y - size / 2, size, size);
+      }
+    }
+
+    let frame = 0;
+    let last = 0;
+    function tick(time: number) {
+      const step = Math.min(.05, (time - (last || time)) / 1000);
+      last = time;
+      for (const mote of motes) {
+        mote.y -= (mote.v * step) / height;
+        if (mote.y < -.05) {
+          mote.y = 1.05;
+          mote.x = Math.random();
+        }
+      }
+      draw(time);
+      frame = requestAnimationFrame(tick);
+    }
+
+    function start() {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (reducedMotion.matches) draw(0);
+      else frame = requestAnimationFrame(tick);
+    }
+
+    resize();
+    start();
+    window.addEventListener('resize', () => {
+      resize();
+      if (reducedMotion.matches) draw(0);
+    });
+    window.addEventListener('scroll', () => {
+      if (reducedMotion.matches) draw(0);
+    }, { passive: true });
+    reducedMotion.addEventListener('change', start);
+  }
+</script>

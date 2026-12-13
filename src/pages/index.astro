@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HomeBackground from '../components/HomeBackground.astro';
+import OceanAmbience from '../components/OceanAmbience.astro';
 import TarotCard from '../components/TarotCard.astro';
 import { spaces } from '../data/spaces';
 import '../styles/home-background.css';
@@ -28,13 +29,14 @@ const quote = quoteLetters.map(({ letter }) => letter).join('');
   description="陈仕尧的个人主页，关于阅读、研究与日常生活。"
   homeBackground
 >
+  <OceanAmbience slot="background" />
   <div class="home-page">
     <section class="introduction" aria-labelledby="welcome-heading">
       <HomeBackground />
       <h1 id="welcome-heading"><span>欢迎来到</span><span>「巴比特的记忆海洋」</span></h1>
       <p class="introduction__quote">
         <span class="introduction__quote-text">{quote}</span>
-        {quoteLetters.map(({ letter, x, y, size, tilt, delay }) => (
+        {quoteLetters.map(({ letter, x, y, size, tilt, delay }, index) => (
           <span
             class="introduction__quote-letter"
             aria-hidden="true"
@@ -44,6 +46,7 @@ const quote = quoteLetters.map(({ letter }) => letter).join('');
               '--letter-size': size,
               '--letter-tilt': `${tilt}deg`,
               '--letter-delay': `${delay}s`,
+              '--letter-index': index,
             }}
           >{letter}</span>
         ))}
@@ -61,6 +64,7 @@ const quote = quoteLetters.map(({ letter }) => letter).join('');
           <span class="space-card__spot" aria-hidden="true"></span>
           <TarotCard space={space} paired />
           <span class="space-card__rim" aria-hidden="true"></span>
+          <span class="space-card__foil" aria-hidden="true"></span>
         </a>
       ))}
     </nav>

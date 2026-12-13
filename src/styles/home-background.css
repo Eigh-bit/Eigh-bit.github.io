@@ -22,6 +22,21 @@
   font-display: swap;
 }
 
+/* Only the nine characters of the floating quote. */
+@font-face {
+  font-family: "Noto Serif SC Quote";
+  src: url("../assets/fonts/noto-serif-sc-quote-200.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: block;
+}
+
+@property --foil-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 @property --ocean-glow {
   syntax: "<color>";
   inherits: true;
@@ -73,6 +88,68 @@ body.home-wallpaper::before {
   pointer-events: none;
   content: "";
 }
+
+/* Depth: the water darkens and turns faintly teal toward the bottom. */
+.ocean-depth {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 30% at 50% 100%, rgb(40 150 160 / 16%), transparent 70%),
+    linear-gradient(180deg, transparent 0 30%, rgb(2 14 32 / 40%) 70%, rgb(1 7 18 / 78%) 100%);
+}
+
+/* Light shafts from the upper left, laid over everything and swaying slowly. */
+.ocean-rays {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: min(135vh, 100%);
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.ocean-rays i {
+  position: absolute;
+  top: -15%;
+  left: var(--x);
+  width: var(--w);
+  height: 125%;
+  background: linear-gradient(180deg, rgb(215 245 255 / 62%), rgb(160 220 255 / 24%) 40%, transparent 84%);
+  filter: blur(11px);
+  opacity: var(--o);
+  transform: rotate(var(--r));
+  transform-origin: 50% 0;
+}
+
+.ocean-rays i:nth-child(1) { --x: 6%; --w: 8vw; --r: -19deg; --o: .55; --d: 13s; --delay: -3s; }
+.ocean-rays i:nth-child(2) { --x: 19%; --w: 2.6vw; --r: -21deg; --o: .7; --d: 9s; --delay: -6s; }
+.ocean-rays i:nth-child(3) { --x: 36%; --w: 12vw; --r: -17deg; --o: .4; --d: 17s; --delay: -1s; }
+.ocean-rays i:nth-child(4) { --x: 58%; --w: 3.4vw; --r: -20deg; --o: .6; --d: 11s; --delay: -8s; }
+.ocean-rays i:nth-child(5) { --x: 74%; --w: 7vw; --r: -18deg; --o: .45; --d: 15s; --delay: -5s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ocean-rays i { animation: ocean-ray var(--d) ease-in-out var(--delay) infinite alternate; }
+}
+
+@keyframes ocean-ray {
+  from { transform: rotate(calc(var(--r) - 2.2deg)); opacity: calc(var(--o) * .45); }
+  to { transform: rotate(calc(var(--r) + 2.2deg)); opacity: var(--o); }
+}
+
+/* Drifting motes: one layer behind the content, one in front. */
+.ocean-motes {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ocean-motes--far { z-index: -1; }
+.ocean-motes--mid { z-index: 4; }
 
 .home-wallpaper .site-shell { padding-inline: clamp(12px, 4.3vw, 54px); }
 
@@ -240,7 +317,15 @@ body.home-wallpaper::before {
   font-weight: 400;
   line-height: 1.22;
   letter-spacing: 2px;
-  text-shadow: 0 0 20px rgb(107 255 202 / 17%), 0 2px 10px rgb(2 11 35 / 85%);
+}
+
+/* A slow band of light crosses the title now and then. */
+.home-wallpaper .introduction h1 > span {
+  background: linear-gradient(100deg, #bfeee2 0 42%, #fff 48%, #e7fff8 52%, #bfeee2 58% 100%) 160% 0 / 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgb(107 255 202 / 22%)) drop-shadow(0 2px 6px rgb(2 11 35 / 80%));
 }
 
 .introduction__quote {
@@ -264,13 +349,15 @@ body.home-wallpaper::before {
   position: absolute;
   top: var(--letter-y);
   left: var(--letter-x);
-  color: #dcf7ff;
+  color: #eaf8ff;
+  font-family: "Noto Serif SC Quote", "Noto Serif SC", "Songti SC", SimSun, serif;
   font-size: calc(var(--quote-size) * var(--letter-size));
-  font-weight: 500;
+  font-weight: 200;
   line-height: 1;
   text-shadow:
-    0 0 .26em rgb(111 226 255 / 36%),
-    0 .04em .18em rgb(4 17 47 / 85%);
+    0 0 .22em rgb(160 230 255 / 70%),
+    0 0 .9em rgb(80 170 255 / 38%),
+    0 .04em .16em rgb(4 17 47 / 80%);
   pointer-events: auto;
   transform: translate(-50%, -50%) rotate(var(--letter-tilt));
   transition: opacity 280ms ease;
@@ -301,9 +388,14 @@ body.home-wallpaper::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Each character surfaces in turn, then keeps drifting. */
   .introduction__quote-letter {
-    animation: quote-drift 6.8s var(--letter-delay) ease-in-out infinite;
+    animation:
+      quote-surface 2.2s cubic-bezier(.2, .7, .2, 1) calc(var(--letter-index) * .14s + .2s) backwards,
+      quote-drift 6.8s var(--letter-delay) ease-in-out infinite;
   }
+
+  .home-wallpaper .introduction h1 > span { animation: title-sheen 9s ease-in-out 1.5s infinite; }
 
   .introduction__quote::before { animation: quote-drift 5.5s -1s ease-in-out infinite; }
   .introduction__quote::after { animation: quote-drift 7.5s -3s ease-in-out infinite; }
@@ -314,6 +406,16 @@ body.home-wallpaper::before {
     opacity: .42;
     animation-play-state: paused;
   }
+}
+
+@keyframes quote-surface {
+  from { opacity: 0; filter: blur(10px); scale: .82; }
+  to { opacity: 1; filter: blur(0); scale: 1; }
+}
+
+@keyframes title-sheen {
+  0%, 62% { background-position: 160% 0; }
+  100% { background-position: -60% 0; }
 }
 
 @keyframes quote-drift {
@@ -489,6 +591,30 @@ body.home-wallpaper::before {
 }
 
 .space-card:is(:hover, :focus-visible) .space-card__rim { opacity: .93; }
+
+/* Holographic light that runs around the card edge on hover. */
+.space-card__foil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--foil-angle),
+    transparent 0 55%, rgb(159 243 255 / 90%) 64%, rgb(240 214 255 / 95%) 70%,
+    rgb(255 244 205 / 95%) 75%, transparent 86%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.space-card:is(:hover, :focus-visible) .space-card__foil { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .space-card:is(:hover, :focus-visible) .space-card__foil { animation: foil-turn 2.6s linear infinite; }
+}
+
+@keyframes foil-turn { to { --foil-angle: 360deg; } }
 
 .home-wallpaper .space-card__subtitle {
   color: var(--tile-muted);
