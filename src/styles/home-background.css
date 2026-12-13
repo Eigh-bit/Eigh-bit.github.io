@@ -713,3 +713,54 @@ body.home-wallpaper::before {
 @media (max-width: 380px) {
   .home-wallpaper .introduction h1 { letter-spacing: 0; }
 }
+
+/* Homepage only. Anchor the pair by its midpoint so a reversed deck
+   keeps the same margin and the title has a predictable measure. */
+.home-wallpaper .space-grid .space-card {
+  container-type: inline-size;
+  min-height: clamp(164px, 14vw, 194px);
+}
+.space-card .space-card__tarot {
+  --tarot-offset: clamp(27px, 2.4vw, 35px);
+  --tarot-x: calc(50% - var(--tarot-echo-direction) * var(--tarot-offset) / 2);
+  --tarot-tilt: calc(-3deg * var(--tarot-echo-direction));
+  --tarot-height: min(77%, 41cqi);
+  --tarot-echo-height: 1;
+  --tarot-echo-y: 52%;
+  width: 52%;
+  right: 0;
+}
+.space-card .space-card__tarot::before {
+  inset: -12% -12% -20% -55%;
+  mask-image: radial-gradient(ellipse 61% 63% at 66% 46%, black 15%, transparent 90%);
+  opacity: .65;
+}
+.space-card .space-card__tarot-card--echo {
+  overflow: hidden;
+  border: 0;
+  background: var(--tile-deep);
+  box-shadow: 0 7px 16px rgb(3 14 36 / 35%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  opacity: .78;
+  transform: translate(-50%, -50%) rotate(calc(var(--tarot-tilt) * -1.6));
+}
+.space-card__tarot-card--echo img {
+  opacity: .68;
+  mix-blend-mode: luminosity;
+}
+.space-card:is(:hover, :focus-visible) .space-card__tarot-card--echo {
+  opacity: .96;
+}
+@media (max-width: 650px) {
+  .home-wallpaper .space-grid .space-card { min-height: clamp(136px, 36vw, 174px); }
+}
+@container (max-width: 380px) {
+  .space-card .space-card__tarot {
+    width: 45%;
+    --tarot-height: min(75%, 36cqi);
+    --tarot-offset: 8cqi;
+  }
+  .home-wallpaper .space-card__title { font-size: min(14.6cqi, 48px); }
+  .home-wallpaper .space-card__description { font-size: min(4.7cqi, 13px); }
+}

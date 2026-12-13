@@ -3,14 +3,19 @@ import type { Space } from '../data/spaces';
 
 interface Props {
   space: Space;
+  paired?: boolean;
 }
 
-const { space } = Astro.props;
+const { space, paired } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
 <span class="space-card__tarot" aria-hidden="true">
-  <span class="space-card__tarot-card space-card__tarot-card--echo"></span>
+  <span class="space-card__tarot-card space-card__tarot-card--echo">
+    {paired && (
+      <img class="space-card__tarot-art" src={`${base}media/tarot/back.webp`} alt="" width="600" height="845" decoding="async" />
+    )}
+  </span>
   <span class="space-card__tarot-card space-card__tarot-card--lead">
     <span class="space-card__tarot-turn">
       <span class="space-card__tarot-face space-card__tarot-face--back">
