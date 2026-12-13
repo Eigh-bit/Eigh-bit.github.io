@@ -1,14 +1,11 @@
 ---
-// The bookshelf: one glass cabinet underwater. Tabs along its top choose a
-// shelf (anime, films, books…); each view holds a fixed number of works on
-// three planks and pages through the rest. Every work stands as the object it
-// would be — a book with spine and page edges, a boxed series, a framed
-// poster, a game cartridge. Hover lifts it; click opens its record.
-// The shelf itself is drawn by src/scripts/shelf-app.ts from the embedded data.
-import { shelf } from '../data/shelf';
+import { current, shelf } from '../data/shelf';
+import { coverSrc, coverTitle } from '../lib/shelf/render';
+
+const base = import.meta.env.BASE_URL;
 
 const states = [
-  { id: 'all', label: '全部' },
+  { id: 'all', label: '全部状态' },
   { id: 'done', label: '已阅' },
   { id: 'doing', label: '进行中' },
   { id: 'wish', label: '想要' },
@@ -49,6 +46,27 @@ const states = [
     </header>
 
     <div class="shelf-planks" data-planks aria-live="polite">
+      <script is:inline>
+        const shelfPlanks = document.currentScript.parentElement;
+        const shelfParams = new URLSearchParams(location.search);
+        if (shelfParams.has('shelf') || shelfParams.has('tag') || shelfParams.has('page')) {
+          shelfPlanks.dataset.filtered = '';
+        }
+      </script>
+      {/* Show a small first batch while the responsive shelf loads. */}
+      {shelf.slice(0, 9).map((item) => (
+        <span class={`shelf-item shelf-item--${item.format} shelf-item--${current(item).state}`} title={item.title}>
+          <span class="shelf-item__body">
+            <span class="shelf-item__object">
+              <span class="shelf-item__blank">{coverTitle(item.title)}</span>
+              {item.cover && <img src={coverSrc(item.cover, base)} alt="" width="240" height="340" decoding="async" />}
+            </span>
+          </span>
+        </span>
+      ))}
+      <p class="shelf-loading">
+        正在加载书架… <a href="">重新加载</a>
+      </p>
       <p class="shelf-empty" data-empty hidden></p>
     </div>
 
@@ -74,16 +92,3 @@ const states = [
 </dialog>
 
 <script type="application/json" id="shelf-data" set:html={JSON.stringify(shelf).replaceAll('<', '\\u003c')} />
-
-<script>
-  import { mountShelf } from '../scripts/shelf-app';
-  import type { ShelfItem } from '../lib/shelf/types';
-
-  const root = document.querySelector<HTMLElement>('[data-shelf]');
-  const data: ShelfItem[] = JSON.parse(document.getElementById('shelf-data')?.textContent ?? '[]');
-  if (root) {
-    const app = mountShelf(root, data, { base: import.meta.env.BASE_URL });
-    (window as unknown as { shelfApp: typeof app }).shelfApp = app;
-    document.dispatchEvent(new CustomEvent('shelf:ready', { detail: app }));
-  }
-</script>

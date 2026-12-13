@@ -80,6 +80,13 @@ export class SaveQueue {
   private timer: ReturnType<typeof setTimeout> | null = null;
   private saving: Promise<void> | null = null;
   private pollToken = 0;
+  private stopped = false;
+
+  stop(): void {
+    this.stopped = true;
+    if (this.timer) clearTimeout(this.timer);
+    this.pollToken++;
+  }
 
   constructor(opts: SaveQueueOptions) {
     this.opts = { delayMs: 2000, pollMs: 15000, ...opts };
@@ -165,6 +172,7 @@ export class SaveQueue {
   async flush(): Promise<void> {
     if (this.timer) { clearTimeout(this.timer); this.timer = null; }
     while (this.saving) await this.saving;
+    if (this.stopped) return;
     this.sync();
     if (!this.entries.length && !this.files.length) return;
     this.saving = this.save().finally(() => { this.saving = null; });
@@ -185,6 +193,7 @@ export class SaveQueue {
     try {
       for (let attempt = 0; attempt < 2 && !merged; attempt += 1) {
         const remote = await this.opts.store.read();
+        if (this.stopped) return;
         const next = applyOps(remote.items, coalesce(ops));
         if (!files.length && JSON.stringify(next) === JSON.stringify(remote.items)) {
           // Already there: an earlier commit landed, or another tab saved these ops.
@@ -199,6 +208,7 @@ export class SaveQueue {
         }
       }
     } catch (error) {
+      if (this.stopped) return;
       if (error instanceof AuthError) this.opts.onStatus('auth', error.message);
       else this.opts.onStatus('error', error instanceof ConflictError ? '远端冲突，请重试' : (error as Error).message);
       return;
@@ -211,6 +221,7 @@ export class SaveQueue {
     this.entries = this.entries.filter((entry) => !this.committed.has(entry.uid));
     this.files = this.files.filter((file) => !files.includes(file));
     this.persist();
+    if (this.stopped) return;
     const rest = this.entries.map((entry) => entry.op);
     this.opts.onRemote(rest.length ? applyOps(merged, rest) : merged);
 

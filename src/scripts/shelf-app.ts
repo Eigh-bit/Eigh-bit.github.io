@@ -64,12 +64,12 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   };
 
   // Elements per item, rebuilt when the item changes.
-  const nodes = new Map<string, { item: ShelfItem; node: HTMLButtonElement; search: string }>();
+  const nodes = new Map<string, { item: ShelfItem; node: HTMLButtonElement }>();
   const withCover = (item: ShelfItem) => (localCovers.has(item.id) ? { ...item, cover: localCovers.get(item.id)! } : item);
   const nodeFor = (item: ShelfItem) => {
     const cached = nodes.get(item.id);
     if (cached && cached.item === item) return cached;
-    const entry = { item, node: renderItem(document, withCover(item), opts.base), search: searchText(item) };
+    const entry = { item, node: renderItem(document, withCover(item), opts.base) };
     nodes.set(item.id, entry);
     return entry;
   };
@@ -139,7 +139,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     return (view.tab === 'all' || item.category === view.tab)
       && (view.state === 'all' || round.state === view.state)
       && (!view.tag || item.tags.includes(view.tag))
-      && (!view.query || nodeFor(item).search.includes(view.query));
+      && (!view.query || searchText(item).includes(view.query));
   });
 
   let shown: HTMLButtonElement[] = [];
@@ -198,7 +198,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     ], { duration: 260, delay: index * 6, easing: 'cubic-bezier(.4, 0, .8, .4)', fill: 'forwards' }).finished));
   };
 
-  const animateIn = (direction: number, delay = 0) => {
+  const animateIn = (direction: number) => {
     if (reduced()) return;
     const columns = perPage() / 3;
     shown.forEach((node, index) => {
@@ -207,14 +207,14 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
         { opacity: 1, translate: '0 0', filter: 'blur(0)' },
       ], {
         duration: 760,
-        delay: delay + Math.floor(index / columns) * 70 + (index % columns) * 26,
+        delay: Math.floor(index / columns) * 70 + (index % columns) * 26,
         easing: 'cubic-bezier(.2, .8, .25, 1)',
         fill: 'backwards',
       });
     });
   };
 
-  const render = ({ direction = 1, animate = true, delay = 0 } = {}) => {
+  const render = ({ direction = 1, animate = true } = {}) => {
     const run = async () => {
       const list = matching();
       const size = perPage();
@@ -231,7 +231,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       }
       renderPager(list.length);
       syncUrl();
-      if (animate) animateIn(direction, delay);
+      if (animate) animateIn(direction);
     };
     busy = busy.then(run, run);
     return busy;
@@ -398,11 +398,10 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     }
   };
 
-  // First arrival: wait for the page to settle out of the dive.
   drawTabs();
   drawTagFilter();
   document.fonts?.ready.then(placeGlow);
-  render({ delay: document.documentElement.dataset.enter ? 900 : 200 });
+  render({ animate: false });
 
   return {
     items: () => items,

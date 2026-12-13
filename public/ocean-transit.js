@@ -25,6 +25,8 @@
 
   const here = location.pathname;
   const isHome = isHomePath(here);
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  if (navigationType === 'reload' || (!fromPath && section(here) === 'bookshelf')) return;
 
   // Moving between pages of the same section (inside the academic site, say)
   // is not a change of depth: no transition.

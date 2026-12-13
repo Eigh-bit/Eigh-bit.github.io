@@ -21,28 +21,28 @@ import { sections } from '../lib/shelf/catalog';
   <div class="shelf-key__menu" data-key-menu hidden>
     <p class="shelf-key__detail" data-key-detail></p>
     <button type="button" class="shelf-key__item" data-key-retry hidden>重试保存</button>
-    <button type="button" class="shelf-key__item" data-key-relogin hidden>重新输入令牌</button>
-    <button type="button" class="shelf-key__item" data-key-logout>登出</button>
+    <button type="button" class="shelf-key__item" data-key-relogin hidden>更新授权</button>
+    <button type="button" class="shelf-key__item" data-key-logout>锁定编辑</button>
+    <button type="button" class="shelf-key__item" data-key-forget>解除本机绑定</button>
   </div>
 </div>
 
 <dialog class="shelf-login" data-login aria-labelledby="shelf-login-title">
   <form class="shelf-login__panel" method="dialog" data-login-form>
     <h2 id="shelf-login-title" class="shelf-login__title">打开书架编辑</h2>
-    <p class="shelf-login__help">
-      用 GitHub 的细粒度令牌登录。修改会直接提交到仓库，几分钟后网站更新。
-    </p>
-    <ol class="shelf-login__steps">
-      <li>
-        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">新建一个令牌</a>
-      </li>
-      <li>仅授权 Eigh-bit.github.io 仓库，Contents 读写</li>
-      <li>把令牌粘贴到下面。它只保存在这个浏览器里。</li>
-    </ol>
+    <p class="shelf-login__help" data-login-help></p>
+    <div data-bind-fields hidden>
+      <label class="shelf-login__field">
+        <span>首次授权</span>
+        <input type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" data-login-token />
+      </label>
+      <p class="shelf-login__help"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建 GitHub 令牌</a>，仅授予主页仓库 Contents 读写权限。</p>
+    </div>
     <label class="shelf-login__field">
-      <span>令牌</span>
-      <input type="password" name="token" autocomplete="off" spellcheck="false" required placeholder="github_pat_…" data-login-token />
+      <span data-password-label>编辑密码</span>
+      <input type="password" name="password" autocomplete="current-password" required minlength="3" data-login-password />
     </label>
+    <button type="button" class="shelf-edit__button" data-login-reset>重新绑定设备</button>
     <p class="shelf-login__error" data-login-error role="alert" hidden></p>
     <div class="shelf-login__actions">
       <button type="button" class="shelf-edit__button" data-login-cancel>取消</button>

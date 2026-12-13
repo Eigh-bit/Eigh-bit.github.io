@@ -17,6 +17,19 @@ const done = shelf.filter((item) => current(item).state === 'done').length;
   description={`${space.subtitle}：看过、读过、玩过的作品。`}
   homeBackground
 >
+  <!-- Register the reader before the optional editor module. -->
+  <script>
+    import { mountShelf } from '../../scripts/shelf-app';
+    import type { ShelfItem } from '../../lib/shelf/types';
+
+    const root = document.querySelector<HTMLElement>('[data-shelf]');
+    const data: ShelfItem[] = JSON.parse(document.getElementById('shelf-data')?.textContent ?? '[]');
+    if (root) {
+      const app = mountShelf(root, data, { base: import.meta.env.BASE_URL });
+      (window as unknown as { shelfApp: typeof app }).shelfApp = app;
+      document.dispatchEvent(new CustomEvent('shelf:ready', { detail: app }));
+    }
+  </script>
   <div class="shelf-page space-page--bookshelf">
     <header class="shelf-masthead">
       <a class="shelf-masthead__back" href={base} aria-label="返回首页">

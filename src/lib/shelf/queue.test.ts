@@ -63,6 +63,21 @@ function makeQueue(store: ShelfStore, storage = memoryStorage()) {
   return { queue, statuses, remotes, storage };
 }
 
+test('locking during a read pauses the save until the next unlock', async () => {
+  const store = new FakeStore([item('a')]);
+  const { queue, storage } = makeQueue(store);
+  queue.push(rate('a', 4));
+  store.beforeRead = () => queue.stop();
+  await queue.flush();
+  assert.equal(store.commits.length, 0);
+  store.beforeRead = null;
+  const next = makeQueue(store, storage).queue;
+  assert.equal(next.restore().length, 1);
+  await next.flush();
+  assert.equal(store.commits.length, 1);
+  assert.equal(next.size, 0);
+});
+
 test('debounces: three pushes within delay → one commit', async () => {
   const store = new FakeStore([item('a'), item('b')]);
   const { queue, statuses } = makeQueue(store);

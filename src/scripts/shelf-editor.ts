@@ -10,6 +10,8 @@ import { current, newNoteId } from '../lib/shelf/model';
 import { AuthError, GitHubStore } from '../lib/shelf/github';
 import { SaveQueue, type QueueFile, type SaveStatus, type ShelfStore } from '../lib/shelf/queue';
 
+import { bindBrowser, forgetBinding, hasBinding, unlockBrowser } from '../lib/shelf/binding';
+
 export const TOKEN_KEY = 'shelf-token-v1';
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
@@ -18,7 +20,7 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
   saving: '保存中…',
   deploying: '发布中',
   error: '保存失败·重试',
-  auth: '令牌失效',
+  auth: '请更新授权',
 };
 
 const STATUS_DETAIL: Record<SaveStatus, string> = {
@@ -27,7 +29,7 @@ const STATUS_DETAIL: Record<SaveStatus, string> = {
   saving: '正在提交到 GitHub……',
   deploying: '已提交，网站正在重新发布（约 1–2 分钟）。',
   error: '提交没有成功，修改仍保存在这个浏览器里。',
-  auth: '令牌无效或已过期，修改仍保存在这个浏览器里。',
+  auth: '授权无效或已过期，修改仍保存在这个浏览器里。',
 };
 
 /** Today as YYYY-MM-DD in local time. */
@@ -74,6 +76,11 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     return fake;
   };
 
+  const password = login.querySelector<HTMLInputElement>('[data-login-password]')!;
+  const fields = login.querySelector<HTMLElement>('[data-bind-fields]')!;
+  const help = login.querySelector<HTMLElement>('[data-login-help]')!;
+  const reset = login.querySelector<HTMLButtonElement>('[data-login-reset]')!;
+  let activeStore: ShelfStore | null = null;
   let editing = false;
   let queue: SaveQueue | null = null;
   let status: SaveStatus = 'idle';
@@ -116,12 +123,14 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   });
   reloginButton.addEventListener('click', () => {
     showMenu(false);
-    openLogin();
+    void openLogin(true);
   });
-  logoutButton.addEventListener('click', () => {
-    if (queue?.size && !confirm('还有没提交的修改。登出后它们仍留在这个浏览器里，下次登录时继续提交。确定登出？')) return;
+
+  const lock = () => {
+    if (queue?.size && !confirm('未提交的修改保留在本机，下次解锁后继续保存。确定锁定？')) return false;
     showMenu(false);
-    localStorage.removeItem(TOKEN_KEY);
+    queue?.stop();
+    activeStore = null;
     editing = false;
     queue = null;
     keyRoot.classList.remove('is-editing');
@@ -129,15 +138,50 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     keyLabel.textContent = '编辑';
     keyButton.setAttribute('aria-label', '编辑书架');
     app.setEditing(false);
+    return true;
+  };
+  logoutButton.addEventListener('click', lock);
+  menu.querySelector('[data-key-forget]')!.addEventListener('click', async () => {
+    if (!confirm('解除后需要重新授权才能编辑。继续吗？') || !lock()) return;
+    try {
+      await forgetBinding();
+      localStorage.removeItem(TOKEN_KEY);
+    } catch {
+      alert('解除绑定失败，请检查浏览器存储权限。');
+    }
   });
 
-  // ---- login ----
-  const openLogin = () => {
-    loginError.hidden = true;
-    tokenInput.value = '';
-    login.showModal();
-    tokenInput.focus();
+  let mode: 'unlock' | 'bind' | 'migrate' = 'unlock';
+  const showLoginError = (message: string) => {
+    loginError.textContent = message;
+    loginError.hidden = false;
   };
+  const openLogin = async (forceBind = false) => {
+    loginForm.reset();
+    loginError.hidden = true;
+    if (!login.open) login.showModal();
+    loginSubmit.disabled = true;
+    try {
+      if (forceBind) mode = 'bind';
+      else if (await hasBinding()) mode = 'unlock';
+      else mode = localStorage.getItem(TOKEN_KEY) ? 'migrate' : 'bind';
+      fields.hidden = mode !== 'bind';
+      tokenInput.required = mode === 'bind';
+      reset.hidden = mode === 'bind';
+      password.autocomplete = mode === 'unlock' ? 'current-password' : 'new-password';
+      login.querySelector('[data-password-label]')!.textContent = mode === 'unlock' ? '编辑密码' : '设置本机编辑密码';
+      help.textContent = mode === 'unlock' ? '输入密码解锁本机的书架编辑。'
+        : mode === 'migrate' ? '已检测到本机授权。设置密码后，授权将加密保存在此浏览器。'
+        : '首次使用或授权过期时需要绑定 GitHub。之后在此浏览器只需输入密码。';
+      loginSubmit.textContent = mode === 'unlock' ? '解锁' : '绑定并编辑';
+      loginSubmit.disabled = false;
+      (mode === 'bind' ? tokenInput : password).focus();
+    } catch {
+      showLoginError('无法访问本机存储，请允许网站保存数据。');
+    }
+  };
+  reset.addEventListener('click', () => void openLogin(true));
+  login.addEventListener('close', () => loginForm.reset());
   login.querySelector('[data-login-cancel]')!.addEventListener('click', () => login.close());
   login.addEventListener('click', (event) => {
     if (event.target === login) login.close();
@@ -145,28 +189,31 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
 
   loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const token = tokenInput.value.trim();
-    if (!token) return;
-    loginSubmit.disabled = true;
+    if (loginSubmit.disabled) return;
+    const action = mode;
+    const pin = password.value;
+    const label = loginSubmit.textContent;
+    loginSubmit.disabled = reset.disabled = true;
     loginSubmit.textContent = '验证中…';
     loginError.hidden = true;
     try {
+      let token = tokenInput.value.trim();
+      if (action === 'unlock') token = await unlockBrowser(pin);
+      if (action === 'migrate') token = localStorage.getItem(TOKEN_KEY) ?? '';
+      if (!token) throw new Error('请重新绑定设备。');
       if (fakeMode) await (await getFake()).verify(token);
       else await new GitHubStore(token).verify();
-      localStorage.setItem(TOKEN_KEY, token);
+      if (!login.open) return;
+      if (action !== 'unlock') await bindBrowser(token, pin);
+      localStorage.removeItem(TOKEN_KEY);
+      if (!login.open) return;
       login.close();
-      if (editing && queue) {
-        queue = makeQueue(await storeFor(token));
-        void queue.retry();
-      } else {
-        await enter(token);
-      }
+      await enter(token);
     } catch (error) {
-      loginError.textContent = error instanceof AuthError ? error.message : `连接 GitHub 失败：${(error as Error).message}`;
-      loginError.hidden = false;
+      showLoginError(error instanceof AuthError ? 'GitHub 授权已失效，请重新绑定设备。' : (error as Error).message);
     } finally {
-      loginSubmit.disabled = false;
-      loginSubmit.textContent = '登录';
+      loginSubmit.disabled = reset.disabled = false;
+      loginSubmit.textContent = label;
     }
   });
 
@@ -188,6 +235,8 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   /** Load the latest shelf from the repository, replay unsaved edits, show the controls. */
   const enter = async (token: string) => {
     const store = await storeFor(token);
+    queue?.stop();
+    activeStore = store;
     queue = makeQueue(store);
     editing = true;
     keyRoot.classList.add('is-editing');
@@ -196,9 +245,11 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     const pending = queue.restore();
     try {
       const remote = await store.read();
+      if (store !== activeStore) return;
       app.replace(applyOps(remote.items, pending));
       setStatus(pending.length ? 'pending' : 'idle');
     } catch (error) {
+      if (store !== activeStore) return;
       if (pending.length) app.replace(applyOps(app.items(), pending));
       setStatus(error instanceof AuthError ? 'auth' : 'error', '无法读取仓库里的书架');
     }
@@ -211,11 +262,11 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   // comes back, so new edits start from what other devices saved meanwhile.
   document.addEventListener('visibilitychange', async () => {
     if (document.visibilityState !== 'visible' || !editing || !queue || queue.size) return;
-    const token = localStorage.getItem(TOKEN_KEY);
-    if (!token && !fakeMode) return;
+    const store = activeStore;
+    if (!store) return;
     try {
-      const remote = await (await storeFor(token ?? '')).read();
-      if (queue?.size) return; // an edit started while reading; the save will bring it up to date
+      const remote = await store.read();
+      if (activeStore !== store || queue?.size) return; // an edit started while reading; the save will bring it up to date
       if (!sameItems(remote.items, app.items())) app.replace(remote.items);
       refreshStats();
     } catch {
@@ -442,10 +493,6 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       detailBody.querySelector<HTMLButtonElement>('[data-edit="note-add"]')?.click();
     }
   });
-
-  // Already logged in on this browser: straight into editing.
-  const saved = localStorage.getItem(TOKEN_KEY);
-  if (saved) void enter(saved);
 
   return { emit, isEditing: () => editing };
 }

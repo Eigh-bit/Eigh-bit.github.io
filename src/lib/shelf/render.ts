@@ -22,7 +22,7 @@ export const coverSrc = (cover: string, base: string) => (/^(data:|blob:|https?:
 
 export const formatDate = (date: string | null) => (date ? date.replaceAll('-', '.') : '');
 
-const initial = (title: string) => [...title.replace(/[《》「」\s]/g, '')].slice(0, 4).join('');
+export const coverTitle = (title: string) => [...title.replace(/[《》「」\s]/g, '')].slice(0, 4).join('');
 
 export function stars(doc: Doc, rating: number | null, size: 'small' | 'large' = 'small'): HTMLElement {
   const node = el(doc, 'span', size === 'large' ? 'shelf-stars shelf-stars--large' : 'shelf-stars');
@@ -34,17 +34,19 @@ export function stars(doc: Doc, rating: number | null, size: 'small' | 'large' =
 /** The object itself: cover image or a lettered stand-in. */
 export function renderObject(doc: Doc, item: ShelfItem, base: string): HTMLElement {
   const object = el(doc, 'span', 'shelf-item__object');
+  const title = el(doc, 'span', 'shelf-item__blank', coverTitle(item.title));
+  title.setAttribute('aria-hidden', 'true');
+  object.append(title);
   if (item.cover) {
     const img = el(doc, 'img');
-    img.setAttribute('src', coverSrc(item.cover, base));
     img.setAttribute('alt', '');
     img.setAttribute('loading', 'lazy');
     img.setAttribute('decoding', 'async');
     img.setAttribute('width', '240');
     img.setAttribute('height', '340');
+    img.addEventListener('error', () => img.remove(), { once: true });
+    img.setAttribute('src', coverSrc(item.cover, base));
     object.append(img);
-  } else {
-    object.append(el(doc, 'span', 'shelf-item__blank', initial(item.title)));
   }
   return object;
 }
