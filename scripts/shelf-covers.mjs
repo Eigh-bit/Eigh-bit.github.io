@@ -12,12 +12,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-// Bump when the settings below change, so every thumb is rebuilt.
-const RECIPE = 'thumb180q72-ph10q40';
+// Part of each thumb's version: bump it when the thumb settings change, so
+// every thumb is rebuilt and devices fetch the new ones. Stand-ins are
+// recomputed on every run, so their settings need no bump.
+const THUMB_RECIPE = 'thumb180q72';
 const THUMB_WIDTH = 180;
 const THUMB_QUALITY = 72;
-const STAND_IN_WIDTH = 10;
-const STAND_IN_QUALITY = 40;
+// Inlined for all 400+ covers, so as small as still reads as the cover.
+const STAND_IN_WIDTH = 6;
+const STAND_IN_QUALITY = 30;
 
 async function readJson(file, fallback) {
   try {
@@ -46,14 +49,12 @@ export async function buildCoverIndex({ sourceDir, thumbDir, indexFile, keyPrefi
     for (let name = queue.shift(); name; name = queue.shift()) {
       const key = keyPrefix + name;
       const source = await readFile(path.join(sourceDir, name));
-      const v = createHash('sha1').update(RECIPE).update(source).digest('hex').slice(0, 8);
+      const v = createHash('sha1').update(THUMB_RECIPE).update(source).digest('hex').slice(0, 8);
       const thumb = path.join(thumbDir, name);
-      if (previous[key]?.v === v && previous[key].ph && existsSync(thumb)) {
-        index[key] = previous[key];
-        continue;
-      }
       try {
-        await writeFile(thumb, await sharp(source).resize(THUMB_WIDTH).webp({ quality: THUMB_QUALITY }).toBuffer());
+        if (previous[key]?.v !== v || !existsSync(thumb)) {
+          await writeFile(thumb, await sharp(source).resize(THUMB_WIDTH).webp({ quality: THUMB_QUALITY }).toBuffer());
+        }
         const standIn = await sharp(source).resize(STAND_IN_WIDTH).webp({ quality: STAND_IN_QUALITY }).toBuffer();
         index[key] = { v, ph: `data:image/webp;base64,${standIn.toString('base64')}` };
       } catch {
