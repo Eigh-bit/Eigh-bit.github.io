@@ -102,10 +102,11 @@ export class GitHubStore<Item = ShelfItem> {
   }
 
   /** Commits shelf.json plus extra binary files on top of `parent`; returns the new commit sha. */
-  async commit(items: Item[], files: { path: string; base64: string }[], message: string, parent: string): Promise<string> {
+  async commit(items: Item[], files: { path: string; base64: string }[], message: string, parent: string, remove: string[] = []): Promise<string> {
     const blob = (content: string) => this.json<{ sha: string }>('POST', `${this.repoUrl}/git/blobs`, { content, encoding: 'base64' });
     const entries = [{ path: this.ref.path, base64: encodeUtf8Base64(serialiseShelf(items)) }, ...files];
-    const tree: { path: string; mode: '100644'; type: 'blob'; sha: string }[] = [];
+    const tree: { path: string; mode: '100644'; type: 'blob'; sha: string | null }[] = [];
+    for (const path of remove) tree.push({ path, mode: '100644', type: 'blob', sha: null });
     for (const entry of entries) {
       tree.push({ path: entry.path, mode: '100644', type: 'blob', sha: (await blob(entry.base64)).sha });
     }

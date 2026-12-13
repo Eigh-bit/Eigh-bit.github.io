@@ -1,5 +1,77 @@
 ---
-import SpacePage from '../../components/SpacePage.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import photos from '../../data/gallery.json';
+import { categories } from '../../lib/gallery';
+import '../../styles/home-background.css';
+import '../../styles/gallery.css';
 ---
-
-<SpacePage id="gallery" />
+<SiteLayout title="画廊 Gallery | Shiyao Chen" description="画廊，心灵海洋中的影像碎片。" homeBackground>
+  <section id="gallery" data-base={import.meta.env.BASE_URL} aria-labelledby="gallery-title">
+    <div class="g-tools">
+      <a href={import.meta.env.BASE_URL}>←　首页</a>
+      <span role="status" id="g-status"></span>
+      <button id="g-import"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>批量导入</button>
+      <button id="g-edit">管理</button>
+      <button id="g-lock" hidden>锁定</button>
+    </div>
+    <header class="g-head">
+      <h1 id="gallery-title">画廊</h1><em lang="en">Gallery</em>
+      <svg viewBox="0 0 600 128" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="tide"><stop stop-color="#8bdbf8" stop-opacity="0"/><stop offset=".68" stop-color="#aefff6"/><stop offset="1" stop-color="#98d1fe" stop-opacity="0"/></linearGradient></defs>
+        {Array.from({length:18},(_,i)=><path d={`M0 ${69+i} Q140 ${10+i*5} 283 ${70-i} T600 ${39+i*2}`} fill="none" stroke="url(#tide)" stroke-width=".65" opacity={.6-i*.025}/>)}
+        <g fill="url(#tide)"><path d="M180 84 356 21 254 68 292 110 407 4 376 63 511 36 453 84 376 63 292 110 254 68Z" opacity=".28"/>
+        <path d="M310 27 336 14 319 35ZM415 72 456 60 438 83ZM238 90 265 81 257 93Z" opacity=".55"/></g>
+      </svg>
+    </header>
+    <div class="g-showcase">
+      <h2>精选拼图</h2>
+      <button id="g-shuffle"><svg viewBox="0 0 24 24"><path d="M2 6h3c6 0 8 12 14 12h3m-4-4 4 4-4 4M2 18h3q3 0 5-4m4-5q2-3 5-3h3m-4-4 4 4-4 4"/></svg>换一组</button>
+      <button id="g-layout"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM10 3v18m0-11h11"/></svg>换布局</button>
+    </div>
+    <div id="g-mosaic" aria-label="精选拼图"></div>
+    <div class="g-library">
+      <h2>图片库 <span id="g-total"></span></h2>
+      <nav aria-label="分类" id="g-categories">
+        {['全部','精选',...categories].map(name=><button data-cat={name}>{name}</button>)}
+      </nav>
+      <div class="g-density" aria-label="分栏" role="group">
+        {[4,6,8].map((n,i)=><button data-cols={n} aria-label={['宽松','适中','密集'][i]} title={['宽松','适中','密集'][i]}>
+          <svg viewBox="0 0 24 24">{Array.from({length:(i+2)**2},(_,j)=><rect x={j%(i+2)*24/(i+2)+1} y={Math.floor(j/(i+2))*24/(i+2)+1} width={24/(i+2)-2} height={24/(i+2)-2} rx=".6"/>)}</svg>
+        </button>)}
+      </div>
+    </div>
+    <div id="g-manage" hidden>
+      <span id="g-selected"></span><button id="g-all">全选</button>
+      <button id="g-pin">加入精选</button><button id="g-unpin">取消精选</button>
+      <select id="g-move" aria-label="移动到分类"><option value="">移至分类</option>{categories.map(c=><option>{c}</option>)}</select>
+      <button id="g-delete">删除</button>
+    </div>
+    <div id="g-grid" data-size="6"></div>
+    <dialog id="g-dialog" aria-labelledby="g-action">
+      <form id="g-form">
+        <h2 id="g-action"></h2><p id="g-help"></p>
+        <fieldset id="g-auth">
+          <label>编辑密码<input name="pin" type="password" autocomplete="current-password" required/></label>
+          <label id="g-token">GitHub 令牌<input type="password" name="token" autocomplete="off"/></label>
+        </fieldset>
+        <fieldset id="g-files">
+          <label>选择图片<input name="images" type="file" multiple accept="image/png,image/jpeg,image/webp,image/avif" required/></label>
+          <div id="g-thumbs"></div>
+          <label>导入到<select name="category">{categories.map(c=><option>{c}</option>)}</select></label>
+          <label class="g-include"><input type="checkbox" name="include"/>同时加入精选</label>
+        </fieldset>
+        <p id="g-error" role="alert"></p>
+        <div class="g-buttons"><button type="button" id="g-cancel">取消</button><button id="g-confirm">确认</button></div>
+      </form>
+    </dialog>
+    <dialog id="g-light" aria-label="查看大图">
+      <button id="g-close" aria-label="关闭">×</button>
+      <button id="g-prev" aria-label="上一张">‹</button>
+      <img alt="" id="g-full"/>
+      <button id="g-next" aria-label="下一张">›</button>
+      <p id="g-caption"></p>
+    </dialog>
+    <script id="gallery-data" type="application/json" set:html={JSON.stringify(photos).replaceAll('<','\\u003c')}></script>
+  </section>
+  <script>import '../../scripts/gallery';</script>
+</SiteLayout>

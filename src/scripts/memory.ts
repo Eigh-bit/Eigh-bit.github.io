@@ -1,6 +1,6 @@
 import { matchesMemory, change, parseTags, parts, type Memory } from '../lib/memory';
-import { defaultRef, GitHubStore, AuthError } from '../lib/shelf/github';
-import { hasBinding, unlockBrowser, bindBrowser } from '../lib/shelf/binding';
+import { type GitHubStore, AuthError } from '../lib/shelf/github';
+import { authorize, needsBinding, preview } from '../lib/editor-access';
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const view = byId('mem-view');
@@ -10,7 +10,7 @@ const status = byId('mem-status');
 const dialog = byId<HTMLDialogElement>('mem-dialog');
 const form = byId<HTMLFormElement>('mem-form');
 const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
-const preview = location.protocol === 'file:';
+let unlocked = false;
 const key = 'memory-preview-v1';
 let items: Memory[] = JSON.parse(byId('mem-data').textContent || '[]');
 if (preview) {
@@ -115,8 +115,8 @@ async function open(kind: typeof action, entry?: Memory) {
   action = kind;
   form.reset();
   byId('mem-error').textContent = '';
-  const auth = !preview && !store;
-  const initial = auth && !(await hasBinding().catch(() => false));
+  const auth = !unlocked;
+  const initial = auth && await needsBinding();
   binding = initial;
   for (const [name,visible] of [['mem-auth',auth],['mem-fields',!auth && kind !== 'delete']] as const) {
     const group = byId<HTMLFieldSetElement>(name);
@@ -124,7 +124,7 @@ async function open(kind: typeof action, entry?: Memory) {
   }
   byId('mem-token').hidden = !initial;
   input('token').required = initial;
-  byId('mem-help').textContent = initial ? '首次绑定后，与书架共用本机编辑密码。' : '使用这台设备的书架编辑密码。';
+  byId('mem-help').textContent = initial ? '首次使用需要绑定 GitHub，授权仅加密保存在此浏览器。' : '请输入编辑密码。';
   byId('mem-action').textContent = auth ? '解锁编辑' : kind === 'delete' ? '删除「' + entry?.title + '」？' : kind === 'edit' ? '编辑记忆' : '写记忆';
   byId('confirm').textContent = auth ? '解锁' : kind === 'delete' ? '确认删除' : preview ? '保存到本机' : '保存并公开发布';
   const now = new Date();
@@ -142,13 +142,9 @@ form.onsubmit = async event => {
   form.inert = true;
   byId('mem-error').textContent = '处理中…';
   try {
-    if (!preview && !store) {
-      const pin = input('pin').value;
-      const token = binding ? input('token').value.trim() : await unlockBrowser(pin);
-      const client = new GitHubStore<Memory>(token, undefined, {...defaultRef,path:'src/data/memory.json'});
-      await client.verify();
-      if (binding) await bindBrowser(token,pin);
-      store = client;
+    if (!unlocked) {
+      store = await authorize<Memory>('memory', input('pin').value, binding ? input('token').value.trim() : '');
+      unlocked = true;
       byId('lock').hidden = false;
       dialog.close();
       await open(action, selected);
@@ -185,7 +181,7 @@ dialog.oncancel = event => { if (busy) event.preventDefault(); };
 dialog.onclose = () => { input('pin').value = ''; input('token').value = ''; };
 byId('dismiss').onclick = () => dialog.close();
 byId('write').onclick = () => open('new');
-byId('lock').onclick = () => { store = undefined; byId('lock').hidden = true; status.textContent = '已锁定'; };
+byId('lock').onclick = () => { unlocked = false; store = undefined; byId('lock').hidden = true; status.textContent = '已锁定'; };
 let listPosition = 0;
 view.addEventListener('click', event => {
   if ((event.target as Element).closest('.mem-card')) listPosition = window.scrollY;

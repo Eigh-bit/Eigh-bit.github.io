@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "assets" / "fonts"
 
 UI_FILES = [
+    "src/pages/gallery/index.astro", "src/scripts/gallery.ts",
     "src/pages/memory/index.astro", "src/scripts/memory.ts", "src/data/memory.json",
     "src/components/Bookshelf.astro",
     "src/components/ShelfEditor.astro",
