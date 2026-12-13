@@ -36,11 +36,11 @@ export function encodeUtf8Base64(text: string): string {
 }
 
 /** shelf.json as committed; same layout as scripts/migrate-shelf.mjs so diffs stay small. */
-export function serialiseShelf(items: ShelfItem[]): string {
+export function serialiseShelf(items: readonly unknown[]): string {
   return `${JSON.stringify(items, null, 1)}\n`;
 }
 
-export class GitHubStore {
+export class GitHubStore<Item = ShelfItem> {
   private token: string;
   private fetchImpl: typeof fetch;
   private ref: RepoRef;
@@ -93,16 +93,16 @@ export class GitHubStore {
   }
 
   /** The branch head and the shelf as of that commit. */
-  async read(): Promise<{ items: ShelfItem[]; head: string }> {
+  async read(): Promise<{ items: Item[]; head: string }> {
     const ref = await this.json<{ object: { sha: string } }>('GET', `${this.repoUrl}/git/ref/heads/${this.ref.branch}`);
     const head = ref.object.sha;
     const response = await this.request('GET', `${this.repoUrl}/contents/${this.ref.path}?ref=${head}`, undefined, 'application/vnd.github.raw+json');
     if (!response.ok) throw new Error(`GitHub GET contents ${response.status}`);
-    return { items: JSON.parse(await response.text()) as ShelfItem[], head };
+    return { items: JSON.parse(await response.text()) as Item[], head };
   }
 
   /** Commits shelf.json plus extra binary files on top of `parent`; returns the new commit sha. */
-  async commit(items: ShelfItem[], files: { path: string; base64: string }[], message: string, parent: string): Promise<string> {
+  async commit(items: Item[], files: { path: string; base64: string }[], message: string, parent: string): Promise<string> {
     const blob = (content: string) => this.json<{ sha: string }>('POST', `${this.repoUrl}/git/blobs`, { content, encoding: 'base64' });
     const entries = [{ path: this.ref.path, base64: encodeUtf8Base64(serialiseShelf(items)) }, ...files];
     const tree: { path: string; mode: '100644'; type: 'blob'; sha: string }[] = [];

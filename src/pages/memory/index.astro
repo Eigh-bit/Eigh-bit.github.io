@@ -1,5 +1,72 @@
 ---
-import SpacePage from '../../components/SpacePage.astro';
----
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import entries from '../../data/memory.json';
+import '../../styles/home-background.css';
+import '../../styles/memory.css';
 
-<SpacePage id="memory" />
+const base = import.meta.env.BASE_URL;
+---
+<SiteLayout title="记忆 Memory | Shiyao Chen" description="记忆，留在心灵海洋里的片段。" homeBackground>
+  <section id="memories" aria-label="记忆">
+    <header class="mem-head">
+      <div class="mem-tools">
+        <a href={base} aria-label="返回首页"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>首页</a>
+        <span role="status" id="mem-status"></span>
+        <button id="write"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L18 2l4 4L9 19zM15 5l4 4"/></svg>写记忆</button>
+        <button id="lock" hidden>锁定</button>
+      </div>
+      <div class="mem-heading"><h1>记忆</h1><em lang="en">Memory</em></div>
+      <svg class="seascape" viewBox="0 0 740 220" aria-hidden="true">
+        <defs>
+          <radialGradient id="halo"><stop stop-color="#c4efff" stop-opacity=".52"/><stop offset="1" stop-color="#7696ef" stop-opacity="0"/></radialGradient>
+          <linearGradient id="luna" x2=".4" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#ceeeff"/><stop offset="1" stop-color="#94acf3" stop-opacity=".52"/></linearGradient>
+          <circle id="disc" cx="450" cy="87" r="54" fill="url(#luna)"/>
+          <clipPath id="break"><path d="M390 22H510V92H390ZM390 94H510V104H390ZM390 113H510V121H390Z"/></clipPath>
+          <clipPath id="slice"><path d="M390 106H510V111H390ZM390 123H510V128H390Z"/></clipPath>
+        </defs>
+        <ellipse cx="450" cy="102" rx="247" ry="101" fill="url(#halo)"/>
+        <use href="#disc" clip-path="url(#break)"/><use href="#disc" x="9" clip-path="url(#slice)"/>
+        <g fill="#daf6ff">
+          {Array.from({length: 76}, (_, i) => {
+            const t = i / 76, w = (1-t) * (14 + 58 * Math.cos(i*23)**2);
+            return <rect x={450 + Math.sin(i*57)*(30+58*t)-w/2} y={130+t*87} width={w} height={i%4===0 ? 1.8 : .68} opacity={.84*(1-t)} />;
+          })}
+          {Array.from({length: 68}, (_, i) => <circle cx={80+(i*167)%621} cy={8+(i*37)%112} r={i%9===0?1.25:.65} opacity={.3+i%6*.09}/>)}
+          <path d="M315 54l2 10 7 2-7 1-2 11-1-11-8-1 8-2zM562 78l1 7 6 1-6 1-1 7-1-7-6-1 6-1z"/>
+        </g>
+        <g fill="none" stroke="#addfff" stroke-width=".7">
+          <path d="M0 129H740M200 134H390m108 0h170M269 143h87m186 9h105M180 163h127m-39 8h73" opacity=".55"/>
+          <path d="M0 130Q105 91 232 128T510 133T740 124M74 137Q244 93 406 135T740 119" opacity=".26"/>
+        </g>
+      </svg>
+    </header>
+    <div id="mem-search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="query" aria-label="搜索记忆" placeholder="搜索标题、标签、正文或日期" aria-controls="mem-view"/>
+      <span id="mem-count" role="status"></span>
+    </div>
+    <div id="mem-view"></div>
+    <dialog id="mem-dialog" aria-labelledby="mem-action">
+      <form id="mem-form">
+        <h2 id="mem-action"></h2>
+        <fieldset id="mem-auth">
+          <p id="mem-help"></p>
+          <label>编辑密码<input name="pin" type="password" autocomplete="current-password" required/></label>
+          <label id="mem-token">GitHub 令牌<input type="password" name="token" autocomplete="off"/></label>
+        </fieldset>
+        <fieldset id="mem-fields">
+          <label>标题<input name="heading" maxlength="120" required/></label>
+          <label>日期<input type="date" name="date" required/></label>
+          <label>标签<input name="tags" placeholder="用逗号分隔" maxlength="160"/></label>
+          <label>正文<textarea name="body" rows="8" required placeholder="写下此刻，网址会自动变成链接。"></textarea></label>
+        </fieldset>
+        <p role="alert" id="mem-error"></p>
+        <div class="mem-buttons"><button type="button" id="dismiss">取消</button><button id="confirm"></button></div>
+      </form>
+    </dialog>
+    <script id="mem-data" type="application/json" set:html={JSON.stringify(entries).replaceAll('<', '\\u003c')}></script>
+  </section>
+  <script>
+    import '../../scripts/memory';
+  </script>
+</SiteLayout>
