@@ -1,23 +1,37 @@
-// Keeps the bookshelf covers on this device, so the shelf opens without a
-// blank. Only requests under media/shelf/ are handled; pages, scripts and
-// everything else go straight to the network as before.
+// Keeps this site on the device, so moving between pages and opening the
+// bookshelf never wait on the network (GitHub Pages can take seconds per
+// request from far away, and only lets browsers cache for ten minutes).
 //
-// - Grid thumbs (media/shelf/thumbs/*.webp?v=…) are versioned by content
-//   (scripts/shelf-covers.mjs), so a cached copy is always right: cache first.
-// - Full covers keep their name when replaced: serve the cached copy and
-//   refresh it in the background.
-// - On a "warm-covers" message from a page, fetch every thumb in
-//   thumbs/list.json that is not cached yet, and drop ones no longer listed.
-//   The warm-up is background work: two at a time, low priority, and it
-//   holds off while a page is loading, so it never slows a page change.
+// - Pages: shown from the cache at once, refreshed in the background for the
+//   next visit. A reload asks the network first.
+// - Hashed build files (_astro/…) never change: cache first.
+// - Other styles, scripts, fonts and images: from the cache, refreshed in
+//   the background when the copy is over ten minutes old.
+// - Bookshelf grid thumbs (media/shelf/thumbs/*.webp?v=…) are versioned by
+//   content (scripts/shelf-covers.mjs): cache first. Full covers keep their
+//   name when replaced: from the cache, refreshed in the background.
+// - Videos, range requests, other sites and anything but GET go straight to
+//   the network.
+//
+// On a "warm" message from a page, it fetches what is not cached yet: every
+// page and its files (sw-precache.json, from scripts/site-cache.mjs), then
+// every grid thumb (media/shelf/thumbs/list.json). That is background work:
+// two at a time, low priority, paused while a page is loading.
 
-const CACHE = 'shelf-covers-v1';
+const SITE = 'site-v1';
+const COVERS = 'shelf-covers-v1';
+const KEEP = [SITE, COVERS];
 const scope = new URL(self.registration.scope);
 const coversPath = `${scope.pathname}media/shelf/`;
 const thumbsPath = `${coversPath}thumbs/`;
-const listUrl = new URL(`${thumbsPath}list.json`, scope.origin).href;
+const buildPath = `${scope.pathname}_astro/`;
+const precacheUrl = new URL('sw-precache.json', scope).href;
+const thumbListUrl = new URL('media/shelf/thumbs/list.json', scope).href;
+const versionKey = new URL('__precache-version', scope).href;
+const ASSET = /\.(css|js|woff2|svg|webp|png|jpe?g|avif|ico)$/;
+const FRESH_FOR = 10 * 60 * 1000;
 
-// While a page or its covers are loading, the warm-up waits.
+// While a page or its files are loading, the warm-up waits.
 let quietUntil = 0;
 const hush = (ms) => { quietUntil = Math.max(quietUntil, Date.now() + ms); };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -26,82 +40,145 @@ self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) {
-      if (key.startsWith('shelf-covers-') && key !== CACHE) await caches.delete(key);
-    }
+    for (const key of await caches.keys()) if (!KEEP.includes(key)) await caches.delete(key);
     await self.clients.claim();
   })());
 });
 
-const store = async (cache, request, response) => {
-  if (!response.ok || response.type === 'opaque') return;
+/** Keep a copy, if it is a plain same-site answer worth keeping. */
+const store = async (cache, key, response) => {
+  if (!response.ok || response.type !== 'basic' || response.redirected) return;
   try {
-    await cache.put(request, response);
+    await cache.put(key, response);
   } catch {
-    // Out of space: the cover still shows, it just is not kept.
+    // Out of space: the page still works, it just is not kept.
   }
 };
 
-async function cacheFirst(request) {
-  const cache = await caches.open(CACHE);
-  const hit = await cache.match(request);
-  if (hit) return hit;
+/** Fetch for a page, keeping a copy under `key`. */
+const fetchAndStore = (cache, request, key = request) => {
   hush(3000);
-  const response = await fetch(request);
-  await store(cache, request, response.clone());
-  return response;
-}
-
-async function staleWhileRevalidate(event) {
-  const cache = await caches.open(CACHE);
-  const hit = await cache.match(event.request);
-  const fresh = fetch(event.request).then(async (response) => {
-    await store(cache, event.request, response.clone());
+  return fetch(request).then(async (response) => {
+    await store(cache, key, response.clone());
     return response;
   });
-  if (!hit) return fresh;
+};
+
+const pageKey = (url) => `${url.origin}${url.pathname}`;
+
+async function page(event) {
+  const { request } = event;
+  const cache = await caches.open(SITE);
+  const key = pageKey(new URL(request.url));
+  const hit = await cache.match(key);
+  const fresh = fetchAndStore(cache, request, key);
+  if (!hit || ['no-cache', 'reload', 'no-store'].includes(request.cache)) {
+    return fresh.catch((error) => hit ?? Promise.reject(error));
+  }
   event.waitUntil(fresh.catch(() => {}));
+  return hit;
+}
+
+async function cacheFirst(request, name) {
+  const cache = await caches.open(name);
+  return (await cache.match(request)) ?? fetchAndStore(cache, request);
+}
+
+async function staleWhileRevalidate(event, name, freshFor = 0) {
+  const cache = await caches.open(name);
+  const hit = await cache.match(event.request);
+  if (!hit) return fetchAndStore(cache, event.request);
+  const age = Date.now() - Date.parse(hit.headers.get('date') ?? '');
+  if (!(age < freshFor)) event.waitUntil(fetchAndStore(cache, event.request).catch(() => {}));
   return hit;
 }
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.mode === 'navigate') hush(8000);
-  if (request.method !== 'GET') return;
+  if (request.method !== 'GET' || request.headers.has('range')) return;
   const url = new URL(request.url);
-  if (url.origin !== scope.origin || !url.pathname.startsWith(coversPath) || !url.pathname.endsWith('.webp')) return;
-  const versioned = url.pathname.startsWith(thumbsPath) && url.searchParams.has('v');
-  event.respondWith(versioned ? cacheFirst(request) : staleWhileRevalidate(event));
+  if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(page(event));
+  } else if (url.pathname.startsWith(coversPath)) {
+    if (!url.pathname.endsWith('.webp')) return;
+    const versioned = url.pathname.startsWith(thumbsPath) && url.searchParams.has('v');
+    event.respondWith(versioned ? cacheFirst(request, COVERS) : staleWhileRevalidate(event, COVERS));
+  } else if (url.pathname.startsWith(buildPath)) {
+    event.respondWith(cacheFirst(request, SITE));
+  } else if (ASSET.test(url.pathname)) {
+    event.respondWith(staleWhileRevalidate(event, SITE, FRESH_FOR));
+  }
 });
 
-let warming = null;
-
-async function warm() {
-  const response = await fetch(listUrl, { cache: 'no-cache' });
-  if (!response.ok) return;
-  const wanted = (await response.json()).map((entry) => new URL(entry, listUrl).href);
-  const keep = new Set(wanted);
-  const cache = await caches.open(CACHE);
-  for (const request of await cache.keys()) {
-    if (new URL(request.url).pathname.startsWith(thumbsPath) && !keep.has(request.url)) await cache.delete(request);
-  }
-  const missing = [];
-  for (const href of wanted) if (!(await cache.match(href))) missing.push(href);
-  // Two at a time, in shelf order, so the first pages are ready first.
+/** Fetch each [url, key, init] in order, two at a time, yielding to pages. */
+async function fill(cache, jobs) {
+  let failed = false;
   await Promise.all(Array.from({ length: 2 }, async () => {
-    for (let href = missing.shift(); href; href = missing.shift()) {
+    for (let job = jobs.shift(); job; job = jobs.shift()) {
       while (Date.now() < quietUntil) await sleep(500);
+      const [url, key, init] = job;
       try {
-        await store(cache, href, await fetch(href, { priority: 'low' }));
+        const response = await fetch(url, { priority: 'low', ...init });
+        if (response.ok) await store(cache, key, response);
+        else failed = true;
       } catch {
-        // Offline or blocked: try again on a later visit.
+        failed = true;
       }
     }
   }));
+  return !failed;
 }
 
+async function warmSite() {
+  const response = await fetch(precacheUrl, { cache: 'no-cache' });
+  if (!response.ok) return;
+  const { version, files } = await response.json();
+  const cache = await caches.open(SITE);
+  const known = await (await cache.match(versionKey))?.text();
+  const urls = files.map((file) => new URL(file, scope));
+
+  // Build files from older deploys are never asked for again.
+  const current = new Set(urls.map((url) => url.href));
+  for (const request of await cache.keys()) {
+    if (new URL(request.url).pathname.startsWith(buildPath) && !current.has(request.url)) await cache.delete(request);
+  }
+
+  const jobs = [];
+  for (const url of urls) {
+    const isPage = url.pathname.endsWith('/');
+    const key = isPage ? pageKey(url) : url.href;
+    // After a deploy, fetch every page again; other files only when missing.
+    if ((isPage && known !== version) || !(await cache.match(key))) {
+      jobs.push([url.href, key, isPage ? { cache: 'no-cache' } : {}]);
+    }
+  }
+  if (await fill(cache, jobs)) await cache.put(versionKey, new Response(version));
+}
+
+async function warmCovers() {
+  const response = await fetch(thumbListUrl, { cache: 'no-cache' });
+  if (!response.ok) return;
+  const wanted = (await response.json()).map((entry) => new URL(entry, thumbListUrl).href);
+  const keep = new Set(wanted);
+  const cache = await caches.open(COVERS);
+  for (const request of await cache.keys()) {
+    if (new URL(request.url).pathname.startsWith(thumbsPath) && !keep.has(request.url)) await cache.delete(request);
+  }
+  const jobs = [];
+  for (const href of wanted) if (!(await cache.match(href))) jobs.push([href, href, {}]);
+  await fill(cache, jobs);
+}
+
+let warming = null;
+
 self.addEventListener('message', (event) => {
-  if (event.data?.type !== 'warm-covers') return;
-  warming ??= warm().catch(() => {}).finally(() => { warming = null; });
+  // "warm-covers" is what pages from the previous version send.
+  if (!['warm', 'warm-covers'].includes(event.data?.type)) return;
+  warming ??= warmSite().catch(() => {})
+    .then(() => warmCovers()).catch(() => {})
+    .finally(() => { warming = null; });
   event.waitUntil(warming);
 });

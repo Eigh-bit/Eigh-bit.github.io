@@ -55,34 +55,36 @@ const base = import.meta.env.BASE_URL;
         <p>© 2026 Shiyao Chen</p>
       </footer>
     </div>
-    <script define:vars={{ base }}>
-      // From the homepage, fetch the bookshelf page ahead of the click: it
-      // is the heaviest page (the whole shelf is inlined).
-      // Then keep the bookshelf covers on this device (public/sw.js): a while
-      // after the page has settled, ask the worker to fetch any not cached
-      // yet, unless the visitor is saving data or on a very slow link.
-      addEventListener('load', () => {
-        const link = navigator.connection;
-        const frugal = link && (link.saveData || /2g/.test(link.effectiveType ?? ''));
-        if (!frugal && location.pathname === base) {
-          const prefetch = document.createElement('link');
-          prefetch.rel = 'prefetch';
-          prefetch.href = `${base}bookshelf/`;
-          document.head.append(prefetch);
+    {import.meta.env.PROD ? (
+      <script define:vars={{ base }}>
+        // Keep the site on this device (public/sw.js) so page changes never
+        // wait on the network. Once the page has loaded, ask the worker to
+        // fetch the pages and covers it does not have yet, unless the
+        // visitor is saving data or on a very slow link.
+        if ('serviceWorker' in navigator) {
+          addEventListener('load', () => {
+            navigator.serviceWorker.register(`${base}sw.js`, { scope: base })
+              .then(() => navigator.serviceWorker.ready)
+              .then((registration) => {
+                const link = navigator.connection;
+                if (link && (link.saveData || /2g/.test(link.effectiveType ?? ''))) return;
+                if (sessionStorage.getItem('site-warmed')) return;
+                const warm = () => {
+                  registration.active?.postMessage({ type: 'warm' });
+                  sessionStorage.setItem('site-warmed', '1');
+                };
+                if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 2000 });
+                else setTimeout(warm, 1000);
+              })
+              .catch(() => {});
+          });
         }
-        if (!('serviceWorker' in navigator)) return;
-        navigator.serviceWorker.register(`${base}sw.js`, { scope: base })
-          .then(() => navigator.serviceWorker.ready)
-          .then((registration) => {
-            if (frugal || sessionStorage.getItem('shelf-covers-warmed')) return;
-            const warm = () => {
-              registration.active?.postMessage({ type: 'warm-covers' });
-              sessionStorage.setItem('shelf-covers-warmed', '1');
-            };
-            setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 4000 }) : warm()), 4000);
-          })
-          .catch(() => {});
-      });
-    </script>
+      </script>
+    ) : (
+      <script is:inline>
+        // No service worker while developing: it would serve stale pages.
+        navigator.serviceWorker?.getRegistrations().then((all) => all.forEach((registration) => registration.unregister()));
+      </script>
+    )}
   </body>
 </html>
