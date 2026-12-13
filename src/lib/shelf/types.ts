@@ -73,3 +73,9 @@ export interface SourceHit {
 /** Details fetched for a picked hit, ready to prefill the add form. */
 export type SourceDetails = Partial<Pick<ShelfItem,
   'title' | 'category' | 'year' | 'aka' | 'creators' | 'cast' | 'press' | 'length' | 'genres' | 'source'>> & { coverUrl: string | null };
+
+/**
+ * Made at build by scripts/shelf-covers.mjs, keyed by cover path: the grid
+ * thumb's version and a tiny blurred stand-in shown until a cover arrives.
+ */
+export type CoverIndex = Record<string, { v: string; ph: string }>;

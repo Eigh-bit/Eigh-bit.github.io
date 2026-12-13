@@ -2,7 +2,7 @@
 // attributes, never in markup. Each builder takes the document so tests can
 // pass a small fake.
 
-import type { Category, Round, ShelfItem, State, Unit } from './types.ts';
+import type { Category, CoverIndex, Round, ShelfItem, State, Unit } from './types.ts';
 import { current, roundLabel } from './model.ts';
 import { sectionById, stateLabel, stateNames } from './catalog.ts';
 
@@ -31,21 +31,48 @@ export function stars(doc: Doc, rating: number | null, size: 'small' | 'large' =
   return node;
 }
 
-/** The object itself: cover image or a lettered stand-in. */
-export function renderObject(doc: Doc, item: ShelfItem, base: string): HTMLElement {
+/** The grid image: the small build-made thumb when there is one, else the cover itself. */
+export function thumbSrc(cover: string, base: string, covers: CoverIndex = {}): string {
+  const entry = covers[cover];
+  return entry ? `${base}${cover.replace(/[^/]+$/, 'thumbs/$&')}?v=${entry.v}` : coverSrc(cover, base);
+}
+
+/**
+ * The object itself: cover image or a lettered stand-in. With an index entry
+ * a blurred stand-in sits under the image, so there is never a blank while
+ * it loads; a missing thumb falls back to the full cover.
+ */
+export function renderObject(doc: Doc, item: ShelfItem, base: string, covers: CoverIndex = {}, size: 'thumb' | 'full' = 'thumb'): HTMLElement {
   const object = el(doc, 'span', 'shelf-item__object');
   const title = el(doc, 'span', 'shelf-item__blank', coverTitle(item.title));
   title.setAttribute('aria-hidden', 'true');
   object.append(title);
   if (item.cover) {
+    const full = coverSrc(item.cover, base);
+    const entry = covers[item.cover];
+    let standIn: HTMLElement | null = null;
+    if (entry) {
+      standIn = el(doc, 'span', 'shelf-item__ph');
+      standIn.setAttribute('aria-hidden', 'true');
+      standIn.style.setProperty('--ph', `url("${entry.ph}")`);
+      object.append(standIn);
+    }
     const img = el(doc, 'img');
     img.setAttribute('alt', '');
-    img.setAttribute('loading', 'lazy');
     img.setAttribute('decoding', 'async');
     img.setAttribute('width', '240');
     img.setAttribute('height', '340');
-    img.addEventListener('error', () => img.remove(), { once: true });
-    img.setAttribute('src', coverSrc(item.cover, base));
+    img.addEventListener('load', () => img.classList.remove('is-loading'));
+    img.addEventListener('error', () => {
+      if (img.getAttribute('src') !== full) {
+        img.setAttribute('src', full);
+        return;
+      }
+      img.remove();
+      standIn?.remove();
+    });
+    img.setAttribute('src', size === 'thumb' ? thumbSrc(item.cover, base, covers) : full);
+    if (!img.complete) img.classList.add('is-loading');
     object.append(img);
   }
   return object;
@@ -55,7 +82,7 @@ export function searchText(item: ShelfItem): string {
   return [item.title, ...item.aka, ...item.creators, ...item.tags].join(' ').toLowerCase();
 }
 
-export function renderItem(doc: Doc, item: ShelfItem, base: string): HTMLButtonElement {
+export function renderItem(doc: Doc, item: ShelfItem, base: string, covers: CoverIndex = {}): HTMLButtonElement {
   const round = current(item);
   const button = el(doc, 'button', `shelf-item shelf-item--${item.format} shelf-item--${round.state}`);
   button.type = 'button';
@@ -67,7 +94,7 @@ export function renderItem(doc: Doc, item: ShelfItem, base: string): HTMLButtonE
     `${item.title}，${stateLabel[round.state][item.format]}${round.rating ? `，${round.rating} 星` : ''}`);
 
   const body = el(doc, 'span', 'shelf-item__body');
-  body.append(renderObject(doc, item, base));
+  body.append(renderObject(doc, item, base, covers));
   if (round.state === 'doing' && round.progress?.all) {
     const bar = el(doc, 'span', 'shelf-item__progress');
     bar.style.setProperty('--progress', String(Math.min(1, round.progress.value / round.progress.all)));
@@ -95,6 +122,7 @@ export function tabCounts(items: ShelfItem[]): TabCounts {
 export interface DetailContext {
   base: string;
   editing: boolean;
+  covers?: CoverIndex;
   /** Every tag on the shelf, offered while typing a new one. */
   allTags?: string[];
 }
@@ -165,9 +193,7 @@ export function renderRound(doc: Doc, item: ShelfItem, index: number, showLabel:
 export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: DetailContext): void {
   const section = sectionById(item.category);
   const cover = el(doc, 'div', `shelf-detail__cover shelf-item--${item.format}`);
-  cover.append(renderObject(doc, item, ctx.base));
-  const img = cover.querySelector?.('img');
-  if (img) img.setAttribute('loading', 'eager');
+  cover.append(renderObject(doc, item, ctx.base, ctx.covers, 'full'));
 
   const info = el(doc, 'div', 'shelf-detail__info');
   info.append(el(doc, 'p', 'shelf-detail__kicker', [section.label, item.year].filter(Boolean).join('  ·  ')));

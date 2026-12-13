@@ -1,8 +1,11 @@
 ---
 import { current, shelf } from '../data/shelf';
-import { coverSrc, coverTitle } from '../lib/shelf/render';
+import { coverTitle, thumbSrc } from '../lib/shelf/render';
+import type { CoverIndex } from '../lib/shelf/types';
 
 const base = import.meta.env.BASE_URL;
+// Made by scripts/shelf-covers.mjs at dev start and build; empty without it.
+const covers: CoverIndex = Object.values(import.meta.glob<CoverIndex>('../data/shelf-covers.json', { eager: true, import: 'default' }))[0] ?? {};
 
 const states = [
   { id: 'all', label: '全部状态' },
@@ -59,7 +62,8 @@ const states = [
           <span class="shelf-item__body">
             <span class="shelf-item__object">
               <span class="shelf-item__blank">{coverTitle(item.title)}</span>
-              {item.cover && <img src={coverSrc(item.cover, base)} alt="" width="240" height="340" decoding="async" />}
+              {item.cover && covers[item.cover] && <span class="shelf-item__ph" aria-hidden="true" style={`--ph: url("${covers[item.cover].ph}")`}></span>}
+              {item.cover && <img src={thumbSrc(item.cover, base, covers)} alt="" width="240" height="340" decoding="async" />}
             </span>
           </span>
         </span>
@@ -92,3 +96,4 @@ const states = [
 </dialog>
 
 <script type="application/json" id="shelf-data" set:html={JSON.stringify(shelf).replaceAll('<', '\\u003c')} />
+<script type="application/json" id="shelf-covers" set:html={JSON.stringify(covers).replaceAll('<', '\\u003c')} />

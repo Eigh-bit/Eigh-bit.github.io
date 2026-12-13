@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import academic from './scripts/academic-integration.mjs';
+import shelfCovers from './scripts/shelf-covers.mjs';
 
 function normalizeBasePath(value: string | undefined): string {
   const path = value?.trim().replace(/^\/+|\/+$/g, '');
@@ -14,5 +15,5 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
-  integrations: [academic()],
+  integrations: [shelfCovers(), academic()],
 });

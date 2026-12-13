@@ -2,12 +2,12 @@
 // Everything is drawn from the item list, so edits (and the owner's fresh
 // copy loaded at login) show immediately via replace().
 
-import type { ShelfItem } from '../lib/shelf/types';
+import type { CoverIndex, ShelfItem } from '../lib/shelf/types';
 import type { Op } from '../lib/shelf/ops';
 import { applyOps } from '../lib/shelf/ops';
 import { current } from '../lib/shelf/model';
 import { sections } from '../lib/shelf/catalog';
-import { renderDetail, renderItem, searchText, tabCounts } from '../lib/shelf/render';
+import { renderDetail, renderItem, searchText, tabCounts, thumbSrc } from '../lib/shelf/render';
 
 export interface ShelfApp {
   items(): ShelfItem[];
@@ -35,7 +35,8 @@ interface View {
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base: string }): ShelfApp {
+export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base: string; covers?: CoverIndex }): ShelfApp {
+  const covers = opts.covers ?? {};
   let items = initial;
   let editing = false;
   const localCovers = new Map<string, string>();
@@ -69,7 +70,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   const nodeFor = (item: ShelfItem) => {
     const cached = nodes.get(item.id);
     if (cached && cached.item === item) return cached;
-    const entry = { item, node: renderItem(document, withCover(item), opts.base) };
+    const entry = { item, node: renderItem(document, withCover(item), opts.base, covers) };
     nodes.set(item.id, entry);
     return entry;
   };
@@ -214,6 +215,24 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     });
   };
 
+  // Fetch the neighbouring pages' covers while the reader looks at this one.
+  const prefetched = new Set<string>();
+  let prefetchTimer = 0;
+  const prefetchAround = (list: ShelfItem[], size: number) => {
+    clearTimeout(prefetchTimer);
+    prefetchTimer = window.setTimeout(() => {
+      const near = [...list.slice((view.page + 1) * size, (view.page + 2) * size), ...list.slice(Math.max(0, view.page - 1) * size, view.page * size)];
+      for (const item of near) {
+        const cover = withCover(item).cover;
+        if (!cover || /^(data|blob):/.test(cover)) continue;
+        const src = thumbSrc(cover, opts.base, covers);
+        if (prefetched.has(src)) continue;
+        prefetched.add(src);
+        new Image().src = src;
+      }
+    }, 600);
+  };
+
   const render = ({ direction = 1, animate = true } = {}) => {
     const run = async () => {
       const list = matching();
@@ -232,6 +251,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       renderPager(list.length);
       syncUrl();
       if (animate) animateIn(direction);
+      prefetchAround(list, size);
     };
     busy = busy.then(run, run);
     return busy;
@@ -344,7 +364,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     if (!item) return;
     const allTags = editing ? [...new Set(items.flatMap((entry) => entry.tags))] : [];
     detailBody.dataset.id = item.id;
-    renderDetail(document, detailBody, withCover(item), { base: opts.base, editing, allTags });
+    renderDetail(document, detailBody, withCover(item), { base: opts.base, editing, allTags, covers });
     const info = detailBody.querySelector<HTMLElement>('.shelf-detail__info')!;
     if (editing) for (const handler of detailHandlers) handler(item, info);
   };

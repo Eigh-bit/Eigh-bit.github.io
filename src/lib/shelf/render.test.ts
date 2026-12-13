@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { ShelfItem } from './types.ts';
-import { renderDetail, renderItem, tabCounts } from './render.ts';
+import { renderDetail, renderItem, tabCounts, thumbSrc } from './render.ts';
 import { FakeElement, fakeDocument } from './fake-dom.ts';
 
 const item = (extra: Partial<ShelfItem> = {}): ShelfItem => ({
@@ -138,4 +138,55 @@ test('progress range disabled without total', () => {
   assert.equal(live.disabled, false);
   assert.equal(live.getAttribute('max'), '12');
   assert.equal(live.value, '2');
+});
+
+const covers = { 'media/shelf/db1.webp': { v: 'abc12345', ph: 'data:image/webp;base64,PH' } };
+const fire = (node: FakeElement, type: string) => node.listeners.get(type)?.forEach((listener) => listener({}));
+
+test('grid cover is the small versioned thumb over a blurred stand-in', () => {
+  const button = renderItem(fakeDocument, item(), '/site/', covers) as unknown as FakeElement;
+  const img = button.find((el) => el.tagName === 'img')!;
+  assert.equal(img.getAttribute('src'), '/site/media/shelf/thumbs/db1.webp?v=abc12345');
+  assert.equal(img.getAttribute('loading'), null);
+  const standIn = button.byClass('shelf-item__ph');
+  assert.equal(standIn?.style.getPropertyValue('--ph'), 'url("data:image/webp;base64,PH")');
+  assert.equal(standIn?.getAttribute('aria-hidden'), 'true');
+});
+
+test('the cover fades in once loaded', () => {
+  const img = (renderItem(fakeDocument, item(), '/', covers) as unknown as FakeElement).find((el) => el.tagName === 'img')!;
+  assert.ok(img.classList.contains('is-loading'));
+  fire(img, 'load');
+  assert.equal(img.classList.contains('is-loading'), false);
+});
+
+test('a broken thumb falls back to the full cover, then to the lettered blank', () => {
+  const button = renderItem(fakeDocument, item(), '/', covers) as unknown as FakeElement;
+  const img = button.find((el) => el.tagName === 'img')!;
+  fire(img, 'error');
+  assert.equal(img.getAttribute('src'), '/media/shelf/db1.webp');
+  assert.ok(button.find((el) => el.tagName === 'img'));
+  fire(img, 'error');
+  assert.equal(button.find((el) => el.tagName === 'img'), null);
+  assert.equal(button.byClass('shelf-item__ph'), null);
+  assert.ok(button.byClass('shelf-item__blank'));
+});
+
+test('a cover the index does not know is used as stored, with no stand-in', () => {
+  const button = renderItem(fakeDocument, item({ cover: 'media/shelf/new.webp' }), '/', covers) as unknown as FakeElement;
+  assert.equal(button.find((el) => el.tagName === 'img')?.getAttribute('src'), '/media/shelf/new.webp');
+  assert.equal(button.byClass('shelf-item__ph'), null);
+});
+
+test('the detail shows the full cover over the stand-in', () => {
+  const root = new FakeElement('div');
+  renderDetail(fakeDocument, root as unknown as HTMLElement, item(), { ...ctx, covers });
+  assert.equal(root.find((el) => el.tagName === 'img')?.getAttribute('src'), '/media/shelf/db1.webp');
+  assert.ok(root.byClass('shelf-item__ph'));
+});
+
+test('thumbSrc names the grid image for prefetching', () => {
+  assert.equal(thumbSrc('media/shelf/db1.webp', '/site/', covers), '/site/media/shelf/thumbs/db1.webp?v=abc12345');
+  assert.equal(thumbSrc('media/shelf/x.webp', '/', covers), '/media/shelf/x.webp');
+  assert.equal(thumbSrc('data:image/webp;base64,AAAA', '/', covers), 'data:image/webp;base64,AAAA');
 });

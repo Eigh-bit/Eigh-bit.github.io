@@ -55,5 +55,28 @@ const base = import.meta.env.BASE_URL;
         <p>© 2026 Shiyao Chen</p>
       </footer>
     </div>
+    <script define:vars={{ base }}>
+      // Keep the bookshelf covers on this device (public/sw.js). Once the
+      // page is idle, ask the worker to fetch any not cached yet, unless the
+      // visitor is saving data or on a very slow link.
+      if ('serviceWorker' in navigator) {
+        addEventListener('load', () => {
+          navigator.serviceWorker.register(`${base}sw.js`, { scope: base })
+            .then(() => navigator.serviceWorker.ready)
+            .then((registration) => {
+              const link = navigator.connection;
+              if (link && (link.saveData || /2g/.test(link.effectiveType ?? ''))) return;
+              if (sessionStorage.getItem('shelf-covers-warmed')) return;
+              const warm = () => {
+                registration.active?.postMessage({ type: 'warm-covers' });
+                sessionStorage.setItem('shelf-covers-warmed', '1');
+              };
+              if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 });
+              else setTimeout(warm, 2000);
+            })
+            .catch(() => {});
+        });
+      }
+    </script>
   </body>
 </html>

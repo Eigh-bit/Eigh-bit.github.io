@@ -14,3 +14,7 @@ academic-site/.jekyll-cache/
 academic-site/.jekyll-metadata
 academic-site/.sass-cache/
 .superpowers/
+
+# Generated at dev start and build by scripts/shelf-covers.mjs.
+public/media/shelf/thumbs/
+src/data/shelf-covers.json
