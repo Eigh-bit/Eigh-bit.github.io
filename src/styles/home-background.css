@@ -57,6 +57,12 @@ body.home-wallpaper {
   font-family: var(--home-sans);
 }
 
+/* The canvas can reach past the body: a narrow window zooms the page out and
+   the visible area grows taller than 100vh. Keep that strip deep sea, not paper. */
+html:has(> body.home-wallpaper) {
+  background: #101e35;
+}
+
 body.home-wallpaper::before {
   position: absolute;
   inset: 0;
