@@ -78,6 +78,11 @@ html:has(> body.home-wallpaper) {
   background: #101e35;
 }
 
+/* The homepage water ends in this colour, so the canvas below matches it. */
+html:has(> body .ocean-depth) {
+  background: #050d1c;
+}
+
 body.home-wallpaper::before {
   position: absolute;
   inset: 0;
@@ -96,8 +101,8 @@ body.home-wallpaper::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 30% at 50% 100%, rgb(40 150 160 / 16%), transparent 70%),
-    linear-gradient(180deg, transparent 0 30%, rgb(2 14 32 / 40%) 70%, rgb(1 7 18 / 78%) 100%);
+    radial-gradient(ellipse 80% 24% at 50% 82%, rgb(40 150 160 / 16%), transparent 70%),
+    linear-gradient(180deg, transparent 0 30%, rgb(2 14 32 / 40%) 70%, #050d1c 100%);
 }
 
 /* Light shafts from the upper left, laid over everything and swaying slowly. */
@@ -107,6 +112,7 @@ body.home-wallpaper::before {
   z-index: 3;
   height: min(135vh, 100%);
   overflow: hidden;
+  contain: paint;
   pointer-events: none;
   mix-blend-mode: screen;
 }
@@ -895,4 +901,41 @@ body.home-wallpaper::before {
   }
   .home-wallpaper .space-card__title { font-size: min(14.6cqi, 48px); }
   .home-wallpaper .space-card__description { font-size: min(4.7cqi, 13px); }
+}
+
+/* Desktop and tablet: fit the whole homepage into one screen when the window
+   is short. The header, hero, cards and footer each give a little as the
+   window loses height; at full height nothing changes. */
+@media (min-width: 651px) {
+  body.home-wallpaper:has(.home-page) {
+    --fit-header: clamp(54px, 8svh, 74px);
+    --fit-footer: clamp(40px, 6svh, 64px);
+    --fit-footer-gap: clamp(10px, 2.5svh, 36px);
+    --fit-room: calc(100svh - var(--fit-header) - var(--fit-footer) - var(--fit-footer-gap) - 2 * var(--home-gap));
+  }
+
+  body.home-wallpaper:has(.home-page) .site-header { min-height: var(--fit-header); }
+
+  body.home-wallpaper:has(.home-page) .site-footer {
+    min-height: var(--fit-footer);
+    margin-top: min(clamp(22px, 3vw, 36px), var(--fit-footer-gap));
+  }
+
+  .home-wallpaper .introduction {
+    min-height: clamp(240px, min(43vw, var(--fit-room) * .5), 486px);
+    padding-block: min(clamp(24px, 5vw, 62px), 5svh);
+  }
+
+  .introduction__quote { --quote-size: min(clamp(34px, 5.3vw, 68px), 8.5svh); }
+
+  .home-wallpaper .space-grid .space-card {
+    min-height: clamp(128px, min(14vw, var(--fit-room) * .245), 194px);
+    padding-block: clamp(14px, 2.4svh, 24px);
+  }
+
+  .home-wallpaper .space-card__title { font-size: min(clamp(42px, 4.9vw, 62px), 6.8svh); }
+}
+
+@container (max-width: 380px) {
+  .home-wallpaper .space-card__title { font-size: min(14.6cqi, 48px, 6.8svh); }
 }
