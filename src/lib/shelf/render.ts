@@ -62,7 +62,13 @@ export function renderObject(doc: Doc, item: ShelfItem, base: string, covers: Co
     img.setAttribute('decoding', 'async');
     img.setAttribute('width', '240');
     img.setAttribute('height', '340');
-    img.addEventListener('load', () => img.classList.remove('is-loading'));
+    // Once the cover has faded in over it, the stand-in is only extra paint.
+    const dropStandIn = () => standIn?.remove();
+    img.addEventListener('load', () => {
+      if (!img.classList.contains('is-loading')) return dropStandIn();
+      img.classList.remove('is-loading');
+      img.addEventListener('transitionend', dropStandIn, { once: true });
+    });
     img.addEventListener('error', () => {
       if (img.getAttribute('src') !== full) {
         img.setAttribute('src', full);
@@ -73,6 +79,7 @@ export function renderObject(doc: Doc, item: ShelfItem, base: string, covers: Co
     });
     img.setAttribute('src', size === 'thumb' ? thumbSrc(item.cover, base, covers) : full);
     if (!img.complete) img.classList.add('is-loading');
+    else if (img.naturalWidth) dropStandIn();
     object.append(img);
   }
   return object;

@@ -153,11 +153,15 @@ test('grid cover is the small versioned thumb over a blurred stand-in', () => {
   assert.equal(standIn?.getAttribute('aria-hidden'), 'true');
 });
 
-test('the cover fades in once loaded', () => {
-  const img = (renderItem(fakeDocument, item(), '/', covers) as unknown as FakeElement).find((el) => el.tagName === 'img')!;
+test('the cover fades in once loaded, then the stand-in goes', () => {
+  const button = renderItem(fakeDocument, item(), '/', covers) as unknown as FakeElement;
+  const img = button.find((el) => el.tagName === 'img')!;
   assert.ok(img.classList.contains('is-loading'));
   fire(img, 'load');
   assert.equal(img.classList.contains('is-loading'), false);
+  assert.ok(button.byClass('shelf-item__ph'), 'stand-in stays while the cover fades in');
+  fire(img, 'transitionend');
+  assert.equal(button.byClass('shelf-item__ph'), null);
 });
 
 test('a broken thumb falls back to the full cover, then to the lettered blank', () => {

@@ -190,12 +190,16 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
    * Turning a page is moving through water: going on, the works we leave
    * drift up and away and the new ones rise into place from below; going
    * back, the reverse.
+   *
+   * Only opacity and position move: the compositor runs those off the main
+   * thread. A blur on each of thirty works re-painted every frame and
+   * dropped the page change to about 25 fps.
    */
   const animateOut = (direction: number) => {
     if (reduced() || shown.length === 0) return Promise.resolve();
     return Promise.all(shown.map((node, index) => node.animate([
-      { opacity: 1, translate: '0 0', filter: 'blur(0)' },
-      { opacity: 0, translate: `0 ${-26 * direction}px`, filter: 'blur(5px)' },
+      { opacity: 1, translate: '0 0' },
+      { opacity: 0, translate: `0 ${-26 * direction}px` },
     ], { duration: 260, delay: index * 6, easing: 'cubic-bezier(.4, 0, .8, .4)', fill: 'forwards' }).finished));
   };
 
@@ -204,8 +208,8 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     const columns = perPage() / 3;
     shown.forEach((node, index) => {
       node.animate([
-        { opacity: 0, translate: `0 ${34 * direction}px`, filter: 'blur(6px)' },
-        { opacity: 1, translate: '0 0', filter: 'blur(0)' },
+        { opacity: 0, translate: `0 ${34 * direction}px` },
+        { opacity: 1, translate: '0 0' },
       ], {
         duration: 760,
         delay: Math.floor(index / columns) * 70 + (index % columns) * 26,
