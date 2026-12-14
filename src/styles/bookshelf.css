@@ -1,4 +1,4 @@
-/* Three open shelves share the ocean backdrop with the homepage. */
+/* The broken hull opens onto the same water as the homepage. */
 
 /* Noto Serif SC cut down to the characters this page uses (titles, names,
    notes, UI), at two real weights instead of the browser faking them.
@@ -39,12 +39,84 @@
   white-space: nowrap;
 }
 
+/* Cut-out timber and water are separate so the theme's ocean stays visible. */
+body.home-wallpaper:has(.shelf-page) {
+  --wreck-width: 1640px;
+  --hull-inset: 5%;
+  --hull-height: 338px;
+  background-color: #02111c;
+}
 body.home-wallpaper:has(.shelf-page)::before {
-  background:
-    linear-gradient(180deg, #06172924, #081e35a6 34%, #07192e75),
-    var(--ocean-background) center top / cover no-repeat;
-  opacity: .74;
-  filter: none;
+  height: var(--hull-height);
+  background-size: max(100%, 940px) auto;
+  mask-image: linear-gradient(black 50%, transparent 91%);
+}
+.home-wallpaper:has(.shelf-page) .site-shell {
+  position: relative;
+  max-width: var(--wreck-width);
+  margin-inline: auto;
+  padding-inline: 0;
+  overflow: clip;
+}
+.home-wallpaper:has(.shelf-page) :is(.site-header,.site-main,.site-footer) {
+  width: calc(100% - 2 * var(--hull-inset));
+}
+.home-wallpaper:has(.shelf-page) .site-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 310px;
+  pointer-events: none;
+  background: linear-gradient(transparent 45%, #001325a6 61%, transparent 73%), url('../assets/shipwreck/cabin.webp') center top / 100% 100% no-repeat;
+  mask-image: linear-gradient(black 82%,transparent);
+}
+.shelf-masthead,.shelf-tabs { text-shadow: 0 1px 5px #02111c,0 2px 12px #02111cd9; }
+.wreck-light {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: auto;
+  max-width: var(--wreck-width);
+  height: 490px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(black 0%, #0006 36%, #0002 71%,transparent);
+}
+.wreck-light i {
+  position: absolute;
+  inset: -2% auto 0 48%;
+  width: 29%;
+  transform-origin: 50% 0;
+  transform: skewX(-26deg);
+  background: linear-gradient(90deg,transparent,#63e5ff19 18%,#befbff4d 25%,#57ceff12 33%,#95faff40 44%,#c3ffff69 47%,#5ae6ff12 54%,#6ce0f932 66%,transparent);
+}
+.wreck-light i+i {
+  left: 56%;
+  width: 21%;
+  opacity: .64;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent 10%, #8fffff38 19%, transparent 23% 44%, #ceffff54 48%, #59d7ff38 52%, transparent 78%);
+}
+@media (max-width: 760px) {
+  body.home-wallpaper:has(.shelf-page) { --hull-height: 316px; }
+  .home-wallpaper:has(.shelf-page) .site-header { min-height: 93px; align-items: flex-start; padding-top: 19px; }
+  .home-wallpaper:has(.shelf-page) .site-shell::before {
+    height: 218px;
+    mask-image: linear-gradient(black 68%,transparent);
+  }
+  .wreck-light { height: 355px; }
+  .wreck-light i { width: 42%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wreck-light i { animation: hull-sway 13s ease-in-out infinite; }
+  .wreck-light i+i { animation: hull-sway 17s -8s ease-in-out infinite reverse; }
+}
+@keyframes hull-sway {
+  0%,100% { translate: -5% 0; opacity: .58; rotate: 2deg; }
+  42% { translate: 7% 0; opacity: 1; rotate: -3deg; }
+  72% { translate: 2% 0; opacity: .75; rotate: -1deg; }
 }
 
 .shelf-page {
@@ -164,7 +236,7 @@ body.home-wallpaper:has(.shelf-page)::before {
   --row: clamp(160px, calc((100svh - 470px) / 3 + 40px), 220px);
   /* Columns as wide as the tallest object standing at a cover's 2:3. */
   --item-w: calc((var(--row) - 30px) * .66);
-  --gap: clamp(16px, 2vw, 28px);
+  --gap: clamp(15px, 1.65vw, 26px);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -229,6 +301,8 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 .shelf-cabinet__tools {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -303,13 +377,11 @@ body.home-wallpaper:has(.shelf-page)::before {
   outline-offset: 3px;
 }
 
-/*
- * Three glass shelves, always. Each grid row is one shelf, painted by one
- * repeat of the background over the lit back of the case.
- */
+/* The hold artwork has three boards at 200px intervals. The first
+   surface is 220px below the top of the 784px sprite. */
 .shelf-planks {
-  --plank-top: 14px;
-  --plank-front: 10px;
+  --plank-top: calc(var(--row) * .045);
+  --plank-front: calc(var(--row) * .086);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -317,45 +389,46 @@ body.home-wallpaper:has(.shelf-page)::before {
   grid-template-rows: repeat(3, var(--row));
   column-gap: var(--gap);
   margin-top: 10px;
-  padding: 0 2%;
-  background:
-    radial-gradient(ellipse 70% 40% at 50% 100%, #b48b5e24, transparent)
-      0 0 / 100% var(--row) repeat-y,
-    radial-gradient(ellipse 67% 34px at 50% 0, #010b1db3, transparent)
-      0 var(--row) / 100% 36px no-repeat,
-    radial-gradient(ellipse 67% 34px at 50% 0, #010b1db3, transparent)
-      0 calc(2 * var(--row)) / 100% 36px no-repeat;
+  padding: 0 2.5%;
 }
-
-.shelf-planks::before,
-.shelf-planks::after {
+.shelf-planks::before,.shelf-planks::after {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-size: 100% var(--row);
   pointer-events: none;
-  content: "";
+  z-index: -1;
+  content: '';
 }
-
-/* A receding surface, a lit arris and a darker cut edge on each board. */
 .shelf-planks::before {
-  background-image: linear-gradient(to top,
-    #331d18 0 1px, #81523b 1px, #b47b52 7px, #d89f6e 9px,
-    #ffe0a9 10px, #deb684 11px, #a17957 19px, #79583e 23px, transparent 24px);
-  clip-path: polygon(1.5% 0, 98.5% 0, 98.5% calc(33.333% - 24px),
-    100% calc(33.333% - 10px), 100% 33.333%, 98.5% 33.333%,
-    98.5% calc(66.667% - 24px), 100% calc(66.667% - 10px), 100% 66.667%, 98.5% 66.667%,
-    98.5% calc(100% - 24px), 100% calc(100% - 10px), 100% 100%, 0 100%, 0 calc(100% - 10px),
-    1.5% calc(100% - 24px), 1.5% 66.667%, 0 66.667%, 0 calc(66.667% - 10px),
-    1.5% calc(66.667% - 24px), 1.5% 33.333%, 0 33.333%, 0 calc(33.333% - 10px),
-    1.5% calc(33.333% - 24px));
+  inset: calc(-.2 * var(--row)) -5.556% auto;
+  height: calc(3.92 * var(--row));
+  background: url('../assets/shipwreck/hold.webp') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent, black 5% 94%, transparent);
 }
-
 .shelf-planks::after {
-  background-image:
-    repeating-linear-gradient(179.7deg, #3b1f111c 0 1px, transparent 1px 3px, #ffe4b526 3px 4px, transparent 4px 7px),
-    linear-gradient(90deg, #482b2359, transparent 14%, #ffdca738 32%, #5b341818 58%, transparent 83%, #4423194d);
-  mask: linear-gradient(to top, #000 0 9px, transparent 10px) 0 0 / 100% var(--row);
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 10% 3% at 53% 92%,#cbffffd9, #52e4f966 28%, transparent 83%),
+    radial-gradient(ellipse 18% 6% at 33% 91%,#65ecff94, transparent 70%),
+    radial-gradient(ellipse 7% 2% at 74% 92%,#caffffd9, transparent 83%),
+    linear-gradient(105deg,transparent 26%,#63deff6b 32%,transparent 34% 45%,#1a334e94 54%,transparent 64%,#4dcbe762 73%,transparent 76%);
+  background-size: 145% var(--row);
+  background-position: 50% 0;
+  background-repeat: repeat-y;
+  /* Each lower plank receives less refracted light. */
+  mask-image:
+    linear-gradient(transparent 87%, #000b 90%, black 92%, transparent 96%),
+    linear-gradient(black 30%, #000a 67%, #0007);
+  mask-size: 100% var(--row), 100% 100%;
+  mask-composite: intersect;
+  opacity: .78;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shelf-planks::after { animation: plank-ripple 13s ease-in-out infinite; }
+}
+@keyframes plank-ripple {
+  0%,100% { background-position: 66% 0, 72% 0, 42% 0, 65% 0; opacity: .64; }
+  42% { background-position: 33% 0, 43% 0, 60% 0, 30% 0; opacity: 1; }
+  72% { background-position: 48% 0, 59% 0, 33% 0, 49% 0; opacity: .79; }
 }
 
 .shelf-planks[data-filtered] > span.shelf-item { display: none; }
@@ -397,6 +470,7 @@ body.home-wallpaper:has(.shelf-page)::before {
 /* ---------- pager ---------- */
 
 .shelf-pager {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;

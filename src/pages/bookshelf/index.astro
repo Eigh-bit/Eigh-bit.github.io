@@ -17,6 +17,7 @@ const done = shelf.filter((item) => current(item).state === 'done').length;
   description={`${space.subtitle}：看过、读过、玩过的作品。`}
   homeBackground
 >
+  <div slot="background" class="wreck-light" aria-hidden="true"><i></i><i></i></div>
   <!-- Register the reader before the optional editor module. -->
   <script>
     import { mountShelf } from '../../scripts/shelf-app';
