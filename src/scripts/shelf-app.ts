@@ -43,6 +43,15 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   const detailHandlers: ((item: ShelfItem, info: HTMLElement) => void)[] = [];
 
   const cabinet = root.querySelector<HTMLElement>('.shelf-cabinet')!;
+  // The entrance rise is over: release its compositing hint (bookshelf.css).
+  const settle = (event: AnimationEvent) => {
+    if (event.target !== cabinet) return;
+    cabinet.classList.add('is-settled');
+    cabinet.removeEventListener('animationend', settle);
+    cabinet.removeEventListener('animationcancel', settle);
+  };
+  cabinet.addEventListener('animationend', settle);
+  cabinet.addEventListener('animationcancel', settle);
   const planks = root.querySelector<HTMLElement>('[data-planks]')!;
   const tabList = root.querySelector<HTMLElement>('[role="tablist"]')!;
   const glow = root.querySelector<HTMLElement>('.shelf-tabs__glow')!;

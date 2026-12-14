@@ -490,14 +490,17 @@ body.home-wallpaper:has(.shelf-page)::before {
 
 .shelf-item[hidden] { display: none; }
 
-/* Contact shadow on the plank; it spreads and fades as the work lifts. */
+/*
+ * Contact shadow on the plank; it spreads and fades as the work lifts.
+ * The softness is in the gradient, not a blur filter: thirty blurred
+ * shadows made the shelf slow to appear during the page transition.
+ */
 .shelf-item::before {
   position: absolute;
-  inset: auto -5% -5px;
-  height: 7px;
+  inset: auto -9% -8px;
+  height: 13px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #000b1f 15%, #000b1f9c 56%, transparent 74%);
-  filter: blur(3px);
+  background: radial-gradient(ellipse, #000b1fe6 0, #000b1fa8 28%, #000b1f45 52%, transparent 72%);
   transition: opacity 420ms ease, scale 420ms ease, filter 420ms ease;
   content: "";
 }
@@ -539,7 +542,11 @@ body.home-wallpaper:has(.shelf-page)::before {
 
 .shelf-item__object img.is-loading { opacity: 0; }
 
-/* A blurred copy of the cover, built into the page, until the cover arrives. */
+/*
+ * A tiny copy of the cover, built into the page, until the cover arrives.
+ * Scaled up, it is already soft; no blur filter, which made the shelf slow
+ * to appear during the page transition.
+ */
 .shelf-item__ph {
   position: relative;
   overflow: hidden;
@@ -549,8 +556,6 @@ body.home-wallpaper:has(.shelf-page)::before {
   position: absolute;
   inset: 0;
   background: var(--ph) center / cover no-repeat;
-  filter: blur(6px) saturate(1.15);
-  transform: scale(1.15);
   content: "";
 }
 
@@ -711,7 +716,6 @@ body.home-wallpaper:has(.shelf-page)::before {
   pointer-events: none;
   translate: -50% 4px;
   transition: opacity 260ms ease, translate 380ms cubic-bezier(.2, .8, .2, 1);
-  backdrop-filter: blur(10px);
 }
 
 .shelf-item__name {
@@ -771,6 +775,8 @@ body.home-wallpaper:has(.shelf-page)::before {
 .shelf-item:is(:hover, :focus-visible) .shelf-item__tag {
   opacity: 1;
   translate: -50% 0;
+  /* Only while shown: thirty hidden backdrop blurs still cost a frame. */
+  backdrop-filter: blur(10px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -790,6 +796,15 @@ body.home-wallpaper:has(.shelf-page)::before {
 
   html[data-enter] .shelf-cabinet {
     animation: shelf-rise 1100ms 540ms cubic-bezier(.16, .8, .24, 1) backwards;
+  }
+
+  /*
+   * The cabinet rises as one ready-made layer. Without the hint, each cover
+   * that finishes loading mid-rise repaints the whole blurred cabinet, and
+   * frames stall for 100-800 ms. shelf-app.ts drops it once the rise ends.
+   */
+  html[data-enter] .shelf-cabinet:not(.is-settled) {
+    will-change: translate, opacity, filter;
   }
 
   html[data-enter="surface"] .shelf-page { --rise: -1; }
