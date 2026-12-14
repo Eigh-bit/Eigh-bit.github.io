@@ -1,5 +1,49 @@
 [
  {
+  "id": "db27199901",
+  "title": "这！就是街舞 第一季",
+  "category": "variety",
+  "format": "series",
+  "year": 2018,
+  "aka": [
+   "这就是街舞",
+   "Street Dance of China"
+  ],
+  "creators": [
+   "陆伟"
+  ],
+  "cast": [
+   "易烊千玺",
+   "黄子韬",
+   "罗志祥",
+   "韩庚"
+  ],
+  "press": null,
+  "length": 12,
+  "genres": [
+   "歌舞",
+   "真人秀"
+  ],
+  "tags": [],
+  "source": "https://movie.douban.com/subject/27199901/",
+  "cover": "media/shelf/db27199901.webp",
+  "rounds": [
+   {
+    "state": "wish",
+    "start": "2026-10-25",
+    "end": null,
+    "rating": null,
+    "progress": {
+     "value": 0,
+     "all": 12,
+     "unit": "集"
+    },
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-12"
+ },
+ {
   "id": "db34938005",
   "title": "大耳朵图图 第五季",
   "category": "anime",
@@ -337,46 +381,6 @@
    }
   ],
   "updated": "2026-10-26"
- },
- {
-  "id": "db27199901",
-  "title": "这！就是街舞 第一季",
-  "category": "variety",
-  "format": "series",
-  "year": 2018,
-  "aka": [
-   "这就是街舞",
-   "Street Dance of China"
-  ],
-  "creators": [
-   "陆伟"
-  ],
-  "cast": [
-   "易烊千玺",
-   "黄子韬",
-   "罗志祥",
-   "韩庚"
-  ],
-  "press": null,
-  "length": 12,
-  "genres": [
-   "歌舞",
-   "真人秀"
-  ],
-  "tags": [],
-  "source": "https://movie.douban.com/subject/27199901/",
-  "cover": "media/shelf/db27199901.webp",
-  "rounds": [
-   {
-    "state": "wish",
-    "start": "2026-10-25",
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-10-25"
  },
  {
   "id": "db35088783",
