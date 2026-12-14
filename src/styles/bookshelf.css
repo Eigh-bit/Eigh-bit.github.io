@@ -131,34 +131,58 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 .shelf-masthead,.shelf-tabs { text-shadow: 0 1px 5px #02111c,0 2px 12px #02111cd9; }
+/* The site name sits over the ribs; a patch of shadow keeps it readable. */
+.home-wallpaper:has(.shelf-page) .site-mark {
+  position: relative;
+  isolation: isolate;
+  text-shadow: 0 1px 5px #02111c, 0 2px 12px #02111cd9;
+}
+.home-wallpaper:has(.shelf-page) .site-mark::before {
+  position: absolute;
+  inset: -14px -34px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(2 12 24 / 82%), transparent);
+  pointer-events: none;
+  content: "";
+}
+/* Daylight falls through the breach in soft shafts, the way it does on the
+   homepage, and thins out before it reaches the lowest board. */
 .wreck-light {
   position: absolute;
   inset: 0 0 auto;
-  margin: auto;
+  z-index: 3;
   max-width: var(--wreck-width);
-  height: 490px;
+  height: min(880px, 100%);
+  margin: auto;
   overflow: hidden;
+  contain: paint;
   pointer-events: none;
-  z-index: 1;
   mix-blend-mode: screen;
-  opacity: .86;
-  mask-image: linear-gradient(black 0%, #0006 36%, #0002 71%,transparent);
+}
+/* A bloom where the water meets the broken timber. */
+.wreck-light::before {
+  position: absolute;
+  inset: -70px 14% auto 28%;
+  height: 330px;
+  background: radial-gradient(ellipse 50% 50% at 55% 34%, rgb(150 225 255 / 30%), transparent 70%);
+  content: "";
 }
 .wreck-light i {
   position: absolute;
-  inset: -2% auto 0 48%;
-  width: 29%;
+  top: -8%;
+  left: var(--x);
+  width: var(--w);
+  height: 104%;
+  background: linear-gradient(180deg, rgb(214 246 255 / 56%), rgb(150 218 250 / 19%) 42%, transparent 88%);
+  filter: blur(12px);
+  opacity: var(--o);
+  transform: rotate(var(--r));
   transform-origin: 50% 0;
-  transform: skewX(-26deg);
-  background: linear-gradient(90deg,transparent,#63e5ff19 18%,#befbff4d 25%,#57ceff12 33%,#95faff40 44%,#c3ffff69 47%,#5ae6ff12 54%,#6ce0f932 66%,transparent);
 }
-.wreck-light i+i {
-  left: 56%;
-  width: 21%;
-  opacity: .64;
-  transform: skewX(-18deg);
-  background: linear-gradient(90deg, transparent 10%, #8fffff38 19%, transparent 23% 44%, #ceffff54 48%, #59d7ff38 52%, transparent 78%);
-}
+.wreck-light i:nth-child(1) { --x: 45%; --w: 9%; --r: 21deg; --o: .5; --d: 13s; --delay: -3s; }
+.wreck-light i:nth-child(2) { --x: 55%; --w: 2.6%; --r: 24deg; --o: .7; --d: 9s; --delay: -6s; }
+.wreck-light i:nth-child(3) { --x: 62%; --w: 12%; --r: 18deg; --o: .38; --d: 17s; --delay: -1s; }
+.wreck-light i:nth-child(4) { --x: 74%; --w: 3.6%; --r: 22deg; --o: .58; --d: 11s; --delay: -8s; }
 @media (max-width: 760px) {
   body.home-wallpaper:has(.shelf-page) { --hull-height: 316px; }
   .home-wallpaper:has(.shelf-page) .site-shell::before {
@@ -173,17 +197,15 @@ body.home-wallpaper:has(.shelf-page)::before {
     min-height: 108px;
     text-shadow: 0 1px 6px #031525;
   }
-  .wreck-light { height: 355px; }
-  .wreck-light i { width: 42%; }
+  .wreck-light { height: min(640px, 100%); }
+  .wreck-light i { width: calc(var(--w) * 2); filter: blur(9px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .wreck-light i { animation: hull-sway 13s ease-in-out infinite; }
-  .wreck-light i+i { animation: hull-sway 17s -8s ease-in-out infinite reverse; }
+  .wreck-light i { animation: hull-ray var(--d) ease-in-out var(--delay) infinite alternate; }
 }
-@keyframes hull-sway {
-  0%,100% { translate: -5% 0; opacity: .58; rotate: 2deg; }
-  42% { translate: 7% 0; opacity: 1; rotate: -3deg; }
-  72% { translate: 2% 0; opacity: .75; rotate: -1deg; }
+@keyframes hull-ray {
+  from { transform: rotate(calc(var(--r) - 2.2deg)); opacity: calc(var(--o) * .45); }
+  to { transform: rotate(calc(var(--r) + 2.2deg)); opacity: var(--o); }
 }
 
 .shelf-page {
@@ -475,7 +497,13 @@ body.home-wallpaper:has(.shelf-page)::before {
 .shelf-planks::before {
   inset: calc(-.2 * var(--row)) -5.556% auto;
   height: calc(3.92 * var(--row));
-  background-image: url('../assets/shipwreck/hold.svg'), url('../assets/shipwreck/hold.webp');
+  /* The hold is lit from the breach alone: a pool of hazy light on the upper
+     boards, the hull sides and the lowest shelf left in the dark. */
+  background-image:
+    linear-gradient(90deg, rgb(2 9 22 / 80%), transparent 17% 83%, rgb(2 9 22 / 80%)),
+    linear-gradient(180deg, transparent 38%, rgb(2 9 22 / 58%) 92%),
+    radial-gradient(ellipse 46% 44% at 47% 4%, rgb(118 200 237 / 24%), transparent 72%),
+    url('../assets/shipwreck/hold.svg'), url('../assets/shipwreck/hold.webp');
   background-size: 100% 100%;
   background-repeat: no-repeat;
   mask-image: linear-gradient(transparent, black 5% 94%, transparent);
@@ -720,6 +748,14 @@ body.home-wallpaper:has(.shelf-page)::before {
   position: absolute;
   inset: 0;
   background: var(--ph) center / cover no-repeat;
+  content: "";
+}
+
+/* Until it arrives, the cover stays sunk in the water rather than grey. */
+.shelf-item__ph::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgb(24 52 84 / 52%), rgb(6 18 36 / 74%));
   content: "";
 }
 
@@ -1430,7 +1466,7 @@ body.home-wallpaper:has(.shelf-page)::before {
   .shelf-tab { padding: 11px 0; font-size: 18px; gap: 5px; }
   .shelf-tab__count { font-size: 14px; }
   .shelf-cabinet__tools { gap: 4px clamp(8px, 4vw, 20px); }
-  .shelf-states { flex: 1 0 100%; gap: 0; justify-content: space-between; }
+  .shelf-states { flex: 1 0 100%; gap: clamp(14px, 5vw, 24px); justify-content: flex-start; }
   .shelf-state { font-size: 15px; white-space: nowrap; }
   .shelf-search input { font-size: 16px; }
   .shelf-search { flex: 1; min-width: 0; padding-left: clamp(8px, 3vw, 16px); }

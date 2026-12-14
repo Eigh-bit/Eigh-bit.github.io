@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Bookshelf from '../../components/Bookshelf.astro';
 import ShelfEditor from '../../components/ShelfEditor.astro';
+import OceanAmbience from '../../components/OceanAmbience.astro';
 import { spaceById } from '../../data/spaces';
 import { current, shelf } from '../../data/shelf';
 import '../../styles/home-background.css';
@@ -17,7 +18,8 @@ const done = shelf.filter((item) => current(item).state === 'done').length;
   description={`${space.subtitle}：看过、读过、玩过的作品。`}
   homeBackground
 >
-  <div slot="background" class="wreck-light" aria-hidden="true"><i></i><i></i></div>
+  <div slot="background" class="wreck-light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <OceanAmbience slot="background" motesOnly />
   <!-- Register the reader before the optional editor module. -->
   <script>
     import { mountShelf } from '../../scripts/shelf-app';

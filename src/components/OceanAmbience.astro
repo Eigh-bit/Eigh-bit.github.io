@@ -2,10 +2,12 @@
 // Homepage water: light shafts from above, depth that darkens toward the
 // bottom, and fine motes drifting upward in two layers (behind and in front
 // of the content, moving at different speeds when the page scrolls).
+// Other pages can ask for the motes alone and bring their own light.
+const { motesOnly = false } = Astro.props;
 ---
 
-<div class="ocean-depth" aria-hidden="true"></div>
-<div class="ocean-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+{!motesOnly && <div class="ocean-depth" aria-hidden="true"></div>}
+{!motesOnly && <div class="ocean-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>}
 <canvas class="ocean-motes ocean-motes--far" aria-hidden="true"></canvas>
 <canvas class="ocean-motes ocean-motes--mid" aria-hidden="true"></canvas>
 
