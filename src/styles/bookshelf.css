@@ -68,9 +68,39 @@ body.home-wallpaper:has(.shelf-page)::before {
   z-index: -1;
   height: 310px;
   pointer-events: none;
-  background: linear-gradient(transparent 45%, #001325a6 61%, transparent 73%), url('../assets/shipwreck/cabin.webp') center top / 100% 100% no-repeat;
+  background: linear-gradient(transparent 45%, #001325a6 61%, transparent 73%), url('../assets/shipwreck/cabin.svg') center top / 100% 100% no-repeat,
+    url('../assets/shipwreck/cabin.webp') center top / 100% 100% no-repeat;
   mask-image: linear-gradient(black 82%,transparent);
 }
+/* Lightly veil only the scenery, keeping live covers and type untouched. */
+.home-wallpaper:has(.shelf-page) .site-shell::before,
+.shelf-planks::before, .shelf-scene::before, .shelf-scene::after {
+  filter: saturate(.85) brightness(.9);
+}
+/* Fade the two hull edges into one deep-water surround on wide screens.
+   Keep surface highlights inside the cut-out, away from the margins. */
+@media (min-width: 1641px) {
+  body.home-wallpaper:has(.shelf-page) {
+    --hull-fade: linear-gradient(90deg, transparent 3px, black 3%, black 97%, transparent calc(100% - 3px));
+    background-image: radial-gradient(ellipse 960px 620px at 50% 26%, #083044, transparent);
+  }
+  body.home-wallpaper:has(.shelf-page)::before {
+    max-width: var(--wreck-width);
+    margin-inline: auto;
+    mask-image: linear-gradient(black 50%, transparent 91%),
+      linear-gradient(90deg, transparent 9%, black 25% 89%, transparent 98%);
+    mask-composite: intersect;
+  }
+  .home-wallpaper:has(.shelf-page) .site-shell::before {
+    mask-image: linear-gradient(black 82%,transparent), var(--hull-fade);
+    mask-composite: intersect;
+  }
+  .shelf-page .shelf-planks::before {
+    mask-image: linear-gradient(transparent, black 5% 94%, transparent), var(--hull-fade);
+    mask-composite: intersect;
+  }
+}
+
 .shelf-masthead,.shelf-tabs { text-shadow: 0 1px 5px #02111c,0 2px 12px #02111cd9; }
 .wreck-light {
   position: absolute;
@@ -82,6 +112,7 @@ body.home-wallpaper:has(.shelf-page)::before {
   pointer-events: none;
   z-index: 1;
   mix-blend-mode: screen;
+  opacity: .86;
   mask-image: linear-gradient(black 0%, #0006 36%, #0002 71%,transparent);
 }
 .wreck-light i {
@@ -103,8 +134,8 @@ body.home-wallpaper:has(.shelf-page)::before {
   body.home-wallpaper:has(.shelf-page) { --hull-height: 316px; }
   .home-wallpaper:has(.shelf-page) .site-shell::before {
     height: clamp(158px, 28vw, 200px);
-    background-size: 100% 100%, auto 100%;
-    background-position: center, 60% top;
+    background-size: 100% 100%, auto 100%, auto 100%;
+    background-position: center, 60% top, 60% top;
     mask-image: linear-gradient(black 65%,transparent);
   }
   .home-wallpaper:has(.shelf-page) .site-header {
@@ -127,6 +158,7 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 .shelf-page {
+  --shelf-accent: #f0cb91;
   --shelf-ink: #f1f8ff;
   --shelf-soft: #d3e3f0;
   --shelf-muted: #bed1de;
@@ -199,7 +231,7 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 .shelf-masthead__cn {
-  color: #fff6e6;
+  color: var(--shelf-ink);
   font: 600 clamp(38px, 3.5vw, 48px)/1.2 var(--shelf-serif);
   letter-spacing: .08em;
 }
@@ -225,7 +257,7 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 .shelf-masthead__stat strong {
-  color: #fff7e9;
+  color: var(--shelf-ink);
   font: 400 21px/1 var(--shelf-numbers);
 }
 
@@ -287,7 +319,7 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 .shelf-tab:hover,
-.shelf-tab[aria-selected="true"] { color: #ffdc9f; }
+.shelf-tab[aria-selected="true"] { color: var(--shelf-accent); }
 
 .shelf-tab[aria-selected="true"] .shelf-tab__count { opacity: 1; }
 
@@ -297,7 +329,7 @@ body.home-wallpaper:has(.shelf-page)::before {
   left: 0;
   width: var(--w, 0);
   height: 2px;
-  background: #fadca6;
+  background: var(--shelf-accent);
   translate: var(--x, 0) 0;
   transition: translate 420ms ease, width 420ms ease;
 }
@@ -335,7 +367,7 @@ body.home-wallpaper:has(.shelf-page)::before {
 
 .shelf-state:hover { color: white; }
 
-.shelf-state[aria-pressed="true"] { color: #ffdda5; }
+.shelf-state[aria-pressed="true"] { color: var(--shelf-accent); }
 
 .shelf-search {
   display: flex;
@@ -347,7 +379,7 @@ body.home-wallpaper:has(.shelf-page)::before {
   border-left: 1px solid var(--shelf-rule);
 }
 
-.shelf-search:focus-within { border-color: #ffdc9f; }
+.shelf-search:focus-within { border-color: var(--shelf-accent); }
 
 .shelf-search svg {
   width: 15px;
@@ -407,12 +439,15 @@ body.home-wallpaper:has(.shelf-page)::before {
 .shelf-planks::before {
   inset: calc(-.2 * var(--row)) -5.556% auto;
   height: calc(3.92 * var(--row));
-  background: url('../assets/shipwreck/hold.webp') center / 100% 100% no-repeat;
+  background-image: url('../assets/shipwreck/hold.svg'), url('../assets/shipwreck/hold.webp');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   mask-image: linear-gradient(transparent, black 5% 94%, transparent);
 }
 .shelf-planks::after {
   inset: 0;
   overflow: hidden;
+  filter: brightness(.82);
   background:
     radial-gradient(ellipse 10% 3% at 53% 92%,#cbffffd9, #52e4f966 28%, transparent 83%),
     radial-gradient(ellipse 18% 6% at 33% 91%,#65ecff94, transparent 70%),
@@ -520,7 +555,7 @@ body.home-wallpaper:has(.shelf-page)::before {
 .shelf-pager__step:not(:disabled):hover { color: white; }
 
 .shelf-pager__page[aria-current="page"] {
-  color: #ffdda5;
+  color: var(--shelf-accent);
   text-decoration: underline;
   text-underline-offset: 6px;
 }
@@ -1363,8 +1398,13 @@ body.home-wallpaper:has(.shelf-page)::before {
     content: '';
     top: calc(-.2 * var(--row));
     height: calc(3.92 * var(--row));
-    background: url('../assets/shipwreck/hold.webp') center / auto 100% no-repeat;
+    background-size: auto 100%;
+    background-position: center;
     pointer-events: none;
+  }
+  .shelf-scene::before, .shelf-scene::after {
+    background-image: url('../assets/shipwreck/hold.svg'), url('../assets/shipwreck/hold.webp');
+    background-repeat: no-repeat;
   }
   .shelf-planks::before { z-index: -3; }
   .shelf-scene::before, .shelf-scene::after {

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="784" viewBox="0 0 1536 784" preserveAspectRatio="none">
+  <!-- Simple faces on the timber, leaving the original rim light and brass exposed. -->
+  <defs>
+    <g id="beam">
+      <path fill="#031420" opacity=".6" d="M80 248H1456L1439 269H95Z"/>
+      <path fill="#403735" opacity=".66" d="M75 231H1461V246H75Z"/>
+      <path fill="#213e4a" opacity=".57" d="M75 228L94 217H1442L1461 228Z"/>
+      <path fill="#c59c69" opacity=".55" d="M75 230H362L319 232H75ZM467 230H904L798 232H507ZM1002 230H1460V232L1245 231 1190 233Z"/>
+      <path fill="#081925" opacity=".48" d="M75 240L257 244 390 241 329 246 870 244 922 240 906 244 1461 241V249H75Z"/>
+    </g>
+    <g id="wall" fill="#0c2331">
+      <path opacity=".66" d="M68 53H1468V155H68ZM72 160H1464V215H72Z"/>
+      <path opacity=".45" d="M75 264H1461V334H75ZM75 340H1461V414H75Z"/>
+      <path opacity=".56" d="M68 467H1468V541H68ZM68 548H1468V613H68Z"/>
+    </g>
+  </defs>
+  <use href="#wall"/>
+  <path fill="#102a38" opacity=".43" d="M0 0H68Q28 175 78 355Q92 531 22 722H0ZM1536 0H1468Q1508 175 1458 355Q1444 531 1514 722H1536Z"/>
+  <use href="#beam"/><use href="#beam" y="202"/><use href="#beam" y="401"/>
+  <path fill="#0c2331" opacity=".5" d="M0 667H1536V784H0Z"/>
+</svg>
