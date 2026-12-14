@@ -48,30 +48,32 @@ const states = [
       </div>
     </header>
 
-    <div class="shelf-planks" data-planks aria-live="polite">
-      <script is:inline>
-        const shelfPlanks = document.currentScript.parentElement;
-        const shelfParams = new URLSearchParams(location.search);
-        if (shelfParams.has('shelf') || shelfParams.has('tag') || shelfParams.has('page')) {
-          shelfPlanks.dataset.filtered = '';
-        }
-      </script>
-      {/* Show a small first batch while the responsive shelf loads. */}
-      {shelf.slice(0, 9).map((item) => (
-        <span class={`shelf-item shelf-item--${item.format} shelf-item--${current(item).state}`} title={item.title}>
-          <span class="shelf-item__body">
-            <span class="shelf-item__object">
-              <span class="shelf-item__blank">{coverTitle(item.title)}</span>
-              {item.cover && covers[item.cover] && <span class="shelf-item__ph" aria-hidden="true" style={`--ph: url("${covers[item.cover].ph}")`}></span>}
-              {item.cover && <img src={thumbSrc(item.cover, base, covers)} alt="" width="240" height="340" decoding="async" />}
+    <div class="shelf-scene">
+      <div class="shelf-planks" data-planks aria-live="polite">
+        <script is:inline>
+          const shelfPlanks = document.currentScript.parentElement;
+          const shelfParams = new URLSearchParams(location.search);
+          if (shelfParams.has('shelf') || shelfParams.has('tag') || shelfParams.has('page')) {
+            shelfPlanks.dataset.filtered = '';
+          }
+        </script>
+        {/* Show a small first batch while the responsive shelf loads. */}
+        {shelf.slice(0, 9).map((item) => (
+          <span class={`shelf-item shelf-item--${item.format} shelf-item--${current(item).state}`} title={item.title}>
+            <span class="shelf-item__body">
+              <span class="shelf-item__object">
+                <span class="shelf-item__blank">{coverTitle(item.title)}</span>
+                {item.cover && covers[item.cover] && <span class="shelf-item__ph" aria-hidden="true" style={`--ph: url("${covers[item.cover].ph}")`}></span>}
+                {item.cover && <img src={thumbSrc(item.cover, base, covers)} alt="" width="240" height="340" decoding="async" />}
+              </span>
             </span>
           </span>
-        </span>
-      ))}
-      <p class="shelf-loading">
-        正在加载书架… <a href="">重新加载</a>
-      </p>
-      <p class="shelf-empty" data-empty hidden></p>
+        ))}
+        <p class="shelf-loading">
+          正在加载书架… <a href="">重新加载</a>
+        </p>
+        <p class="shelf-empty" data-empty hidden></p>
+      </div>
     </div>
 
     <footer class="shelf-pager" data-pager hidden>

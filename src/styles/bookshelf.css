@@ -101,10 +101,17 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 @media (max-width: 760px) {
   body.home-wallpaper:has(.shelf-page) { --hull-height: 316px; }
-  .home-wallpaper:has(.shelf-page) .site-header { min-height: 93px; align-items: flex-start; padding-top: 19px; }
   .home-wallpaper:has(.shelf-page) .site-shell::before {
-    height: 218px;
-    mask-image: linear-gradient(black 68%,transparent);
+    height: clamp(158px, 28vw, 200px);
+    background-size: 100% 100%, auto 100%;
+    background-position: center, 60% top;
+    mask-image: linear-gradient(black 65%,transparent);
+  }
+  .home-wallpaper:has(.shelf-page) .site-header {
+    align-items: flex-start;
+    padding-top: 19px;
+    min-height: 108px;
+    text-shadow: 0 1px 6px #031525;
   }
   .wreck-light { height: 355px; }
   .wreck-light i { width: 42%; }
@@ -1330,8 +1337,8 @@ body.home-wallpaper:has(.shelf-page)::before {
   .shelf-tabs__list { gap: 24px; }
 
   .shelf {
-    --row: 160px;
-    --item-w: 70px;
+    --row: clamp(151px, 45vw, 183px);
+    --item-w: 88px;
     --gap: 14px;
     gap: 9px;
   }
@@ -1343,9 +1350,51 @@ body.home-wallpaper:has(.shelf-page)::before {
   .shelf-state { font-size: 14px; white-space: nowrap; }
   .shelf-search { flex: 1; min-width: 0; padding-left: 16px; }
   .shelf-tagfilter select { max-width: 34vw; }
-  .shelf-planks { margin-top: 4px; }
+  /* Keep the wood at the same scale as the row pitch. Crop the centre
+     and bring the two ends in independently so the fittings stay round. */
+  .shelf-scene {
+    --edge: calc(var(--row) * .17);
+    position: relative;
+    isolation: isolate;
+    margin-top: 4px;
+  }
+  .shelf-scene::before, .shelf-scene::after, .shelf-planks::before {
+    position: absolute;
+    content: '';
+    top: calc(-.2 * var(--row));
+    height: calc(3.92 * var(--row));
+    background: url('../assets/shipwreck/hold.webp') center / auto 100% no-repeat;
+    pointer-events: none;
+  }
+  .shelf-planks::before { z-index: -3; }
+  .shelf-scene::before, .shelf-scene::after {
+    z-index: -2;
+    width: calc(var(--row) * .5);
+    mask-image: linear-gradient(to right, black 58%, transparent),
+      linear-gradient(transparent, black 6% 93%, transparent);
+    mask-composite: intersect;
+  }
+  .shelf-scene::before {
+    left: -5.556%;
+    background-position: calc(var(--row) * -.19) center;
+  }
+  .shelf-scene::after {
+    right: -5.556%;
+    background-position: right calc(var(--row) * -.19) center;
+    mask-image: linear-gradient(to left, black 58%, transparent),
+      linear-gradient(transparent, black 6% 93%, transparent);
+  }
+  .shelf-planks {
+    margin-top: 0;
+    isolation: auto;
+    padding-inline: calc(var(--edge) + 3px);
+  }
   .shelf-item { width: min(calc(100% - 2px), calc(var(--h) * .7)); }
 
+  .shelf-planks .shelf-item:not(.shelf-item--game) .shelf-item__object {
+    height: auto;
+    aspect-ratio: 12 / 17;
+  }
   .shelf-item__tag { display: none; }
 
   .shelf-pager { gap: 4px; }
@@ -2331,4 +2380,9 @@ body.home-wallpaper:has(.shelf-page)::before {
 @media (max-width: 760px) {
   .shelf-finder__bar select { max-width: 82px; }
   .shelf-finder__foot { flex-wrap: wrap; }
+}
+
+@media (max-width: 450px) {
+  .shelf-planks { grid-template-columns: repeat(3,minmax(0,1fr)); padding-inline: 5%; }
+  .shelf { --gap: clamp(9px,3.7vw,16px); }
 }
