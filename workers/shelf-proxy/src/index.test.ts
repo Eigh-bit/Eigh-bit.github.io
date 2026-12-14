@@ -128,3 +128,148 @@ test('unknown routes 404, bad params 400', async () => {
   assert.equal((await handle(req('/search?q=&cat=movie'), fetchWith(() => new Response('')))).status, 400);
   assert.equal((await handle(req('/subject?id=abc&cat=movie'), fetchWith(() => new Response('')))).status, 400);
 });
+
+// ---------- owner editing: password login and the GitHub relay ----------
+
+const env = { EDITOR_PASSWORD: 'correct horse battery', GITHUB_TOKEN: 'ghp_server_side' };
+const REPO = '/github/repos/Eigh-bit/Eigh-bit.github.io';
+const NOW = Date.UTC(2026, 11, 14);
+const DAY = 86400000;
+
+const post = (path: string, body: unknown, headers: Record<string, string> = {}) =>
+  new Request(`https://proxy.example${path}`, {
+    method: 'POST',
+    headers: { origin: ORIGIN, 'content-type': 'application/json', ...headers },
+    body: JSON.stringify(body),
+  });
+
+const limiter = (allow: boolean, keys: string[] = []) => ({
+  limit: async ({ key }: { key: string }) => { keys.push(key); return { success: allow }; },
+});
+
+async function session(password = env.EDITOR_PASSWORD, now = NOW) {
+  const response = await handle(post('/auth/login', { password }), fetchWith(() => new Response('')), env, now);
+  return (await response.json()).session as string;
+}
+
+const relay = (path: string, token: string | null, init: RequestInit = {}) =>
+  new Request(`https://proxy.example${path}`, {
+    ...init,
+    headers: { origin: ORIGIN, ...(token ? { authorization: `Bearer ${token}` } : {}), ...(init.headers as Record<string, string> ?? {}) },
+  });
+
+test('login: the right password gets a 30-day session, a wrong one does not', async () => {
+  const good = await handle(post('/auth/login', { password: env.EDITOR_PASSWORD }), fetchWith(() => new Response('')), env, NOW);
+  assert.equal(good.status, 200);
+  assert.equal(good.headers.get('access-control-allow-origin'), ORIGIN);
+  const body = await good.json();
+  assert.match(body.session, /^v1\.\d+\.[\w-]+$/);
+  assert.equal(body.expires, NOW + 30 * DAY);
+  assert.ok(!JSON.stringify(body).includes(env.GITHUB_TOKEN));
+
+  const bad = await handle(post('/auth/login', { password: 'guess' }), fetchWith(() => new Response('')), env, NOW);
+  assert.equal(bad.status, 401);
+  assert.equal((await bad.json()).session, undefined);
+});
+
+test('login: too many tries are refused before the password is checked', async () => {
+  const keys: string[] = [];
+  const limited = { ...env, LOGIN_LIMIT: limiter(false, keys), LOGIN_LIMIT_ALL: limiter(true) };
+  const response = await handle(post('/auth/login', { password: env.EDITOR_PASSWORD }, { 'cf-connecting-ip': '203.0.113.9' }), fetchWith(() => new Response('')), limited, NOW);
+  assert.equal(response.status, 429);
+  assert.deepEqual(keys, ['203.0.113.9']);
+  const everyone = { ...env, LOGIN_LIMIT: limiter(true), LOGIN_LIMIT_ALL: limiter(false) };
+  assert.equal((await handle(post('/auth/login', { password: env.EDITOR_PASSWORD }), fetchWith(() => new Response('')), everyone, NOW)).status, 429);
+});
+
+test('login: answers 503 until the secrets are set', async () => {
+  const response = await handle(post('/auth/login', { password: 'x' }), fetchWith(() => new Response('')), {}, NOW);
+  assert.equal(response.status, 503);
+});
+
+test('relay: forwards to GitHub with the server-side token', async () => {
+  const token = await session();
+  const seen: { url: string; auth: string | null; agent: string | null; accept: string | null; method?: string; body?: string }[] = [];
+  const upstream = fetchWith((url, init = {}) => {
+    const headers = new Headers(init.headers);
+    seen.push({ url, auth: headers.get('authorization'), agent: headers.get('user-agent'), accept: headers.get('accept'), method: init.method, body: init.body as string });
+    return Response.json({ sha: 'abc' }, { status: 201 });
+  });
+  const response = await handle(relay(`${REPO}/git/blobs`, token, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', accept: 'application/vnd.github+json' },
+    body: JSON.stringify({ content: 'eA==', encoding: 'base64' }),
+  }), upstream, env, NOW + DAY);
+  assert.equal(response.status, 201);
+  assert.deepEqual(await response.json(), { sha: 'abc' });
+  assert.equal(response.headers.get('access-control-allow-origin'), ORIGIN);
+  assert.equal(seen[0].url, 'https://api.github.com/repos/Eigh-bit/Eigh-bit.github.io/git/blobs');
+  assert.equal(seen[0].auth, `Bearer ${env.GITHUB_TOKEN}`);
+  assert.ok(seen[0].agent);
+  assert.equal(seen[0].accept, 'application/vnd.github+json');
+  assert.equal(seen[0].method, 'POST');
+  assert.equal(seen[0].body, JSON.stringify({ content: 'eA==', encoding: 'base64' }));
+});
+
+test('relay: keeps the query string for reads', async () => {
+  const token = await session();
+  const calls: string[] = [];
+  await handle(relay(`${REPO}/contents/src/data/shelf.json?ref=abc123`, token), fetchWith(() => new Response('[]'), calls), env, NOW);
+  await handle(relay(`${REPO}/actions/runs?head_sha=abc123`, token), fetchWith(() => new Response('{}'), calls), env, NOW);
+  assert.deepEqual(calls, [
+    'https://api.github.com/repos/Eigh-bit/Eigh-bit.github.io/contents/src/data/shelf.json?ref=abc123',
+    'https://api.github.com/repos/Eigh-bit/Eigh-bit.github.io/actions/runs?head_sha=abc123',
+  ]);
+});
+
+test('relay: no, forged, expired or old-password sessions get 401 and reach nothing', async () => {
+  const calls: string[] = [];
+  const upstream = fetchWith(() => new Response('{}'), calls);
+  const token = await session();
+  const [version, expires] = token.split('.');
+  const forged = `${version}.${Number(expires) + DAY}.${token.split('.')[2]}`;
+  const oldPassword = await handle(post('/auth/login', { password: 'old password' }), fetchWith(() => new Response('')), { ...env, EDITOR_PASSWORD: 'old password' }, NOW);
+  for (const [bearer, now] of [[null, NOW], ['nonsense', NOW], [forged, NOW], [token, NOW + 31 * DAY], [(await oldPassword.json()).session, NOW]] as const) {
+    const response = await handle(relay(`${REPO}/git/ref/heads/main`, bearer), upstream, env, now);
+    assert.equal(response.status, 401, String(bearer));
+  }
+  assert.equal(calls.length, 0);
+});
+
+test('relay: only this repository and the calls the editors make', async () => {
+  const token = await session();
+  const calls: string[] = [];
+  const upstream = fetchWith(() => new Response('{}'), calls);
+  const refused: [string, string][] = [
+    ['GET', '/github/repos/Eigh-bit/another-repo/git/ref/heads/main'],
+    ['GET', '/github/repos/Eigh-bit/Eigh-bit.github.io/collaborators'],
+    ['PATCH', '/github/repos/Eigh-bit/Eigh-bit.github.io/git/refs/heads/gh-pages'],
+    ['GET', '/github/repos/Eigh-bit/Eigh-bit.github.io/contents/.github/workflows/deploy.yml'],
+    ['DELETE', '/github/repos/Eigh-bit/Eigh-bit.github.io/git/refs/heads/main'],
+    ['POST', '/github/user/repos'],
+    ['GET', '/github/repos/Eigh-bit/Eigh-bit.github.io/../other'],
+  ];
+  for (const [method, path] of refused) {
+    const response = await handle(relay(path, token, { method, ...(method === 'GET' ? {} : { body: '{}' }) }), upstream, env, NOW);
+    assert.ok([403, 404, 405].includes(response.status), `${method} ${path} → ${response.status}`);
+  }
+  assert.equal(calls.length, 0);
+});
+
+test('relay: a rejected server-side token is not mistaken for a bad session', async () => {
+  const token = await session();
+  const response = await handle(relay(`${REPO}/git/ref/heads/main`, token), fetchWith(() => Response.json({ message: 'Bad credentials' }, { status: 401 })), env, NOW);
+  assert.equal(response.status, 502);
+  assert.equal((await response.json()).error, 'github-token');
+});
+
+test('preflight allows the editor calls', async () => {
+  const response = await handle(new Request(`https://proxy.example${REPO}/git/blobs`, {
+    method: 'OPTIONS',
+    headers: { origin: ORIGIN, 'access-control-request-method': 'POST', 'access-control-request-headers': 'authorization, content-type' },
+  }), fetchWith(() => new Response('')), env, NOW);
+  assert.equal(response.status, 204);
+  assert.match(response.headers.get('access-control-allow-methods') ?? '', /POST/);
+  assert.match(response.headers.get('access-control-allow-methods') ?? '', /PATCH/);
+  assert.match(response.headers.get('access-control-allow-headers') ?? '', /authorization/i);
+});

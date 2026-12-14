@@ -1,6 +1,6 @@
 import { matchesMemory, change, parseTags, parts, type Memory } from '../lib/memory';
 import { type GitHubStore, AuthError } from '../lib/shelf/github';
-import { authorize, needsBinding, preview } from '../lib/editor-access';
+import { authorize, logOut, preview, resume } from '../lib/editor-access';
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const view = byId('mem-view');
@@ -20,7 +20,6 @@ if (preview) {
 let store: GitHubStore<Memory> | undefined;
 let selected: Memory | undefined;
 let action: 'new' | 'edit' | 'delete' = 'new';
-let binding = false;
 let busy = false;
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') {
@@ -115,16 +114,16 @@ async function open(kind: typeof action, entry?: Memory) {
   action = kind;
   form.reset();
   byId('mem-error').textContent = '';
+  if (!unlocked && (store = resume<Memory>('memory'))) {
+    unlocked = true;
+    byId('lock').hidden = false;
+  }
   const auth = !unlocked;
-  const initial = auth && await needsBinding();
-  binding = initial;
   for (const [name,visible] of [['mem-auth',auth],['mem-fields',!auth && kind !== 'delete']] as const) {
     const group = byId<HTMLFieldSetElement>(name);
     group.hidden = group.disabled = !visible;
   }
-  byId('mem-token').hidden = !initial;
-  input('token').required = initial;
-  byId('mem-help').textContent = initial ? '首次使用需要绑定 GitHub，授权仅加密保存在此浏览器。' : '请输入编辑密码。';
+  byId('mem-help').textContent = '请输入编辑密码。登录后这台设备 30 天内无需再输。';
   byId('mem-action').textContent = auth ? '解锁编辑' : kind === 'delete' ? '删除「' + entry?.title + '」？' : kind === 'edit' ? '编辑记忆' : '写记忆';
   byId('confirm').textContent = auth ? '解锁' : kind === 'delete' ? '确认删除' : preview ? '保存到本机' : '保存并公开发布';
   const now = new Date();
@@ -143,7 +142,7 @@ form.onsubmit = async event => {
   byId('mem-error').textContent = '处理中…';
   try {
     if (!unlocked) {
-      store = await authorize<Memory>('memory', input('pin').value, binding ? input('token').value.trim() : '');
+      store = await authorize<Memory>('memory', input('pin').value);
       unlocked = true;
       byId('lock').hidden = false;
       dialog.close();
@@ -170,7 +169,13 @@ form.onsubmit = async event => {
     location.hash = next?.id ?? '';
     render();
   } catch (error) {
-    byId('mem-error').textContent = error instanceof AuthError ? '授权已失效，请在书架重新绑定。' :
+    if (error instanceof AuthError) {
+      logOut();
+      unlocked = false;
+      store = undefined;
+      byId('lock').hidden = true;
+    }
+    byId('mem-error').textContent = error instanceof AuthError ? '登录已过期，请关闭后重新输入密码。' :
       error instanceof Error ? error.message : '保存失败，请重试。';
   } finally {
     busy = false;
@@ -178,10 +183,10 @@ form.onsubmit = async event => {
   }
 };
 dialog.oncancel = event => { if (busy) event.preventDefault(); };
-dialog.onclose = () => { input('pin').value = ''; input('token').value = ''; };
+dialog.onclose = () => { input('pin').value = ''; };
 byId('dismiss').onclick = () => dialog.close();
 byId('write').onclick = () => open('new');
-byId('lock').onclick = () => { unlocked = false; store = undefined; byId('lock').hidden = true; status.textContent = '已锁定'; };
+byId('lock').onclick = () => { logOut(); unlocked = false; store = undefined; byId('lock').hidden = true; status.textContent = '已锁定'; };
 let listPosition = 0;
 view.addEventListener('click', event => {
   if ((event.target as Element).closest('.mem-card')) listPosition = window.scrollY;

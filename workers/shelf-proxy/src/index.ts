@@ -1,6 +1,15 @@
-// shelf-proxy: a small Cloudflare Worker that lets the bookshelf page search
-// Douban. Douban sends no CORS headers and checks the Referer on images, so
-// the page asks this Worker instead. Only the site itself may use it.
+// shelf-proxy: a small Cloudflare Worker for the site's owner editing.
+//
+// - Douban search: Douban sends no CORS headers and checks the Referer on
+//   images, so the bookshelf page asks this Worker instead.
+// - Password login: the GitHub token lives here as a secret (GITHUB_TOKEN),
+//   never in the browser. POST /auth/login with the editing password
+//   (EDITOR_PASSWORD) returns a signed 30-day session; /github/… relays the
+//   few GitHub calls the editors make, for this repository only, adding the
+//   token. Login attempts are rate-limited (LOGIN_LIMIT per address,
+//   LOGIN_LIMIT_ALL overall; see wrangler.toml).
+//
+// Only the site itself may use it.
 
 import type { Category, SourceDetails, SourceHit } from '../../../src/lib/shelf/types.ts';
 
@@ -26,7 +35,8 @@ const json = (body: unknown, status: number, origin: string, extra: Record<strin
 
 const cors = (origin: string): Record<string, string> => ({
   'access-control-allow-origin': origin,
-  'access-control-allow-methods': 'GET, OPTIONS',
+  'access-control-allow-methods': 'GET, POST, PATCH, OPTIONS',
+  'access-control-allow-headers': 'authorization, content-type, accept, x-github-api-version',
   vary: 'Origin',
 });
 
@@ -228,12 +238,134 @@ async function image(fetchImpl: typeof fetch, target: URL, origin: string): Prom
   return json({ error: 'image' }, 502, origin);
 }
 
+// ---------- owner login and the GitHub relay ----------
+
+interface RateLimit { limit(options: { key: string }): Promise<{ success: boolean }> }
+
+export interface Env {
+  EDITOR_PASSWORD?: string;
+  GITHUB_TOKEN?: string;
+  LOGIN_LIMIT?: RateLimit;
+  LOGIN_LIMIT_ALL?: RateLimit;
+}
+
+const SESSION_DAYS = 30;
+const bytes = new TextEncoder();
+
+const base64url = (data: ArrayBuffer) =>
+  btoa(String.fromCharCode(...new Uint8Array(data))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const fromBase64url = (text: string) =>
+  Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (char) => char.charCodeAt(0));
+
+/** Equal strings, compared in constant time over their digests. */
+async function same(a: string, b: string): Promise<boolean> {
+  const [x, y] = await Promise.all([a, b].map((text) => crypto.subtle.digest('SHA-256', bytes.encode(text))));
+  const left = new Uint8Array(x);
+  const right = new Uint8Array(y);
+  let diff = 0;
+  for (let i = 0; i < left.length; i += 1) diff |= left[i] ^ right[i];
+  return diff === 0;
+}
+
+// Sessions are signed with a key derived from both secrets, so changing the
+// password (or the token) ends every session at once.
+const sessionKey = async (env: Required<Pick<Env, 'EDITOR_PASSWORD' | 'GITHUB_TOKEN'>>) => crypto.subtle.importKey(
+  'raw',
+  await crypto.subtle.digest('SHA-256', bytes.encode(`session\0${env.EDITOR_PASSWORD}\0${env.GITHUB_TOKEN}`)),
+  { name: 'HMAC', hash: 'SHA-256' },
+  false,
+  ['sign', 'verify'],
+);
+
+const configured = (env: Env): env is Env & Required<Pick<Env, 'EDITOR_PASSWORD' | 'GITHUB_TOKEN'>> =>
+  Boolean(env.EDITOR_PASSWORD && env.GITHUB_TOKEN);
+
+async function login(request: Request, env: Env, origin: string, now: number): Promise<Response> {
+  if (request.method !== 'POST') return json({ error: 'method' }, 405, origin);
+  const address = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  if (env.LOGIN_LIMIT && !(await env.LOGIN_LIMIT.limit({ key: address })).success) return json({ error: 'too-many' }, 429, origin);
+  if (env.LOGIN_LIMIT_ALL && !(await env.LOGIN_LIMIT_ALL.limit({ key: 'all' })).success) return json({ error: 'too-many' }, 429, origin);
+  if (!configured(env)) return json({ error: 'not-configured' }, 503, origin);
+  const body = await request.json().catch(() => null) as { password?: unknown } | null;
+  const password = typeof body?.password === 'string' ? body.password.slice(0, 256) : '';
+  if (!password || !(await same(password, env.EDITOR_PASSWORD))) return json({ error: 'password' }, 401, origin);
+  const expires = now + SESSION_DAYS * 86400000;
+  const payload = `v1.${expires}`;
+  const signature = await crypto.subtle.sign('HMAC', await sessionKey(env), bytes.encode(payload));
+  return json({ session: `${payload}.${base64url(signature)}`, expires }, 200, origin, { 'cache-control': 'no-store' });
+}
+
+async function validSession(request: Request, env: Env, now: number): Promise<boolean> {
+  if (!configured(env)) return false;
+  const match = /^Bearer (v1\.(\d{1,15}))\.([\w-]{20,})$/.exec(request.headers.get('authorization') ?? '');
+  if (!match || Number(match[2]) <= now) return false;
+  try {
+    return await crypto.subtle.verify('HMAC', await sessionKey(env), fromBase64url(match[3]), bytes.encode(match[1]));
+  } catch {
+    return false;
+  }
+}
+
+// The only GitHub calls the editors make (src/lib/shelf/github.ts), on this
+// repository's main branch and its three data files.
+const REPO = 'repos/Eigh-bit/Eigh-bit\\.github\\.io';
+const GITHUB_CALLS: [string, RegExp][] = [
+  ['GET', new RegExp(`^${REPO}/git/ref/heads/main$`)],
+  ['PATCH', new RegExp(`^${REPO}/git/refs/heads/main$`)],
+  ['POST', new RegExp(`^${REPO}/git/(blobs|trees|commits)$`)],
+  ['GET', new RegExp(`^${REPO}/git/commits/[0-9a-f]{40}$`)],
+  ['GET', new RegExp(`^${REPO}/contents/src/data/(shelf|gallery|memory)\\.json$`)],
+  ['GET', new RegExp(`^${REPO}/actions/runs$`)],
+];
+
+async function relay(request: Request, url: URL, env: Env, origin: string, fetchImpl: typeof fetch, now: number): Promise<Response> {
+  if (!(await validSession(request, env, now))) return json({ error: 'session' }, 401, origin);
+  const path = url.pathname.slice('/github/'.length);
+  if (!GITHUB_CALLS.some(([method, pattern]) => method === request.method && pattern.test(path))) {
+    return json({ error: 'not-allowed' }, 403, origin);
+  }
+  const headers: Record<string, string> = {
+    authorization: `Bearer ${env.GITHUB_TOKEN}`,
+    'user-agent': 'shelf-proxy (eigh-bit.github.io)',
+    accept: request.headers.get('accept') ?? 'application/vnd.github+json',
+    'x-github-api-version': '2022-11-28',
+  };
+  const type = request.headers.get('content-type');
+  if (type) headers['content-type'] = type;
+  const upstream = await fetchImpl(`https://api.github.com/${path}${url.search}`, {
+    method: request.method,
+    headers,
+    body: request.method === 'GET' ? undefined : await request.text(),
+  });
+  // The server-side token itself was refused: say so, rather than ask the
+  // owner for a password that is in fact right.
+  if (upstream.status === 401) return json({ error: 'github-token' }, 502, origin);
+  return new Response(upstream.body, {
+    status: upstream.status,
+    headers: {
+      'content-type': upstream.headers.get('content-type') ?? 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      ...cors(origin),
+    },
+  });
+}
+
 // ---------- entry ----------
 
-export async function handle(request: Request, fetchImpl: typeof fetch = fetch): Promise<Response> {
+export async function handle(request: Request, fetchImpl: typeof fetch = fetch, env: Env = {}, now = Date.now()): Promise<Response> {
   const origin = request.headers.get('origin') ?? '';
   if (!ALLOWED_ORIGINS.has(origin)) return new Response('forbidden', { status: 403 });
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors(origin), 'access-control-max-age': '86400' } });
+
+  const owner = new URL(request.url);
+  if (owner.pathname === '/auth/login') return login(request, env, origin, now);
+  if (owner.pathname.startsWith('/github/')) {
+    try {
+      return await relay(request, owner, env, origin, fetchImpl, now);
+    } catch {
+      return json({ error: 'github-unreachable' }, 502, origin);
+    }
+  }
   if (request.method !== 'GET') return json({ error: 'method' }, 405, origin);
 
   const url = new URL(request.url);
@@ -272,5 +404,5 @@ export async function handle(request: Request, fetchImpl: typeof fetch = fetch):
 }
 
 export default {
-  fetch: (request: Request) => handle(request),
+  fetch: (request: Request, env: Env) => handle(request, fetch, env),
 };

@@ -1,6 +1,6 @@
 import { categories, layoutWeights, photoRows, mosaic, showcase, type Category, type Photo, type Tile } from '../lib/gallery';
 import { convert, fileName, localGallery, type Upload } from '../lib/gallery-storage';
-import { authorize, needsBinding, preview } from '../lib/editor-access';
+import { authorize, logOut, preview, resume } from '../lib/editor-access';
 import { AuthError, type GitHubStore } from '../lib/shelf/github';
 
 const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -192,6 +192,7 @@ get('g-all').onclick = () => {
   updateSelection();
 };
 get('g-lock').onclick = () => {
+  logOut();
   unlocked = managing = false;
   client = undefined;
   selected.clear();
@@ -203,7 +204,6 @@ const actions = {import:'批量导入',manage:'管理图片',pin:'加入精选',
 type Action = keyof typeof actions;
 let action: Action = 'import';
 let busy = false;
-let first = false;
 let destination: Category;
 let objectUrls: string[] = [];
 function release() {
@@ -224,6 +224,10 @@ field('images').onchange = () => {
 };
 async function requestAction(kind: Action) {
   action = kind;
+  if (!unlocked && (client = resume<Photo>('gallery'))) {
+    unlocked = true;
+    get('g-lock').hidden = false;
+  }
   if (unlocked && kind === 'manage') {
     managing = !managing;
     selected.clear();
@@ -232,17 +236,14 @@ async function requestAction(kind: Action) {
   }
   release();
   form.reset();
-  first = !unlocked && await needsBinding();
   for (const [name,visible] of [['g-auth',!unlocked],['g-files',unlocked && action==='import']] as const) {
     const group = get<HTMLFieldSetElement>(name);
     group.disabled = group.hidden = !visible;
   }
-  get('g-token').hidden = !first;
-  field('token').required = first;
   field('category').value = category === '全部' || category === '精选' ? categories[0] : category;
   field('include').checked = category === '精选' || !photos.length;
   get('g-action').textContent = unlocked ? actions[action] : '解锁编辑';
-  get('g-help').textContent = !unlocked ? (first ? '首次使用需绑定 GitHub，授权仅加密保存在此浏览器。' : '请输入编辑密码。') :
+  get('g-help').textContent = !unlocked ? '请输入编辑密码。登录后这台设备 30 天内无需再输。' :
     kind === 'import' ? '支持 JPG、PNG、WebP 和 AVIF。大图最长边 2560 像素。' :
     kind === 'unpin' ? '将所选照片移出精选，仍保留在图片库。' :
     kind === 'pin' ? '将所选 ' + selected.size + ' 张图片加入精选，拼图将随机展示其中最多 9 张。' :
@@ -321,7 +322,7 @@ form.onsubmit = async e => {
   try {
     if (!unlocked) {
       get('g-error').textContent = '正在解锁…';
-      client = await authorize<Photo>('gallery',field('pin').value,first ? field('token').value.trim() : '');
+      client = await authorize<Photo>('gallery',field('pin').value);
       unlocked = true;
       get('g-lock').hidden = false;
       if (action === 'manage') dialog.close();
@@ -331,7 +332,13 @@ form.onsubmit = async e => {
       dialog.close();
     }
   } catch (error) {
-    get('g-error').textContent = error instanceof AuthError ? '授权已失效，请在书架重新绑定。' :
+    if (error instanceof AuthError) {
+      logOut();
+      unlocked = managing = false;
+      client = undefined;
+      get('g-lock').hidden = true;
+    }
+    get('g-error').textContent = error instanceof AuthError ? '登录已过期，请关闭后重新输入密码。' :
       error instanceof Error ? error.message : '操作失败，请重试。';
   } finally { busy = form.inert = false; }
 };

@@ -1,5 +1,20 @@
-# Douban proxy for the bookshelf editor. Deploy: npx wrangler deploy (from this folder).
+# Douban proxy and owner login for the site's editors. Deploy: npx wrangler deploy (from this folder).
+# Secrets, set once with `npx wrangler secret put <NAME>`:
+#   GITHUB_TOKEN     fine-grained token for Eigh-bit/Eigh-bit.github.io only
+#                    (Contents: read and write; Actions: read)
+#   EDITOR_PASSWORD  the editing password (12 characters or more)
 name = "shelf-proxy"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+# Login attempts: 5 a minute from one address, 20 a minute in all.
+[[ratelimits]]
+name = "LOGIN_LIMIT"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+[[ratelimits]]
+name = "LOGIN_LIMIT_ALL"
+namespace_id = "1002"
+simple = { limit = 20, period = 60 }

@@ -9,10 +9,17 @@ import { applyOps } from '../lib/shelf/ops';
 import { current, newNoteId } from '../lib/shelf/model';
 import { AuthError, GitHubStore } from '../lib/shelf/github';
 import { SaveQueue, type QueueFile, type SaveStatus, type ShelfStore } from '../lib/shelf/queue';
+import { logIn, logOut, savedSession } from '../lib/editor-access';
 
-import { bindBrowser, forgetBinding, hasBinding, unlockBrowser } from '../lib/shelf/binding';
-
-export const TOKEN_KEY = 'shelf-token-v1';
+/** Removes what the old token login left in this browser (a plain or an encrypted GitHub token). */
+function forgetOldTokenLogin() {
+  try {
+    localStorage.removeItem('shelf-token-v1');
+    indexedDB.deleteDatabase('shelf-editor-v1');
+  } catch {
+    // Storage blocked: nothing was saved there either.
+  }
+}
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
   idle: '已同步',
@@ -20,7 +27,7 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
   saving: '保存中…',
   deploying: '发布中',
   error: '保存失败·重试',
-  auth: '请更新授权',
+  auth: '请重新登录',
 };
 
 const STATUS_DETAIL: Record<SaveStatus, string> = {
@@ -29,7 +36,7 @@ const STATUS_DETAIL: Record<SaveStatus, string> = {
   saving: '正在提交到 GitHub……',
   deploying: '已提交，网站正在重新发布（约 1–2 分钟）。',
   error: '提交没有成功，修改仍保存在这个浏览器里。',
-  auth: '授权无效或已过期，修改仍保存在这个浏览器里。',
+  auth: '登录已过期，修改仍保存在这个浏览器里。',
 };
 
 /** Today as YYYY-MM-DD in local time. */
@@ -44,7 +51,7 @@ export interface ShelfEditor {
   isEditing(): boolean;
 }
 
-type FakeStore = ShelfStore & { verify(token: string): Promise<{ login: string }>; fail(kind: string): void };
+type FakeStore = ShelfStore & { verify(password: string): Promise<{ login: string }>; fail(kind: string): void };
 
 export function mountEditor(app: ShelfApp): ShelfEditor {
   const keyRoot = document.querySelector<HTMLElement>('[data-key]')!;
@@ -57,7 +64,6 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   const logoutButton = menu.querySelector<HTMLButtonElement>('[data-key-logout]')!;
   const login = document.querySelector<HTMLDialogElement>('[data-login]')!;
   const loginForm = login.querySelector<HTMLFormElement>('[data-login-form]')!;
-  const tokenInput = login.querySelector<HTMLInputElement>('[data-login-token]')!;
   const loginError = login.querySelector<HTMLElement>('[data-login-error]')!;
   const loginSubmit = login.querySelector<HTMLButtonElement>('[data-login-submit]')!;
   const toast = document.querySelector<HTMLElement>('[data-toast]')!;
@@ -77,9 +83,6 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   };
 
   const password = login.querySelector<HTMLInputElement>('[data-login-password]')!;
-  const fields = login.querySelector<HTMLElement>('[data-bind-fields]')!;
-  const help = login.querySelector<HTMLElement>('[data-login-help]')!;
-  const reset = login.querySelector<HTMLButtonElement>('[data-login-reset]')!;
   let activeStore: ShelfStore | null = null;
   let editing = false;
   let queue: SaveQueue | null = null;
@@ -88,10 +91,11 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   // ---- status chip ----
   const setStatus = (next: SaveStatus, detail?: string) => {
     status = next;
+    if (next === 'auth' && !fakeMode) logOut(); // the saved session was refused
     keyRoot.dataset.status = next;
     keyLabel.textContent = STATUS_TEXT[next];
     keyButton.setAttribute('aria-label', `书架编辑：${STATUS_TEXT[next]}`);
-    menuDetail.textContent = detail && next !== 'idle' ? `${STATUS_DETAIL[next]}（${detail}）` : STATUS_DETAIL[next];
+    menuDetail.textContent = detail && next !== 'idle' && next !== 'auth' ? `${STATUS_DETAIL[next]}（${detail}）` : STATUS_DETAIL[next];
     retryButton.hidden = next !== 'error';
     reloginButton.hidden = next !== 'auth';
   };
@@ -103,7 +107,10 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
 
   keyButton.addEventListener('click', () => {
     if (!editing) {
-      openLogin();
+      // A session saved on this device (dev fake store: none) opens editing directly.
+      const session = fakeMode ? null : savedSession();
+      if (session) void enter(session);
+      else openLogin();
       return;
     }
     showMenu(menu.hidden);
@@ -123,11 +130,12 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   });
   reloginButton.addEventListener('click', () => {
     showMenu(false);
-    void openLogin(true);
+    openLogin();
   });
 
   const lock = () => {
-    if (queue?.size && !confirm('未提交的修改保留在本机，下次解锁后继续保存。确定锁定？')) return false;
+    if (queue?.size && !confirm('未提交的修改保留在本机，下次登录后继续保存。确定退出？')) return false;
+    logOut();
     showMenu(false);
     queue?.stop();
     activeStore = null;
@@ -141,46 +149,18 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     return true;
   };
   logoutButton.addEventListener('click', lock);
-  menu.querySelector('[data-key-forget]')!.addEventListener('click', async () => {
-    if (!confirm('解除后需要重新授权才能编辑。继续吗？') || !lock()) return;
-    try {
-      await forgetBinding();
-      localStorage.removeItem(TOKEN_KEY);
-    } catch {
-      alert('解除绑定失败，请检查浏览器存储权限。');
-    }
-  });
 
-  let mode: 'unlock' | 'bind' | 'migrate' = 'unlock';
   const showLoginError = (message: string) => {
     loginError.textContent = message;
     loginError.hidden = false;
   };
-  const openLogin = async (forceBind = false) => {
+  const openLogin = () => {
     loginForm.reset();
     loginError.hidden = true;
+    loginSubmit.disabled = false;
     if (!login.open) login.showModal();
-    loginSubmit.disabled = true;
-    try {
-      if (forceBind) mode = 'bind';
-      else if (await hasBinding()) mode = 'unlock';
-      else mode = localStorage.getItem(TOKEN_KEY) ? 'migrate' : 'bind';
-      fields.hidden = mode !== 'bind';
-      tokenInput.required = mode === 'bind';
-      reset.hidden = mode === 'bind';
-      password.autocomplete = mode === 'unlock' ? 'current-password' : 'new-password';
-      login.querySelector('[data-password-label]')!.textContent = mode === 'unlock' ? '编辑密码' : '设置本机编辑密码';
-      help.textContent = mode === 'unlock' ? '输入密码解锁本机的书架编辑。'
-        : mode === 'migrate' ? '已检测到本机授权。设置密码后，授权将加密保存在此浏览器。'
-        : '首次使用或授权过期时需要绑定 GitHub。之后在此浏览器只需输入密码。';
-      loginSubmit.textContent = mode === 'unlock' ? '解锁' : '绑定并编辑';
-      loginSubmit.disabled = false;
-      (mode === 'bind' ? tokenInput : password).focus();
-    } catch {
-      showLoginError('无法访问本机存储，请允许网站保存数据。');
-    }
+    password.focus();
   };
-  reset.addEventListener('click', () => void openLogin(true));
   login.addEventListener('close', () => loginForm.reset());
   login.querySelector('[data-login-cancel]')!.addEventListener('click', () => login.close());
   login.addEventListener('click', (event) => {
@@ -190,34 +170,27 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (loginSubmit.disabled) return;
-    const action = mode;
-    const pin = password.value;
     const label = loginSubmit.textContent;
-    loginSubmit.disabled = reset.disabled = true;
+    loginSubmit.disabled = true;
     loginSubmit.textContent = '验证中…';
     loginError.hidden = true;
     try {
-      let token = tokenInput.value.trim();
-      if (action === 'unlock') token = await unlockBrowser(pin);
-      if (action === 'migrate') token = localStorage.getItem(TOKEN_KEY) ?? '';
-      if (!token) throw new Error('请重新绑定设备。');
-      if (fakeMode) await (await getFake()).verify(token);
-      else await new GitHubStore(token).verify();
+      let session = 'fake';
+      if (fakeMode) await (await getFake()).verify(password.value);
+      else session = await logIn(password.value);
       if (!login.open) return;
-      if (action !== 'unlock') await bindBrowser(token, pin);
-      localStorage.removeItem(TOKEN_KEY);
-      if (!login.open) return;
+      forgetOldTokenLogin();
       login.close();
-      await enter(token);
+      await enter(session);
     } catch (error) {
-      showLoginError(error instanceof AuthError ? 'GitHub 授权已失效，请重新绑定设备。' : (error as Error).message);
+      showLoginError(error instanceof AuthError ? '密码不正确，请重试。' : (error as Error).message);
     } finally {
-      loginSubmit.disabled = reset.disabled = false;
+      loginSubmit.disabled = false;
       loginSubmit.textContent = label;
     }
   });
 
-  const storeFor = async (token: string): Promise<ShelfStore> => (fakeMode ? getFake() : new GitHubStore(token));
+  const storeFor = async (session: string): Promise<ShelfStore> => (fakeMode ? getFake() : new GitHubStore(session));
 
   const sameItems = (a: ShelfItem[], b: ShelfItem[]) => a.length === b.length && JSON.stringify(a) === JSON.stringify(b);
 
@@ -233,8 +206,8 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   });
 
   /** Load the latest shelf from the repository, replay unsaved edits, show the controls. */
-  const enter = async (token: string) => {
-    const store = await storeFor(token);
+  const enter = async (session: string) => {
+    const store = await storeFor(session);
     queue?.stop();
     activeStore = store;
     queue = makeQueue(store);

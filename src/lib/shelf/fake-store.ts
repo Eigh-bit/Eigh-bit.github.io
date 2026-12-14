@@ -31,9 +31,10 @@ export class FakeStore implements ShelfStore {
     sessionStorage.removeItem(KEY);
   }
 
-  async verify(token: string): Promise<{ login: string }> {
+  /** Stands in for the Worker login: the password 'bad' is refused. */
+  async verify(password: string): Promise<{ login: string }> {
     await pause(300);
-    if (token === 'bad') throw new AuthError();
+    if (password === 'bad') throw new AuthError();
     return { login: 'fake-owner' };
   }
 

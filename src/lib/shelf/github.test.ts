@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { AuthError, ConflictError, GitHubStore, encodeUtf8Base64 } from './github.ts';
+import { PROXY_BASE } from './config.ts';
 
 type Call = { url: string; method: string; body: unknown };
 
@@ -25,27 +26,28 @@ test('encodeUtf8Base64 round-trips CJK and emoji', () => {
   assert.equal(Buffer.from(b, 'base64').toString(), '四叠半 😴');
 });
 
-test('verify rejects token without push', async () => {
-  const calls: Call[] = [];
-  const store = new GitHubStore('t', fakeFetch([[/GET .*\/repos\/Eigh-bit\/Eigh-bit\.github\.io$/, 200, { permissions: { push: false } }]], calls));
-  await assert.rejects(store.verify(), AuthError);
-});
-
-test('verify accepts push and sends the token', async () => {
+test('requests go through the Worker relay with the session', async () => {
   const calls: Call[] = [];
   let auth = '';
-  const base = fakeFetch([[/GET .*\/repos\/Eigh-bit\/Eigh-bit\.github\.io$/, 200, { permissions: { push: true } }], [/GET .*\/user$/, 200, { login: 'Eigh-bit' }]], calls);
-  const store = new GitHubStore('secret', (async (url: string, init: RequestInit = {}) => {
+  const base = fakeFetch([[/GET .*\/git\/ref\/heads\/main$/, 200, { object: { sha: 'HEAD1' } }], [/GET .*contents/, 200, '[]']], calls);
+  const store = new GitHubStore('v1.9.session', (async (url: string, init: RequestInit = {}) => {
     auth = new Headers(init.headers).get('authorization') ?? '';
     return base(url, init);
   }) as typeof fetch);
-  assert.deepEqual(await store.verify(), { login: 'Eigh-bit' });
-  assert.equal(auth, 'Bearer secret');
+  await store.read();
+  assert.equal(calls[0].url, `${PROXY_BASE}/github/repos/Eigh-bit/Eigh-bit.github.io/git/ref/heads/main`);
+  assert.ok(calls.every((call) => !call.url.includes('api.github.com')));
+  assert.equal(auth, 'Bearer v1.9.session');
 });
 
-test('verify maps 401 to AuthError', async () => {
-  const store = new GitHubStore('bad', fakeFetch([[/GET .*/, 401, { message: 'Bad credentials' }]], []));
-  await assert.rejects(store.verify(), AuthError);
+test('an expired session is an AuthError', async () => {
+  const store = new GitHubStore('old', fakeFetch([[/GET .*/, 401, { error: 'session' }]], []));
+  await assert.rejects(store.read(), AuthError);
+});
+
+test('a bad token on the Worker is reported plainly, not as a login problem', async () => {
+  const store = new GitHubStore('s', fakeFetch([[/GET .*/, 502, { error: 'github-token' }]], []));
+  await assert.rejects(store.read(), (error: Error) => !(error instanceof AuthError) && /Worker.*GitHub 令牌/.test(error.message));
 });
 
 test('read returns items and head sha', async () => {

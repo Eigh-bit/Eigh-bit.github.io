@@ -1,8 +1,10 @@
 // Reads and writes shelf.json in the site repository through the GitHub
-// REST API, using the owner's fine-grained token. Every save is one commit
-// made with the Git Data API, so cover images and the JSON land together.
+// REST API, relayed by the Cloudflare Worker (workers/shelf-proxy), which adds
+// the owner's token. The browser sends only its login session. Every save is
+// one commit made with the Git Data API, so cover images and the JSON land together.
 
 import type { ShelfItem } from './types.ts';
+import { PROXY_BASE } from './config.ts';
 
 export interface RepoRef { owner: string; repo: string; branch: string; path: string }
 
@@ -14,7 +16,7 @@ export const defaultRef: RepoRef = {
 };
 
 export class AuthError extends Error {
-  constructor(message = '令牌无效或没有写入权限') { super(message); this.name = 'AuthError'; }
+  constructor(message = '登录已过期，请重新输入密码') { super(message); this.name = 'AuthError'; }
 }
 
 export class ConflictError extends Error {
@@ -23,7 +25,7 @@ export class ConflictError extends Error {
 
 export type RunState = 'pending' | 'success' | 'failure' | null;
 
-const API = 'https://api.github.com';
+const API = `${PROXY_BASE}/github`;
 
 /** Base64 of the UTF-8 bytes of `text`. btoa alone throws on CJK and emoji. */
 export function encodeUtf8Base64(text: string): string {
@@ -41,12 +43,12 @@ export function serialiseShelf(items: readonly unknown[]): string {
 }
 
 export class GitHubStore<Item = ShelfItem> {
-  private token: string;
+  private session: string;
   private fetchImpl: typeof fetch;
   private ref: RepoRef;
 
-  constructor(token: string, fetchImpl?: typeof fetch, ref: RepoRef = defaultRef) {
-    this.token = token;
+  constructor(session: string, fetchImpl?: typeof fetch, ref: RepoRef = defaultRef) {
+    this.session = session;
     this.fetchImpl = fetchImpl ?? ((input, init) => fetch(input, init));
     this.ref = ref;
   }
@@ -60,14 +62,19 @@ export class GitHubStore<Item = ShelfItem> {
       method,
       headers: {
         accept,
-        authorization: `Bearer ${this.token}`,
+        authorization: `Bearer ${this.session}`,
         'x-github-api-version': '2022-11-28',
         ...(body === undefined ? {} : { 'content-type': 'application/json' }),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: 'no-store',
     });
-    if (response.status === 401 || response.status === 403) throw new AuthError();
+    if (response.status === 401) throw new AuthError();
+    if (response.status === 502) {
+      const text = await response.clone().text().catch(() => '');
+      if (text.includes('github-token')) throw new Error('Worker 里的 GitHub 令牌无效或已过期，需要更新。');
+      throw new Error('暂时连不上 GitHub，请稍后再试。');
+    }
     return response;
   }
 
@@ -79,17 +86,6 @@ export class GitHubStore<Item = ShelfItem> {
       throw new Error(`GitHub ${method} ${response.status}: ${text.slice(0, 200)}`);
     }
     return response.json() as Promise<T>;
-  }
-
-  /** Checks the token can push to the repository and returns the account name. */
-  async verify(): Promise<{ login: string }> {
-    const repo = await this.json<{ permissions?: { push?: boolean } }>('GET', this.repoUrl);
-    if (!repo.permissions?.push) throw new AuthError('令牌没有这个仓库的写入权限');
-    const user = await this.json<{ login: string }>('GET', `${API}/user`).catch((error) => {
-      if (error instanceof AuthError) throw error;
-      return { login: this.ref.owner };
-    });
-    return { login: user.login };
   }
 
   /** The branch head and the shelf as of that commit. */
