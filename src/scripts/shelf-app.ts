@@ -257,6 +257,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       for (const node of next) node.getAnimations().forEach((animation) => animation.cancel());
       planks.replaceChildren(...next, empty);
       shown = next;
+      for (const node of shown) node.classList.toggle('is-held', dialog.open && node.dataset.id === openId);
       empty.hidden = shown.length > 0;
       if (!shown.length) {
         empty.textContent = view.query || view.state !== 'all' || view.tag ? '没有找到符合条件的作品。' : '这一层还空着。';
@@ -379,14 +380,90 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     detailBody.dataset.id = item.id;
     renderDetail(document, detailBody, withCover(item), { base: opts.base, editing, allTags, covers });
     const info = detailBody.querySelector<HTMLElement>('.shelf-detail__info')!;
+    // Keep the already decoded thumbnail visible while the original downloads.
+    const thumb = slot()?.querySelector('img');
+    const placeholder = detailBody.querySelector<HTMLElement>('.shelf-item__ph');
+    if (placeholder && thumb?.naturalWidth) placeholder.style.setProperty('--ph', `url(${JSON.stringify(thumb.currentSrc)})`);
     if (editing) for (const handler of detailHandlers) handler(item, info);
   };
 
+  // Measure the visible jacket, including any hover lift. Only the detail
+  // copy moves; its slot stays in the grid and keeps the page layout stable.
+  const slot = () => openId ? nodes.get(openId)?.node : undefined;
+  let flight: Animation | undefined;
+
+  const moveCover = (returning: boolean, origin?: DOMRect) => {
+    const cover = detailBody.querySelector<HTMLElement>('.shelf-detail__cover');
+    if (!cover || reduced()) return;
+    const current = cover.getBoundingClientRect();
+    flight?.cancel();
+    const dest = cover.getBoundingClientRect();
+    const target = returning ? slot()?.getBoundingClientRect() : origin;
+    const visible = target && target.width && target.bottom > 0 && target.top < innerHeight;
+    const place = (rect: DOMRect) =>
+      `translate(${rect.left - dest.left}px,${rect.top - dest.top}px) scale(${rect.width / dest.width},${rect.height / dest.height})`;
+    const home = visible ? { transform: place(target) } : { opacity: 0, transform: 'translateY(12px) scale(.96)' };
+    const held = { transform: place(current), opacity: 1 };
+    flight = cover.animate(returning ? [held, home] : [home, held], {
+      duration: returning ? 440 : 640,
+      easing: returning ? 'cubic-bezier(.4,0,.25,1)' : 'cubic-bezier(.18,.78,.22,1)',
+      fill: returning ? 'forwards' : 'none',
+    });
+    return flight;
+  };
+
+  // The flight owns the outer rect. Turn all six faces around that stable rect.
+  let drag: { id: number; x: number; start: number; cover: HTMLElement } | undefined;
+  const resetTilt = () => {
+    drag?.cover.classList.remove('is-turning');
+    drag = undefined;
+    dialog.style.removeProperty('--pitch');
+    dialog.style.removeProperty('--yaw');
+    dialog.style.removeProperty('--light');
+  };
+
+  detailBody.addEventListener('pointerdown', (event) => {
+    const cover = (event.target as Element).closest<HTMLElement>('.shelf-detail__cover');
+    if (!cover || event.button !== 0 || !event.isPrimary || reduced()) return;
+    drag = { id: event.pointerId, x: event.clientX, start: parseFloat(dialog.style.getPropertyValue('--yaw')) || 0, cover };
+    cover.classList.add('is-turning');
+    cover.setPointerCapture(event.pointerId);
+  });
+  detailBody.addEventListener('lostpointercapture', (event) => {
+    if (event.pointerId === drag?.id) resetTilt();
+  });
+  dialog.addEventListener('pointermove', (event) => {
+    if (reduced() || dialog.classList.contains('is-closing')) return;
+    if (drag ? event.pointerId !== drag.id : event.pointerType !== 'mouse') return;
+    const cover = drag?.cover ?? (event.target as Element).closest('.shelf-detail__cover');
+    if (!cover) return resetTilt();
+    const box = cover.getBoundingClientRect();
+    const relative = (n: number) => Math.max(-1, Math.min(1, 2 * n - 1));
+    const x = relative((event.clientX - box.left) / box.width);
+    const y = relative((event.clientY - box.top) / box.height);
+    const angle = drag ? drag.start + 96 * (event.clientX - drag.x) / box.width : x * 10;
+    dialog.style.setProperty('--pitch', `${-y * 6}deg`);
+    dialog.style.setProperty('--yaw', `${Math.max(-71, Math.min(43, angle))}deg`);
+    dialog.style.setProperty('--light', `${50 - x * 28}%`);
+  });
+  dialog.addEventListener('pointerleave', () => { if (!drag) resetTilt(); });
+
+
   const openDetail = (id: string) => {
+    if (dialog.classList.contains('is-closing') || !items.some(item => item.id === id)) return;
+    const opening = !dialog.open;
+    if (id !== openId) slot()?.classList.remove('is-held');
     openId = id;
+    const source = slot();
+    const rect = source?.querySelector('.shelf-item__object')?.getBoundingClientRect();
     drawDetail();
-    dialog.querySelector('.shelf-detail__panel')!.scrollTop = 0;
-    if (!dialog.open) dialog.showModal();
+    source?.classList.add('is-held');
+    if (!opening) return;
+    if (innerWidth > document.documentElement.clientWidth) {
+      document.documentElement.style.setProperty('--shelf-gutter', 'stable');
+    }
+    dialog.showModal();
+    moveCover(false, rect);
   };
 
   planks.addEventListener('click', (event) => {
@@ -396,17 +473,24 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     openDetail(button.dataset.id!);
   });
 
-  const close = () => {
+  const close = async () => {
     if (!dialog.open || dialog.classList.contains('is-closing')) return;
-    if (reduced()) {
-      dialog.close();
-      return;
-    }
     dialog.classList.add('is-closing');
-    window.setTimeout(() => {
-      dialog.classList.remove('is-closing');
-      dialog.close();
-    }, 260);
+    resetTilt();
+    const floating = detailBody.querySelector<HTMLElement>('.shelf-detail__float');
+    if (floating && !reduced()) {
+      const pose = getComputedStyle(floating).transform;
+      floating.style.animation = 'none';
+      floating.animate([{ transform: pose }, { transform: 'none' }], { duration: 360, easing: 'ease-out' });
+    }
+    const trip = moveCover(true);
+    if (trip) await trip.finished.catch(() => {});
+    dialog.close();
+    document.documentElement.style.removeProperty('--shelf-gutter');
+    dialog.classList.remove('is-closing');
+    flight?.cancel();
+    flight = undefined;
+    slot()?.classList.remove('is-held');
   };
 
   dialog.addEventListener('cancel', (event) => {
@@ -414,12 +498,16 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     close();
   });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    document.documentElement.style.removeProperty('--shelf-gutter');
+    slot()?.classList.remove('is-held');
     openId = null;
     const node = opener?.dataset.id ? nodes.get(opener.dataset.id)?.node : null;
     (node?.isConnected ? node : null)?.focus({ preventScroll: true });
   });
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog || (event.target as Element).closest('[data-close]')) close();
+    const target = event.target as Element;
+    if (target.closest('[data-close]') || !target.closest('.shelf-detail__info, .shelf-detail__cover')) close();
   });
 
   const redraw = () => {

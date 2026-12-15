@@ -759,17 +759,18 @@ body.home-wallpaper:has(.shelf-page)::before {
   content: "";
 }
 
-/* Keep the bevel above the cover so opaque artwork cannot hide the edge. */
+/* Open linework, kept clear of the artwork and its loading placeholder. */
+.shelf-item__object[data-medium] {
+  background: transparent;
+  border-radius: 0;
+  padding: 4.2%;
+}
+
 .shelf-item__object::before {
   position: absolute;
   inset: 0;
   z-index: 1;
-  border-radius: inherit;
-  background:
-    linear-gradient(105deg, #ffffff20, transparent 24%),
-    linear-gradient(0deg, #00112438, transparent 16%);
-  box-shadow: inset 0 1px 0 #f2feff8a, inset 1px 0 0 #e5f8ff55,
-    inset -1px 0 1px #04112675, inset 0 -2px 2px #02153166;
+  background: var(--lines) center / 100% 100% no-repeat;
   pointer-events: none;
   content: "";
 }
@@ -798,7 +799,8 @@ body.home-wallpaper:has(.shelf-page)::before {
 .shelf-item__object::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0%) 35%, rgb(255 255 255 / 16%) 48%, rgb(255 255 255 / 0%) 60%);
+  z-index: 2;
+  background-image: linear-gradient(115deg, transparent 36%, #d9f4ff20 48%, transparent 60%);
   background-size: 260% 100%;
   background-position: 100% 0;
   pointer-events: none;
@@ -806,78 +808,20 @@ body.home-wallpaper:has(.shelf-page)::before {
   content: "";
 }
 
-/* Book: a cloth spine on the left, the block of page edges on the right. */
-.shelf-item--print {
-  --h: calc(var(--row) - 44px);
-  border-radius: 2px 4px 4px 2px;
-}
+/* Keep the same row heights and lift animation for every edition. The
+   category selects its casing independently of the reading/viewing format. */
+.shelf-item--print { --h: calc(var(--row) - 44px); }
+.shelf-item--series { --h: calc(var(--row) - 42px); }
+.shelf-item--film { --h: calc(var(--row) - 30px); }
+.shelf-item--game { --h: calc(var(--row) - 48px); }
 
-.shelf-item--print .shelf-item__object::before,
-.shelf-item--series .shelf-item__object::before {
-  background:
-    linear-gradient(90deg, #01102266, #edfaff63 3%, #0a1a2e59 6%, #ffffff29 8%, transparent 13%),
-    linear-gradient(150deg, #ffffff21, transparent 38%, #03112826);
-}
-
-.shelf-item--print .shelf-item__body::before {
-  position: absolute;
-  inset: 2px -3px 1px auto;
-  width: 5px;
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(90deg, #766d60, #f2ebd8 55%, #b6b0a2 75%, #ece4cf);
-  box-shadow: 1px 2px 3px #02152e80;
-  content: "";
-}
-
-.shelf-item--series {
-  --h: calc(var(--row) - 42px);
-  border-radius: 4px 6px 6px 4px;
-}
-
-.shelf-item--series .shelf-item__body::before {
-  position: absolute;
-  inset: 1px auto 1px -3px;
-  width: 7px;
-  border-radius: 4px 0 0 4px;
-  background: linear-gradient(90deg, #142840, #89a7bd 25%, #415d77 45%, #13283a);
-  box-shadow: inset 0 1px 1px #e4faff6e, -2px 3px 6px #00112869;
-  content: "";
-}
-
-/* Film: a poster in a slim lightbox frame, the tallest thing here. */
-.shelf-item--film {
-  --h: calc(var(--row) - 30px);
-  border-radius: 2px;
-}
-
-.shelf-item--film .shelf-item__object {
-  padding: 3px;
-  background: linear-gradient(135deg, #90aabb, #344c64 25%, #142b42 65%, #7b97a8);
-}
-
-.shelf-item--film .shelf-item__object :is(img, .shelf-item__ph) {
-  border-radius: 1px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 40%), 0 0 12px rgb(150 214 245 / 18%);
-}
-
-/* Game: a cartridge, ridged on top, its cover a label set into the shell. */
-.shelf-item--game {
-  --h: calc(var(--row) - 56px);
-  border-radius: 6px 6px 4px 4px;
-}
-
-.shelf-item--game .shelf-item__object {
-  padding: 18px 8px 10px;
-  background:
-    repeating-linear-gradient(to right, transparent 0 5px, rgb(0 0 0 / 22%) 5px 6px) 12px 4px / calc(100% - 24px) 9px no-repeat,
-    linear-gradient(170deg, #3b4d64, #1b2738);
-  box-shadow: inset 0 1px 0 rgb(220 238 255 / 25%), inset 0 -3px 0 rgb(0 0 0 / 30%);
-}
-
-.shelf-item--game .shelf-item__object :is(img, .shelf-item__blank, .shelf-item__ph) {
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 35%);
-}
+.shelf-item__object[data-medium="book"] { --lines: url("../assets/editions/book.svg"); padding: 6.2%; }
+.shelf-item__object[data-medium="comic"] { --lines: url("../assets/editions/comic.svg"); padding: 4.8%; }
+.shelf-item__object[data-medium="anime"] { --lines: url("../assets/editions/anime.svg"); padding-block: 7.1%; }
+.shelf-item__object[data-medium="tv"] { --lines: url("../assets/editions/tv.svg"); padding-block: 5.8%; }
+.shelf-item__object[data-medium="movie"] { --lines: url("../assets/editions/movie.svg"); padding-inline: 5.9%; }
+.shelf-item__object[data-medium="variety"] { --lines: url("../assets/editions/variety.svg"); padding-block: 5.8%; }
+.shelf-item__object[data-medium="game"] { --lines: url("../assets/editions/game.svg"); padding: 5.8%; }
 
 /* What I only want to see: faint, not yet arrived. */
 .shelf-item--wish .shelf-item__body {
@@ -890,12 +834,14 @@ body.home-wallpaper:has(.shelf-page)::before {
 /* In the middle of it: a thread of progress at the foot. */
 .shelf-item__progress {
   position: absolute;
-  inset: auto 6px 5px;
+  inset: auto 9% calc(6% + 2px);
   height: 3px;
   border-radius: 2px;
   background: linear-gradient(to right, #a6f0e6 calc(var(--progress) * 100%), rgb(255 255 255 / 22%) 0);
   box-shadow: 0 0 6px rgb(166 240 230 / 55%);
 }
+
+
 
 /* The name tag that surfaces under a lifted work. */
 .shelf-item__tag {
@@ -962,14 +908,6 @@ body.home-wallpaper:has(.shelf-page)::before {
   box-shadow: 0 18px 30px -12px rgb(0 0 0 / 72%), 0 0 26px rgb(143 214 245 / 24%);
 }
 
-.shelf-item--print:is(:hover, :focus-visible) .shelf-item__object {
-  box-shadow:
-    inset 4px 0 0 rgb(255 255 255 / 13%),
-    inset 10px 0 9px -6px rgb(0 0 0 / 50%),
-    0 18px 30px -12px rgb(0 0 0 / 72%),
-    0 0 26px rgb(143 214 245 / 24%);
-}
-
 .shelf-item:is(:hover, :focus-visible) .shelf-item__object::after { background-position: 0 0; }
 
 /* It hangs just under the lifted work, in the water above the plank. */
@@ -981,6 +919,10 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .shelf-item:is(:hover, :focus-visible) .shelf-item__body {
+    transform: perspective(720px) translateY(-16px) scale(1.06) rotateY(-5deg);
+  }
+
   /* Once lifted, it keeps drifting, as if held by the water. */
   .shelf-item:hover .shelf-item__object {
     animation: shelf-drift 3.6s 520ms ease-in-out infinite;
@@ -1027,10 +969,18 @@ body.home-wallpaper:has(.shelf-page)::before {
 
 /* ---------- detail ---------- */
 
+/* Leave the shelf visible through the gap between jacket and text. */
+html:has(.shelf-detail[open]) {
+  overflow: hidden;
+  scrollbar-gutter: var(--shelf-gutter, auto);
+}
+
+.shelf-item.is-held { visibility: hidden; }
+
 .shelf-detail {
-  width: min(840px, calc(100vw - 32px));
+  width: min(1080px, 86vw);
   max-width: none;
-  max-height: min(86svh, 720px);
+  max-height: none;
   margin: auto;
   padding: 0;
   overflow: visible;
@@ -1040,9 +990,12 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 .shelf-detail::backdrop {
-  background: radial-gradient(ellipse at 50% 40%, rgb(8 24 46 / 55%), rgb(2 8 20 / 84%));
-  backdrop-filter: blur(6px);
+  background:
+    radial-gradient(ellipse at 25% 30%, #103e5160, transparent 52%),
+    linear-gradient(105deg, #00101dc2 15%, #021521ed 62%, #01101dec);
+  backdrop-filter: blur(5px);
 }
+
 
 .shelf-detail__panel {
   --shelf-ink: #f1f8ff;
@@ -1052,18 +1005,6 @@ body.home-wallpaper:has(.shelf-page)::before {
   --shelf-gold: #f0d8a0;
   --shelf-serif: "Shelf Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
   --shelf-display: "Shelf Display", "Cormorant Garamond", Georgia, serif;
-  position: relative;
-  max-height: inherit;
-  padding: clamp(26px, 4vw, 46px);
-  overflow: auto;
-  border-radius: 8px;
-  background:
-    radial-gradient(ellipse 70% 60% at 0% 0%, rgb(132 196 230 / 18%), transparent 70%),
-    linear-gradient(160deg, rgb(34 56 84 / 95%), rgb(10 22 40 / 97%));
-  box-shadow:
-    inset 0 0 0 1px rgb(200 228 255 / 12%),
-    inset 0 1px 0 rgb(236 248 255 / 16%),
-    0 40px 90px -30px rgb(0 4 14 / 90%);
   font-family: var(--shelf-serif);
   -webkit-font-smoothing: antialiased;
   scrollbar-color: rgb(200 228 255 / 25%) transparent;
@@ -1071,10 +1012,10 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 .shelf-detail__close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 1;
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  right: 4vw;
+  z-index: 4;
   display: grid;
   width: 38px;
   height: 38px;
@@ -1099,31 +1040,148 @@ body.home-wallpaper:has(.shelf-page)::before {
   stroke-linecap: round;
 }
 
-/* The work itself, held up larger and drifting. */
 .shelf-detail__cover {
-  position: sticky;
+  position: relative;
+  z-index: 2;
+  transform-origin: top left;
+  perspective: 1500px;
+  width: 100%;
+}
+
+.shelf-detail__float,
+.shelf-volume {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* The cover lies at z=0. Each edge folds back to meet the rear board. */
+.shelf-volume {
+  --depth: clamp(16px, 2.2vw, 29px);
+  transform: rotateX(-4deg) rotateY(17deg);
+}
+
+.shelf-volume[data-medium="book"] { --depth: clamp(19px, 2.8vw, 38px); }
+.shelf-volume[data-medium="comic"] { --depth: clamp(13px, 1.75vw, 23px); }
+.shelf-volume[data-medium="movie"] { --depth: clamp(13px, 1.65vw, 22px); }
+
+.shelf-volume__face {
+  position: absolute;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #b1dce151;
+  background: #163642;
+}
+
+.shelf-volume__back {
+  inset: 0;
+  transform: translateZ(calc(-1 * var(--depth)));
+  background: #091d2b;
+  box-shadow: -12px 30px 48px -12px #000c, 0 0 52px #539ab22b;
+}
+
+.shelf-volume__left, .shelf-volume__right {
   top: 0;
-  align-self: start;
+  bottom: 0;
+  width: var(--depth);
+  background:
+    linear-gradient(90deg, #071a26, #234350 17%, #0a2635 68%, #284956 94%, #101f2b);
+}
+
+.shelf-volume__left {
+  right: 100%;
+  transform-origin: right;
+  transform: rotateY(-90deg);
+}
+
+.shelf-volume__right {
+  left: 100%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+}
+
+.shelf-volume__left::before, .shelf-volume__right::before {
+  position: absolute;
+  inset: 6% 16%;
+  content: "";
+  border-block: 4px double #e9c27eba;
+  background: linear-gradient(#f5d39599, #f5d39599) center / 1px 84% no-repeat;
+}
+
+.shelf-volume__top, .shelf-volume__bottom {
+  left: 0;
+  right: 0;
+  height: var(--depth);
+}
+
+.shelf-volume__top {
+  bottom: 100%;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+  background: #587582;
+}
+
+.shelf-volume__bottom {
+  top: 100%;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  background: #071721;
 }
 
 .shelf-detail__cover .shelf-item__object {
   height: auto;
   aspect-ratio: 2 / 3;
-  border-radius: 4px;
-  box-shadow: 0 28px 48px -18px rgb(0 0 0 / 80%), 0 0 44px rgb(143 214 245 / 16%);
+  background: #071c29;
+  box-shadow: inset 0 0 0 1px #b1dce12e;
+  user-select: none;
 }
 
+.shelf-detail__cover img { -webkit-user-drag: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shelf-detail__cover { touch-action: pan-y; cursor: grab; }
+  .shelf-detail__cover:active { cursor: grabbing; }
+  .shelf-volume {
+    transform: rotateX(calc(-4deg + var(--pitch, 0deg))) rotateY(calc(17deg + var(--yaw, 0deg)));
+    transition: transform 380ms ease-out;
+  }
+
+  @starting-style {
+    .shelf-detail[open] .shelf-volume { transform: none; }
+  }
+
+  .shelf-detail.is-closing .shelf-volume { transform: none; }
+  .shelf-detail__cover.is-turning .shelf-volume { transition-duration: 95ms; }
+}
+
+
 .shelf-detail__cover.shelf-item--print .shelf-item__object { aspect-ratio: 5 / 7.2; }
-.shelf-detail__cover.shelf-item--film .shelf-item__object { padding: 7px; }
-.shelf-detail__cover.shelf-item--game .shelf-item__object { aspect-ratio: 4 / 5; padding: 30px 14px 16px; }
+
 .shelf-detail__cover .shelf-item__blank { font-size: 32px; }
 
-.shelf-detail__info { min-width: 0; }
+.shelf-detail__info {
+  min-width: 0;
+  max-height: 78dvh;
+  padding: 12px 18px 16px clamp(28px, 4vw, 64px);
+  border-left: 1px solid #aed8e63d;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+
+.shelf-detail__kicker::before {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  margin-right: 12px;
+  vertical-align: middle;
+  background: currentColor;
+  content: "";
+}
 
 .shelf-detail__kicker {
-  margin: 4px 0 10px;
-  color: var(--shelf-muted);
-  font-size: 13px;
+  margin: 4px 0 14px;
+  color: var(--shelf-gold);
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: .3em;
 }
@@ -1238,8 +1296,9 @@ body.home-wallpaper:has(.shelf-page)::before {
 
 .shelf-detail__body {
   display: grid;
-  grid-template-columns: 232px 1fr;
-  gap: clamp(24px, 4vw, 48px);
+  grid-template-columns: min(34%, 46dvh) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
 }
 
 /* ---- rounds: 一刷, 二刷… newest first ---- */
@@ -1410,32 +1469,43 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .shelf-detail[open] .shelf-detail__panel { animation: shelf-detail-rise 560ms cubic-bezier(.2, .8, .2, 1); }
-  .shelf-detail[open]::backdrop { animation: shelf-fade 400ms ease; }
-  .shelf-detail[open] .shelf-detail__cover .shelf-item__object { animation: shelf-drift 5s 600ms ease-in-out infinite; }
-  .shelf-detail.is-closing .shelf-detail__panel { animation: shelf-detail-sink 260ms ease-in forwards; }
-  .shelf-detail.is-closing::backdrop { animation: shelf-fade 260ms ease reverse forwards; }
-}
-
-@keyframes shelf-detail-rise {
-  from {
-    opacity: 0;
-    translate: 0 40px;
-    scale: .97;
-    filter: blur(6px);
+  /* Travel, slow drift, and pointer tilt operate on separate layers. */
+  .shelf-detail[open] .shelf-detail__float {
+    animation: shelf-suspend 8s 370ms ease-in-out infinite;
   }
-}
 
-@keyframes shelf-detail-sink {
-  to {
-    opacity: 0;
-    translate: 0 24px;
-    filter: blur(4px);
+  .shelf-detail__cover .shelf-item__object::after {
+    background-image: linear-gradient(115deg, transparent 34%, #c8efff1a 48%, transparent 62%);
+    background-position: var(--light, 74%) 0;
+    transition: background-position 530ms ease-out;
   }
+
+  .shelf-detail[open]::backdrop { transition: opacity 440ms ease; }
+  .shelf-detail[open] .shelf-detail__info,
+  .shelf-detail[open] .shelf-detail__close {
+    transition: opacity 340ms 225ms ease, translate 440ms 225ms cubic-bezier(.2,.8,.25,1);
+  }
+
+  @starting-style {
+    .shelf-detail[open]::backdrop { opacity: 0; }
+    .shelf-detail[open] .shelf-detail__info,
+    .shelf-detail[open] .shelf-detail__close { opacity: 0; translate: 32px 0; }
+  }
+
+  .shelf-detail.is-closing .shelf-detail__info,
+  .shelf-detail.is-closing .shelf-detail__close {
+    transition-delay: 0s;
+    transition-duration: 210ms;
+    opacity: 0;
+    translate: 24px 0;
+  }
+  .shelf-detail.is-closing::backdrop { opacity: 0; }
 }
 
-@keyframes shelf-fade {
-  from { opacity: 0; }
+@keyframes shelf-suspend {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0); }
+  32% { transform: translate3d(2px, -7px, 9px) rotateX(1.6deg) rotateY(-4deg) rotateZ(-.55deg); }
+  68% { transform: translate3d(-2px, 3px, 3px) rotateX(-1.3deg) rotateY(2.6deg) rotateZ(.45deg); }
 }
 
 /* ---------- smaller screens ---------- */
@@ -1517,10 +1587,11 @@ body.home-wallpaper:has(.shelf-page)::before {
   }
   .shelf-item { width: min(calc(100% - 2px), calc(var(--h) * .7)); }
 
-  .shelf-planks .shelf-item:not(.shelf-item--game) .shelf-item__object {
+  .shelf-planks .shelf-item .shelf-item__object {
     height: auto;
     aspect-ratio: 12 / 17;
   }
+
   .shelf-item__tag { display: none; }
 
   .shelf-pager { gap: 2px; }
@@ -1529,13 +1600,21 @@ body.home-wallpaper:has(.shelf-page)::before {
   .shelf-pager__page,
   .shelf-pager__step { min-width: min(34px, 9vw); height: 36px; padding: 0 3px; }
 
-  .shelf-detail__body { grid-template-columns: 1fr; }
-
-  .shelf-detail__cover {
-    position: static;
-    width: 46%;
-    margin: 0 auto;
+  .shelf-detail { width: 90vw; }
+  .shelf-detail__body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: 90dvh;
+    gap: 3dvh;
   }
+  .shelf-detail__cover { width: min(52vw, 26dvh); justify-self: center; }
+  .shelf-detail__info {
+    align-self: stretch;
+    border-left: 0;
+    border-top: 1px solid #aed8e63d;
+    padding: 18px 6px 12px;
+  }
+  .shelf-detail__title { margin-right: 0; }
 }
 
 /* ---------- editing: key, status, login ---------- */

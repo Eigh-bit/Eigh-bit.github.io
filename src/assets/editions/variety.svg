@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 230" preserveAspectRatio="none">
+  <g id="ornament">
+    <path d="M3 64V19Q3 3 18 3H63M98 3H143Q157 3 157 17V69M68 4Q74 11 80 5Q86 -1 92 4M3 88V142" fill="none" stroke="#c7e4e9" stroke-opacity=".8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3 72l2 3-2 3-2-3Z M78 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0" fill="#f3d398"/>
+  </g>
+  <use href="#ornament" transform="rotate(180 80 115)"/>
+</svg>

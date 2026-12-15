@@ -44,6 +44,7 @@ export function thumbSrc(cover: string, base: string, covers: CoverIndex = {}): 
  */
 export function renderObject(doc: Doc, item: ShelfItem, base: string, covers: CoverIndex = {}, size: 'thumb' | 'full' = 'thumb'): HTMLElement {
   const object = el(doc, 'span', 'shelf-item__object');
+  object.setAttribute('data-medium', item.category);
   const title = el(doc, 'span', 'shelf-item__blank', coverTitle(item.title));
   title.setAttribute('aria-hidden', 'true');
   object.append(title);
@@ -200,7 +201,17 @@ export function renderRound(doc: Doc, item: ShelfItem, index: number, showLabel:
 export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: DetailContext): void {
   const section = sectionById(item.category);
   const cover = el(doc, 'div', `shelf-detail__cover shelf-item--${item.format}`);
-  cover.append(renderObject(doc, item, ctx.base, ctx.covers, 'full'));
+  const floating = el(doc, 'div', 'shelf-detail__float');
+  const volume = el(doc, 'div', 'shelf-volume');
+  volume.setAttribute('data-medium', item.category);
+  for (const side of ['back', 'left', 'right', 'top', 'bottom']) {
+    const face = el(doc, 'span', `shelf-volume__face shelf-volume__${side}`);
+    face.setAttribute('aria-hidden', 'true');
+    volume.append(face);
+  }
+  volume.append(renderObject(doc, item, ctx.base, ctx.covers, 'full'));
+  floating.append(volume);
+  cover.append(floating);
 
   const info = el(doc, 'div', 'shelf-detail__info');
   info.append(el(doc, 'p', 'shelf-detail__kicker', [section.label, item.year].filter(Boolean).join('  ·  ')));
