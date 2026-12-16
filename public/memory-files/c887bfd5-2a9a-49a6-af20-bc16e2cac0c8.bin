@@ -1,0 +1,2668 @@
+{
+  "version": 2,
+  "contentVersion": 1,
+  "createdAt": 1796607414972,
+  "updatedAt": 1796800242210,
+  "themeMode": "system",
+  "wrongCooldownDisabled": true,
+  "timeline": [
+    {
+      "kind": "submission",
+      "id": "4c22d9fd-08b1-4862-819c-b6ed371460e7",
+      "puzzleKey": "web_info",
+      "answer": "与我们永远纠缠直至终结",
+      "normalizedAnswer": "与我们永远纠缠直至终结",
+      "submittedAt": 1796607444714,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "d1dc5122-2daa-4dee-bedf-3a0ec4d1e692",
+      "puzzleKey": "web_001",
+      "answer": "离",
+      "normalizedAnswer": "离",
+      "submittedAt": 1796607462890,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "aed4c904-fe1b-4af1-9e69-2972088eb68f",
+      "puzzleKey": "web_002",
+      "answer": "罔",
+      "normalizedAnswer": "罔",
+      "submittedAt": 1796607486914,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "20dc23c4-da7a-404e-9f23-2a0fa47c94ce",
+      "puzzleKey": "web_007",
+      "answer": "水土",
+      "normalizedAnswer": "水土",
+      "submittedAt": 1796607500178,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "8275f9e9-048b-4824-9c49-0ccfd87b6ab9",
+      "puzzleKey": "web_004",
+      "answer": "标签",
+      "normalizedAnswer": "标签",
+      "submittedAt": 1796607508474,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "50bab55d-6f10-4515-8d51-d43209cbf921",
+      "puzzleKey": "web_008",
+      "answer": "清华",
+      "normalizedAnswer": "清华",
+      "submittedAt": 1796607514050,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ea7100a8-08cd-46b5-b00d-db6926c3c725",
+      "puzzleKey": "web_006",
+      "answer": "可",
+      "normalizedAnswer": "可",
+      "submittedAt": 1796607518898,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "94dcfd6a-1b3b-4053-aaf2-e0dd4ab42541",
+      "puzzleKey": "web_005",
+      "answer": "made in china",
+      "normalizedAnswer": "MADEINCHINA",
+      "submittedAt": 1796607527257,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "57d0c62d-5af9-478b-84ec-1ebcc7891cd2",
+      "puzzleKey": "web_003",
+      "answer": "殆",
+      "normalizedAnswer": "殆",
+      "submittedAt": 1796607532314,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f5d90c57-1015-4638-ad95-6abc142618a5",
+      "puzzleKey": "web_009",
+      "answer": "音",
+      "normalizedAnswer": "音",
+      "submittedAt": 1796607539186,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "fc91e84f-0dd8-426e-9836-4dffdc44bcaa",
+      "puzzleKey": "web_010",
+      "answer": "子",
+      "normalizedAnswer": "子",
+      "submittedAt": 1796607543674,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "03a81527-4ede-41f9-bd95-1ace9bf53bb5",
+      "puzzleKey": "web_101",
+      "answer": "o",
+      "normalizedAnswer": "O",
+      "submittedAt": 1796607549938,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4c956470-cf9b-4e11-99d7-f2d6f6b9c5c4",
+      "puzzleKey": "web_102",
+      "answer": "→",
+      "normalizedAnswer": "→",
+      "submittedAt": 1796607556546,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "93924116-0b99-4c09-a42f-193969a4f345",
+      "puzzleKey": "web_103",
+      "answer": "=",
+      "normalizedAnswer": "=",
+      "submittedAt": 1796607560386,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "b7c8d724-5422-4028-9d0f-9b725f0ac620",
+      "puzzleKey": "web_104",
+      "answer": "-",
+      "normalizedAnswer": "-",
+      "submittedAt": 1796607563666,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "faa16d12-b40f-4a05-8568-5b8f4c102c0b",
+      "puzzleKey": "web_105",
+      "answer": "月",
+      "normalizedAnswer": "月",
+      "submittedAt": 1796607569026,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "04f6d580-fce3-42ab-94c4-37be1e408105",
+      "puzzleKey": "web_106",
+      "answer": "日",
+      "normalizedAnswer": "日",
+      "submittedAt": 1796607573018,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7001e23b-2799-4fc2-b6bb-1dae8a7a161f",
+      "puzzleKey": "web_107",
+      "answer": "+",
+      "normalizedAnswer": "+",
+      "submittedAt": 1796607577938,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "d03fc6bf-24e7-484d-8986-6ed8c7a519a2",
+      "puzzleKey": "web_108",
+      "answer": "3",
+      "normalizedAnswer": "3",
+      "submittedAt": 1796607580817,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7fcff01f-d27a-4c58-b73f-3525b3456de0",
+      "puzzleKey": "web_109",
+      "answer": "清",
+      "normalizedAnswer": "清",
+      "submittedAt": 1796607588522,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "1d906bcd-8b06-4dc1-8421-c46910dc1342",
+      "puzzleKey": "web_110",
+      "answer": "兀",
+      "normalizedAnswer": "兀",
+      "submittedAt": 1796607594913,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c51dad7e-2ef8-4b9b-9a5b-a03c0e483690",
+      "puzzleKey": "web_110",
+      "answer": "π",
+      "normalizedAnswer": "Π",
+      "submittedAt": 1796607599530,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0cb5e096-f028-44c5-8f15-212ab5643e8c",
+      "puzzleKey": "web_111",
+      "answer": "元",
+      "normalizedAnswer": "元",
+      "submittedAt": 1796607606138,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "efdf1af9-94a2-4983-9540-0684348ed4d0",
+      "puzzleKey": "web_112",
+      "answer": "周",
+      "normalizedAnswer": "周",
+      "submittedAt": 1796607611882,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "afa3c80c-8489-44ed-821f-6cf571fce67c",
+      "puzzleKey": "web_113",
+      "answer": "明",
+      "normalizedAnswer": "明",
+      "submittedAt": 1796607618346,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7fa9f1b2-cadd-447a-9442-ecced29d0db9",
+      "puzzleKey": "web_114",
+      "answer": "夏",
+      "normalizedAnswer": "夏",
+      "submittedAt": 1796607622970,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "5d4ea5fc-ba46-4cdc-bc67-32ab10beff90",
+      "puzzleKey": "web_115",
+      "answer": "工",
+      "normalizedAnswer": "工",
+      "submittedAt": 1796607627306,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "a2d7dc8f-26cf-410e-8fb1-65e08bcbcad5",
+      "puzzleKey": "web_116",
+      "answer": "正",
+      "normalizedAnswer": "正",
+      "submittedAt": 1796607631593,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "a6bc1bdd-d9d0-48c0-ad80-f9a80a86c449",
+      "puzzleKey": "web_117",
+      "answer": "胜",
+      "normalizedAnswer": "胜",
+      "submittedAt": 1796607637793,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6295fcaf-c505-4b4e-aed9-105e7f9501ab",
+      "puzzleKey": "web_201",
+      "answer": "U",
+      "normalizedAnswer": "U",
+      "submittedAt": 1796607643409,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "3177dc6c-e675-4387-b164-342bf54337c6",
+      "puzzleKey": "web_202",
+      "answer": "甲",
+      "normalizedAnswer": "甲",
+      "submittedAt": 1796607648145,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "e228c201-17b4-4120-8969-0f47cfa376da",
+      "puzzleKey": "web_203",
+      "answer": "Z",
+      "normalizedAnswer": "Z",
+      "submittedAt": 1796607651435,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ce10d435-6df5-4473-93e2-51a940e320ae",
+      "puzzleKey": "web_204",
+      "answer": "申",
+      "normalizedAnswer": "申",
+      "submittedAt": 1796607655433,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "43a26674-5f40-4db2-84ed-385a1d43de97",
+      "puzzleKey": "web_205",
+      "answer": "6",
+      "normalizedAnswer": "6",
+      "submittedAt": 1796607659009,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ddae9183-51f1-49d9-bf42-1825b2e40376",
+      "puzzleKey": "web_206",
+      "answer": "戌",
+      "normalizedAnswer": "戌",
+      "submittedAt": 1796607665642,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "9f2a78fb-0f3c-4d54-b5c0-9d57cd2ca5cf",
+      "puzzleKey": "web_207",
+      "answer": "戊",
+      "normalizedAnswer": "戊",
+      "submittedAt": 1796607669209,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ac82a10c-a918-44b4-88b3-5ee3b8ffed69",
+      "puzzleKey": "web_208",
+      "answer": "非",
+      "normalizedAnswer": "非",
+      "submittedAt": 1796607674185,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "b35049cf-8295-4705-b3c0-765cc0bd3b04",
+      "puzzleKey": "web_209",
+      "answer": "Au",
+      "normalizedAnswer": "AU",
+      "submittedAt": 1796607681034,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6abed29a-384e-4020-b973-b8b832d3d891",
+      "puzzleKey": "web_210",
+      "answer": "In",
+      "normalizedAnswer": "IN",
+      "submittedAt": 1796607686113,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "8a9dbfe3-7840-4fe8-b1b2-b45cbf5442e6",
+      "puzzleKey": "web_211",
+      "answer": "因",
+      "normalizedAnswer": "因",
+      "submittedAt": 1796607692257,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c19ec291-cb3b-451b-a759-561ff1125f1b",
+      "puzzleKey": "web_212",
+      "answer": "里",
+      "normalizedAnswer": "里",
+      "submittedAt": 1796607699169,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "fc198efe-92fa-4d1a-a419-1392314a963c",
+      "puzzleKey": "web_213",
+      "answer": "千",
+      "normalizedAnswer": "千",
+      "submittedAt": 1796607704177,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ab3dd4cb-1563-4315-bef0-2156f9634341",
+      "puzzleKey": "web_214",
+      "answer": "内",
+      "normalizedAnswer": "内",
+      "submittedAt": 1796607710737,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7cadd241-00d9-4c2a-938a-ca1f68b97c0a",
+      "puzzleKey": "web_215",
+      "answer": "old",
+      "normalizedAnswer": "OLD",
+      "submittedAt": 1796607718577,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4ea85d0b-4cf5-49f5-a7a5-aeedb5a14c74",
+      "puzzleKey": "web_220",
+      "answer": "莫",
+      "normalizedAnswer": "莫",
+      "submittedAt": 1796607726001,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "e02a5f9f-6942-4051-bc80-e4947cbf59d0",
+      "puzzleKey": "web_221",
+      "answer": "波黑",
+      "normalizedAnswer": "波黑",
+      "submittedAt": 1796607730706,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "28d405b5-76b2-4296-a405-e1c061f75635",
+      "puzzleKey": "web_217",
+      "answer": "black",
+      "normalizedAnswer": "BLACK",
+      "submittedAt": 1796607735953,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "93d0bdad-1d4f-4762-9aa5-0da1c6f59b85",
+      "puzzleKey": "web_218",
+      "answer": "哥",
+      "normalizedAnswer": "哥",
+      "submittedAt": 1796607740673,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "08ab8916-af99-4214-8e7e-0e6908a5c125",
+      "puzzleKey": "web_216",
+      "answer": "K",
+      "normalizedAnswer": "K",
+      "submittedAt": 1796607745969,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4003ba7b-efce-4796-9e22-d1e87021a94a",
+      "puzzleKey": "web_219",
+      "answer": "黑",
+      "normalizedAnswer": "黑",
+      "submittedAt": 1796607751953,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "913242f6-eeb4-41ca-abcd-c24e552e7a73",
+      "puzzleKey": "web_222",
+      "answer": "lose",
+      "normalizedAnswer": "LOSE",
+      "submittedAt": 1796607756946,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "732a0f37-e740-4694-bf9f-f645c6e27110",
+      "puzzleKey": "web_305",
+      "answer": "V",
+      "normalizedAnswer": "V",
+      "submittedAt": 1796607772969,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "e1beef96-15f4-4582-b135-1c26a543dd48",
+      "puzzleKey": "web_308",
+      "answer": "J",
+      "normalizedAnswer": "J",
+      "submittedAt": 1796607830985,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "2e8616dd-3e43-42dd-9ee7-ccc80527192e",
+      "puzzleKey": "web_308",
+      "answer": "A",
+      "normalizedAnswer": "A",
+      "submittedAt": 1796608279807,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "9a13fde6-1519-4089-b943-e4d610d4aefd",
+      "puzzleKey": "web_309",
+      "answer": "E",
+      "normalizedAnswer": "E",
+      "submittedAt": 1796608304991,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "1025be95-3259-4f50-b7f7-5cdde2c3dbbd",
+      "puzzleKey": "web_310",
+      "answer": "^",
+      "normalizedAnswer": "^",
+      "submittedAt": 1796608413191,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "67bd5ee4-cf57-45b4-b76e-5c0e93601982",
+      "puzzleKey": "web_313",
+      "answer": "符号",
+      "normalizedAnswer": "符号",
+      "submittedAt": 1796608995885,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "873f0f59-0155-4da7-ba76-d0ab20949959",
+      "puzzleKey": "web_313",
+      "answer": "量词",
+      "normalizedAnswer": "量词",
+      "submittedAt": 1796609006468,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "9a5388bc-b298-47ef-9e42-b6fc68191079",
+      "puzzleKey": "web_306",
+      "answer": "▲",
+      "normalizedAnswer": "▲",
+      "submittedAt": 1796609373035,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "492d6378-beb6-4d86-9418-bb4d8386ddcc",
+      "puzzleKey": "web_306",
+      "answer": "▶",
+      "normalizedAnswer": "▶️",
+      "submittedAt": 1796609380555,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c827ecfc-3eab-4b3f-9e77-7cb7fd073b30",
+      "puzzleKey": "web_306",
+      "answer": "▷",
+      "normalizedAnswer": "▷",
+      "submittedAt": 1796609385587,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7d9d07f2-6945-469e-bfcb-dd790ab1c2ca",
+      "puzzleKey": "web_307",
+      "answer": "⏸",
+      "normalizedAnswer": "⏸️",
+      "submittedAt": 1796609395323,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "38759501-0bd1-4c4c-b643-9bce96d380e0",
+      "puzzleKey": "web_307",
+      "answer": "||",
+      "normalizedAnswer": "||",
+      "submittedAt": 1796609400099,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c9f79243-ef7c-41e6-9fb0-058337ee057f",
+      "puzzleKey": "web_304",
+      "answer": "▲",
+      "normalizedAnswer": "▲",
+      "submittedAt": 1796609415123,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "91e314ef-8738-4b06-9934-5cdef070b8cf",
+      "puzzleKey": "web_304",
+      "answer": "△",
+      "normalizedAnswer": "△",
+      "submittedAt": 1796609419059,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "8596eb9d-227b-4afe-bd27-2f9bf0841f04",
+      "puzzleKey": "web_303",
+      "answer": "小",
+      "normalizedAnswer": "小",
+      "submittedAt": 1796609752050,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "bbaf867f-cd9d-4d52-9902-92e2e451bf85",
+      "puzzleKey": "web_302",
+      "answer": "大",
+      "normalizedAnswer": "大",
+      "submittedAt": 1796609771401,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "89528d0b-e9f8-49cd-9626-236edb268526",
+      "puzzleKey": "web_301",
+      "answer": "中",
+      "normalizedAnswer": "中",
+      "submittedAt": 1796611356964,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "51990d3b-e6c9-4caf-9793-25c4ffae1713",
+      "puzzleKey": "web_314",
+      "answer": "……",
+      "normalizedAnswer": "……",
+      "submittedAt": 1796611788003,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6d358aee-93db-471c-9874-aebd53e0a711",
+      "puzzleKey": "web_318",
+      "answer": "Q",
+      "normalizedAnswer": "Q",
+      "submittedAt": 1796613473604,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "14278497-4278-4566-b4a6-31b9621ccec6",
+      "puzzleKey": "web_311",
+      "answer": "J",
+      "normalizedAnswer": "J",
+      "submittedAt": 1796613486276,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "184cc764-de5c-43b8-a0ce-c48ae176cab8",
+      "puzzleKey": "web_317",
+      "answer": "伽马",
+      "normalizedAnswer": "伽马",
+      "submittedAt": 1796613747939,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ab89ec27-62f6-4aa4-a3f5-e9e6e48f4add",
+      "puzzleKey": "web_317",
+      "answer": "交集",
+      "normalizedAnswer": "交集",
+      "submittedAt": 1796613818946,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "37f8fce4-5e59-4eaf-a9ac-3c608e48f1b3",
+      "puzzleKey": "web_317",
+      "answer": "全部",
+      "normalizedAnswer": "全部",
+      "submittedAt": 1796613829971,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f459d550-eeee-4118-9024-5e7b1938ed8c",
+      "puzzleKey": "web_317",
+      "answer": "所有",
+      "normalizedAnswer": "所有",
+      "submittedAt": 1796613839658,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "eb149ee2-cb9b-4d95-bda1-d41754e7d01b",
+      "puzzleKey": "web_316",
+      "answer": "把座",
+      "normalizedAnswer": "把座",
+      "submittedAt": 1796614509952,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ec46ac65-9633-46b3-a72e-83acabf57073",
+      "puzzleKey": "web_316",
+      "answer": "把手",
+      "normalizedAnswer": "把手",
+      "submittedAt": 1796614549688,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4c22dd5b-e4e8-46dc-a47c-edba2e72e68e",
+      "puzzleKey": "web_316",
+      "answer": "把柄",
+      "normalizedAnswer": "把柄",
+      "submittedAt": 1796615313413,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6194ea98-316f-4de3-a246-e65f834c7b80",
+      "puzzleKey": "web_312",
+      "answer": "T",
+      "normalizedAnswer": "T",
+      "submittedAt": 1796615545372,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7cb7a675-53e8-4e53-b76e-e20a5cdcca3b",
+      "puzzleKey": "web_317",
+      "answer": "垂直",
+      "normalizedAnswer": "垂直",
+      "submittedAt": 1796615550828,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "2e974e4d-b8f0-4273-890f-9acdbb84cee9",
+      "puzzleKey": "web_316",
+      "answer": "把盏",
+      "normalizedAnswer": "把盏",
+      "submittedAt": 1796615606595,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0b940060-5af4-4ba9-a711-39fb2536f6aa",
+      "puzzleKey": "web_319",
+      "answer": "最",
+      "normalizedAnswer": "最",
+      "submittedAt": 1796615978746,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "cea9813f-ee32-470b-96ee-8e147270a304",
+      "puzzleKey": "web_319",
+      "answer": "告",
+      "normalizedAnswer": "告",
+      "submittedAt": 1796619475782,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "cce6bc00-bd9c-48dc-88fc-11f4a3ae8359",
+      "puzzleKey": "web_319",
+      "answer": "符",
+      "normalizedAnswer": "符",
+      "submittedAt": 1796619493974,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "323731de-029b-4881-af37-9a4291847562",
+      "puzzleKey": "web_319",
+      "answer": "府",
+      "normalizedAnswer": "府",
+      "submittedAt": 1796619540213,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "71200374-9283-4768-a188-a05cb5423410",
+      "puzzleKey": "web_319",
+      "answer": "庤",
+      "normalizedAnswer": "庤",
+      "submittedAt": 1796619725501,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c58fa19d-7818-47ac-8217-c5bbb8a03fb4",
+      "puzzleKey": "web_319",
+      "answer": "待",
+      "normalizedAnswer": "待",
+      "submittedAt": 1796619998644,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6e6ba50f-d987-423e-ab4b-bf47d09cfe9a",
+      "puzzleKey": "web_315",
+      "answer": "开口",
+      "normalizedAnswer": "开口",
+      "submittedAt": 1796620681956,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "120e4dfd-351f-480a-be43-067c81a40d0c",
+      "puzzleKey": "web_320",
+      "answer": "epitaph rock",
+      "normalizedAnswer": "EPITAPHROCK",
+      "submittedAt": 1796623588489,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "9bc5878b-7223-4bf6-b9c7-001aef23f2a1",
+      "puzzleKey": "web_403",
+      "answer": "剪刀",
+      "normalizedAnswer": "剪刀",
+      "submittedAt": 1796625619325,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "b1939c47-8d59-4554-bf53-4c68ee7991ce",
+      "puzzleKey": "web_403",
+      "answer": "剪子",
+      "normalizedAnswer": "剪子",
+      "submittedAt": 1796625626605,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "68394f26-d96e-4c45-b40f-bef77b8a8faf",
+      "puzzleKey": "web_403",
+      "answer": "✌",
+      "normalizedAnswer": "✌️",
+      "submittedAt": 1796625632245,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "17951923-ec02-42c5-8c13-976bf5e17123",
+      "puzzleKey": "web_401",
+      "answer": "布",
+      "normalizedAnswer": "布",
+      "submittedAt": 1796625647325,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "5a5f1c52-1b81-4598-a844-f8e8532150c9",
+      "puzzleKey": "web_401",
+      "answer": "手掌",
+      "normalizedAnswer": "手掌",
+      "submittedAt": 1796625669517,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "3b1e18e4-f321-40eb-b231-e5a031cd83b4",
+      "puzzleKey": "web_402",
+      "answer": "拳头",
+      "normalizedAnswer": "拳头",
+      "submittedAt": 1796625681981,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "905be988-937f-4617-9182-1539ca5ef673",
+      "puzzleKey": "web_402",
+      "answer": "👊",
+      "normalizedAnswer": "👊",
+      "submittedAt": 1796625724951,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c62b5003-9095-45f7-b368-203df4252d7e",
+      "puzzleKey": "web_402",
+      "answer": "✊",
+      "normalizedAnswer": "✊",
+      "submittedAt": 1796625729733,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "02e6e1e2-47a3-4c63-9716-d0b705c71310",
+      "puzzleKey": "web_401",
+      "answer": "✋️",
+      "normalizedAnswer": "✋",
+      "submittedAt": 1796625765453,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c3b83279-8a1c-4f85-b91f-554c1aa8cccf",
+      "puzzleKey": "web_401",
+      "answer": "🖐",
+      "normalizedAnswer": "🖐️",
+      "submittedAt": 1796625770405,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "8b5d1eee-ec01-4b99-a39c-879ec153347e",
+      "puzzleKey": "web_404",
+      "answer": "👌",
+      "normalizedAnswer": "👌",
+      "submittedAt": 1796625787572,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "490ff4b0-82d0-4547-8234-da59d86e73ec",
+      "puzzleKey": "web_406",
+      "answer": "👆",
+      "normalizedAnswer": "👆",
+      "submittedAt": 1796626845696,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "93d45390-e011-4302-9244-110d2653d313",
+      "puzzleKey": "web_406",
+      "answer": "☝️",
+      "normalizedAnswer": "☝️",
+      "submittedAt": 1796626849833,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "3d9844b3-0ea0-4287-af08-fffe1715e5a2",
+      "puzzleKey": "web_407",
+      "answer": "🫵",
+      "normalizedAnswer": "🫵",
+      "submittedAt": 1796626977081,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7c93f3b4-3e26-4a1a-95f8-6501de40d818",
+      "puzzleKey": "web_410",
+      "answer": "😘",
+      "normalizedAnswer": "😘",
+      "submittedAt": 1796628678812,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "9da6a070-3e1c-4aef-81b8-416ee14e9930",
+      "puzzleKey": "web_405",
+      "answer": "🤙",
+      "normalizedAnswer": "🤙",
+      "submittedAt": 1796630293900,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "9062ace2-9dab-4ea1-9cc8-ddb3b95b4f3e",
+      "puzzleKey": "web_409",
+      "answer": "🉐",
+      "normalizedAnswer": "🉐",
+      "submittedAt": 1796630327276,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "47f94d39-b7b2-4db4-a06f-b40abd108adf",
+      "puzzleKey": "web_427",
+      "answer": "☀",
+      "normalizedAnswer": "☀️",
+      "submittedAt": 1796630351908,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "590d605d-ebec-432b-b3b8-e1d54dc8412a",
+      "puzzleKey": "web_425",
+      "answer": "⚫",
+      "normalizedAnswer": "⚫",
+      "submittedAt": 1796630550715,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "66b0b421-d19e-4dc8-be96-9438ff471d58",
+      "puzzleKey": "web_411",
+      "answer": "🌙",
+      "normalizedAnswer": "🌙",
+      "submittedAt": 1796631278496,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "5d148d31-f17c-4b7f-9fbd-d3cc223bfe29",
+      "puzzleKey": "web_412",
+      "answer": "☁",
+      "normalizedAnswer": "☁️",
+      "submittedAt": 1796631301992,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f4344141-d306-4885-80f0-b0974cfabaa5",
+      "puzzleKey": "web_448",
+      "answer": "∞",
+      "normalizedAnswer": "∞",
+      "submittedAt": 1796631549047,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "2206268e-b1f7-4b3d-b18b-1306caacdeba",
+      "puzzleKey": "web_448",
+      "answer": "♾️",
+      "normalizedAnswer": "♾️",
+      "submittedAt": 1796631563727,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "2d0c0363-906a-447d-86d6-178f2a0a28d8",
+      "puzzleKey": "web_448",
+      "answer": "➖",
+      "normalizedAnswer": "➖",
+      "submittedAt": 1796631622927,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6a76d88f-7efd-4a15-b7b6-3831d6a69f48",
+      "puzzleKey": "web_408",
+      "answer": "🅱️",
+      "normalizedAnswer": "🅱️",
+      "submittedAt": 1796631872968,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ead699ca-be3c-4c6c-b8c3-679bafe599d5",
+      "puzzleKey": "web_408",
+      "answer": "🅾️",
+      "normalizedAnswer": "🅾️",
+      "submittedAt": 1796631904368,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ba0c5ad1-1164-4b40-8afb-4aea373fea14",
+      "puzzleKey": "web_408",
+      "answer": "🆑",
+      "normalizedAnswer": "🆑",
+      "submittedAt": 1796631925553,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "718be83c-2ff0-48ab-86d9-a717fcfc0e3c",
+      "puzzleKey": "web_408",
+      "answer": "🆎",
+      "normalizedAnswer": "🆎",
+      "submittedAt": 1796631977473,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "61beadaa-efab-4967-af60-b012a31275fc",
+      "puzzleKey": "web_408",
+      "answer": "🆒",
+      "normalizedAnswer": "🆒",
+      "submittedAt": 1796631993448,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6179568f-8ad9-4669-98be-4afa65df7c77",
+      "puzzleKey": "web_408",
+      "answer": "🏧",
+      "normalizedAnswer": "🏧",
+      "submittedAt": 1796632010031,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "bf3e3352-cdb1-4183-bd91-e92298cabc76",
+      "puzzleKey": "web_421",
+      "answer": "🍺",
+      "normalizedAnswer": "🍺",
+      "submittedAt": 1796632945442,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0fb1dbf9-c7fe-4207-8b25-5e589983b2ee",
+      "puzzleKey": "web_447",
+      "answer": "田",
+      "normalizedAnswer": "田",
+      "submittedAt": 1796633107058,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "680dbbfb-8e09-46ef-9554-8f2d45809fb5",
+      "puzzleKey": "web_447",
+      "answer": "🪟",
+      "normalizedAnswer": "🪟",
+      "submittedAt": 1796633114570,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "62dba51e-c586-4e08-bf44-0c2741b7ff12",
+      "puzzleKey": "web_447",
+      "answer": "🧇",
+      "normalizedAnswer": "🧇",
+      "submittedAt": 1796633154194,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "e10eefa3-aee7-464f-be29-d164176fa127",
+      "puzzleKey": "web_447",
+      "answer": "🈁",
+      "normalizedAnswer": "🈁",
+      "submittedAt": 1796633204857,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6bdf5ccb-e538-470e-8040-51fbf4d20be4",
+      "puzzleKey": "web_442",
+      "answer": "🤡",
+      "normalizedAnswer": "🤡",
+      "submittedAt": 1796633514809,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "746613b2-5802-43b5-aea4-e033a02dfec8",
+      "puzzleKey": "web_434",
+      "answer": "🎃",
+      "normalizedAnswer": "🎃",
+      "submittedAt": 1796633535360,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "3fbad419-6f1a-4b4e-8cf2-0fcf59778982",
+      "puzzleKey": "web_431",
+      "answer": "🌏",
+      "normalizedAnswer": "🌏",
+      "submittedAt": 1796633573608,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "b2915fc8-dc90-428a-a793-9cce0062f628",
+      "puzzleKey": "web_431",
+      "answer": "🌎",
+      "normalizedAnswer": "🌎",
+      "submittedAt": 1796633578016,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "8f020a62-ec49-442c-8e8b-317cd8f8bc2f",
+      "puzzleKey": "web_446",
+      "answer": "👂",
+      "normalizedAnswer": "👂",
+      "submittedAt": 1796633957666,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "51524b3e-2cbc-4fcd-8641-5aa687f88551",
+      "puzzleKey": "web_429",
+      "answer": "🫀",
+      "normalizedAnswer": "🫀",
+      "submittedAt": 1796634633307,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f72b2d55-5c6d-49ca-b4fc-210a3ded8a8b",
+      "puzzleKey": "web_429",
+      "answer": "♥",
+      "normalizedAnswer": "♥️",
+      "submittedAt": 1796635061410,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "9a730c91-2483-41bd-95ae-15efe2935bc3",
+      "puzzleKey": "web_429",
+      "answer": "❤️",
+      "normalizedAnswer": "❤️",
+      "submittedAt": 1796635065530,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "973d07dc-dad1-4f7c-a632-f549b3664ec9",
+      "puzzleKey": "web_446",
+      "answer": "💔",
+      "normalizedAnswer": "💔",
+      "submittedAt": 1796635449273,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "fd739fb5-f13a-44de-bd43-1285fdca1c18",
+      "puzzleKey": "web_446",
+      "answer": "🎨",
+      "normalizedAnswer": "🎨",
+      "submittedAt": 1796635555496,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "800a98a6-7c49-4c85-aac1-5bdacd5d748f",
+      "puzzleKey": "web_446",
+      "answer": "😢",
+      "normalizedAnswer": "😢",
+      "submittedAt": 1796635788800,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "fd7fbd56-6e17-4e67-b6d2-a6e2e4c19362",
+      "puzzleKey": "web_446",
+      "answer": "🐘",
+      "normalizedAnswer": "🐘",
+      "submittedAt": 1796635799823,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "68f908c6-2ca1-425e-9e75-25ef492208c3",
+      "puzzleKey": "web_446",
+      "answer": "🖼️",
+      "normalizedAnswer": "🖼️",
+      "submittedAt": 1796635807144,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4ac5204e-6625-495c-8267-8e0a2db974e0",
+      "puzzleKey": "web_446",
+      "answer": "💧",
+      "normalizedAnswer": "💧",
+      "submittedAt": 1796635812687,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "fcd11f8d-2759-4a6d-955e-8fce556431be",
+      "puzzleKey": "web_446",
+      "answer": "♋",
+      "normalizedAnswer": "♋",
+      "submittedAt": 1796636044822,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "9e22d238-9fdc-4157-a84b-eee1755cd41c",
+      "puzzleKey": "web_446",
+      "answer": "🔢",
+      "normalizedAnswer": "🔢",
+      "submittedAt": 1796636073767,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0837932c-33e7-49c5-b7df-cc8a7accd4ff",
+      "puzzleKey": "web_430",
+      "answer": "⭐",
+      "normalizedAnswer": "⭐",
+      "submittedAt": 1796636236541,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "131a77dc-e92e-487f-b3c9-ca23f6f05e27",
+      "puzzleKey": "web_413",
+      "answer": "🚒",
+      "normalizedAnswer": "🚒",
+      "submittedAt": 1796637709641,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "e4c9c240-f533-4142-bec9-2e80e925079d",
+      "puzzleKey": "web_414",
+      "answer": "🚓",
+      "normalizedAnswer": "🚓",
+      "submittedAt": 1796637717888,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "2aa3e778-aeb8-41cc-a74a-04552320513a",
+      "puzzleKey": "web_415",
+      "answer": "🚑",
+      "normalizedAnswer": "🚑",
+      "submittedAt": 1796637722776,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "971c39fd-9291-40e6-8f84-4059a5fea5a5",
+      "puzzleKey": "web_416",
+      "answer": "🚆",
+      "normalizedAnswer": "🚆",
+      "submittedAt": 1796637741809,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "1dd20512-ea53-4d61-a8cd-78b0519dbd36",
+      "puzzleKey": "web_419",
+      "answer": "🦃",
+      "normalizedAnswer": "🦃",
+      "submittedAt": 1796637747360,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7389ea29-98a8-496e-9c95-2714934d9db6",
+      "puzzleKey": "web_418",
+      "answer": "🚀",
+      "normalizedAnswer": "🚀",
+      "submittedAt": 1796637813249,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "5db8410f-8d67-438e-b0f1-3dbc99f11cea",
+      "puzzleKey": "web_417",
+      "answer": "火箭",
+      "normalizedAnswer": "火箭",
+      "submittedAt": 1796637820896,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "5a63d565-5be4-42ad-af02-1644aff57b3a",
+      "puzzleKey": "web_435",
+      "answer": "🍠",
+      "normalizedAnswer": "🍠",
+      "submittedAt": 1796637963615,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "16be4d44-a5e7-4188-9fa1-0e402b02afd6",
+      "puzzleKey": "web_432",
+      "answer": "🍉",
+      "normalizedAnswer": "🍉",
+      "submittedAt": 1796638034407,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7610fb1d-9588-4aff-83ae-f6ac3e7c869d",
+      "puzzleKey": "web_417",
+      "answer": "🚀",
+      "normalizedAnswer": "🚀",
+      "submittedAt": 1796638116352,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "764ae137-c5be-45f9-995f-b3ed7c2e16dc",
+      "puzzleKey": "web_438",
+      "answer": "🏹",
+      "normalizedAnswer": "🏹",
+      "submittedAt": 1796638134119,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "a279fb9c-0fe1-47c5-b86a-f8f2ca66cafd",
+      "puzzleKey": "web_420",
+      "answer": "😍",
+      "normalizedAnswer": "😍",
+      "submittedAt": 1796638284998,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "1118f675-914a-4f4d-8851-624565160329",
+      "puzzleKey": "web_440",
+      "answer": "🦶",
+      "normalizedAnswer": "🦶",
+      "submittedAt": 1796638359534,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "22403207-2d9f-46e4-8ac7-55b2d56e44f4",
+      "puzzleKey": "web_440",
+      "answer": "👣",
+      "normalizedAnswer": "�",
+      "submittedAt": 1796638395070,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "bb84b4fa-28e9-4ad0-b18f-9180898a3dab",
+      "puzzleKey": "web_440",
+      "answer": "脚",
+      "normalizedAnswer": "脚",
+      "submittedAt": 1796638398974,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "88e0bec6-9e05-429c-8054-499f70f00b45",
+      "puzzleKey": "web_440",
+      "answer": "🦵",
+      "normalizedAnswer": "🦵",
+      "submittedAt": 1796638474493,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "32f0e740-77de-45eb-a87f-dabc681a545b",
+      "puzzleKey": "web_426",
+      "answer": "💒",
+      "normalizedAnswer": "💒",
+      "submittedAt": 1796638533637,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "85d477ef-c6e5-40fa-8a1a-848220d69bb4",
+      "puzzleKey": "web_426",
+      "answer": "💏",
+      "normalizedAnswer": "�",
+      "submittedAt": 1796638544157,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "e9c2db40-49f6-4cc3-be4c-2f2ffb4e0c40",
+      "puzzleKey": "web_426",
+      "answer": "🥰",
+      "normalizedAnswer": "🥰",
+      "submittedAt": 1796638600013,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "da37c75e-6fa7-4504-9167-0a7adf196fd0",
+      "puzzleKey": "web_428",
+      "answer": "♠",
+      "normalizedAnswer": "♠️",
+      "submittedAt": 1796638961396,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ffcad631-471b-4235-a87d-538eaa96c2be",
+      "puzzleKey": "web_422",
+      "answer": "🔴",
+      "normalizedAnswer": "🔴",
+      "submittedAt": 1796692507760,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4cfc41ba-8d24-4901-8c68-dbe0fbc2a06e",
+      "puzzleKey": "web_423",
+      "answer": "🟢",
+      "normalizedAnswer": "🟢",
+      "submittedAt": 1796692523049,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "03301851-4d86-4d84-b768-16d8fc311e6d",
+      "puzzleKey": "web_424",
+      "answer": "⛰️",
+      "normalizedAnswer": "⛰️",
+      "submittedAt": 1796692550368,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c1ce7438-e9e8-4cb2-b415-e2fb969b4807",
+      "puzzleKey": "web_441",
+      "answer": "🥴",
+      "normalizedAnswer": "🥴",
+      "submittedAt": 1796692610400,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "8f2658de-e2a4-4100-b524-f7f66c4ae1f4",
+      "puzzleKey": "web_441",
+      "answer": "🍷",
+      "normalizedAnswer": "🍷",
+      "submittedAt": 1796692641025,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "bdc9334f-48fc-49e0-95e5-51c1dda697f9",
+      "puzzleKey": "web_441",
+      "answer": "🍶",
+      "normalizedAnswer": "🍶",
+      "submittedAt": 1796692665224,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7b93877c-ef44-4359-bbde-948cc9d48a22",
+      "puzzleKey": "web_441",
+      "answer": "😵‍💫",
+      "normalizedAnswer": "😵‍💫",
+      "submittedAt": 1796692762063,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f40a970c-d5dc-4837-8aee-2662d228b87d",
+      "puzzleKey": "web_441",
+      "answer": "🫠",
+      "normalizedAnswer": "🫠",
+      "submittedAt": 1796692776649,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "a666f0d0-4ace-4f6d-8f7a-85cefa8d467d",
+      "puzzleKey": "web_439",
+      "answer": "😏",
+      "normalizedAnswer": "😏",
+      "submittedAt": 1796692820047,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4e13fe1b-f267-4dcb-a6df-6fb28eca9acf",
+      "puzzleKey": "web_439",
+      "answer": "🫤",
+      "normalizedAnswer": "🫤",
+      "submittedAt": 1796692834783,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "cede02a5-dea2-4e89-a54a-b7be4d17e333",
+      "puzzleKey": "web_443",
+      "answer": "♠",
+      "normalizedAnswer": "♠️",
+      "submittedAt": 1796692858887,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "84e51412-175b-459c-aead-8d2708dd8ea8",
+      "puzzleKey": "web_428",
+      "answer": "🖤",
+      "normalizedAnswer": "🖤",
+      "submittedAt": 1796692873215,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f1de0629-43ec-4b55-9080-d879b83ea4d8",
+      "puzzleKey": "web_441",
+      "answer": "💤",
+      "normalizedAnswer": "💤",
+      "submittedAt": 1796693094759,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7e4ddc7d-d06e-4e39-8a29-fba1bd087735",
+      "puzzleKey": "web_436",
+      "answer": "🌹",
+      "normalizedAnswer": "🌹",
+      "submittedAt": 1796693209078,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "89b6941e-30e5-4264-b666-dafdba1c4938",
+      "puzzleKey": "web_444",
+      "answer": "♣",
+      "normalizedAnswer": "♣️",
+      "submittedAt": 1796693810252,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "baad8069-744a-44e6-bbe1-b213361d620b",
+      "puzzleKey": "web_445",
+      "answer": "♦",
+      "normalizedAnswer": "♦️",
+      "submittedAt": 1796693816932,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "5da7b1c7-32c0-409a-80c9-dd3b3f83965a",
+      "puzzleKey": "web_432",
+      "answer": "🥒",
+      "normalizedAnswer": "🥒",
+      "submittedAt": 1796693859227,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "97d72bc8-d256-4d89-922d-ea9d59ce5965",
+      "puzzleKey": "web_433",
+      "answer": "🟡",
+      "normalizedAnswer": "🟡",
+      "submittedAt": 1796693868085,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "7241fc63-e476-421e-bf7a-2314ae33ede6",
+      "puzzleKey": "web_418",
+      "answer": "🌋",
+      "normalizedAnswer": "🌋",
+      "submittedAt": 1796693914019,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f0dafed8-2bb5-441b-88bc-8307d3fb1cac",
+      "puzzleKey": "web_408",
+      "answer": "💿",
+      "normalizedAnswer": "💿",
+      "submittedAt": 1796693943107,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "08f729d7-5bcf-4aca-9caa-633803a5e1a0",
+      "puzzleKey": "web_448",
+      "answer": "♋",
+      "normalizedAnswer": "♋",
+      "submittedAt": 1796693954060,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f5c9839b-366b-4616-bd37-4802e168ca65",
+      "puzzleKey": "web_437",
+      "answer": "🎴",
+      "normalizedAnswer": "🎴",
+      "submittedAt": 1796694101059,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "1f8dd0bf-6548-4057-8223-6bf85663ad74",
+      "puzzleKey": "web_437",
+      "answer": "🃏",
+      "normalizedAnswer": "🃏",
+      "submittedAt": 1796694118562,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0afb7a33-ddbe-4f90-800e-0baa1fce8022",
+      "puzzleKey": "web_437",
+      "answer": "🚦",
+      "normalizedAnswer": "🚦",
+      "submittedAt": 1796694256650,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "74378f55-4ff2-411e-8549-fb0a84bd310f",
+      "puzzleKey": "web_437",
+      "answer": "🚥",
+      "normalizedAnswer": "🚥",
+      "submittedAt": 1796694262426,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "59872541-b413-4e34-84e3-f04510ae6e1b",
+      "puzzleKey": "web_449",
+      "answer": "Franchise teams",
+      "normalizedAnswer": "FRANCHISETEAMS",
+      "submittedAt": 1796694772688,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "8449df49-0081-45cd-af50-46684078caa9",
+      "puzzleKey": "web_450",
+      "answer": "直到我的膝盖中了一箭",
+      "normalizedAnswer": "直到我的膝盖中了一箭",
+      "submittedAt": 1796694899640,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "74693abf-c0ff-4892-b153-87444b03d6ca",
+      "puzzleKey": "web_503",
+      "answer": "威",
+      "normalizedAnswer": "威",
+      "submittedAt": 1796694929967,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "1595b2d8-5027-4213-a3a6-2b16a657372a",
+      "puzzleKey": "web_505",
+      "answer": "寒冰射手",
+      "normalizedAnswer": "寒冰射手",
+      "submittedAt": 1796695053575,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4b6d25f9-8878-4ea0-a630-7267c666b833",
+      "puzzleKey": "web_506",
+      "answer": "叻",
+      "normalizedAnswer": "叻",
+      "submittedAt": 1796695118463,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "5255d137-646a-40c0-ade1-ce4452fe1da6",
+      "puzzleKey": "web_504",
+      "answer": "年",
+      "normalizedAnswer": "年",
+      "submittedAt": 1796696573153,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "1a97b093-8ee8-4bfa-9c45-ad64ab1d88fa",
+      "puzzleKey": "web_504",
+      "answer": "章",
+      "normalizedAnswer": "章",
+      "submittedAt": 1796696592873,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "dbaec7d6-f9d5-4562-ac1a-bb03c284aaa3",
+      "puzzleKey": "web_501",
+      "answer": "七",
+      "normalizedAnswer": "七",
+      "submittedAt": 1796697262056,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4e07df0b-fab8-4e71-9aa3-ebe89484da9e",
+      "puzzleKey": "web_502",
+      "answer": "市",
+      "normalizedAnswer": "市",
+      "submittedAt": 1796697292199,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c949bb19-5f52-47c7-987f-59eb1e866a0b",
+      "puzzleKey": "web_502",
+      "answer": "巾",
+      "normalizedAnswer": "巾",
+      "submittedAt": 1796697306895,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4211b486-1f20-4a96-a844-9835e0b6e2ed",
+      "puzzleKey": "web_509",
+      "answer": "是",
+      "normalizedAnswer": "是",
+      "submittedAt": 1796697472551,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "17096bc7-6392-4994-ae5e-3c8c29d75cbf",
+      "puzzleKey": "web_511",
+      "answer": "🪵",
+      "normalizedAnswer": "🪵",
+      "submittedAt": 1796697562741,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "33416002-61f6-4781-856a-e5ba8be0b564",
+      "puzzleKey": "web_513",
+      "answer": "圆",
+      "normalizedAnswer": "圆",
+      "submittedAt": 1796697846309,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0407c1d1-3e7d-4c5d-a2a2-5c68080778d6",
+      "puzzleKey": "web_512",
+      "answer": "v",
+      "normalizedAnswer": "V",
+      "submittedAt": 1796698467009,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6aa2401b-9277-4f54-87e4-abeeb7c8f8d9",
+      "puzzleKey": "web_513",
+      "answer": "针",
+      "normalizedAnswer": "针",
+      "submittedAt": 1796698608490,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0b3e4eb8-d8e3-4160-831b-16243576653d",
+      "puzzleKey": "web_510",
+      "answer": "无数张",
+      "normalizedAnswer": "无数张",
+      "submittedAt": 1796698826505,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "99881a1a-cb45-4f44-a65c-4390f277a89f",
+      "puzzleKey": "web_515",
+      "answer": "nion",
+      "normalizedAnswer": "NION",
+      "submittedAt": 1796698878657,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c080f300-10fa-43ab-bcf0-05824f0cceff",
+      "puzzleKey": "web_511",
+      "answer": "😴",
+      "normalizedAnswer": "😴",
+      "submittedAt": 1796699171871,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "e883d3b6-0cfa-47a7-8bb6-0fa96283168a",
+      "puzzleKey": "web_511",
+      "answer": "4️⃣1️⃣",
+      "normalizedAnswer": "4️⃣1️⃣",
+      "submittedAt": 1796699200064,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "49f1619b-a9af-49f4-8a24-9f5ca0ab6ef5",
+      "puzzleKey": "web_515",
+      "answer": "xbox",
+      "normalizedAnswer": "XBOX",
+      "submittedAt": 1796699237431,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "78a76c2c-3d13-4bae-b65b-2ca9f0b65c9d",
+      "puzzleKey": "web_512",
+      "answer": "シ",
+      "normalizedAnswer": "シ",
+      "submittedAt": 1796699589573,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "36c91363-2797-44dc-b573-8894bedf995f",
+      "puzzleKey": "web_505",
+      "answer": "松",
+      "normalizedAnswer": "松",
+      "submittedAt": 1796699791086,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4da5d649-5809-4a3c-9d09-7ef2612c0125",
+      "puzzleKey": "web_516",
+      "answer": "十",
+      "normalizedAnswer": "十",
+      "submittedAt": 1796699923862,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "953eb5c8-b689-447a-8aa5-d0580a24ca3b",
+      "puzzleKey": "web_507",
+      "answer": "多",
+      "normalizedAnswer": "多",
+      "submittedAt": 1796701906653,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "53d5905d-0688-4f03-ac78-13341adfce89",
+      "puzzleKey": "web_601",
+      "answer": "1",
+      "normalizedAnswer": "1",
+      "submittedAt": 1796702068997,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4681f411-dd4e-4476-adc8-f0cf9ed12573",
+      "puzzleKey": "web_516",
+      "answer": "サ",
+      "normalizedAnswer": "サ",
+      "submittedAt": 1796705345848,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c710b079-e6e3-427d-ac90-89df18f51dae",
+      "puzzleKey": "web_520",
+      "answer": "夏",
+      "normalizedAnswer": "夏",
+      "submittedAt": 1796705451776,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "b4e005ad-c8d8-4c9f-84b8-037c88e7e5f2",
+      "puzzleKey": "web_607",
+      "answer": "Re",
+      "normalizedAnswer": "RE",
+      "submittedAt": 1796712089961,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "2568254c-2961-4675-85ad-c5a40ff0adc9",
+      "puzzleKey": "web_603",
+      "answer": "La",
+      "normalizedAnswer": "LA",
+      "submittedAt": 1796712295439,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "638241e8-f934-4270-8db4-582136c71c0e",
+      "puzzleKey": "web_517",
+      "answer": "芯",
+      "normalizedAnswer": "芯",
+      "submittedAt": 1796713330723,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "226fe97f-1922-4491-8e15-ad2577d26802",
+      "puzzleKey": "web_510",
+      "answer": "千张",
+      "normalizedAnswer": "千张",
+      "submittedAt": 1796713525988,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c1666e81-dcc1-4db6-89fa-428a2161f9b0",
+      "puzzleKey": "web_514",
+      "answer": "图",
+      "normalizedAnswer": "图",
+      "submittedAt": 1796713812348,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "1adfd8d2-b0d7-4509-9ad1-d3bcd6775091",
+      "puzzleKey": "web_519",
+      "answer": "吁",
+      "normalizedAnswer": "吁",
+      "submittedAt": 1796714020825,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f57f7224-07d3-4890-8698-ff0cf118a927",
+      "puzzleKey": "web_519",
+      "answer": "㘞",
+      "normalizedAnswer": "㘞",
+      "submittedAt": 1796714598110,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c78ff583-817e-4220-b3d0-b71df2b635c3",
+      "puzzleKey": "web_602",
+      "answer": "Mi",
+      "normalizedAnswer": "MI",
+      "submittedAt": 1796715576083,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "a9228f93-c226-4679-ac5d-85a6ee8cf457",
+      "puzzleKey": "web_606",
+      "answer": "Ti",
+      "normalizedAnswer": "TI",
+      "submittedAt": 1796715587675,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6b6868e0-88f4-4023-a7a2-312e5e3317d5",
+      "puzzleKey": "web_601",
+      "answer": "Sol",
+      "normalizedAnswer": "SOL",
+      "submittedAt": 1796715614301,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "731f1abf-058a-4154-b88f-726b53adf01d",
+      "puzzleKey": "web_604",
+      "answer": "Do",
+      "normalizedAnswer": "DO",
+      "submittedAt": 1796715621411,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "8faa1fdc-17e9-4b52-986f-d2e379a5e4c6",
+      "puzzleKey": "web_605",
+      "answer": "Fa",
+      "normalizedAnswer": "FA",
+      "submittedAt": 1796715627316,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "3c29ddb8-4394-4a78-9bce-3499b8fd7078",
+      "puzzleKey": "web_518",
+      "answer": "三",
+      "normalizedAnswer": "三",
+      "submittedAt": 1796715765722,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "337c103a-5548-4d4d-b6cb-65fc617bced0",
+      "puzzleKey": "web_518",
+      "answer": "四",
+      "normalizedAnswer": "四",
+      "submittedAt": 1796715769266,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "fc3c1a11-6c4b-4a56-bd01-9ed914f54fa1",
+      "puzzleKey": "web_702",
+      "answer": "玄",
+      "normalizedAnswer": "玄",
+      "submittedAt": 1796715986538,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "dbfd289c-19e3-4247-bae6-0a54abb0bd9d",
+      "puzzleKey": "web_701",
+      "answer": "成田",
+      "normalizedAnswer": "成田",
+      "submittedAt": 1796716178691,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "8953d3a3-0a8b-422f-895a-108e3684bcfd",
+      "puzzleKey": "web_701",
+      "answer": "羽田",
+      "normalizedAnswer": "羽田",
+      "submittedAt": 1796716182777,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0146a534-1668-48ba-8509-296e75186fc3",
+      "puzzleKey": "web_701",
+      "answer": "东京",
+      "normalizedAnswer": "东京",
+      "submittedAt": 1796716189512,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "3bcac9c5-90da-4102-b64c-6fc8648e09bc",
+      "puzzleKey": "web_703",
+      "answer": "11",
+      "normalizedAnswer": "11",
+      "submittedAt": 1796717539389,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "afb449be-1db3-4201-bb5d-3e7bbbb92dd8",
+      "puzzleKey": "web_701",
+      "answer": "翼",
+      "normalizedAnswer": "翼",
+      "submittedAt": 1796718298842,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "a014f867-9070-44e6-99a7-c5891ba3d1c6",
+      "puzzleKey": "web_712",
+      "answer": "又",
+      "normalizedAnswer": "又",
+      "submittedAt": 1796718406272,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "e2b4abba-9202-4eff-b664-9994c52c8459",
+      "puzzleKey": "web_705",
+      "answer": "吟",
+      "normalizedAnswer": "吟",
+      "submittedAt": 1796718939399,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "17ef1c54-f6d4-4729-b831-2a2547697ccf",
+      "puzzleKey": "web_706",
+      "answer": "キ",
+      "normalizedAnswer": "キ",
+      "submittedAt": 1796718983709,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "8c274a7e-ae60-44b6-b28e-e6d8945152e3",
+      "puzzleKey": "web_707",
+      "answer": "⬜",
+      "normalizedAnswer": "⬜",
+      "submittedAt": 1796719775723,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0d763142-6e83-44b6-9565-009cbaeb7089",
+      "puzzleKey": "web_708",
+      "answer": "柠檬",
+      "normalizedAnswer": "柠檬",
+      "submittedAt": 1796780032544,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "2fc68bc6-8ae8-460c-a7d5-7c2998fb15d1",
+      "puzzleKey": "web_708",
+      "answer": "lemon",
+      "normalizedAnswer": "LEMON",
+      "submittedAt": 1796780041623,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4525fced-66f1-4bfb-823b-38e1a31f29b4",
+      "puzzleKey": "web_710",
+      "answer": "叵",
+      "normalizedAnswer": "叵",
+      "submittedAt": 1796781308060,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "367ce55b-e66f-4adf-a397-7042484a162b",
+      "puzzleKey": "web_709",
+      "answer": "岗",
+      "normalizedAnswer": "岗",
+      "submittedAt": 1796781510578,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "d5551e95-cad7-4c17-9c3d-8bcf4c518a8d",
+      "puzzleKey": "web_711",
+      "answer": "冏",
+      "normalizedAnswer": "冏",
+      "submittedAt": 1796781626013,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4352af83-20d6-46c7-81a2-9a234022dcd4",
+      "puzzleKey": "web_713",
+      "answer": "14",
+      "normalizedAnswer": "14",
+      "submittedAt": 1796783987553,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0e7df02b-02b4-4958-8713-d3673237f027",
+      "puzzleKey": "web_520",
+      "answer": "回",
+      "normalizedAnswer": "回",
+      "submittedAt": 1796783998105,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "b1be8694-3bcd-44c2-b717-de5fd44f7f02",
+      "puzzleKey": "web_704",
+      "answer": "xv",
+      "normalizedAnswer": "XV",
+      "submittedAt": 1796784190777,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "accfc427-09ea-4b9b-b50e-5309803f3865",
+      "puzzleKey": "web_703",
+      "answer": "4",
+      "normalizedAnswer": "4",
+      "submittedAt": 1796784221465,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "faa41d55-0f65-4d96-b750-0563186edbc4",
+      "puzzleKey": "web_703",
+      "answer": "3",
+      "normalizedAnswer": "3",
+      "submittedAt": 1796784225376,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f34f1600-9f9a-40ee-8f30-b900648a157e",
+      "puzzleKey": "web_703",
+      "answer": "vii",
+      "normalizedAnswer": "VII",
+      "submittedAt": 1796784649520,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "373f7a64-2e72-4251-8501-14c5fc073a62",
+      "puzzleKey": "web_707",
+      "answer": "口",
+      "normalizedAnswer": "口",
+      "submittedAt": 1796784920294,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0c9fffcb-1c05-4af2-afe0-25a6be50d8ca",
+      "puzzleKey": "web_707",
+      "answer": "目",
+      "normalizedAnswer": "目",
+      "submittedAt": 1796785073373,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "218d886d-09cf-4ebb-aafb-725d51282a19",
+      "puzzleKey": "web_508",
+      "answer": "勿",
+      "normalizedAnswer": "勿",
+      "submittedAt": 1796785193117,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "95aaec71-cbd8-4bcf-bd3a-fee1705e5036",
+      "puzzleKey": "web_805",
+      "answer": "灼",
+      "normalizedAnswer": "灼",
+      "submittedAt": 1796786479648,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "78798d6e-237b-4dd6-8672-56041676af09",
+      "puzzleKey": "web_806",
+      "answer": "ウ",
+      "normalizedAnswer": "ウ",
+      "submittedAt": 1796786515289,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f5529d52-99c6-412c-b248-d5f4d43d1297",
+      "puzzleKey": "web_907",
+      "answer": "redo",
+      "normalizedAnswer": "REDO",
+      "submittedAt": 1796788594712,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "4cfb759c-000f-4f7e-b694-9dd740ce85fa",
+      "puzzleKey": "web_906",
+      "answer": "1",
+      "normalizedAnswer": "1",
+      "submittedAt": 1796788769457,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "d0fcdfc8-ee70-4aea-b64d-d7cbe9c18382",
+      "puzzleKey": "web_808",
+      "answer": "ケ",
+      "normalizedAnswer": "ケ",
+      "submittedAt": 1796794742545,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0528142f-ac99-4d05-b6af-7b2edc057650",
+      "puzzleKey": "web_904",
+      "answer": "是非",
+      "normalizedAnswer": "是非",
+      "submittedAt": 1796794758185,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0fb12259-4453-476b-8653-67aaf687b4e9",
+      "puzzleKey": "web_904",
+      "answer": "大小",
+      "normalizedAnswer": "大小",
+      "submittedAt": 1796795083048,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0d448504-9e8c-4f60-889c-a2ad273f8ffd",
+      "puzzleKey": "web_904",
+      "answer": "人物",
+      "normalizedAnswer": "人物",
+      "submittedAt": 1796795104552,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "90ddab05-e309-4ef4-940b-238522fa11fc",
+      "puzzleKey": "web_801",
+      "answer": "立交",
+      "normalizedAnswer": "立交",
+      "submittedAt": 1796795336303,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "fda05474-47e8-46c5-92ae-a27957531db2",
+      "puzzleKey": "web_802",
+      "answer": "xvii",
+      "normalizedAnswer": "XVII",
+      "submittedAt": 1796795361391,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c0fc7fe4-49c5-4822-85b3-cf9ea2a08132",
+      "puzzleKey": "web_801",
+      "answer": "桥",
+      "normalizedAnswer": "桥",
+      "submittedAt": 1796795381495,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "77093ef3-cfa7-43dc-82ee-0acf07a69393",
+      "puzzleKey": "web_802",
+      "answer": "xvii",
+      "normalizedAnswer": "XVII",
+      "submittedAt": 1796795387231,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "cbbfcd23-622d-408a-9de2-c509c678cfad",
+      "puzzleKey": "web_803",
+      "answer": "CREAM OF BROCCOLI",
+      "normalizedAnswer": "CREAMOFBROCCOLI",
+      "submittedAt": 1796795466359,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "79d8b3c2-fbd3-4043-a058-87bb9e99f235",
+      "puzzleKey": "web_901",
+      "answer": "——",
+      "normalizedAnswer": "——",
+      "submittedAt": 1796795816390,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "bf453da8-0219-40c9-a7aa-f85fa20131ca",
+      "puzzleKey": "web_804",
+      "answer": "江",
+      "normalizedAnswer": "江",
+      "submittedAt": 1796795932630,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "85925fc6-79c5-4d90-816f-e7d23b5bdc29",
+      "puzzleKey": "web_903",
+      "answer": "1️⃣4️⃣",
+      "normalizedAnswer": "1️⃣4️⃣",
+      "submittedAt": 1796796422483,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "79987eb4-beb0-4b94-854c-aed9ad8b79f7",
+      "puzzleKey": "web_901",
+      "answer": "1️⃣4️⃣",
+      "normalizedAnswer": "1️⃣4️⃣",
+      "submittedAt": 1796796428555,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f2b203c6-9a02-4d2a-8a1a-2fd016126c6a",
+      "puzzleKey": "web_903",
+      "answer": "日照",
+      "normalizedAnswer": "日照",
+      "submittedAt": 1796796898505,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "860d8c48-0287-441a-9152-1080c95a0ca8",
+      "puzzleKey": "web_808",
+      "answer": "1",
+      "normalizedAnswer": "1",
+      "submittedAt": 1796797076153,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "1d501fda-35ea-4828-b656-ea9260005c88",
+      "puzzleKey": "web_807",
+      "answer": "点",
+      "normalizedAnswer": "点",
+      "submittedAt": 1796797080729,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "3d1ba261-e1e7-4325-b7bb-a899d3e81ebc",
+      "puzzleKey": "web_808",
+      "answer": "卷",
+      "normalizedAnswer": "卷",
+      "submittedAt": 1796797159897,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "d324b49f-c7d5-49f8-9206-c3428b1ffd22",
+      "puzzleKey": "web_807",
+      "answer": "点",
+      "normalizedAnswer": "点",
+      "submittedAt": 1796797164706,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "6e6c1d26-bcb2-45cb-bf43-727824a8128b",
+      "puzzleKey": "web_904",
+      "answer": "褒贬",
+      "normalizedAnswer": "褒贬",
+      "submittedAt": 1796797288400,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "c683833e-ead9-4540-a00a-ca8f066f1ae9",
+      "puzzleKey": "web_904",
+      "answer": "有无",
+      "normalizedAnswer": "有无",
+      "submittedAt": 1796797295472,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "a8fa8068-4585-475d-87c4-ad7a036e74f0",
+      "puzzleKey": "web_902",
+      "answer": "金",
+      "normalizedAnswer": "金",
+      "submittedAt": 1796797311496,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "10a02a05-7132-49fb-b486-727587c5f913",
+      "puzzleKey": "web_902",
+      "answer": "银",
+      "normalizedAnswer": "银",
+      "submittedAt": 1796797315280,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "79108dca-4be1-4671-aa10-141ab7dcdfbc",
+      "puzzleKey": "web_902",
+      "answer": "石",
+      "normalizedAnswer": "石",
+      "submittedAt": 1796797321168,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "d9dc9fa7-ed79-4b98-9c0c-dc69b8b56428",
+      "puzzleKey": "web_903",
+      "answer": "大理",
+      "normalizedAnswer": "大理",
+      "submittedAt": 1796797343185,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "cd35f43d-5d89-4766-b9e3-53c105351659",
+      "puzzleKey": "web_902",
+      "answer": "舢",
+      "normalizedAnswer": "舢",
+      "submittedAt": 1796797684304,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "28f3cb73-a183-4d00-aadb-91f8117683f6",
+      "puzzleKey": "web_903",
+      "answer": "舟山",
+      "normalizedAnswer": "舟山",
+      "submittedAt": 1796797691686,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "50a2e9d3-a889-4818-a93f-18bbb7b88e19",
+      "puzzleKey": "web_902",
+      "answer": "板",
+      "normalizedAnswer": "板",
+      "submittedAt": 1796797704397,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "ed6056cd-37dc-4d54-9bc5-ef418df56b1c",
+      "puzzleKey": "web_905",
+      "answer": "急",
+      "normalizedAnswer": "急",
+      "submittedAt": 1796797846766,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "aa66dbf4-3eb0-4248-9a69-5c94e0b9c638",
+      "puzzleKey": "web_905",
+      "answer": "世",
+      "normalizedAnswer": "世",
+      "submittedAt": 1796798030717,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "9c7ce474-791d-42b7-8b4a-de79df2eedc6",
+      "puzzleKey": "web_908",
+      "answer": "否",
+      "normalizedAnswer": "否",
+      "submittedAt": 1796798103389,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "19fb800d-6554-43a9-ad91-4f1fdcc9ab79",
+      "puzzleKey": "web_908",
+      "answer": "是",
+      "normalizedAnswer": "是",
+      "submittedAt": 1796798142860,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "34cf20fa-0026-401e-8522-05a667eaad60",
+      "puzzleKey": "web_509",
+      "answer": "否",
+      "normalizedAnswer": "否",
+      "submittedAt": 1796798356596,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "04d3e281-c05f-4d21-91ae-0a1652c1fa26",
+      "puzzleKey": "web_805",
+      "answer": "五",
+      "normalizedAnswer": "五",
+      "submittedAt": 1796800189085,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "0d121af6-774c-42bb-8310-cfe31f1f2c93",
+      "puzzleKey": "web_806",
+      "answer": "兴",
+      "normalizedAnswer": "兴",
+      "submittedAt": 1796800194573,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "3ea0ba6f-9e5a-4bf6-8830-2a518fd37936",
+      "puzzleKey": "web_007",
+      "answer": "六甲",
+      "normalizedAnswer": "六甲",
+      "submittedAt": 1796800209301,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "f09c5009-301c-4b74-aacc-36b24ea27be2",
+      "puzzleKey": "web_906",
+      "answer": "三",
+      "normalizedAnswer": "三",
+      "submittedAt": 1796800233510,
+      "cooldownBypassed": true
+    },
+    {
+      "kind": "submission",
+      "id": "51af4d2a-389d-4552-90f2-8398d3d7d404",
+      "puzzleKey": "web_info",
+      "answer": "终结",
+      "normalizedAnswer": "终结",
+      "submittedAt": 1796800242205,
+      "cooldownBypassed": true
+    }
+  ],
+  "revealedHintIds": [
+    4030601,
+    4030301,
+    4030201,
+    4030101,
+    4031601,
+    4031901,
+    4040702,
+    4040701,
+    4040602,
+    4041101,
+    4042101,
+    4042901,
+    4044601,
+    4041301,
+    4042601,
+    4042301,
+    4044101,
+    4040801,
+    4050401,
+    4051501,
+    4051201,
+    4050501,
+    4051601,
+    4060101,
+    4051001,
+    4051801,
+    4080701,
+    4090501
+  ]
+}
