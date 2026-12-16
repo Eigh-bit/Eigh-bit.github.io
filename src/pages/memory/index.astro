@@ -4,6 +4,7 @@ import entries from '../../data/memory.json';
 import '../../styles/home-background.css';
 import '../../styles/memory.css';
 import '../../styles/memory-hall.css';
+import '../../styles/memory-drift.css';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -28,7 +29,7 @@ const base = import.meta.env.BASE_URL;
     </header>
     <div id="mem-search" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      <input type="search" id="query" aria-label="搜索记忆" placeholder="搜索标题、标签、正文或日期" aria-controls="mem-view"/>
+      <input type="search" id="query" aria-label="搜索记忆和附件" placeholder="搜索标题、标签、正文、日期或附件" aria-controls="mem-view"/>
       <span id="mem-count" role="status"></span>
     </div>
     <div id="mem-view"></div>
@@ -43,7 +44,10 @@ const base = import.meta.env.BASE_URL;
           <label>标题<input name="heading" maxlength="120" required/></label>
           <label>日期<input type="date" name="date" required/></label>
           <label>标签<input name="tags" placeholder="用逗号分隔" maxlength="160"/></label>
-          <label>正文<textarea name="body" rows="8" required placeholder="写下此刻，网址会自动变成链接。"></textarea></label>
+          <label>正文<textarea name="body" rows="5" required placeholder="写下此刻，网址会自动变成链接。"></textarea></label>
+          <div class="file-line"><label class="file-picker">＋ 添加附件<input id="mem-files" type="file" multiple aria-describedby="file-help"/></label><span id="file-usage" aria-live="polite"></span></div>
+          <p id="file-help">最多 3 个，合计 5 MB。发布后任何人都可下载，移除后 Git 历史仍会保留文件。</p>
+          <div id="mem-chosen" aria-live="polite"></div>
         </fieldset>
         <p role="alert" id="mem-error"></p>
         <div class="mem-buttons"><button type="button" id="dismiss">取消</button><button id="confirm"></button></div>

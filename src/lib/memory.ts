@@ -1,4 +1,5 @@
-export type Memory = { id: string; title: string; date: string; tags: string[]; body: string };
+import type { Attachment } from './memory-files.ts';
+export type Memory = { id: string; title: string; date: string; tags: string[]; body: string; attachments?: Attachment[] };
 
 export function parseTags(value: string) {
   return [...new Set(value.split(/[,，、\n]/).map(t => t.trim()).filter(Boolean))];
@@ -30,6 +31,6 @@ export function change(items: Memory[], before: Memory | undefined, next: Memory
 
 export function matchesMemory(entry: Memory, query: string) {
   const normalize = (s: string) => s.normalize('NFKC').toLowerCase();
-  const text = normalize([entry.title, ...entry.tags, entry.body, entry.date].join(' '));
+  const text = normalize([entry.title, ...entry.tags, entry.body, entry.date, ...(entry.attachments ?? []).map(f => f.name)].join(' '));
   return normalize(query).trim().split(/\s+/).every(word => text.includes(word));
 }

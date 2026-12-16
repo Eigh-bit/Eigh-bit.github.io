@@ -140,3 +140,9 @@
   window.addEventListener('scroll', reset, { passive: true });
   window.addEventListener('blur', reset);
 })();
+
+function shadeReadingArea(){
+  document.documentElement.style.setProperty('--shade',Math.min(1,Math.max(0,scrollY/(innerWidth<760?164:260))))
+}
+addEventListener('scroll',shadeReadingArea,{passive:true})
+shadeReadingArea()

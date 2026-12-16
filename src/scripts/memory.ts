@@ -1,3 +1,5 @@
+import { editFiles, attachTo, fileList, fileCount, localNotes, fileChanges } from './memory-files';
+import { filePath } from '../lib/memory-files';
 import { matchesMemory, change, parseTags, parts, type Memory } from '../lib/memory';
 import { type GitHubStore, AuthError } from '../lib/shelf/github';
 import { authorize, logOut, preview, resume } from '../lib/editor-access';
@@ -33,6 +35,7 @@ function header(item: Memory) {
   const row = node('div','mem-title');
   row.append(node('h2','',item.title));
   for (const tag of item.tags) row.append(node('span','mem-tag',tag));
+  if (item.attachments?.length) row.append(fileCount(item.attachments));
   return row;
 }
 
@@ -46,6 +49,9 @@ function art(index: number) {
   ];
   // The SVG contains only static artwork, never journal text.
   el.innerHTML = '<svg viewBox="0 0 210 140"><g fill="currentColor"><path d="M15 94l11 4-7 6zm40 21l18 1-8 4zm111-95l9-7-2 12zM37 46l-9-17 16 9zm132 70 27-8-16 12z"/><path opacity=".4" d="M18 121h124l-41 2zm65 6h100l-67 2zm-6 6h52l-27 1z"/></g>' + shapes[index % 3] + '</svg>';
+  const echo = el.querySelector('svg')!.cloneNode(true) as SVGElement;
+  echo.classList.add('echo');
+  el.append(echo);
   return el;
 }
 
@@ -107,7 +113,9 @@ function render() {
       }
       body.append(p);
     }
-    prose.append(body,node('div','endmark','✦'));
+    prose.append(body);
+    if (current.attachments?.length) prose.append(fileList(current.attachments));
+    prose.append(node('div','endmark','✦'));
     page.append(rail,prose);
     article.append(bar,title,page);
     if (list.length > 1) {
@@ -156,6 +164,8 @@ async function open(kind: typeof action, entry?: Memory) {
   selected = entry;
   action = kind;
   form.reset();
+  editFiles(entry?.attachments);
+  byId('mem-error').textContent = '';
   byId('mem-error').textContent = '';
   if (!unlocked && (store = resume<Memory>('memory'))) {
     unlocked = true;
@@ -197,17 +207,21 @@ form.onsubmit = async event => {
       date: input('date').value, tags: parseTags(input('tags').value), body: input('body').value.trim()
     };
     if (next && (!next.title || !next.body)) throw new Error('请输入标题和正文。');
+    if (next) attachTo(next);
+    const files = fileChanges(selected,next);
     if (preview) {
       const updated = change(items,selected,next);
-      localStorage.setItem(key,JSON.stringify(updated));
+      await localNotes(updated,files.removed);
       items = updated;
     } else if (store) {
       const latest = await store.read();
       const updated = change(latest.items,selected,next);
-      await store.commit(updated,[],'Update memory journal',latest.head);
+      await store.commit(updated,await files.uploads(),'Update memory journal',latest.head,
+        files.removed.map(id => 'public/' + filePath(id)));
       items = updated;
       status.textContent = '已提交，等待发布';
     }
+    files.remember();
     dialog.close();
     location.hash = next?.id ?? '';
     render();
@@ -226,7 +240,7 @@ form.onsubmit = async event => {
   }
 };
 dialog.oncancel = event => { if (busy) event.preventDefault(); };
-dialog.onclose = () => { input('pin').value = ''; };
+dialog.onclose = () => { input('pin').value = ''; if (!dialog.open) editFiles(); };
 byId('dismiss').onclick = () => dialog.close();
 byId('write').onclick = () => open('new');
 byId('lock').onclick = () => { logOut(); unlocked = false; store = undefined; byId('lock').hidden = true; status.textContent = '已锁定'; };
@@ -238,4 +252,8 @@ window.addEventListener('hashchange', () => {
   render();
   window.scrollTo(0, location.hash ? 0 : listPosition);
 });
-render();
+if (preview) {
+  byId('file-help').textContent = '最多 3 个，合计 5 MB。预览文件仅保存在当前浏览器。';
+  localNotes().then(saved => { if (saved) items = saved; })
+    .catch(() => { status.textContent = '当前浏览器不支持本地保存'; }).finally(render);
+} else render();
