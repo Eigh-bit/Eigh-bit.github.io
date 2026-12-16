@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="887" height="1774" viewBox="0 0 887 1774">
+<defs>
+<linearGradient id="water" x2="0" y2="1"><stop stop-opacity="0"/><stop offset=".62" stop-opacity=".12"/><stop offset="1"/></linearGradient>
+<radialGradient id="halo"><stop offset=".57"/><stop offset=".74" stop-opacity=".46"/><stop offset="1" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="887" height="347" fill="url(#water)"/>
+<path d="M0 0H36L29 345H424L464 242L480 224L490 340L535 162L550 233L640 116L647 61L693 21L687 185L727 280L749 175L777 194L787 127L814 106L826 341H859L868 0H887V1774H0Z"/>
+<circle cx="619" cy="174" r="160" fill="url(#halo)"/>
+</svg>

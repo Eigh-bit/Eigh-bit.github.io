@@ -3,10 +3,18 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import entries from '../../data/memory.json';
 import '../../styles/home-background.css';
 import '../../styles/memory.css';
+import '../../styles/memory-hall.css';
 
 const base = import.meta.env.BASE_URL;
 ---
 <SiteLayout title="记忆 Memory | Shiyao Chen" description="记忆，留在心灵海洋里的片段。" homeBackground>
+  <div class="reflections" aria-hidden="true">
+    <div class="sea-base"><div class="sea-sky"></div></div>
+    <div class="glints">
+      <div class="top-optics"><div class="reflected-surface"></div></div>
+      <div class="deep-optics"><div class="bed"></div></div>
+    </div>
+  </div>
   <section id="memories" aria-label="记忆">
     <header class="mem-head">
       <div class="mem-tools">
@@ -16,29 +24,7 @@ const base = import.meta.env.BASE_URL;
         <button id="lock" hidden>锁定</button>
       </div>
       <div class="mem-heading"><h1>记忆</h1><em lang="en">Memory</em></div>
-      <svg class="seascape" viewBox="0 0 740 220" aria-hidden="true">
-        <defs>
-          <radialGradient id="halo"><stop stop-color="#c4efff" stop-opacity=".52"/><stop offset="1" stop-color="#7696ef" stop-opacity="0"/></radialGradient>
-          <linearGradient id="luna" x2=".4" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#ceeeff"/><stop offset="1" stop-color="#94acf3" stop-opacity=".52"/></linearGradient>
-          <circle id="disc" cx="450" cy="87" r="54" fill="url(#luna)"/>
-          <clipPath id="break"><path d="M390 22H510V92H390ZM390 94H510V104H390ZM390 113H510V121H390Z"/></clipPath>
-          <clipPath id="slice"><path d="M390 106H510V111H390ZM390 123H510V128H390Z"/></clipPath>
-        </defs>
-        <ellipse cx="450" cy="102" rx="247" ry="101" fill="url(#halo)"/>
-        <use href="#disc" clip-path="url(#break)"/><use href="#disc" x="9" clip-path="url(#slice)"/>
-        <g fill="#daf6ff">
-          {Array.from({length: 76}, (_, i) => {
-            const t = i / 76, w = (1-t) * (14 + 58 * Math.cos(i*23)**2);
-            return <rect x={450 + Math.sin(i*57)*(30+58*t)-w/2} y={130+t*87} width={w} height={i%4===0 ? 1.8 : .68} opacity={.84*(1-t)} />;
-          })}
-          {Array.from({length: 68}, (_, i) => <circle cx={80+(i*167)%621} cy={8+(i*37)%112} r={i%9===0?1.25:.65} opacity={.3+i%6*.09}/>)}
-          <path d="M315 54l2 10 7 2-7 1-2 11-1-11-8-1 8-2zM562 78l1 7 6 1-6 1-1 7-1-7-6-1 6-1z"/>
-        </g>
-        <g fill="none" stroke="#addfff" stroke-width=".7">
-          <path d="M0 129H740M200 134H390m108 0h170M269 143h87m186 9h105M180 163h127m-39 8h73" opacity=".55"/>
-          <path d="M0 130Q105 91 232 128T510 133T740 124M74 137Q244 93 406 135T740 119" opacity=".26"/>
-        </g>
-      </svg>
+
     </header>
     <div id="mem-search" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -67,5 +53,6 @@ const base = import.meta.env.BASE_URL;
   </section>
   <script>
     import '../../scripts/memory';
+    import '../../scripts/memory-hall.js';
   </script>
 </SiteLayout>

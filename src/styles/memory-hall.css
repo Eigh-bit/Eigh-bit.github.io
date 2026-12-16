@@ -1,0 +1,1672 @@
+:root {
+  --cutout: url(../assets/memory/sky.svg);
+  --portrait: url(../assets/memory/sky-mobile.svg);
+  --wide: url(../assets/memory/hall.webp);
+  --tall: url(../assets/memory/portrait.webp);
+}
+body.home-wallpaper:has(#memories) {
+  --depth: 390px;
+}
+body.home-wallpaper:has(#memories)::before {
+  background: var(--ocean-background) center top / max(100%, 940px) auto no-repeat;
+  filter: brightness(1.14);
+  mask-image: linear-gradient(black 46%, transparent 94%);
+}
+body:has(#memories) .site-shell {
+  overflow: clip;
+  position: relative;
+}
+body:has(#memories) .site-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 68% 50% at 65% 29%, #0d46624a, transparent);
+}
+.mem-heading {
+  gap: 22px;
+}
+#memories h1 {
+  font-size: clamp(44px, 4.2vw, 62px);
+}
+.mem-heading em {
+  background: none;
+  padding-bottom: 4px;
+}
+#mem-search {
+  margin: 0 1.7% 26px;
+}
+#mem-view {
+  gap: 22px;
+}
+.mem-row {
+  --cut: polygon(2.9% 0, 93% 0, 100% 15%, 96% 91%, 89% 100%, 0 100%, 0.6% 35%);
+  background: linear-gradient(118deg, #afd8e485, #5088a324 27%, #5789a638 77%, #b0e6ecb3);
+  clip-path: var(--cut);
+  padding: 1px;
+  transition: transform 0.45s;
+}
+.mem-row:nth-child(3n + 2) {
+  --cut: polygon(1.7% 6%, 13% 0, 100% 0, 98% 59%, 93% 100%, 3% 100%, 0 79%);
+}
+.mem-row:nth-child(3n) {
+  --cut: polygon(3% 0, 88% 0, 99.8% 12%, 98% 81%, 96% 100%, 0 100%, 0.6% 46%);
+}
+.mem-row .mem-card {
+  --aura: 181 221 234;
+  clip-path: var(--cut);
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(110deg, #0d2b40, #082033 60%, #10354a);
+  padding: 23px 5.5% 23px 4%;
+  min-height: 148px;
+  grid-template-columns: 96px minmax(0, 1fr) 17%;
+  gap: clamp(24px, 3vw, 40px);
+}
+.mem-row .mem-card::before {
+  inset: 0 0 0 60%;
+  opacity: 0.24;
+  mask-image: linear-gradient(100deg, transparent, #000);
+  background: var(--ocean-background) 50% 3%/155% auto no-repeat;
+  clip-path: polygon(10% 100%, 75% 0, 100% 0, 100% 100%);
+}
+.mem-row .mem-card::after {
+  inset: 0 0 0 61%;
+  clip-path: polygon(10% 100%, 75% 0, 100% 0, 64% 56%, 85% 0%, 44% 100%);
+  background: linear-gradient(124deg, transparent 18%, #95dce632 50%, transparent 77%) 0% 50%/150% 100%;
+  transform: none;
+}
+.mem-row:nth-child(even) .mem-card::after {
+  transform: scaleY(-1);
+}
+.mem-row:has(:focus-visible) {
+  background: #d7faff;
+}
+#memories .mem-card:hover {
+  box-shadow: none;
+  transform: none;
+}
+.mem-row:hover .mem-card::after {
+  background-position: 90% 50%;
+}
+.mem-row:hover {
+  transform: translateY(-3px);
+}
+.mem-date b {
+  color: #c6e9f1;
+}
+.mem-card .mem-art {
+  width: 16%;
+  right: 5.4%;
+  opacity: 0.92;
+  filter: saturate(0.38);
+  color: #b1d9e8;
+}
+#memories .mem-copy p {
+  font-size: 15px;
+  line-height: 1.85;
+}
+#memories .mem-remove {
+  right: 4.5%;
+  top: 5px;
+}
+.mem-detail,
+#memories .mem-empty {
+  border-radius: 0;
+  box-shadow: none;
+  background: #0a2336ab;
+  border-block: 1px solid #addde344;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mirror-ripple {
+    animation: reflected 6s ease-in-out infinite alternate;
+  }
+  @keyframes reflected {
+    from {
+      translate: -4px;
+      opacity: 0.3;
+    }
+    to {
+      translate: 6px;
+      opacity: 0.68;
+    }
+  }
+}
+@media (max-width: 850px) {
+  .mem-row .mem-card {
+    grid-template-columns: 66px minmax(0, 1fr) 15%;
+  }
+  .mem-heading {
+    height: 180px;
+  }
+}
+@media (max-width: 600px) {
+  body.home-wallpaper:has(#memories) {
+    --depth: 315px;
+  }
+  .mem-heading {
+    height: 154px;
+    gap: 4px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+  }
+  #memories h1 {
+    font-size: 36px;
+  }
+  .mem-heading em {
+    font-size: 40px;
+  }
+  .mem-row .mem-card {
+    display: block;
+    padding: 18px 22px 22px;
+    min-height: 152px;
+  }
+  .mem-card .mem-art {
+    width: 74px;
+    right: 12%;
+    top: 1px;
+  }
+  .mem-row .mem-card::after,
+  .mem-row .mem-card::before {
+    opacity: 0.1;
+  }
+  #memories .mem-copy p {
+    font-size: 14px;
+  }
+  #memories h2 {
+    font-size: 19px;
+  }
+  #mem-view {
+    gap: 16px;
+  }
+  #mem-search {
+    margin-bottom: 19px;
+  }
+  #memories .mem-remove {
+    right: 2%;
+  }
+  #mem-status {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mem-row:hover {
+    transform: none;
+  }
+}
+#memories .mem-art svg > g:first-child > path:first-child {
+  display: none;
+}
+#memories .mem-art {
+  width: 14%;
+  right: 6.5%;
+}
+@media (hover: hover) {
+  #memories .mem-row .mem-remove {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  #memories .mem-row:is(:hover, :focus-within) .mem-remove {
+    opacity: 0.8;
+  }
+}
+@media (max-width: 900px) {
+}
+@media (max-width: 600px) {
+  #memories .mem-art {
+    width: 77px;
+    right: 11%;
+    top: -4px;
+  }
+}
+body.home-wallpaper:has(#memories) {
+  --art: var(--wide);
+  --stage: min(100vw, 1650px);
+  --sky: min(36vw, 590px);
+}
+body.home-wallpaper:has(#memories)::before {
+  opacity: 0.52;
+  height: 330px;
+}
+body:has(#memories) .site-shell {
+  isolation: isolate;
+}
+body:has(#memories) .site-shell::before {
+  display: none;
+}
+.reflections {
+  margin: auto;
+  width: var(--stage);
+  pointer-events: none;
+  z-index: -1;
+}
+.reflections::before,
+.reflections::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--art) center top / 100% auto no-repeat;
+}
+.reflections::before {
+  height: var(--sky);
+}
+.reflections::after {
+  background-position: center bottom;
+}
+@media (min-width: 1651px) {
+  .reflections {
+    mask-image: linear-gradient(90deg, transparent, black 9% 91%, transparent);
+  }
+}
+#memories {
+  width: min(80%, 1080px);
+}
+.mem-heading {
+  height: clamp(198px, calc(30vw - 163px), 309px);
+  padding-left: 2%;
+}
+.mem-heading em {
+  color: #c0dce4;
+  font-size: clamp(50px, 5vw, 70px);
+}
+.mem-tools {
+  padding: 0 2%;
+  text-shadow: 0 1px 6px #001121;
+}
+
+#memories #write {
+  margin-left: auto;
+}
+#memories .mem-row .mem-card {
+  --aura: 189 223 232;
+  min-height: 144px;
+}
+#memories .mem-row .mem-card::before {
+  clip-path: none;
+}
+#memories .mem-row:nth-child(even) .mem-card::before {
+  background-position: left 72%;
+}
+#memories .mem-row:nth-child(3n) .mem-card::before {
+  background-position: right 46%;
+}
+#memories .mem-date b {
+  color: #f3e2c0;
+}
+.mem-date::after {
+  opacity: 0.7;
+}
+#memories .mem-art {
+  color: #f5e9cc;
+  opacity: 0.96;
+  filter: saturate(0.25) sepia(0.15);
+}
+#mem-search {
+  border-color: #95bac95e;
+}
+@media (max-width: 1050px) {
+  #memories {
+    width: 87%;
+  }
+  .mem-heading {
+    height: clamp(150px, 18vw, 185px);
+  }
+  .mem-heading em {
+    font-size: 48px;
+  }
+}
+@media (max-width: 760px) {
+  #memories {
+    width: 94%;
+  }
+  .mem-heading {
+    height: 132px;
+  }
+  .mem-heading em {
+    font-size: 42px;
+  }
+  #memories h1 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 600px) {
+  body.home-wallpaper:has(#memories) {
+    --art: var(--tall);
+    --sky: clamp(270px, 63vw, 336px);
+  }
+  #memories {
+    width: 96%;
+  }
+  .mem-heading {
+    height: clamp(134px, 32vw, 172px);
+    padding: 0 0 18px 5px;
+    gap: 0;
+  }
+  #memories .mem-tools {
+    padding: 0;
+  }
+  #memories .mem-row .mem-card {
+    padding: 18px 20px 24px;
+  }
+  #memories .mem-row .mem-card::before {
+    opacity: 0.2;
+    background-image: var(--wide);
+  }
+  #memories .mem-row .mem-card::after {
+    opacity: 0.18;
+  }
+  #memories #write {
+    font-size: 12px;
+  }
+  .reflections::before {
+    background-size: 100% auto;
+    background-position: center 39px;
+  }
+  .reflections::after {
+    top: calc(var(--sky) * 0.75);
+    background-size: 100% calc(100% + var(--sky) * 0.65);
+  }
+  #memories .mem-art {
+    right: 10%;
+  }
+  #memories h2 {
+    font-size: 18px;
+  }
+}
+
+.reflections::after {
+  top: calc(var(--sky) * 0.76);
+  background-size: 100% 152%;
+  mask-image: linear-gradient(transparent, black calc(var(--sky) * 0.19) 94%, transparent);
+}
+.reflections::before {
+  mask-image:
+    linear-gradient(black 79%, transparent),
+    radial-gradient(ellipse 42% 40% at 34% 0%, transparent 0%, #000a 65%, #000 100%);
+}
+.mem-tools,
+#memories #write,
+#memories h1,
+.mem-heading em {
+  text-shadow:
+    0 1px 6px #051728,
+    0 0 13px #051728;
+}
+#memories #write {
+  color: #f4ebd7;
+}
+@media (max-width: 1030px) and (min-width: 601px) {
+  .mem-heading {
+    padding-bottom: 42px;
+  }
+  .reflections::before {
+    background-position: center 35px;
+    mask-image: linear-gradient(transparent 35px, black 75px 83%, transparent);
+  }
+  body.home-wallpaper:has(#memories) {
+    --sky: calc(36vw + 35px);
+  }
+  .mem-head {
+    background: radial-gradient(ellipse at 16% 54%, #061b2da8, transparent 48%);
+  }
+}
+@media (max-width: 600px) {
+  .reflections::before {
+    background-position: center 49px;
+    mask-image: linear-gradient(transparent 49px, black 85px 83%, transparent);
+  }
+  .reflections::after {
+    top: calc(var(--sky) * 0.8);
+    background-size: 100% 134%;
+  }
+  #memories .mem-row .mem-card::before {
+    opacity: 0.16;
+  }
+  .mem-heading {
+    padding-bottom: 46px;
+    gap: 0;
+  }
+  .mem-heading em {
+    font-size: 36px;
+  }
+  #memories h1 {
+    font-size: 33px;
+  }
+  .mem-head {
+    background: radial-gradient(ellipse at 18% 52%, #061b2dbd, transparent 43%);
+  }
+  .mem-tools {
+    gap: 4px;
+  }
+  #memories #write {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #memories #write svg {
+    width: 13px;
+  }
+}
+@media (max-width: 365px) {
+  .mem-heading {
+    padding-bottom: 55px;
+  }
+  .mem-heading em {
+    font-size: 31px;
+  }
+  #memories h1 {
+    font-size: 29px;
+  }
+}
+body.home-wallpaper:has(#memories) {
+  --offset: 0px;
+  --seaH: clamp(500px, 61vw, 1080px);
+  background: #06192a;
+}
+body.home-wallpaper:has(#memories)::before {
+  display: none;
+}
+.reflections {
+  isolation: isolate;
+}
+.reflections::before {
+  background-position: center var(--offset);
+}
+.reflections::after {
+  z-index: 1;
+}
+.sea-base,
+.sea-sky,
+.glints,
+.reflected-surface,
+.glass-face {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sea-base {
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -2;
+  background: #06192a;
+}
+.sea-sky {
+  inset: -31px -3% auto;
+  height: var(--seaH);
+  background: var(--ocean-background) center top / 100% 100% no-repeat;
+  opacity: 0.75;
+  mask-image: linear-gradient(#000 25%, transparent 76%);
+}
+.glints {
+  z-index: 3;
+}
+.glints .top-optics {
+  position: absolute;
+  inset: var(--offset) 0 auto;
+  aspect-ratio: 1402/1122;
+  mask-image: linear-gradient(#000 28%, transparent 41%);
+}
+.glints .deep-optics {
+  position: absolute;
+  inset: calc(var(--sky) * 0.76) 0 0;
+  mask-image: linear-gradient(transparent, #000 19% 85%, transparent);
+}
+.glints .bed {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 152%;
+}
+.reflected-surface {
+  top: 30.5%;
+  height: 16%;
+  mask-image: linear-gradient(#000b, transparent);
+  overflow: hidden;
+  opacity: 0.33;
+  mix-blend-mode: screen;
+}
+.reflected-surface::before {
+  inset: -4% -5% -65%;
+  transform: translate3d(var(--tx, 0px), calc(var(--ty, 0px) * -0.3), 0) scaleY(-1);
+}
+#memories .mem-row .mem-card::after {
+  background-position: calc(50% + var(--tx, 0px)) calc(-6px + var(--ty, 0px) * 0.36);
+  mix-blend-mode: screen;
+}
+#memories .mem-row:hover .mem-card::after {
+  opacity: 0.48;
+}
+.mem-head {
+  background: radial-gradient(ellipse 43% 45% at 23% 55%, #00142670, transparent);
+}
+@media (min-width: 601px) and (max-width: 1030px) {
+  body.home-wallpaper:has(#memories) {
+    --offset: 35px;
+  }
+}
+@media (max-width: 600px) {
+  body.home-wallpaper:has(#memories) {
+    --offset: 49px;
+    --cutout: var(--portrait);
+    --seaH: 450px;
+  }
+  .sea-sky {
+    background-size: 790px auto;
+    inset: -15px -4% auto;
+  }
+  .glints .top-optics {
+    aspect-ratio: 887/1774;
+    mask-image: linear-gradient(#000 19%, transparent 31%);
+  }
+  .glints .deep-optics {
+    top: calc(var(--sky) * 0.8);
+  }
+  .glints .bed {
+    height: 134%;
+  }
+  .reflected-surface {
+    top: 19.4%;
+    height: 12%;
+  }
+  #memories .mem-row .mem-card::after {
+    opacity: 0.17;
+    inset: 0 0 0 20%;
+  }
+  .mem-head {
+    background: radial-gradient(ellipse 54% 45% at 20% 64%, #061b2d8a, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #memories .mem-row .mem-card::after {
+    transition: none;
+  }
+}
+
+@media (min-width: 1651px) {
+  .reflections {
+    mask: none;
+  }
+  .reflections::before,
+  .reflections::after,
+  .glints {
+    --edge: linear-gradient(90deg, transparent, black 9% 91%, transparent);
+  }
+  .reflections::before {
+    mask:
+      var(--cutout) center top / 100% auto no-repeat,
+      linear-gradient(#000 76%, transparent),
+      var(--edge);
+    mask-composite: intersect;
+  }
+  .reflections::after {
+    mask-image: linear-gradient(transparent, black calc(var(--sky) * 0.21) 93%, transparent), var(--edge);
+    mask-composite: intersect;
+  }
+  .glints {
+    mask-image: var(--edge);
+  }
+}
+.sea-base {
+  overflow: hidden;
+}
+
+.reflections {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  overflow: visible;
+}
+.sea-sky {
+  transform: none;
+}
+.glints {
+  mix-blend-mode: screen;
+}
+.pane,
+.pane svg,
+.silver,
+.silver::before,
+.silver::after,
+.pane b {
+  position: absolute;
+  pointer-events: none;
+}
+.pane svg,
+.silver {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pane.small {
+  display: none;
+}
+.silver {
+  background:
+    linear-gradient(var(--slant), #6bb8da42, transparent 44%, #84edff32 76%, transparent),
+    var(--ocean-background) center top / auto 105% no-repeat;
+  background-blend-mode: screen;
+  background-color: #041521;
+  background-size:
+    cover,
+    auto 160%;
+  background-position:
+    center,
+    var(--px, 50%) var(--py, 50%);
+}
+.silver::before,
+.silver::after {
+  content: "";
+  inset: 0;
+}
+.silver::before {
+  background: linear-gradient(
+    var(--slant),
+    transparent 15%,
+    #8aefff29 28%,
+    #f9ffffa3 32%,
+    #b5f4ff36 33%,
+    transparent 34% 36%,
+    #d8ffff55 37%,
+    transparent 38% 61%,
+    #b2eaff3a 72%,
+    transparent 74%
+  );
+  transform: translateY(var(--shift, 0%));
+  transition: transform 0.65s ease-out;
+  inset: -40% -20%;
+}
+.pane:nth-child(even) .silver::before {
+  transform: translateY(calc(-1 * var(--shift, 0%))) scaleY(-1);
+}
+
+.silver {
+  transition: none;
+  opacity: 0.5;
+}
+.silver::after,
+.pane b {
+  display: none;
+}
+.silver::before,
+.pane:nth-child(even) .silver::before {
+  transform: none;
+  transition: none;
+  opacity: 0.52;
+}
+.glints {
+  opacity: 0.81;
+  transition: opacity 0.9s ease;
+}
+@media (hover: hover) {
+  body:has(.mem-card:hover) .glints {
+    opacity: 0.94;
+  }
+}
+@media (max-width: 600px) {
+  .pane.small {
+    display: block;
+  }
+  .pane.large {
+    display: none;
+  }
+}
+#memories .mem-row .mem-card::before {
+  transition:
+    translate 0.55s ease-out,
+    opacity 0.4s;
+  translate: var(--back, 0px) 0;
+}
+#memories .mem-row .mem-card::after {
+  inset: 0 auto auto 0;
+  width: 72%;
+  height: 230%;
+  clip-path: none;
+  mask-image: linear-gradient(90deg, transparent, black 18% 82%, transparent);
+  opacity: 0;
+  transform: translate3d(calc(var(--cx, 72%) - 50%), calc(var(--cy, 50%) - 50%), 0);
+  transition:
+    opacity 0.36s,
+    transform 0.16s ease-out;
+  pointer-events: none;
+}
+#memories .mem-row .mem-card.lit::after,
+#memories .mem-row .mem-card:focus-visible::after {
+  opacity: 0.86;
+}
+#memories .mem-card .mem-art {
+  transition: transform 0.45s ease-out;
+  transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0);
+}
+#memories .mem-art::after {
+  content: "";
+  position: absolute;
+  inset: 71% 12% 9%;
+  background: radial-gradient(ellipse, #bdefff80, transparent 68%);
+  transform: translateX(var(--back, 0px));
+  transition:
+    transform 0.5s,
+    opacity 0.5s;
+  opacity: 0.25;
+}
+#memories .lit .mem-art::after {
+  opacity: 0.85;
+}
+@media (max-width: 600px) {
+  #memories .mem-row .mem-card::after {
+    width: 115%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glints,
+  #memories .mem-row .mem-card::after,
+  #memories .mem-row .mem-card::before,
+  #memories .mem-card .mem-art {
+    transition: none;
+  }
+}
+
+@font-face {
+  font-family: TideSans;
+  src: url(../assets/memory/memory-sans.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: TideSerif;
+  src: url(../assets/memory/memory-serif.woff2);
+  font-weight: 100 900;
+}
+#memories {
+  --hei: TideSans, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --song: TideSerif, "Noto Serif SC", "Songti SC", serif;
+  --home-sans: var(--hei);
+  font: 430 16px/1.7 var(--hei);
+  font-synthesis: none;
+}
+#memories h1 {
+  font: 710 clamp(40px, 4.35vw, 68px)/1.25 var(--song);
+  letter-spacing: 0.115em;
+  color: #fff7e5;
+}
+#memories .mem-heading {
+  align-items: baseline;
+  align-content: center;
+  flex-wrap: wrap;
+  gap: 0 19px;
+}
+#memories .mem-heading em {
+  padding: 0 0 0 0;
+  font:
+    italic 400 clamp(40px, 3.85vw, 58px)/1 MemoryDisplay,
+    serif;
+  letter-spacing: 0.01em;
+  color: #bad5dd;
+}
+#memories h2 {
+  font: 670 clamp(21px, 1.68vw, 26px)/1.46 var(--song);
+  letter-spacing: 0.055em;
+  color: #fff9ee;
+}
+#memories .mem-copy p {
+  font: 410 16px/1.83 var(--hei);
+  letter-spacing: 0.03em;
+  color: #c3dae4;
+  margin-top: 9px;
+}
+#memories .mem-date {
+  font: 480 12px/1.45 var(--hei);
+  letter-spacing: 0.16em;
+  gap: 6px;
+  color: #accbd6;
+}
+#memories .mem-date b {
+  font: 470 43px/1.12 var(--song);
+  letter-spacing: 0.015em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#memories .mem-tag {
+  font: 470 13px/1.6 var(--hei);
+  letter-spacing: 0.055em;
+  color: #aad3dc;
+}
+#memories .mem-tools,
+#memories input,
+#memories .mem-head,
+#memories button {
+  font-family: var(--hei);
+  font-weight: 470;
+}
+#memories .mem-detail h2 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+@media (max-width: 760px) {
+  #memories .mem-heading {
+    flex-wrap: nowrap;
+    align-content: normal;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  #memories h1 {
+    font-size: 35px;
+  }
+  #memories .mem-heading em {
+    font-size: 32px;
+  }
+  #memories .mem-copy p {
+    font-size: 14px;
+    line-height: 1.78;
+  }
+  #memories .mem-date b {
+    font-size: 27px;
+  }
+  #memories .mem-date {
+    font-size: 11px;
+    gap: 10px;
+  }
+  #memories .mem-tag {
+    font-size: 12px;
+  }
+  #memories h2 {
+    font-size: 18px;
+    letter-spacing: 0.035em;
+  }
+  #memories .mem-title {
+    gap: 4px 10px;
+  }
+}
+@media (max-width: 365px) {
+  #memories h2 {
+    font-size: 17px;
+  }
+  #memories .mem-heading em {
+    font-size: 27px;
+  }
+}
+
+#memories .mem-row {
+  --cut: polygon(3.8% 0, 100% 0, 95.5% 86%, 89% 100%, 0 100%);
+  position: relative;
+  container-type: inline-size;
+}
+#memories .mem-row:nth-child(3n + 2) {
+  --cut: polygon(1.7% 11%, 8% 0, 96% 0, 100% 100%, 4.5% 100%);
+}
+#memories .mem-row:nth-child(3n) {
+  --cut: polygon(4.5% 0, 95% 0, 100% 14%, 97% 100%, 0 100%);
+}
+#memories .mem-row .mem-card::before {
+  inset: 0 auto auto 0;
+  width: 100%;
+  background: var(--wide) center top/100% auto no-repeat;
+  mask-image: linear-gradient(111deg, transparent 46%, #0003 55%, #000 55.2%);
+  height: 80cqw;
+  transform: translate(19%, calc(2cqw - 12.55cqw));
+  opacity: 0.88;
+}
+#memories .mem-row:nth-child(even) .mem-card::before {
+  transform: translate(14%, -48cqw);
+  mask-image: linear-gradient(69deg, transparent 55%, #0004 64%, black 64.2%);
+}
+#memories .mem-row:nth-child(3n) .mem-card::before {
+  transform: translate(25%, -6cqw);
+  mask-image: linear-gradient(108deg, transparent 42%, #0002 49%, black 49.2%);
+}
+#memories .mem-row .mem-card.lit::before {
+  opacity: 1;
+}
+#memories .mem-row::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    111deg,
+    #fffadf70,
+    transparent 6%,
+    #bdedff26 10%,
+    transparent 16% 70%,
+    #c8f9ff38 76%,
+    transparent 76.2% 81%,
+    #b4f1ff30 81.1%,
+    transparent 86%,
+    #fff5d959
+  );
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    1.1% 98%,
+    89% 98%,
+    94.8% 84%,
+    99% 2%,
+    4.4% 2%,
+    1.1% 98%
+  );
+}
+#memories .mem-row:nth-child(3n + 2)::after {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    2.4% 13%,
+    5.1% 98%,
+    99% 98%,
+    95.4% 2%,
+    8.5% 2%,
+    2.4% 13%
+  );
+}
+#memories .mem-row:nth-child(3n)::after {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    1% 98%,
+    96.4% 98%,
+    99.2% 16%,
+    94.7% 2%,
+    5% 2%,
+    1% 98%
+  );
+}
+#memories .mem-card .mem-art {
+  width: 11%;
+  right: 11%;
+  top: 40%;
+  opacity: 0.95;
+}
+#memories .mem-date {
+  text-shadow: 0 2px 6px #00192d;
+}
+@media (max-width: 760px) {
+  #memories .mem-card .mem-art {
+    width: 65px;
+    right: 14%;
+    top: 4%;
+  }
+  #memories .mem-row .mem-card::before {
+    mask-image:
+      linear-gradient(180deg, #000 7%, transparent 39%), linear-gradient(106deg, transparent 68%, #0007 90%);
+    mask-composite: intersect;
+    opacity: 0.88;
+  }
+  #memories .mem-row:nth-child(n) .mem-card::before {
+    mask-image:
+      linear-gradient(105deg, transparent 35%, #000 60%), linear-gradient(180deg, #000 22%, transparent 42%);
+    mask-composite: intersect;
+    transform: translate(18%, -6cqw);
+  }
+  #memories .mem-row:nth-child(even) .mem-card::before {
+    transform: translate(21%, -9cqw);
+  }
+  #memories .mem-row .mem-card {
+    padding-inline: 7%;
+  }
+}
+
+#memories .mem-date {
+  white-space: nowrap;
+}
+#memories .mem-card .mem-art {
+  filter: saturate(0.28) drop-shadow(0 2px 5px #001327);
+}
+#memories .mem-row {
+  background: linear-gradient(
+    113deg,
+    #fffad9 3%,
+    #7dc9df77 13%,
+    #c2e5ed47 46%,
+    #a6d9ea99 74%,
+    #fff5cad9 95%,
+    #4e96af
+  );
+  padding: 1px 1.5px 1.5px;
+}
+@media (min-width: 761px) {
+  #memories .mem-row:nth-child(even) .mem-card::before {
+    transform: translate(-1%, -48cqw);
+    mask-image: linear-gradient(78deg, transparent 64%, #0007 76%, black 76.2%);
+  }
+  #memories .mem-row:nth-child(4n) .mem-card::before {
+    transform: translate(15%, -16cqw);
+    mask-image: linear-gradient(112deg, transparent 48%, #0008 60%, black 60.2%);
+  }
+  #memories .mem-date::before {
+    content: "";
+    position: absolute;
+    inset: -110% -16% -110% -100%;
+    background: var(--wide) left 82% / auto 175%;
+    opacity: 0.32;
+    z-index: -1;
+    clip-path: polygon(0 0, 100% 0, 57% 100%, 0 100%);
+    translate: var(--dx, 0px);
+    transition: translate 0.55s;
+  }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  #memories .mem-date {
+    font-size: 10px;
+    letter-spacing: 0.065em;
+  }
+  #memories .mem-date b {
+    font-size: 35px;
+  }
+  #memories .mem-copy p {
+    font-size: 14px;
+  }
+  #memories .mem-row:nth-child(even) .mem-card::before {
+    transform: translate(0%, -46cqw);
+  }
+}
+@media (max-width: 760px) {
+  #memories .mem-row:nth-child(even) .mem-card::before {
+    background-position: right bottom;
+    transform: translate(-1%, -48cqw);
+    mask-image:
+      linear-gradient(108deg, transparent 46%, #000 75%), linear-gradient(180deg, #000 62%, transparent 77%);
+  }
+  #memories .mem-row:nth-child(3n) .mem-card::before {
+    transform: translate(23%, -11cqw);
+  }
+  #memories .mem-row:nth-child(4n) .mem-card::before {
+    transform: translate(13%, -14cqw);
+    mask-image:
+      linear-gradient(110deg, transparent 42%, #000 76%), linear-gradient(180deg, #000 29%, transparent 46%);
+  }
+}
+:root {
+  --spaces: url(../assets/memory/gaps.svg);
+  --phone-spaces: url(../assets/memory/gaps-mobile.svg);
+}
+#memories .mem-date::before {
+  content: none;
+}
+#memories .mem-row .mem-card {
+  background:
+    linear-gradient(107deg, #abdbeb3d, transparent 10%, #98d4ed16 13%, transparent 13.2%),
+    linear-gradient(173deg, #174359, #0b293c 35%, #071f33 69%, #12394b);
+}
+#memories .mem-row {
+  --angle: 115deg;
+  --shaft: 81%;
+  --glow: 91% 7%;
+}
+#memories .mem-row:nth-child(3n + 2) {
+  --angle: 66deg;
+  --shaft: 86%;
+  --glow: 88% 94%;
+}
+#memories .mem-row:nth-child(3n) {
+  --angle: 104deg;
+  --shaft: 78%;
+  --glow: 97% 38%;
+}
+#memories .mem-row:nth-child(n) .mem-card::before {
+  inset: -10% -4%;
+  width: auto;
+  height: auto;
+  mask-image: none;
+  transform: none;
+  opacity: 0.76;
+  background:
+    linear-gradient(
+      var(--angle),
+      transparent calc(var(--shaft) - 11%),
+      #92d9f11c calc(var(--shaft) - 4%),
+      #c6f1ff4f var(--shaft),
+      #e4f8fc0a calc(var(--shaft) + 0.25%),
+      transparent calc(var(--shaft) + 7%)
+    ),
+    linear-gradient(
+      var(--angle),
+      transparent 13%,
+      #eaffff1f 13.1%,
+      transparent 16% 87%,
+      #f7eecc36 87.2%,
+      transparent 93%
+    ),
+    radial-gradient(ellipse 15% 105% at var(--glow), #f1deb573, transparent 76%),
+    radial-gradient(ellipse 25% 120% at 88% 56%, #4a99bb73, transparent);
+}
+#memories .mem-row:nth-child(n) .mem-card.lit::before {
+  opacity: 1;
+}
+#memories .mem-row .mem-card::after {
+  background:
+    linear-gradient(113deg, transparent 28%, #c8f3ff1e 39%, #fff7de50 44%, #efffff13 44.25%, transparent 51%),
+    radial-gradient(ellipse 48% 55% at center, #a3eaff40, transparent);
+}
+#memories .mem-row .mem-card .mem-art {
+  top: 50%;
+  translate: 0 -50%;
+  width: 12%;
+  right: 8%;
+}
+@media (max-width: 760px) {
+  #memories .mem-row .mem-card .mem-art {
+    width: 65px;
+    right: 11%;
+    top: 4%;
+    translate: none;
+  }
+  #memories .mem-row:nth-child(n) .mem-card::before {
+    opacity: 0.53;
+  }
+}
+.reflections::before {
+  mask:
+    var(--cutout) center var(--offset) / 100% auto no-repeat,
+    linear-gradient(black 76%, transparent),
+    var(--spaces) center var(--offset) / 100% auto no-repeat,
+    var(--edge, linear-gradient(black, black));
+  mask-composite: intersect;
+}
+@media (max-width: 600px) {
+  .reflections::before {
+    --spaces: var(--phone-spaces);
+  }
+}
+
+#memories .mem-row .mem-card::after {
+  content: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  #memories .mem-row .mem-card {
+    cursor:
+      url(../assets/memory/pointer.svg) 3 2,
+      pointer;
+  }
+  #memories .mem-row .mem-card::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+    inset: 0 auto auto 0;
+    width: 70px;
+    height: 70px;
+    clip-path: none;
+    mask-image: none;
+    mix-blend-mode: normal;
+    background: url(../assets/memory/reflection.svg) center/23px 26px no-repeat;
+    filter: blur(0.45px);
+    opacity: 0;
+    transform: translate3d(calc(var(--cx, 0px) - 15px), calc(var(--cy, 0px) - 14px), 0);
+    transition: opacity 0.15s ease;
+  }
+  #memories .mem-row .mem-card.lit::after {
+    opacity: var(--echo, 0);
+  }
+}
+
+#memories:has(.mem-detail) .mem-head {
+  display: none;
+}
+#memories:has(.mem-detail) {
+  width: min(79%, 1020px);
+  margin-top: 12px;
+}
+#memories .mem-detail {
+  padding: 0;
+  border: none;
+  background: none;
+  overflow: visible;
+  box-shadow: none;
+}
+#memories .mem-detail .mem-bar {
+  display: flex;
+  gap: 22px;
+  margin: 0 3%;
+  min-height: 34px;
+}
+#memories .mem-detail .mem-back {
+  margin: 0 auto 0 0;
+  display: inline-flex;
+  align-items: center;
+  color: #e3f1fa;
+  font: 480 15px var(--hei);
+  letter-spacing: 0.08em;
+}
+#memories .mem-detail .mem-bar button {
+  color: #c6deea;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 6px #002237;
+}
+#memories .mem-detail .mem-bar :is(a, button):hover,
+.turn a:hover {
+  color: #ffe3a5;
+}
+#memories .mem-detail .mem-title {
+  width: 67%;
+  padding: 32px 0 32px 3%;
+  align-content: center;
+  gap: 14px 20px;
+  text-shadow: 0 2px 14px #031426;
+}
+#memories .mem-detail h1 {
+  width: 100%;
+  font-size: clamp(32px, 3.35vw, 51px);
+  line-height: 1.4;
+  letter-spacing: 0.055em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#memories .mem-detail .mem-tag {
+  font-size: 14px;
+  color: #cbe5ed;
+}
+.leaf {
+  --shape: polygon(
+    32px 0,
+    100% 0,
+    calc(100% - 12px) calc(100% - 33px),
+    calc(100% - 68px) 100%,
+    0 100%,
+    8px 70px
+  );
+  position: relative;
+  display: grid;
+}
+.leaf::before,
+.leaf::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  clip-path: var(--shape);
+  z-index: -1;
+}
+.leaf::after {
+  inset: 2px 4px 4px;
+  background:
+    linear-gradient(
+      112deg,
+      transparent 80%,
+      #92d2e51a 88%,
+      #a8e9ff03 88.2%,
+      transparent 90%,
+      #dceafa21 90.2%,
+      transparent 98%
+    ),
+    radial-gradient(ellipse 12% 59% at right bottom, #fadca947, transparent);
+}
+.folio {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.folio::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -14px;
+  bottom: -14px;
+  width: 1px;
+  background: linear-gradient(transparent, #a3e1f375 26%, #a3e1f33d 80%, transparent);
+  transform: skewX(-4deg);
+}
+#memories .folio .mem-date {
+  gap: 9px;
+}
+#memories .folio .mem-date b {
+  font-weight: 400;
+}
+#memories .folio .mem-date::after,
+#memories .folio .mem-date::before {
+  display: none;
+}
+#memories .folio .mem-art {
+  position: relative;
+  inset: auto;
+  filter: saturate(0.32);
+  color: #e0f7ff;
+}
+#memories .folio .mem-art::after {
+  opacity: 0.7;
+}
+.prose {
+  min-width: 0;
+  align-self: center;
+}
+#memories .mem-body {
+  padding: 0;
+  margin: 0;
+  border: none;
+  font: 410 clamp(16px, 1.3vw, 18px)/2 var(--hei);
+  letter-spacing: 0.05em;
+  color: #deebf3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#memories .mem-body a {
+  color: #a8e2ec;
+  text-decoration-color: #609aac;
+  text-underline-offset: 0.3em;
+}
+.endmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #eddbb6;
+}
+.endmark::before,
+.endmark::after {
+  content: "";
+  width: 62px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b8dae67a);
+}
+.endmark::after {
+  transform: scaleX(-1);
+}
+.turn {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 26px 4%;
+  text-shadow: 0 1px 5px #031522;
+}
+.turn a {
+  display: grid;
+  gap: 4px;
+  max-width: 48%;
+  font: 560 19px var(--song);
+  color: #eef5f6;
+}
+.turn small {
+  font: 440 12px var(--hei);
+  color: #b5d6e4;
+  letter-spacing: 0.13em;
+}
+.turn span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.turn .older {
+  margin-left: auto;
+  text-align: right;
+}
+@media (max-width: 920px) {
+  #memories:has(.mem-detail) {
+    width: 88%;
+  }
+  .prose {
+    padding-inline: 6% 8%;
+  }
+}
+@media (max-width: 700px) {
+  #memories:has(.mem-detail) {
+    width: 96%;
+    margin-top: 0;
+  }
+  #memories .mem-detail .mem-bar {
+    margin: 0 1%;
+    gap: 14px;
+  }
+  #memories .mem-detail .mem-bar :is(.mem-back, button) {
+    font-size: 13px;
+  }
+  #memories .mem-detail .mem-title {
+    min-height: 140px;
+    width: 64%;
+    padding: 21px 0 24px 2%;
+    gap: 9px 13px;
+  }
+  #memories .mem-detail h1 {
+    font-size: clamp(22px, 6vw, 31px);
+    letter-spacing: 0.04em;
+  }
+  #memories .mem-detail .mem-tag {
+    font-size: 12px;
+  }
+  .leaf {
+    display: block;
+    --shape: polygon(
+      18px 0,
+      100% 0,
+      calc(100% - 5px) calc(100% - 20px),
+      calc(100% - 42px) 100%,
+      0 100%,
+      4px 38px
+    );
+  }
+  .folio {
+    margin: 0 8%;
+    height: 75px;
+    gap: 12px;
+    flex-direction: row;
+  }
+  .folio::after {
+    right: 0;
+    left: 0;
+    top: auto;
+    bottom: 0;
+    height: 1px;
+    width: auto;
+    transform: none;
+    background: linear-gradient(90deg, #a7d7e655, transparent);
+  }
+  #memories .folio .mem-date {
+    display: flex;
+    margin: 0;
+    gap: 10px;
+  }
+  #memories .folio .mem-date b {
+    font-size: 32px;
+  }
+  #memories .folio .mem-art {
+    width: 80px;
+  }
+  .prose {
+    padding: 16px 8% 22px;
+  }
+  #memories .mem-body {
+    font-size: 15px;
+    line-height: 1.92;
+    letter-spacing: 0.03em;
+  }
+  .turn a {
+    font-size: 15px;
+  }
+  .turn {
+    margin: 21px 3%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .leaf {
+    animation: unfold 0.48s ease-out both;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+#memories .mem-body p {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-wrap: pretty;
+  white-space: pre-wrap;
+}
+#memories .mem-body p + p {
+  margin-top: 1.28em;
+}
+#memories .mem-body p:last-child {
+  text-wrap: balance;
+}
+#memories .folio .mem-art::before {
+  content: "";
+  position: absolute;
+  inset: 74% -18% -6%;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    transparent 0 14%,
+    #abecff59 15%,
+    transparent 17% 26%
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 39% 69%, transparent);
+  opacity: 0.54;
+}
+@media (max-width: 700px) {
+  #memories .mem-detail .mem-title {
+    padding: 8px 0 34px 2%;
+    gap: 6px 13px;
+  }
+  #memories .mem-detail .mem-bar {
+    margin-right: 1%;
+  }
+}
+@media (min-width: 701px) {
+  .leaf {
+    min-height: 355px;
+  }
+}
+:root {
+  --mineral: url(../assets/memory/leaf.webp);
+  --pearl: url(../assets/memory/leaf-mobile.webp);
+}
+.leaf {
+  clip-path: none;
+  background: none;
+  isolation: isolate;
+  grid-template-columns: 29% 1fr;
+  min-height: clamp(400px, 35vw, 510px);
+  margin: -12px -2% 0;
+}
+.leaf::before {
+  inset: 0;
+  clip-path: none;
+  background: var(--mineral) center/100% 100% no-repeat;
+  filter: drop-shadow(0 18px 18px #000c1838);
+}
+.leaf::after,
+.folio::after {
+  display: none;
+}
+.folio {
+  margin: 0;
+  padding: 0 0 0 31%;
+  justify-content: center;
+  gap: 50px;
+}
+#memories .folio .mem-art {
+  width: 70%;
+  max-width: 130px;
+}
+#memories .folio .mem-date b {
+  font-size: clamp(45px, 4.6vw, 67px);
+}
+.prose {
+  padding: 74px 12% 54px 3%;
+}
+#memories .mem-body {
+  font-size: clamp(16px, 1.26vw, 18px);
+  font-weight: 395;
+  line-height: 2.03;
+}
+.endmark {
+  margin-top: 28px;
+}
+#memories .mem-detail .mem-title {
+  min-height: clamp(160px, 14.5vw, 230px);
+}
+#memories .mem-detail .mem-bar {
+  margin-right: 0;
+}
+.turn {
+  margin-top: 18px;
+}
+@media (min-width: 701px) {
+  .leaf.long::before {
+    background: none;
+    border-image: var(--mineral) 300 160 256 180 fill / 160px 9% 135px 10% stretch;
+  }
+  .leaf.long .folio {
+    justify-content: start;
+    padding-top: 90px;
+  }
+}
+@media (max-width: 700px) {
+  .leaf {
+    margin: 0 -3%;
+    min-height: 0;
+    display: block;
+    padding: 0 0 19%;
+  }
+  .leaf::before {
+    background: none;
+    border-image: var(--pearl) 135 86 265 80 fill / 12vw 7vw 23vw 7vw stretch;
+    clip-path: polygon(
+      1.4% 1.1em,
+      5.7% 0.4em,
+      33% 0.53em,
+      94% 0.45em,
+      98.8% 1.65em,
+      98% 52%,
+      98.8% calc(100% - 0.8em),
+      96% calc(100% - 0.2em),
+      4% calc(100% - 0.2em),
+      1.2% calc(100% - 1em),
+      2% 50%
+    );
+  }
+  .folio {
+    margin: 0 9%;
+    padding: 14px 0 0;
+    gap: 8px;
+    justify-content: space-between;
+    height: 87px;
+  }
+  #memories .folio .mem-date b {
+    font-size: 32px;
+  }
+  #memories .folio .mem-art {
+    width: 76px;
+  }
+  .prose {
+    padding: 5px 9% 0;
+  }
+  #memories .mem-body {
+    font-size: 15px;
+    line-height: 1.88;
+  }
+  #memories .mem-body p + p {
+    margin-top: 1em;
+  }
+  .endmark {
+    margin-top: 16px;
+  }
+  #memories .mem-detail .mem-title {
+    min-height: 130px;
+  }
+  .turn {
+    margin: 18px 1%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #memories .folio .mem-art svg {
+    animation: paperFloat 7s ease-in-out infinite;
+  }
+  @keyframes paperFloat {
+    50% {
+      transform: translateY(-3px) rotate(-1.5deg);
+    }
+  }
+}

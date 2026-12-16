@@ -49,7 +49,21 @@ function art(index: number) {
   return el;
 }
 
+function memoryDate(item: Memory) {
+  const time = node('time','mem-date');
+  time.dateTime = item.date;
+  time.append(node('b','',item.date.slice(8)),item.date.slice(0,7).replace('-', ' . '));
+  return time;
+}
+
+// Keep the illustrated corners at a fixed size on long entries.
+const pageSize = new ResizeObserver(entries => {
+  for (const {target,contentRect} of entries)
+    target.classList.toggle('long', contentRect.height > contentRect.width * .82);
+});
+
 function render() {
+  pageSize.disconnect();
   const id = location.hash.slice(1);
   const list = [...items].sort((a,b) => b.date.localeCompare(a.date));
   byId('mem-search').hidden = !!id;
@@ -63,23 +77,54 @@ function render() {
     if (!current) { view.append(node('p','mem-empty','这条记忆已移走。')); return; }
     const article = node('article','mem-detail');
     const bar = node('div','mem-bar');
-    bar.append(node('time','',current.date.replaceAll('-', ' . ')));
+
     for (const kind of ['edit','delete'] as const) {
       const btn = node('button','',kind === 'edit' ? '编辑' : '删除');
       btn.onclick = () => open(kind,current);
       bar.append(btn);
     }
+    const index = list.indexOf(current);
+    bar.prepend(back);
+    const title = header(current);
+    title.querySelector('h2')?.replaceWith(node('h1','',current.title));
+    const page = node('section','leaf');
+    const rail = node('aside','folio');
+    rail.append(memoryDate(current),art(index));
+    const prose = node('div','prose');
     const body = node('div','mem-body');
-    for (const part of parts(current.body)) {
-      if (!part.href) { body.append(part.text); continue; }
-      const a = node('a','',part.text);
-      a.href = part.href;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      body.append(a);
+    for (const paragraph of current.body.split(/\r?\n\s*\r?\n/)) {
+      const p = node('p');
+      for (const part of parts(paragraph)) {
+        if (!part.href) {
+          p.append(part.text.replace(/^[ \t]+(?=[，。！；？、])/,'\u2060'));
+          continue;
+        }
+        const a = node('a','',part.text);
+        a.href = part.href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        p.append(a);
+      }
+      body.append(p);
     }
-    article.append(bar, header(current), body);
+    prose.append(body,node('div','endmark','✦'));
+    page.append(rail,prose);
+    article.append(bar,title,page);
+    if (list.length > 1) {
+      const nav = node('nav','turn');
+      nav.setAttribute('aria-label','切换记忆');
+      for (const step of [-1,1]) {
+        const adjacent = list[index + step];
+        if (!adjacent) continue;
+        const link = node('a',step > 0 ? 'older' : 'newer');
+        link.href = '#' + adjacent.id;
+        link.append(node('small','',step > 0 ? '下一篇  →' : '←  上一篇'),node('span','',adjacent.title));
+        nav.append(link);
+      }
+      article.append(nav);
+    }
     view.append(article);
+    pageSize.observe(page);
   } else {
     const term = query.value.trim();
     let count = 0;
@@ -88,9 +133,7 @@ function render() {
       count++;
       const card = node('a','mem-card');
       card.href = '#' + item.id;
-      const time = node('time','mem-date');
-      time.dateTime = item.date;
-      time.append(node('b','',item.date.slice(8)),item.date.slice(0,7).replace('-', ' . '));
+      const time = memoryDate(item);
       const copy = node('div','mem-copy');
       copy.append(header(item),node('p','',item.body.replace(/\s+/g,' ').slice(0,320)));
       card.append(time,copy,art(i));
