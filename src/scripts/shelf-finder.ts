@@ -1,3 +1,4 @@
+import { proxyOrigin } from '../lib/shelf/route';
 // The search dialog behind 添加: Douban (through the Worker) and Bangumi
 // side by side. Picking a result fetches its details and opens the add form
 // prefilled, cover included.
@@ -19,7 +20,7 @@ function thumb(url: string | null): string | null {
   try {
     const host = new URL(url).hostname;
     if (PROXY_BASE && /doubanio\.com$/.test(host) && PROXIED_IMAGE_HOSTS.test(host)) {
-      return `${PROXY_BASE}/image?url=${encodeURIComponent(url)}`;
+      return `${proxyOrigin()}/image?url=${encodeURIComponent(url)}`;
     }
   } catch {
     return null;
@@ -86,7 +87,7 @@ export function mountFinder(app: ShelfApp, editor: ShelfEditor, form: ShelfForm)
     if (src) {
       const img = document.createElement('img');
       // The Worker only answers requests that carry the site's Origin.
-      if (PROXY_BASE && src.startsWith(PROXY_BASE)) img.crossOrigin = 'anonymous';
+      if (PROXY_BASE && src.startsWith(proxyOrigin())) img.crossOrigin = 'anonymous';
       img.src = src;
       img.alt = '';
       img.loading = 'lazy';
@@ -129,18 +130,22 @@ export function mountFinder(app: ShelfApp, editor: ShelfEditor, form: ShelfForm)
     if (!q) return;
     const job = ++searchJob;
     const kind = category.value as Category;
-    results.replaceChildren(note('搜索中……', 'shelf-finder__note shelf-finder__note--busy'));
-    const [douban, bangumi] = await Promise.all([
-      searchDouban(q, doubanCat(kind)),
-      searchBangumi(q, kind).catch((error: Error) => error),
-    ]);
-    if (job !== searchJob) return;
     hits = new Map();
-    for (const list of [douban, bangumi]) if (Array.isArray(list)) for (const hit of list) hits.set(hit.id, hit);
-    // Bangumi knows anime and games best; Douban the rest.
-    const groups = [renderGroup('豆瓣', douban), renderGroup('Bangumi', bangumi)];
-    if (kind === 'anime' || kind === 'game') groups.reverse();
-    results.replaceChildren(...groups);
+    const sources = [
+      { label: '豆瓣', request: searchDouban(q, doubanCat(kind)) },
+      { label: 'Bangumi', request: searchBangumi(q, kind) },
+    ];
+    if (kind === 'anime' || kind === 'game') sources.reverse();
+    results.replaceChildren();
+    for (const { label, request } of sources) {
+      const pending = note(label + ' 搜索中……', 'shelf-finder__note shelf-finder__note--busy');
+      results.append(pending);
+      void request.catch((err: Error) => err).then(list => {
+        if (job !== searchJob) return;
+        if (Array.isArray(list)) for (const hit of list) hits.set(hit.id, hit);
+        pending.replaceWith(renderGroup(label, list));
+      });
+    }
   });
 
   const pick = async (hit: SourceHit, button?: HTMLElement) => {

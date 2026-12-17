@@ -172,6 +172,7 @@ import { sections } from '../lib/shelf/catalog';
 </div>
 
 <script>
+  import { watchPublicShelf } from '../scripts/shelf-refresh';
   import { mountEditor } from '../scripts/shelf-editor';
   import { mountForm } from '../scripts/shelf-form';
   import { mountFinder } from '../scripts/shelf-finder';
@@ -179,6 +180,7 @@ import { sections } from '../lib/shelf/catalog';
 
   const start = (app: ShelfApp) => {
     const editor = mountEditor(app);
+    watchPublicShelf(app, document.querySelector<HTMLElement>('[data-shelf]')!, editor.isEditing);
     const form = mountForm(app, editor);
     mountFinder(app, editor, form);
     Object.assign(window, { shelfEditor: editor, shelfForm: form });

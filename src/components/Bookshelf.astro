@@ -15,7 +15,7 @@ const states = [
 ];
 ---
 
-<section class="shelf" data-shelf aria-label="书架">
+<section class="shelf" data-shelf data-revision={process.env.GITHUB_RUN_NUMBER || "0"} aria-label="书架">
   <nav class="shelf-tabs" aria-label="分类">
     <div class="shelf-tabs__list" role="tablist">
       <span class="shelf-tabs__glow" aria-hidden="true"></span>

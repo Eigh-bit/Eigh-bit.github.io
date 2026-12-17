@@ -7,7 +7,7 @@ import { AuthError, ConflictError, type RunState } from './github.ts';
 import { applyOps, coalesce, type Op } from './ops.ts';
 import type { ShelfItem } from './types.ts';
 
-export type SaveStatus = 'idle' | 'pending' | 'saving' | 'deploying' | 'error' | 'auth';
+export type SaveStatus = 'idle' | 'pending' | 'saving' | 'deploying' | 'unconfirmed' | 'publishFailed' | 'error' | 'auth';
 export interface QueueFile { path: string; base64: string }
 
 /** The part of GitHubStore the queue needs; tests pass a fake. */
@@ -243,8 +243,8 @@ export class SaveQueue {
       try { state = await this.opts.store.runState(sha); } catch { /* network blip: try again */ }
       if (token !== this.pollToken) return;
       if (state === 'success') { this.opts.onStatus('idle'); return; }
-      if (state === 'failure') { this.opts.onStatus('error', '发布失败'); return; }
+      if (state === 'failure') { this.opts.onStatus('publishFailed'); return; }
     }
-    if (token === this.pollToken) this.opts.onStatus('idle');
+    if (token === this.pollToken) this.opts.onStatus('unconfirmed');
   }
 }

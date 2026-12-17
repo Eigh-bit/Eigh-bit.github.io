@@ -84,7 +84,7 @@ test('debounces: three pushes within delay → one commit', async () => {
   queue.push(rate('a', 3));
   queue.push(rate('a', 4));
   queue.push({ kind: 'tags', id: 'b', add: ['x'], remove: [], at: '2026-12-11' });
-  await wait(80);
+  for (let poll = 0; poll < 50 && statuses.at(-1) !== 'idle'; poll++) await wait(10);
   assert.equal(store.commits.length, 1);
   const committed = store.commits[0].items;
   assert.equal(committed.find((it) => it.id === 'a')!.rounds[0].rating, 4);

@@ -1,3 +1,4 @@
+import { editorFetch } from './route.ts';
 // Reads and writes shelf.json in the site repository through the GitHub
 // REST API, relayed by the Cloudflare Worker (workers/shelf-proxy), which adds
 // the owner's token. The browser sends only its login session. Every save is
@@ -49,7 +50,7 @@ export class GitHubStore<Item = ShelfItem> {
 
   constructor(session: string, fetchImpl?: typeof fetch, ref: RepoRef = defaultRef) {
     this.session = session;
-    this.fetchImpl = fetchImpl ?? ((input, init) => fetch(input, init));
+    this.fetchImpl = fetchImpl ?? editorFetch;
     this.ref = ref;
   }
 

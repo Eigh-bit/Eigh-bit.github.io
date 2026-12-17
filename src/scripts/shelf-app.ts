@@ -12,7 +12,7 @@ import { renderDetail, renderItem, searchText, tabCounts, thumbSrc } from '../li
 export interface ShelfApp {
   items(): ShelfItem[];
   /** Swap in a new list and redraw, keeping tab, page and filters. */
-  replace(items: ShelfItem[]): void;
+  replace(items: ShelfItem[], nextCovers?: CoverIndex): void;
   /** Apply an edit locally and redraw. */
   apply(op: Op): void;
   openDetail(id: string): void;
@@ -36,7 +36,7 @@ interface View {
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base: string; covers?: CoverIndex }): ShelfApp {
-  const covers = opts.covers ?? {};
+  let covers = opts.covers ?? {};
   let items = initial;
   let editing = false;
   const localCovers = new Map<string, string>();
@@ -528,7 +528,12 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   return {
     items: () => items,
-    replace(next) {
+    replace(next, nextCovers) {
+      if (nextCovers) {
+        covers = nextCovers;
+        nodes.clear();
+        localCovers.clear();
+      }
       items = next;
       redraw();
     },

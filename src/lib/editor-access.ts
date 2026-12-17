@@ -1,3 +1,4 @@
+import { editorFetch } from './shelf/route.ts';
 // Owner login for the site's editors (bookshelf, gallery, memory).
 // The password goes to the Cloudflare Worker (workers/shelf-proxy), which
 // checks it and returns a signed 30-day session. The GitHub token stays a
@@ -33,7 +34,7 @@ export function logOut(storage?: Storage) {
 }
 
 /** Exchanges the editing password for a session and saves it on this device. */
-export async function logIn(password: string, { storage, fetchImpl = fetch }: Options = {}): Promise<string> {
+export async function logIn(password: string, { storage, fetchImpl = editorFetch }: Options = {}): Promise<string> {
   let response: Response;
   try {
     response = await fetchImpl(`${PROXY_BASE}/auth/login`, {

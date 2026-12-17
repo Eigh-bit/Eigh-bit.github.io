@@ -1,3 +1,4 @@
+import { editorFetch } from './route.ts';
 // Turns a picked, pasted or linked image into the shelf's cover format:
 // a 240 px wide webp, as base64 for the commit and a data URL to show
 // until the deploy serves the file.
@@ -12,7 +13,7 @@ async function fetchImage(url: string): Promise<Blob> {
   const target = viaProxy ? `${PROXY_BASE}/image?url=${encodeURIComponent(parsed.href)}` : parsed.href;
   let response: Response;
   try {
-    response = await fetch(target, { mode: 'cors' });
+    response = await editorFetch(target, { mode: 'cors' });
   } catch {
     throw new Error('无法读取这张图片（对方网站不允许），请先下载再上传');
   }

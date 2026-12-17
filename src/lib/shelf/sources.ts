@@ -1,3 +1,4 @@
+import { editorFetch } from './route.ts';
 // Search sources for adding works: Bangumi directly (it allows CORS) and
 // Douban through the shelf-proxy Worker. Douban may block the Worker; then
 // search degrades to Bangumi, pasting a Douban link, or manual entry.
@@ -63,7 +64,7 @@ function bangumiHit(subject: BangumiSubject): SourceHit {
 
 export async function searchBangumi(q: string, category: Category, fetchImpl: typeof fetch = fetch): Promise<SourceHit[]> {
   const response = await fetchImpl(`${BGM}/search/subjects?limit=12`, {
-    method: 'POST',
+    method: 'POST', signal: AbortSignal.timeout(10000),
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ keyword: q, filter: { type: BANGUMI_TYPES[category] } }),
   });
@@ -106,7 +107,7 @@ export function bangumiDetails(subject: BangumiSubject): SourceDetails {
 }
 
 /** Douban search through the Worker; 'blocked' when Douban (or the Worker) is unavailable. */
-export async function searchDouban(q: string, cat: DoubanCat, fetchImpl: typeof fetch = fetch, proxy = PROXY_BASE): Promise<SourceHit[] | 'blocked'> {
+export async function searchDouban(q: string, cat: DoubanCat, fetchImpl: typeof fetch = editorFetch, proxy = PROXY_BASE): Promise<SourceHit[] | 'blocked'> {
   if (!proxy) return 'blocked';
   try {
     const response = await fetchImpl(`${proxy}/search?cat=${cat}&q=${encodeURIComponent(q)}`);
@@ -119,13 +120,13 @@ export async function searchDouban(q: string, cat: DoubanCat, fetchImpl: typeof 
 }
 
 /** Fuller details for a picked hit; falls back to what the hit itself carries. */
-export async function fetchDetails(hit: SourceHit, fetchImpl: typeof fetch = fetch, proxy = PROXY_BASE): Promise<SourceDetails> {
+export async function fetchDetails(hit: SourceHit, fetchImpl: typeof fetch = editorFetch, proxy = PROXY_BASE): Promise<SourceDetails> {
   const fallback: SourceDetails = {
     title: hit.title, category: hit.kind, year: hit.year, source: hit.url, coverUrl: hit.cover,
   };
   try {
     if (hit.source === 'bangumi') {
-      const response = await fetchImpl(`${BGM}/subjects/${hit.id.replace(/^bgm/, '')}`);
+      const response = await fetchImpl(`${BGM}/subjects/${hit.id.replace(/^bgm/, '')}`, { signal: AbortSignal.timeout(8000) });
       return response.ok ? bangumiDetails((await response.json()) as BangumiSubject) : fallback;
     }
     if (!proxy) return fallback;

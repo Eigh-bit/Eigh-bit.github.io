@@ -22,7 +22,9 @@ function forgetOldTokenLogin() {
 }
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
-  idle: '已同步',
+  idle: '已保存',
+  unconfirmed: '已提交·待确认',
+  publishFailed: '已保存·发布失败',
   pending: '保存中…',
   saving: '保存中…',
   deploying: '发布中',
@@ -31,7 +33,9 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
 };
 
 const STATUS_DETAIL: Record<SaveStatus, string> = {
-  idle: '所有修改都已提交，网站已更新。',
+  idle: '已与仓库同步。访客页面会在发布完成后自动更新。',
+  unconfirmed: '修改已写入仓库，暂时无法确认公开页面是否更新，无需重新添加。',
+  publishFailed: '修改已写入仓库，但网站发布失败，请检查 GitHub Actions。',
   pending: '修改已记下，马上提交。',
   saving: '正在提交到 GitHub……',
   deploying: '已提交，网站正在重新发布（约 1–2 分钟）。',
@@ -245,6 +249,10 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     } catch {
       // Offline: keep what is shown; the next save re-reads anyway.
     }
+  });
+
+  window.addEventListener('online', () => {
+    if (editing && queue?.size && status === 'error') void queue.retry();
   });
 
   // ---- edits ----
