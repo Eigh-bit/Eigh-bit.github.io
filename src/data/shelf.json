@@ -1,5 +1,41 @@
 [
  {
+  "title": "超级枪弹辩驳２×２",
+  "category": "game",
+  "year": 2027,
+  "aka": [
+   "スーパーダンガンロンパ２×２",
+   "超级弹丸论破２×２",
+   "超級槍彈辯駁２×２",
+   "Danganronpa 2x2"
+  ],
+  "creators": [
+   "ジェムドロップ"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ハイスピード推理アクション"
+  ],
+  "source": "https://bgm.tv/subject/584744",
+  "tags": [],
+  "id": "bgm584744",
+  "cover": "media/shelf/bgm584744.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "wish",
+    "start": null,
+    "end": null,
+    "rating": null,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-17"
+ },
+ {
   "title": "任天堂明星大乱斗 特别版",
   "category": "game",
   "year": 2018,
