@@ -1,5 +1,57 @@
 [
  {
+  "id": "db1456579",
+  "title": "海绵宝宝 第一季",
+  "category": "anime",
+  "format": "series",
+  "year": 1999,
+  "aka": [],
+  "creators": [
+   "Alan Smart"
+  ],
+  "cast": [
+   "汤姆·肯尼",
+   "Bill Fagerbakke",
+   "Rodger Bumpass",
+   "克兰西·布朗",
+   "迪·布莱德利·贝克",
+   "Mr. Lawrence"
+  ],
+  "press": null,
+  "length": 20,
+  "genres": [
+   "喜剧",
+   "动画",
+   "家庭"
+  ],
+  "tags": [],
+  "source": "https://movie.douban.com/subject/1456579/",
+  "cover": "media/shelf/db1456579.webp",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-06-02",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   },
+   {
+    "state": "done",
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "rating": 5,
+    "progress": {
+     "value": 20,
+     "all": 20,
+     "unit": "集"
+    },
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-17"
+ },
+ {
   "title": "影之刃零",
   "category": "game",
   "year": 2026,
@@ -3308,46 +3360,6 @@
   "tags": [],
   "source": "https://movie.douban.com/subject/20391434/",
   "cover": "media/shelf/db20391434.webp",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-06-02",
-    "rating": 5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-06-02"
- },
- {
-  "id": "db1456579",
-  "title": "海绵宝宝 第一季",
-  "category": "anime",
-  "format": "series",
-  "year": 1999,
-  "aka": [],
-  "creators": [
-   "Alan Smart"
-  ],
-  "cast": [
-   "汤姆·肯尼",
-   "Bill Fagerbakke",
-   "Rodger Bumpass",
-   "克兰西·布朗",
-   "迪·布莱德利·贝克",
-   "Mr. Lawrence"
-  ],
-  "press": null,
-  "length": 20,
-  "genres": [
-   "喜剧",
-   "动画",
-   "家庭"
-  ],
-  "tags": [],
-  "source": "https://movie.douban.com/subject/1456579/",
-  "cover": "media/shelf/db1456579.webp",
   "rounds": [
    {
     "state": "done",
