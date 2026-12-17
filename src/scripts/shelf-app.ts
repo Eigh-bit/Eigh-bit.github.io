@@ -254,7 +254,9 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       view.page = Math.min(view.page, total - 1);
       if (animate) await animateOut(direction);
       const next = list.slice(view.page * size, view.page * size + size).map((item) => nodeFor(item).node);
-      for (const node of next) node.getAnimations().forEach((animation) => animation.cancel());
+      // Clear the outgoing fill while buttons are still connected. Detached
+      // buttons can report no animations, then regain opacity: 0 on reuse.
+      for (const node of shown) node.getAnimations().forEach((animation) => animation.cancel());
       planks.replaceChildren(...next, empty);
       shown = next;
       for (const node of shown) node.classList.toggle('is-held', dialog.open && node.dataset.id === openId);
