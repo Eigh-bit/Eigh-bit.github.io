@@ -1,5 +1,38 @@
 [
  {
+  "title": "任天堂明星大乱斗 特别版",
+  "category": "game",
+  "year": 2018,
+  "aka": [
+   "大乱闘スマッシュブラザーズ SPECIAL",
+   "任天堂全明星大乱斗终极版",
+   "Super Smash Bros. Ultimate"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "FTG"
+  ],
+  "source": "https://bgm.tv/subject/249470",
+  "tags": [],
+  "id": "bgm249470",
+  "cover": "media/shelf/bgm249470.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "wish",
+    "start": null,
+    "end": null,
+    "rating": null,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-17"
+ },
+ {
   "title": "海绵宝宝 第二季",
   "category": "anime",
   "year": 2000,
@@ -32,7 +65,7 @@
     "end": null,
     "rating": null,
     "progress": {
-     "value": 0,
+     "value": 2,
      "all": 20,
      "unit": "集"
     },
