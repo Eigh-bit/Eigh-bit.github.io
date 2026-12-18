@@ -1,5 +1,42 @@
 [
  {
+  "title": "塞尔达传说 时之笛",
+  "category": "game",
+  "year": 2026,
+  "aka": [
+   "塞尔达传说 时之笛 ゼルダの伝説 時のオカリナ",
+   "The Legend of Zelda: Ocarina of Time",
+   "薩爾達傳說 時之笛",
+   "塞尔达传说 时之笛 重制版"
+  ],
+  "creators": [
+   "Nintendo"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "冒险"
+  ],
+  "source": "https://www.douban.com/game/38509076/",
+  "tags": [],
+  "id": "db38509076",
+  "cover": "media/shelf/db38509076.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "wish",
+    "start": null,
+    "end": null,
+    "rating": null,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-19"
+ },
+ {
   "title": "超级枪弹辩驳２×２",
   "category": "game",
   "year": 2027,
