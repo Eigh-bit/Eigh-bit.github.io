@@ -1,5 +1,41 @@
 [
  {
+  "title": "漫威蜘蛛侠2",
+  "category": "game",
+  "year": 2023,
+  "aka": [
+   "漫威蜘蛛侠2 Marvel's Spider-Man 2",
+   "漫威蜘蛛人2"
+  ],
+  "creators": [
+   "Nixxes Software BV",
+   "Insomniac Games"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "冒险"
+  ],
+  "source": "https://www.douban.com/game/35151783/",
+  "tags": [],
+  "id": "db35151783",
+  "cover": "media/shelf/db35151783.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "wish",
+    "start": null,
+    "end": null,
+    "rating": null,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-19"
+ },
+ {
   "title": "塞尔达传说 时之笛",
   "category": "game",
   "year": 2026,
