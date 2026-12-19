@@ -8,7 +8,8 @@ import type { ShelfItem, Unit } from '../lib/shelf/types';
 import { applyOps } from '../lib/shelf/ops';
 import { current, newNoteId } from '../lib/shelf/model';
 import { AuthError, GitHubStore } from '../lib/shelf/github';
-import { SaveQueue, type QueueFile, type SaveStatus, type ShelfStore } from '../lib/shelf/queue';
+import { CONFIRMED, readConfirmed, type Confirmed } from '../lib/shelf/confirmed';
+import { QUEUE_KEY, SaveQueue, type QueueFile, type SaveStatus, type ShelfStore } from '../lib/shelf/queue';
 import { logIn, logOut, savedSession } from '../lib/editor-access';
 
 /** Removes what the old token login left in this browser (a plain or an encrypted GitHub token). */
@@ -53,6 +54,8 @@ export interface ShelfEditor {
   /** Apply an edit on the page and queue it, with any files it needs. */
   emit(op: Op, files?: QueueFile[]): void;
   isEditing(): boolean;
+  blockPublicRefresh(): boolean;
+  published(items: ShelfItem[], revision: number): boolean;
   added(title: string): void;
 }
 
@@ -93,9 +96,62 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   let queue: SaveQueue | null = null;
   let status: SaveStatus = 'idle';
 
+  const notice = document.querySelector<HTMLButtonElement>('[data-shelf-sync]')!;
+  const root = document.querySelector<HTMLElement>('[data-shelf]')!;
+  let revision = Number(root.dataset.revision || 0);
+  let publicItems = app.items();
+  let confirmed: Confirmed | null = null;
+  let reading = false;
+  let retries = 0;
+  let retryTimer = 0;
+  const hint = (text = '') => {
+    notice.textContent = text;
+    notice.hidden = !text;
+  };
+  const showPublication = () => {
+    hint(confirmed ? '已保存 · 正在等待公开页面更新' : '');
+  };
+  const remember = (items: ShelfItem[]) => {
+    if (fakeMode) return;
+    confirmed = sameItems(items, publicItems) ? null : { items, revision, saved: Date.now() };
+    try {
+      if (confirmed) localStorage.setItem(CONFIRMED, JSON.stringify(confirmed));
+      else localStorage.removeItem(CONFIRMED);
+    } catch { /* retain the in-memory copy */ }
+  };
+  const published = (items: ShelfItem[], next: number) => {
+    if (confirmed && !sameItems(items, confirmed.items) && Date.now() - confirmed.saved < 180000) return false;
+    revision = next;
+    publicItems = items;
+    remember(items);
+    if (!queue?.size && !hasPending()) hint();
+    return true;
+  };
+  const hasPending = () => {
+    try { return !!localStorage.getItem(QUEUE_KEY); } catch { return false; }
+  };
+  const sessionOnDevice = () => {
+    try { return fakeMode ? null : savedSession(); } catch { return null; }
+  };
+
   // ---- status chip ----
   const setStatus = (next: SaveStatus, detail?: string) => {
     status = next;
+    clearTimeout(retryTimer);
+    if (next === 'error' && queue?.size && !fakeMode && retries < 4) {
+      retryTimer = window.setTimeout(() => { if (queue?.size && status === 'error') void queue.retry(); }, 2500 * 2 ** retries++);
+    }
+    if (next === 'pending' || next === 'idle' || next === 'deploying') retries = 0;
+    if (queue?.size && !queue.persisted) hint('本机空间不足 · 请保持页面打开，等待保存');
+    else if (next === 'error') hint(queue?.size ? '尚未上传 · 点此重试' : '读取失败 · 点此重试');
+    else if (next === 'auth') hint('登录已过期 · 点此登录后继续同步');
+    else if (next === 'pending' || next === 'saving') hint('正在保存到仓库…');
+    else if (next === 'publishFailed' || next === 'unconfirmed') hint(STATUS_TEXT[next]);
+    else showPublication();
+    if (!editing) {
+      if (next === 'auth' && !fakeMode) logOut();
+      return;
+    }
     if (next === 'auth' && !fakeMode) logOut(); // the saved session was refused
     keyRoot.dataset.status = next;
     keyLabel.textContent = STATUS_TEXT[next];
@@ -113,7 +169,14 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   keyButton.addEventListener('click', () => {
     if (!editing) {
       // A session saved on this device (dev fake store: none) opens editing directly.
-      const session = fakeMode ? null : savedSession();
+      if (queue?.size && activeStore && status !== 'auth') {
+        editing = true;
+        keyRoot.classList.add('is-editing');
+        app.setEditing(true);
+        setStatus(status);
+        return;
+      }
+      const session = sessionOnDevice();
       if (session) void enter(session);
       else openLogin();
       return;
@@ -131,15 +194,27 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   });
   retryButton.addEventListener('click', () => {
     showMenu(false);
-    void queue?.retry();
+    if (queue?.size) { retries = 0; void queue.retry(); } else notice.click();
   });
   reloginButton.addEventListener('click', () => {
     showMenu(false);
     openLogin();
   });
 
-  const lock = () => {
-    if (queue?.size && !confirm('未提交的修改保留在本机，下次登录后继续保存。确定退出？')) return false;
+  const lock = async () => {
+    const currentQueue = queue;
+    if (currentQueue?.size && status !== 'auth') await currentQueue.flush();
+    if (queue !== currentQueue) return;
+    const deferred = !!queue?.size;
+    if (deferred) {
+      showMenu(false);
+      if (!queue?.persisted) {
+        hint('本机空间不足，退出会丢失修改 · 点此重试');
+        return;
+      }
+      if (!confirm('上传尚未完成。退出后修改只保留在本机，重新登录会继续上传。仍要退出吗？')) return;
+    }
+    clearTimeout(retryTimer);
     logOut();
     showMenu(false);
     queue?.stop();
@@ -151,6 +226,12 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     keyLabel.textContent = '编辑';
     keyButton.setAttribute('aria-label', '编辑书架');
     app.setEditing(false);
+    if (deferred) {
+      app.replace(confirmed?.items ?? publicItems, undefined, true);
+      refreshStats();
+      hint('本机有待上传的修改 · 点此登录继续保存');
+    } else showPublication();
+    window.dispatchEvent(new Event('shelf:check'));
     return true;
   };
   logoutButton.addEventListener('click', lock);
@@ -202,9 +283,11 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   const makeQueue = (store: ShelfStore) => new SaveQueue({
     store,
     storage: localStorage,
+    delayMs: fakeMode ? 2000 : 350,
     pollMs: fakeMode ? 1500 : 15000,
     onStatus: setStatus,
-    onRemote: (items) => {
+    onRemote: (items, saved) => {
+      remember(saved);
       if (!sameItems(items, app.items())) app.replace(items);
       refreshStats();
     },
@@ -224,6 +307,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     try {
       const remote = await store.read();
       if (store !== activeStore) return;
+      remember(remote.items);
       app.replace(applyOps(remote.items, pending));
       setStatus(pending.length ? 'pending' : 'idle');
     } catch (error) {
@@ -242,9 +326,11 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     if (document.visibilityState !== 'visible' || !editing || !queue || queue.size) return;
     const store = activeStore;
     if (!store) return;
+    const before = app.items();
     try {
       const remote = await store.read();
-      if (activeStore !== store || queue?.size) return; // an edit started while reading; the save will bring it up to date
+      if (activeStore !== store || queue?.size || app.items() !== before) return;
+      remember(remote.items);
       if (!sameItems(remote.items, app.items())) app.replace(remote.items);
       refreshStats();
     } catch {
@@ -252,8 +338,17 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     }
   });
 
+  const flushOnHide = () => {
+    if (queue?.size && status !== 'auth') void queue.flush();
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) flushOnHide();
+    else if (!editing) void resume();
+  });
+  window.addEventListener('pagehide', flushOnHide);
   window.addEventListener('online', () => {
-    if (editing && queue?.size && status === 'error') void queue.retry();
+    if (queue?.size && status === 'error') void queue.retry();
+    else if (!editing) void resume();
   });
 
   // ---- edits ----
@@ -476,5 +571,84 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     }
   });
 
-  return { emit, isEditing: () => editing, added: title => showToast('已加入书架 · ' + title) };
+  // Reloads can interrupt a multi-request Git commit. Resume the old durable
+  // queue in read mode, but only on a device with an existing editor session.
+  const resume = async () => {
+    if (fakeMode || editing || reading || queue?.size) return;
+    const session = sessionOnDevice();
+    if (!session) {
+      if (hasPending()) hint('本机有待上传的修改 · 点此登录继续保存');
+      return;
+    }
+    const store = new GitHubStore(session);
+    const before = app.items();
+    if (hasPending()) {
+      queue?.stop();
+      activeStore = store;
+      queue = makeQueue(store);
+      const ops = queue.restore();
+      if (ops.length) {
+        app.replace(applyOps(before, ops));
+        refreshStats();
+        void queue.flush();
+        return;
+      }
+    }
+    reading = true;
+    try {
+      const remote = await store.read();
+      if (editing || queue?.size || before !== app.items() || hasPending()) return;
+      remember(remote.items);
+      if (!sameItems(remote.items,before)) app.replace(remote.items);
+      refreshStats();
+      showPublication();
+    } catch (error) {
+      if (editing) return;
+      if (error instanceof AuthError) logOut();
+      if (confirmed) hint('显示上次保存的版本 · 点此重新核对');
+    } finally { reading = false; }
+  };
+  notice.addEventListener('click', () => {
+    if (status === 'auth' || (!editing && hasPending() && !sessionOnDevice())) return openLogin();
+    if (queue?.size) { retries = 0; void queue.retry(); return; }
+    if (editing) {
+      if (status === 'error') {
+        const session = sessionOnDevice();
+        if (session) void enter(session); else openLogin();
+      } else showMenu(true);
+    } else {
+      window.dispatchEvent(new Event('shelf:check'));
+      void resume();
+    }
+  });
+  const restoreConfirmed = () => {
+    if (editing || queue?.size || fakeMode) return;
+    let cached: Confirmed | null;
+    try { cached = readConfirmed(localStorage, revision); } catch { return; }
+    if (!cached) return;
+    if (sameItems(cached.items, publicItems)) {
+      if (confirmed) {
+        confirmed = null;
+        app.replace(publicItems, undefined, true);
+        refreshStats();
+        showPublication();
+      }
+      return;
+    }
+    confirmed = cached;
+    app.replace(cached.items);
+    refreshStats();
+    showPublication();
+  };
+  window.addEventListener('storage', event => {
+    if (event.key === CONFIRMED) restoreConfirmed();
+    if (event.key === QUEUE_KEY && !event.newValue && !editing && !queue?.size) showPublication();
+  });
+  restoreConfirmed();
+  void resume();
+  return {
+    emit, isEditing: () => editing, added: title => showToast('已加入书架 · ' + title),
+    blockPublicRefresh: () => editing || !!queue?.size || reading,
+    published,
+  };
 }

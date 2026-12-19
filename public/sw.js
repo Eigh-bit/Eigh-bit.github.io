@@ -72,6 +72,12 @@ async function page(event) {
   const key = pageKey(new URL(request.url));
   const hit = await cache.match(key);
   const fresh = fetchAndStore(cache, request, key);
+  // The shelf embeds mutable data. Prefer a fresh document, retaining an offline fallback.
+  if (new URL(request.url).pathname === scope.pathname + 'bookshelf/' && hit) {
+    event.waitUntil(fresh.catch(() => {}));
+    return Promise.race([fresh.then(res => res.ok ? res : hit).catch(() => hit),
+      new Promise(resolve => setTimeout(() => resolve(hit), 2500))]);
+  }
   if (!hit || ['no-cache', 'reload', 'no-store'].includes(request.cache)) {
     return fresh.catch((error) => hit ?? Promise.reject(error));
   }

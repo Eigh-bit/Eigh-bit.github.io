@@ -2605,3 +2605,16 @@ html:has(.shelf-detail[open]) {
 .shelf-form[data-add] .shelf-form__title { letter-spacing: .04em; overflow-wrap: anywhere; }
 .shelf-form[data-add] .shelf-form__new { min-width: 0; }
 .shelf-form[data-add] .shelf-form__rating { flex-basis: 100%; }
+
+.shelf-sync {
+  align-self: center;
+  max-width: 96%;
+  padding: 5px 12px;
+  font: 13px/1.45 var(--shelf-ui);
+  color: var(--shelf-gold);
+  background: rgb(6 27 46 / 72%);
+  border: 1px solid var(--shelf-rule);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.shelf-sync[hidden] { display: none; }

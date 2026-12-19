@@ -23,7 +23,7 @@ export interface SaveQueueOptions {
   delayMs?: number;
   pollMs?: number;
   onStatus: (status: SaveStatus, detail?: string) => void;
-  onRemote: (items: ShelfItem[]) => void;
+  onRemote: (items: ShelfItem[], confirmed: ShelfItem[]) => void;
 }
 
 /** A queued op; `uid` tells tabs sharing the storage which ops are the same. */
@@ -81,6 +81,8 @@ export class SaveQueue {
   private saving: Promise<void> | null = null;
   private pollToken = 0;
   private stopped = false;
+  private durable = true;
+  get persisted() { return this.durable; }
 
   stop(): void {
     this.stopped = true;
@@ -136,7 +138,9 @@ export class SaveQueue {
       } else {
         this.opts.storage.removeItem(QUEUE_KEY);
       }
+      this.durable = true;
     } catch {
+      this.durable = false;
       // Storage full or blocked: the edit still saves this session, it just won't survive a reload.
     }
   }
@@ -223,7 +227,7 @@ export class SaveQueue {
     this.persist();
     if (this.stopped) return;
     const rest = this.entries.map((entry) => entry.op);
-    this.opts.onRemote(rest.length ? applyOps(merged, rest) : merged);
+    this.opts.onRemote(rest.length ? applyOps(merged, rest) : merged, merged);
 
     if (rest.length) {
       this.opts.onStatus('pending');

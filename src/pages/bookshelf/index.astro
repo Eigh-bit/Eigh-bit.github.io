@@ -49,6 +49,7 @@ const done = shelf.filter((item) => current(item).state === 'done').length;
       </p>
       <ShelfEditor />
     </header>
+    <button type="button" data-shelf-sync class="shelf-sync" aria-live="polite" hidden></button>
     <Bookshelf />
   </div>
 </SiteLayout>

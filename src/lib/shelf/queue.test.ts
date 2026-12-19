@@ -209,3 +209,22 @@ test('two tabs sharing storage neither lose nor double-apply ops', async () => {
   assert.equal(store.commits.length, 1, 'A has nothing new to commit');
   assert.equal(storage.getItem('shelf-queue-v1'), null);
 });
+
+test('only acknowledged changes reach the browser snapshot while the next edit is pending', async () => {
+  const store = new FakeStore([item('a')]);
+  const snapshots: ShelfItem[][] = [];
+  const queue = new SaveQueue({
+    store, storage: memoryStorage(), delayMs: 60000, pollMs: 1, onStatus() {},
+    onRemote: (_, confirmed) => snapshots.push(confirmed),
+  });
+  queue.push({kind:'create',item:item('b','漫威蜘蛛侠')});
+  const first = queue.flush();
+  queue.push({kind:'create',item:item('c')});
+  await first;
+  assert.equal(snapshots[0].length, 2);
+  assert.equal(snapshots[0].some(i=>i.id==='c'),false);
+  assert.equal(queue.size,1);
+  await queue.flush();
+  assert.equal(snapshots[1].length, 3);
+  queue.stop();
+});

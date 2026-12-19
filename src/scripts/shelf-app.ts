@@ -12,7 +12,7 @@ import { renderDetail, renderItem, searchText, tabCounts, thumbSrc } from '../li
 export interface ShelfApp {
   items(): ShelfItem[];
   /** Swap in a new list and redraw, keeping tab, page and filters. */
-  replace(items: ShelfItem[], nextCovers?: CoverIndex): void;
+  replace(items: ShelfItem[], nextCovers?: CoverIndex, clearLocal?: boolean): void;
   /** Apply an edit locally and redraw. */
   apply(op: Op): void;
   openDetail(id: string): void;
@@ -528,9 +528,9 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   return {
     items: () => items,
-    replace(next, nextCovers) {
-      if (nextCovers) {
-        covers = nextCovers;
+    replace(next, nextCovers, clearLocal) {
+      if (nextCovers || clearLocal) {
+        if (nextCovers) covers = nextCovers;
         nodes.clear();
         localCovers.clear();
       }
