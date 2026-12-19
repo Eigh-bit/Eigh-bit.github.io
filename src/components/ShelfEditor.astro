@@ -90,12 +90,12 @@ import { sections } from '../lib/shelf/catalog';
         <p class="shelf-form__note" data-cover-error role="alert" hidden></p>
       </div>
       <div class="shelf-form__fields">
-        <label class="shelf-form__field shelf-form__field--wide">
+        <label data-manual-field class="shelf-form__field shelf-form__field--wide">
           <span>标题 *</span>
           <input name="title" required autocomplete="off" />
           <em data-error="title"></em>
         </label>
-        <label class="shelf-form__field">
+        <label data-manual-field class="shelf-form__field">
           <span>分类</span>
           <select name="category">
             {sections.map((section) => <option value={section.id}>{section.label}</option>)}

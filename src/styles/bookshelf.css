@@ -2593,3 +2593,15 @@ html:has(.shelf-detail[open]) {
   .shelf-planks { grid-template-columns: repeat(3,minmax(0,1fr)); padding-inline: 5%; }
   .shelf { --gap: clamp(9px,3.7vw,16px); }
 }
+
+/* A search result only needs the owner's state and optional rating. */
+.shelf-form[data-add] { width: min(420px, calc(100vw - 32px)); }
+.shelf-form[data-add] .shelf-form__body,
+.shelf-form[data-add] .shelf-form__fields { grid-template-columns: minmax(0, 1fr); }
+.shelf-form[data-add] .shelf-form__cover,
+.shelf-form[data-add="import"] .shelf-form__fields > label,
+.shelf-form[data-add="manual"] .shelf-form__fields > label:not([data-manual-field]),
+.shelf-form__rating[hidden] { display: none; }
+.shelf-form[data-add] .shelf-form__title { letter-spacing: .04em; overflow-wrap: anywhere; }
+.shelf-form[data-add] .shelf-form__new { min-width: 0; }
+.shelf-form[data-add] .shelf-form__rating { flex-basis: 100%; }

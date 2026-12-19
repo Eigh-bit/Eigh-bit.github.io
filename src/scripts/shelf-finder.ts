@@ -160,7 +160,10 @@ export function mountFinder(app: ShelfApp, editor: ShelfEditor, form: ShelfForm)
     if (job !== searchJob) return;
     button?.classList.remove('is-loading');
     close();
-    form.add({ id: hit.id, values: valuesFromDetails(details), coverUrl: details.coverUrl });
+    const values = valuesFromDetails(details);
+    if (!values.title?.trim()) values.title = hit.title;
+    if (!values.source) values.source = hit.url;
+    form.add({ id: hit.id, values, coverUrl: details.coverUrl });
   };
 
   results.addEventListener('click', (event) => {

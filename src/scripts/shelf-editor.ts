@@ -53,6 +53,7 @@ export interface ShelfEditor {
   /** Apply an edit on the page and queue it, with any files it needs. */
   emit(op: Op, files?: QueueFile[]): void;
   isEditing(): boolean;
+  added(title: string): void;
 }
 
 type FakeStore = ShelfStore & { verify(password: string): Promise<{ login: string }>; fail(kind: string): void };
@@ -475,5 +476,5 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     }
   });
 
-  return { emit, isEditing: () => editing };
+  return { emit, isEditing: () => editing, added: title => showToast('已加入书架 · ' + title) };
 }

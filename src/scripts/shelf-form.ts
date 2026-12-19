@@ -49,6 +49,12 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
   let addId: string | null = null;
   let cover: Cover | null = null;
   let coverJob = 0;
+  let pendingCover: Promise<void> | undefined;
+  const ratingLabel = newOnly.querySelector<HTMLElement>('.shelf-form__rating')!;
+  const syncRating = () => {
+    ratingLabel.hidden = !!form.querySelector('input[name="state"][value="wish"]:checked');
+  };
+  newOnly.addEventListener('change', syncRating);
 
   const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
 
@@ -117,6 +123,7 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
     else if (url) void takeCover(url.trim());
   });
   dialog.addEventListener('paste', (event) => {
+    if (mode === 'add') return;
     const file = [...(event.clipboardData?.files ?? [])].find((entry) => entry.type.startsWith('image/'));
     if (!file) return;
     event.preventDefault();
@@ -153,7 +160,9 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
     coverUrl.value = '';
     submit.disabled = false;
     if (!dialog.open) dialog.showModal();
-    input('title').focus();
+    if (dialog.dataset.add === 'import') {
+      form.querySelector<HTMLInputElement>('input[name="state"]:checked')!.focus();
+    } else input('title').focus();
   };
 
   const add = (options: FormOpenOptions = {}) => {
@@ -163,19 +172,32 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
     addId = options.id ?? null;
     cover = null;
     coverJob += 1;
-    heading.textContent = '添加作品';
+    const values = { category: 'anime', ...options.values };
+    const imported = !!addId && !!values.title?.trim();
+    dialog.dataset.add = imported ? 'import' : 'manual';
+    heading.textContent = imported ? values.title!.trim() : '手动添加';
+    submit.textContent = '加入书架';
+    // Ignore malformed optional source fields instead of blocking on hidden inputs.
+    const { errors } = parseForm(values);
+    for (const key of ['year', 'length', 'source'] as const) if (errors[key]) values[key] = '';
+    drop.classList.remove('is-busy');
     newOnly.hidden = false;
     form.querySelector<HTMLInputElement>('input[name="state"][value="wish"]')!.checked = true;
     (form.elements.namedItem('rating') as HTMLSelectElement).value = '';
-    fill({ category: 'anime', ...options.values });
+    syncRating();
+    fill(values);
     showCover(null);
     open();
-    if (options.coverUrl) void takeCover(options.coverUrl);
+    pendingCover = options.coverUrl ? takeCover(options.coverUrl) : undefined;
   };
 
   const edit = (item: ShelfItem) => {
     if (!editor.isEditing()) return;
     mode = 'edit';
+    delete dialog.dataset.add;
+    pendingCover = undefined;
+    drop.classList.remove('is-busy');
+    submit.textContent = '保存';
     editing = item;
     cover = null;
     coverJob += 1;
@@ -196,8 +218,18 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
     if (event.target === dialog) close();
   });
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (submit.disabled || !editor.isEditing()) return;
+    if (mode === 'add' && pendingCover && drop.classList.contains('is-busy')) {
+      const job = coverJob;
+      submit.disabled = true;
+      submit.textContent = '正在读取封面…';
+      await pendingCover;
+      if (!dialog.open || job !== coverJob || !editor.isEditing()) return;
+      submit.disabled = false;
+      submit.textContent = '加入书架';
+    }
     clearErrors();
     if (drop.classList.contains('is-busy')) {
       formError.textContent = '封面还在处理，请稍等';
@@ -234,7 +266,7 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
       if (cover) app.setLocalCover(id, cover.dataUrl);
       editor.emit({ kind: 'create', item }, cover ? [{ path: `public/${coverPath(id)}`, base64: cover.base64 }] : []);
       close();
-      app.openDetail(id);
+      editor.added(item.title);
       return;
     }
 
