@@ -1,5 +1,40 @@
 [
  {
+  "title": "挖掘者米娜",
+  "category": "game",
+  "year": 2026,
+  "aka": [
+   "Mina the Hollower",
+   "探地者米娜",
+   "挖洞鼠米娜"
+  ],
+  "creators": [
+   "Yacht Club Games"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "AAVG"
+  ],
+  "source": "https://bgm.tv/subject/368119",
+  "tags": [],
+  "id": "bgm368119",
+  "cover": "media/shelf/bgm368119.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "wish",
+    "start": null,
+    "end": null,
+    "rating": null,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-20"
+ },
+ {
   "title": "动物井",
   "category": "game",
   "year": 2024,
