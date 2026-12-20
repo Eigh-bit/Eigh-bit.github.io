@@ -31,4 +31,4 @@ export const stateLabel: Record<State, Record<Format, string>> = {
 };
 
 /** Filter-bar names for the three states, shared by every category. */
-export const stateNames: Record<State, string> = { done: '已阅', doing: '进行中', wish: '想要' };
+export const stateNames: Record<State, string> = { done: '已阅', doing: '在读', wish: '想要' };

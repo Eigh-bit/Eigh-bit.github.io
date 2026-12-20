@@ -103,10 +103,20 @@ export function renderItem(doc: Doc, item: ShelfItem, base: string, covers: Cove
 
   const body = el(doc, 'span', 'shelf-item__body');
   body.append(renderObject(doc, item, base, covers));
-  if (round.state === 'doing' && round.progress?.all) {
+  if (round.state === 'doing') {
+    const progress = round.progress;
+    const total = progress?.all ?? (progress?.unit === '%' ? 100 : null);
+    const value = Math.max(0, progress?.value ?? 0);
     const bar = el(doc, 'span', 'shelf-item__progress');
-    bar.style.setProperty('--progress', String(Math.min(1, round.progress.value / round.progress.all)));
-    body.append(bar);
+    bar.setAttribute('aria-hidden', 'true');
+    const ratio = total && total > 0 ? Math.min(1, value / total) : null;
+    const description = !progress ? '尚未记录进度' : progress.unit === '%' ? value + '%'
+      : total ? value + ' / ' + total + ' ' + progress.unit : value + ' ' + progress.unit + '，总数未定';
+    bar.style.setProperty('--progress', String(ratio ?? 0));
+    if (ratio === null) bar.dataset.unknown = '';
+    bar.title = description;
+    button.setAttribute('aria-label', button.getAttribute('aria-label') + '，' + description);
+    button.append(bar);
   }
   if (item.rounds.length > 1) body.append(el(doc, 'span', 'shelf-item__round', roundLabel(item.rounds.length - 1)));
 

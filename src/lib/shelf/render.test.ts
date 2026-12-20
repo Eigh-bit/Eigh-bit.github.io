@@ -194,3 +194,16 @@ test('thumbSrc names the grid image for prefetching', () => {
   assert.equal(thumbSrc('media/shelf/x.webp', '/', covers), '/media/shelf/x.webp');
   assert.equal(thumbSrc('data:image/webp;base64,AAAA', '/', covers), 'data:image/webp;base64,AAAA');
 });
+
+test('only active covers have a gauge, and an unknown total is never a made-up percentage', () => {
+  const active = (value: number, all: number | null, unit: '页' | '%' = '页') => {
+    const work = item({ rounds: [{ state: 'doing', start: null, end: null, rating: null,
+      progress: { value, all, unit }, notes: [] }] });
+    return renderItem(fakeDocument, work, '/') as unknown as FakeElement;
+  };
+  assert.equal(active(42, null).byClass('shelf-item__progress')?.dataset.unknown, '');
+  assert.match(active(42, null).getAttribute('aria-label') ?? '', /42 页/);
+  assert.equal(active(25, null, '%').byClass('shelf-item__progress')?.style.getPropertyValue('--progress'), '0.25');
+  assert.equal(active(30, 20).byClass('shelf-item__progress')?.style.getPropertyValue('--progress'), '1');
+  assert.equal((renderItem(fakeDocument, item(), '/') as unknown as FakeElement).byClass('shelf-item__progress'), null);
+});

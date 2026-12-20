@@ -831,17 +831,43 @@ body.home-wallpaper:has(.shelf-page)::before {
 
 .shelf-item--wish::before { opacity: .35; }
 
-/* In the middle of it: a thread of progress at the foot. */
+/* Keep the illuminated gauge on the plank when a cover lifts. */
 .shelf-item__progress {
   position: absolute;
-  inset: auto 9% calc(6% + 2px);
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(to right, #a6f0e6 calc(var(--progress) * 100%), rgb(255 255 255 / 22%) 0);
-  box-shadow: 0 0 6px rgb(166 240 230 / 55%);
+  z-index: 3;
+  inset: calc(100% + var(--row) * .063) 4% auto;
+  translate: 0 -50%;
+  height: 5px;
+  border-radius: 4px;
+  background: #061827;
+  box-shadow: 0 0 0 1px #bfa06b99, 0 1px 4px #000c, inset 0 1px 2px #0009;
 }
-
-
+.shelf-item__progress::before {
+  content: '';
+  display: block;
+  width: calc(100% * var(--progress));
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #309bb7, #92f5ec);
+  box-shadow: 0 0 7px #56e2ed9c;
+}
+.shelf-item__progress::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(100% * var(--progress));
+  width: 7px;
+  height: 7px;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background: #ffe4a5;
+  border: 1px solid #886936;
+  box-shadow: 0 0 5px #ffdf9a99;
+}
+.shelf-item__progress[data-unknown] {
+  background: repeating-linear-gradient(115deg, #25485b 0 3px, #0a2437 3px 7px);
+}
+.shelf-item__progress[data-unknown]::after { display: none; }
 
 /* The name tag that surfaces under a lifted work. */
 .shelf-item__tag {
@@ -2618,3 +2644,19 @@ html:has(.shelf-detail[open]) {
   cursor: pointer;
 }
 .shelf-sync[hidden] { display: none; }
+
+/* Nine covers per plank on desktop, independent of window height. */
+@media (min-width: 1024px) {
+  .shelf {
+    --row: min(calc(11.65vw + 42px), 233px);
+    --gap: min(1.5vw, 25px);
+  }
+  .shelf-planks { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .shelf-planks .shelf-item { width: 100%; }
+  .shelf-planks .shelf-item__object { height: auto; aspect-ratio: 12 / 17; }
+}
+@media (max-width: 520px) {
+  .shelf-planks { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 4%; }
+  .shelf { --gap: clamp(9px, 3.2vw, 16px); --row: clamp(148px, 45vw, 228px); }
+  .shelf-planks .shelf-item { width: 100%; }
+}

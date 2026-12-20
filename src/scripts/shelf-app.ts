@@ -67,7 +67,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   const params = new URLSearchParams(location.search);
   const view: View = {
     tab: params.get('shelf') ?? 'all',
-    state: 'all',
+    state: 'done',
     tag: params.get('tag') ?? '',
     query: '',
     page: Math.max(0, Number(params.get('page') ?? 1) - 1) || 0,
@@ -87,7 +87,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   let tabs: HTMLButtonElement[] = [];
 
   const drawTabs = () => {
-    const counts = tabCounts(items);
+    const counts = tabCounts(items.filter(item => current(item).state === view.state));
     const defs = [
       { id: 'all', label: '全部', title: 'Everything', count: counts.all },
       ...sections.filter((section) => counts[section.id] > 0)
@@ -125,7 +125,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   const drawTagFilter = () => {
     const counts = new Map<string, number>();
-    for (const item of items) for (const tag of item.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    for (const item of items.filter(item => current(item).state === view.state)) for (const tag of item.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
     if (view.tag && !counts.has(view.tag)) view.tag = '';
     const options = [new Option('全部标签', '')];
     for (const [tag, count] of [...counts].sort((a, b) => b[1] - a[1])) options.push(new Option(`# ${tag}  ${count}`, tag));
@@ -147,7 +147,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   const matching = () => items.filter((item) => {
     const round = current(item);
     return (view.tab === 'all' || item.category === view.tab)
-      && (view.state === 'all' || round.state === view.state)
+      && round.state === view.state
       && (!view.tag || item.tags.includes(view.tag))
       && (!view.query || searchText(item).includes(view.query));
   });
@@ -262,7 +262,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       for (const node of shown) node.classList.toggle('is-held', dialog.open && node.dataset.id === openId);
       empty.hidden = shown.length > 0;
       if (!shown.length) {
-        empty.textContent = view.query || view.state !== 'all' || view.tag ? '没有找到符合条件的作品。' : '这一层还空着。';
+        empty.textContent = view.query || view.tag ? '没有找到符合条件的作品。' : '这一层还空着。';
       }
       renderPager(list.length);
       syncUrl();
@@ -324,6 +324,9 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       if (button.dataset.stateFilter === view.state) return;
       for (const other of root.querySelectorAll('[data-state-filter]')) other.setAttribute('aria-pressed', String(other === button));
       view.state = button.dataset.stateFilter!;
+      drawTabs();
+      drawTagFilter();
+      tabList.scrollLeft = tabs.find(tab => tab.dataset.tab === view.tab)?.offsetLeft ?? 0;
       view.page = 0;
       render();
     });
