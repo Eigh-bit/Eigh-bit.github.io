@@ -1,5 +1,47 @@
 [
  {
+  "title": "海绵宝宝 第二季",
+  "category": "anime",
+  "year": 2000,
+  "aka": [
+   "SpongeBob SquarePants (Season 2)"
+  ],
+  "creators": [
+   "Stephen Hillenburg",
+   "Paul Tibbitt",
+   "Sherm Cohen 等"
+  ],
+  "cast": [],
+  "press": null,
+  "length": 20,
+  "genres": [
+   "欧美",
+   "童年",
+   "搞笑",
+   "TV"
+  ],
+  "source": "https://bgm.tv/subject/110783",
+  "tags": [],
+  "id": "bgm110783",
+  "cover": "media/shelf/bgm110783.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "doing",
+    "start": "2026-12-17",
+    "end": null,
+    "rating": null,
+    "progress": {
+     "value": 7,
+     "all": 20,
+     "unit": "集"
+    },
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-23"
+ },
+ {
   "title": "挖掘者米娜",
   "category": "game",
   "year": 2026,
@@ -136,48 +178,6 @@
     "end": null,
     "rating": null,
     "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-12-19"
- },
- {
-  "title": "海绵宝宝 第二季",
-  "category": "anime",
-  "year": 2000,
-  "aka": [
-   "SpongeBob SquarePants (Season 2)"
-  ],
-  "creators": [
-   "Stephen Hillenburg",
-   "Paul Tibbitt",
-   "Sherm Cohen 等"
-  ],
-  "cast": [],
-  "press": null,
-  "length": 20,
-  "genres": [
-   "欧美",
-   "童年",
-   "搞笑",
-   "TV"
-  ],
-  "source": "https://bgm.tv/subject/110783",
-  "tags": [],
-  "id": "bgm110783",
-  "cover": "media/shelf/bgm110783.webp",
-  "format": "series",
-  "rounds": [
-   {
-    "state": "doing",
-    "start": "2026-12-17",
-    "end": null,
-    "rating": null,
-    "progress": {
-     "value": 4,
-     "all": 20,
-     "unit": "集"
-    },
     "notes": []
    }
   ],
