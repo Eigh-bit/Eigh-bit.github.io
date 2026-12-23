@@ -7,7 +7,8 @@ export interface Photo {
   category: Category;
   featured: boolean;
 }
-export const limit = 9;
+// How many featured photos hang in the big frame at once.
+export const limit = 5;
 export function showcase(photos: Photo[], previous: Photo[] = [], random = Math.random) {
   const pool = photos.filter(p => p.featured);
   for (let i=pool.length-1; i>0; i--) {
@@ -25,65 +26,125 @@ export function showcase(photos: Photo[], previous: Photo[] = [], random = Math.
   return group;
 }
 
-export function layoutWeights(count: number, random = Math.random) {
-  const weights = Array.from({length:count},()=>.76 + random()*.66);
-  if (count>2) weights[Math.floor(random()*count)] = count>4 ? 2.35 : 1.65;
-  return weights;
+// The featured photos hang in one frame as a slicing tree: every split is a
+// row or a column. Photos are never cropped, so the height of any subtree is
+// a straight line in its width, h = k*w + m, and the whole tree solves exactly.
+export type Split = { index: number } | { across: boolean; a: Split; b: Split };
+export interface Placed { index: number; x: number; y: number; w: number; h: number }
+export interface Hanging { tree: Split; items: Placed[]; width: number; height: number }
+export interface Wall {
+  gap: number;
+  /** Tallest and widest proportions (width / height) the frame should take. */
+  shape: [number, number];
+  /** Photos with a shorter side below this look lost. */
+  min: number;
+}
+interface Line { k: number; m: number }
+
+function line(tree: Split, ratios: number[], gap: number): Line {
+  if ('index' in tree) return {k:1/ratios[tree.index],m:0};
+  const a = line(tree.a,ratios,gap);
+  const b = line(tree.b,ratios,gap);
+  if (!tree.across) return {k:a.k+b.k,m:a.m+b.m+gap};
+  const sum = 1/a.k+1/b.k;
+  return {k:1/sum,m:(a.m/a.k+b.m/b.k-gap)/sum};
 }
 
-// Pack consecutive photos into rows near the chosen density. Widths are
-// proportional to the true ratios, so every frame retains the whole photo.
-export function photoRows(photos: Photo[], density: number) {
-  const rows: Photo[][] = [];
-  let row: Photo[] = [];
-  let sum = 0;
-  for (const photo of photos) {
-    const ratio = photo.width/photo.height;
-    if (row.length && sum+ratio/2 >= density) {
-      rows.push(row);
-      row = [];
-      sum = 0;
-    }
-    row.push(photo);
-    sum += ratio;
+/** Hangs one tree in the given width. A tree that would be too tall is narrowed instead. */
+export function hang(tree: Split, ratios: number[], width: number, wall: Wall): Hanging {
+  const {k,m} = line(tree,ratios,wall.gap);
+  const tallest = width/wall.shape[0];
+  let height = k*width+m;
+  if (height > tallest) {
+    height = tallest;
+    width = (height-m)/k;
   }
-  if (row.length) rows.push(row);
-  return rows;
+  const items: Placed[] = [];
+  function place(node: Split, x: number, y: number, w: number, h: number) {
+    if ('index' in node) { items.push({index:node.index,x,y,w,h}); return; }
+    const a = line(node.a,ratios,wall.gap);
+    if (node.across) {
+      const first = (h-a.m)/a.k;
+      place(node.a,x,y,first,h);
+      place(node.b,x+first+wall.gap,y,w-first-wall.gap,h);
+    } else {
+      const first = a.k*w+a.m;
+      place(node.a,x,y,w,first);
+      place(node.b,x,y+first+wall.gap,w,h-first-wall.gap);
+    }
+  }
+  place(tree,0,0,width,height);
+  return {tree,items,width,height};
 }
 
-// A slicing tree covers its parent's entire rectangle. Each cut is a shared
-// grid line, so subpixel rounding never leaves a crack between neighbours.
-export type Tile = { index: number } | { across: boolean; share: number; a: Tile; b: Tile };
-type Layout = { tile: Tile; cost: number };
+const signature = (hanging: Hanging) => hanging.items
+  .map(p=>[p.index,Math.round(p.x),Math.round(p.y)].join()).sort().join('|');
 
-export function mosaic(ratios: number[], target: number, weights = layoutWeights(ratios.length)): Tile {
+/** Tries many random trees and picks one of the best, different from `previous` when it can. */
+export function compose(ratios: number[], width: number, wall: Wall, previous?: Hanging, random = Math.random): Hanging {
   if (!ratios.length || ratios.length > limit) throw new RangeError('Invalid mosaic size');
-  const sum = (start: number, end: number) => weights.slice(start,end).reduce((x,y)=>x+y,0);
-  const memo = new Map<string, Layout>();
-  function solve(start: number, end: number, aspect: number): Layout {
-    if (end-start === 1) {
-      const source = Math.max(.42,Math.min(2.6,ratios[start]));
-      const crop = Math.abs(Math.log(aspect/source));
-      const strip = Math.max(0,Math.log(.62/aspect),Math.log(aspect/2.1));
-      return {tile:{index:start}, cost: crop**2 * weights[start] + 8*strip**2};
-    }
-    const key = [start,end,Math.round(Math.log(aspect)*20)].join(':');
-    const cached = memo.get(key);
-    if (cached) return cached;
-    let best: Layout | undefined;
-    const total = sum(start,end);
-    for (let mid=start+1; mid<end; mid++) {
-      const share = sum(start,mid)/total;
-      for (const across of [true,false]) {
-        if ((aspect>3.2 && !across) || (aspect<.36 && across)) continue;
-        const a = solve(start,mid,across ? aspect*share : aspect/share);
-        const b = solve(mid,end,across ? aspect*(1-share) : aspect/(1-share));
-        const cost = a.cost+b.cost;
-        if (!best || cost < best.cost) best = {cost,tile:{across,share,a:a.tile,b:b.tile}};
-      }
-    }
-    memo.set(key,best!);
-    return best!;
+  function grow(order: number[]): Split {
+    if (order.length === 1) return {index:order[0]};
+    const cut = 1+Math.floor(random()*(order.length-1));
+    return {across:random()<.5,a:grow(order.slice(0,cut)),b:grow(order.slice(cut))};
   }
-  return solve(0,ratios.length,target).tile;
+  const order = ratios.map((_,i)=>i);
+  // A single row always has room, whatever the proportions.
+  const row = order.slice(1).reduce<Split>((a,index)=>({across:true,a,b:{index}}),{index:0});
+  const before = previous && signature(previous);
+  const found: { hanging: Hanging; cost: number }[] = [];
+  for (let n=0; n<(ratios.length>1 ? 3000 : 1); n++) {
+    for (let i=order.length-1; i>0; i--) {
+      const j = Math.floor(random()*(i+1));
+      [order[i],order[j]] = [order[j],order[i]];
+    }
+    const hanging = hang(n ? grow(order) : row,ratios,width,wall);
+    const {items} = hanging;
+    const shortest = Math.min(...items.map(p=>Math.min(p.w,p.h)));
+    if (!(shortest > 0)) continue;
+    const biggest = Math.max(...items.map(p=>p.w*p.h))/(hanging.width*hanging.height);
+    let cost = Math.max(0,hanging.width/hanging.height-wall.shape[1])*9
+      + (1-hanging.width/width)*9
+      + Math.max(0,wall.min-shortest)*.06
+      + Math.max(0,30-shortest)
+      + (ratios.length>2 ? Math.abs(biggest-.42)*2 : 0);
+    if (before && signature(hanging) === before) cost += 99;
+    found.push({hanging,cost});
+  }
+  found.sort((a,b)=>a.cost-b.cost);
+  const best = found.slice(0,8).filter(p=>p.cost < found[0].cost+.35);
+  return best[Math.floor(random()*best.length)].hanging;
+}
+
+export interface Shelf { gapX: number; gapY: number; mat: number; target: number }
+
+/**
+ * Library rows: photos keep their order and whole picture, and each row is
+ * scaled to fill the width at a height near the target. Boxes include the mat.
+ */
+export function libraryRows(ratios: number[], width: number, {gapX,gapY,mat,target}: Shelf) {
+  const items: Placed[] = [];
+  let row: number[] = [];
+  let y = 0;
+  const heightOf = (indices: number[]) =>
+    (width-(indices.length-1)*gapX-indices.length*2*mat)/indices.reduce((sum,i)=>sum+ratios[i],0);
+  function flush(last: boolean) {
+    const h = Math.min(heightOf(row),last ? target : target*1.7);
+    let x = 0;
+    for (const index of row) {
+      const w = ratios[index]*h+2*mat;
+      items.push({index,x,y,w,h:h+2*mat});
+      x += w+gapX;
+    }
+    y += h+2*mat+gapY;
+    row = [];
+  }
+  ratios.forEach((_,index)=>{
+    const next = heightOf([...row,index]);
+    if (row.length && next < target && Math.abs(heightOf(row)-target) < Math.abs(next-target)) flush(false);
+    row.push(index);
+    if (heightOf(row) <= target) flush(false);
+  });
+  if (row.length) flush(true);
+  return {items,height:Math.max(0,y-gapY)};
 }

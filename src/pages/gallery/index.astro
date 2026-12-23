@@ -1,52 +1,66 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import OceanAmbience from '../../components/OceanAmbience.astro';
 import photos from '../../data/gallery.json';
 import { categories } from '../../lib/gallery';
 import '../../styles/home-background.css';
 import '../../styles/gallery.css';
+
+const base = import.meta.env.BASE_URL;
+const densities = [[4,'宽松',2],[6,'适中',3],[8,'密集',4]] as const;
 ---
 <SiteLayout title="画廊 Gallery | Shiyao Chen" description="画廊，心灵海洋中的影像碎片。" homeBackground>
-  <section id="gallery" data-base={import.meta.env.BASE_URL} aria-labelledby="gallery-title">
-    <div class="g-tools">
-      <a href={import.meta.env.BASE_URL}>←　首页</a>
-      <span role="status" id="g-status"></span>
-      <button id="g-import"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>批量导入</button>
-      <button id="g-edit">管理</button>
-      <button id="g-lock" hidden>锁定</button>
-    </div>
+  <!-- A flooded museum hall: the painting, moving water in its openings, light shafts. -->
+  <div slot="background" class="g-scene" id="g-scene" aria-hidden="true">
+    <div class="g-hall"></div>
+    <div class="g-sea"></div>
+    <div class="g-shade"></div>
+    <div class="g-rays"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <OceanAmbience slot="background" motesOnly />
+  <section id="gallery" data-base={base} style={`--card-back:url("${base}media/tarot/back.webp")`} aria-labelledby="gallery-title">
     <header class="g-head">
+      <a class="g-back" href={base} aria-label="返回首页"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></a>
       <h1 id="gallery-title">画廊</h1><em lang="en">Gallery</em>
-      <svg viewBox="0 0 600 128" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="tide"><stop stop-color="#8bdbf8" stop-opacity="0"/><stop offset=".68" stop-color="#aefff6"/><stop offset="1" stop-color="#98d1fe" stop-opacity="0"/></linearGradient></defs>
-        {Array.from({length:18},(_,i)=><path d={`M0 ${69+i} Q140 ${10+i*5} 283 ${70-i} T600 ${39+i*2}`} fill="none" stroke="url(#tide)" stroke-width=".65" opacity={.6-i*.025}/>)}
-        <g fill="url(#tide)"><path d="M180 84 356 21 254 68 292 110 407 4 376 63 511 36 453 84 376 63 292 110 254 68Z" opacity=".28"/>
-        <path d="M310 27 336 14 319 35ZM415 72 456 60 438 83ZM238 90 265 81 257 93Z" opacity=".55"/></g>
-      </svg>
+      <div class="g-tools">
+        <span role="status" id="g-status"></span>
+        <button id="g-import"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>批量导入</button>
+        <button id="g-edit">管理</button>
+        <button id="g-lock" hidden>锁定</button>
+      </div>
     </header>
     <div class="g-showcase">
-      <h2>精选拼图</h2>
-      <button id="g-shuffle"><svg viewBox="0 0 24 24"><path d="M2 6h3c6 0 8 12 14 12h3m-4-4 4 4-4 4M2 18h3q3 0 5-4m4-5q2-3 5-3h3m-4-4 4 4-4 4"/></svg>换一组</button>
-      <button id="g-layout"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM10 3v18m0-11h11"/></svg>换布局</button>
-    </div>
-    <div id="g-mosaic" aria-label="精选拼图"></div>
-    <div class="g-library">
-      <h2>图片库 <span id="g-total"></span></h2>
-      <nav aria-label="分类" id="g-categories">
-        {['全部','精选',...categories].map(name=><button data-cat={name}>{name}</button>)}
-      </nav>
-      <div class="g-density" aria-label="分栏" role="group">
-        {[4,6,8].map((n,i)=><button data-cols={n} aria-label={['宽松','适中','密集'][i]} title={['宽松','适中','密集'][i]}>
-          <svg viewBox="0 0 24 24">{Array.from({length:(i+2)**2},(_,j)=><rect x={j%(i+2)*24/(i+2)+1} y={Math.floor(j/(i+2))*24/(i+2)+1} width={24/(i+2)-2} height={24/(i+2)-2} rx=".6"/>)}</svg>
-        </button>)}
+      <div class="g-bar">
+        <h2>精选拼图</h2>
+        <button id="g-shuffle"><svg viewBox="0 0 24 24"><path d="M2 6h3c6 0 8 12 14 12h3m-4-4 4 4-4 4M2 18h3q3 0 5-4m4-5q2-3 5-3h3m-4-4 4 4-4 4"/></svg>换一组</button>
+        <button id="g-layout"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM10 3v18m0-11h11"/></svg>换布局</button>
       </div>
+      <div class="g-frame" id="g-frame">
+        <div id="g-mosaic" role="group" aria-label="精选拼图"></div>
+        <b></b><b></b><b></b><b></b><s></s><s></s>
+      </div>
+      <div class="g-ledge" aria-hidden="true"><i></i></div>
     </div>
-    <div id="g-manage" hidden>
-      <span id="g-selected"></span><button id="g-all">全选</button>
-      <button id="g-pin">加入精选</button><button id="g-unpin">取消精选</button>
-      <select id="g-move" aria-label="移动到分类"><option value="">移至分类</option>{categories.map(c=><option>{c}</option>)}</select>
-      <button id="g-delete">删除</button>
+    <div class="g-library" id="g-library">
+      <div class="g-filters">
+        <nav aria-label="分类" id="g-categories">
+          {['全部','精选',...categories].map(name=><button data-cat={name}>{name}<small></small></button>)}
+        </nav>
+        <div class="g-density" aria-label="分栏" role="group">
+          {densities.map(([columns,label,n])=><button data-cols={columns} aria-label={label} title={label}>
+            <svg viewBox="0 0 24 24">{Array.from({length:n**2},(_,j)=><rect x={j%n*24/n+1} y={Math.floor(j/n)*24/n+1} width={24/n-2} height={24/n-2}/>)}</svg>
+          </button>)}
+        </div>
+      </div>
+      <div id="g-manage" hidden>
+        <span id="g-selected"></span><button id="g-all">全选</button>
+        <button id="g-pin">加入精选</button><button id="g-unpin">取消精选</button>
+        <select id="g-move" aria-label="移动到分类"><option value="">移至分类</option>{categories.map(c=><option>{c}</option>)}</select>
+        <button id="g-delete">删除</button>
+      </div>
+      <div id="g-grid"></div>
+      <p id="g-none" hidden>暂无图片</p>
     </div>
-    <div id="g-grid" data-size="6"></div>
     <dialog id="g-dialog" aria-labelledby="g-action">
       <form id="g-form">
         <h2 id="g-action"></h2><p id="g-help"></p>
@@ -64,11 +78,13 @@ import '../../styles/gallery.css';
       </form>
     </dialog>
     <dialog id="g-light" aria-label="查看大图">
-      <button id="g-close" aria-label="关闭">×</button>
-      <button id="g-prev" aria-label="上一张">‹</button>
-      <img alt="" id="g-full"/>
-      <button id="g-next" aria-label="下一张">›</button>
-      <p id="g-caption"></p>
+      <div id="g-aura" aria-hidden="true"></div>
+      <div id="g-stage"><div class="g-float"><div class="g-tilt"><div id="g-plate"><span class="g-view"><img alt="" id="g-full" draggable="false"/></span></div></div></div></div>
+      <p id="g-caption"><b></b><span></span></p>
+      <div id="g-strip"></div>
+      <button id="g-prev" class="g-round" aria-label="上一张"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+      <button id="g-next" class="g-round" aria-label="下一张"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+      <button id="g-close" class="g-round" aria-label="关闭"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
     </dialog>
     <script id="gallery-data" type="application/json" set:html={JSON.stringify(photos).replaceAll('<','\\u003c')}></script>
   </section>
