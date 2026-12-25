@@ -42,6 +42,38 @@
   "updated": "2026-12-25"
  },
  {
+  "id": "db25905706",
+  "title": "高尔夫球场命案",
+  "category": "book",
+  "format": "print",
+  "year": 2014,
+  "aka": [],
+  "creators": [
+   "[英] 阿加莎·克里斯蒂"
+  ],
+  "cast": [],
+  "press": "新星出版社",
+  "length": 232,
+  "genres": [],
+  "tags": [
+   "悬疑",
+   "阿加莎"
+  ],
+  "source": "https://book.douban.com/subject/25905706/",
+  "cover": "media/shelf/db25905706.webp",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-01-16",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-25"
+ },
+ {
   "title": "宝可梦 风",
   "category": "game",
   "year": 2027,
@@ -15189,35 +15221,6 @@
   "tags": [],
   "source": "https://book.douban.com/subject/34996429/",
   "cover": "media/shelf/db34996429.webp",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-01-16",
-    "rating": 4,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-16"
- },
- {
-  "id": "db25905706",
-  "title": "高尔夫球场命案",
-  "category": "book",
-  "format": "print",
-  "year": 2014,
-  "aka": [],
-  "creators": [
-   "[英] 阿加莎·克里斯蒂"
-  ],
-  "cast": [],
-  "press": "新星出版社",
-  "length": 232,
-  "genres": [],
-  "tags": [],
-  "source": "https://book.douban.com/subject/25905706/",
-  "cover": "media/shelf/db25905706.webp",
   "rounds": [
    {
     "state": "done",
