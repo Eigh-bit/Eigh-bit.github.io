@@ -1,37 +1,5 @@
 [
  {
-  "title": "宝可梦 风",
-  "category": "game",
-  "year": 2027,
-  "aka": [
-   "宝可梦 风 ポケットモンスター ウインド"
-  ],
-  "creators": [],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险",
-   "角色扮演"
-  ],
-  "source": "https://www.douban.com/game/38360814/",
-  "tags": [],
-  "id": "db38360814",
-  "cover": "media/shelf/db38360814.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "wish",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-12-24"
- },
- {
   "title": "海绵宝宝 第二季",
   "category": "anime",
   "year": 2000,
@@ -64,14 +32,46 @@
     "end": null,
     "rating": null,
     "progress": {
-     "value": 8,
+     "value": 12,
      "all": 20,
      "unit": "集"
     },
     "notes": []
    }
   ],
-  "updated": "2026-12-23"
+  "updated": "2026-12-25"
+ },
+ {
+  "title": "宝可梦 风",
+  "category": "game",
+  "year": 2027,
+  "aka": [
+   "宝可梦 风 ポケットモンスター ウインド"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "角色扮演"
+  ],
+  "source": "https://www.douban.com/game/38360814/",
+  "tags": [],
+  "id": "db38360814",
+  "cover": "media/shelf/db38360814.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "wish",
+    "start": null,
+    "end": null,
+    "rating": null,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-24"
  },
  {
   "title": "挖掘者米娜",
