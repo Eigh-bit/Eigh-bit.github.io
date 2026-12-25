@@ -1,5 +1,34 @@
 [
  {
+  "title": "福尔摩斯探案全集",
+  "category": "book",
+  "year": 2019,
+  "aka": [],
+  "creators": [
+   "[英] 阿瑟·柯南·道尔"
+  ],
+  "cast": [],
+  "press": "天津人民出版社",
+  "length": 2080,
+  "genres": [],
+  "source": "https://book.douban.com/subject/34805594/",
+  "tags": [],
+  "id": "db34805594",
+  "cover": "media/shelf/db34805594.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-25",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-25"
+ },
+ {
   "title": "海绵宝宝 第二季",
   "category": "anime",
   "year": 2000,
