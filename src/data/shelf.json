@@ -12,7 +12,9 @@
   "length": 2080,
   "genres": [],
   "source": "https://book.douban.com/subject/34805594/",
-  "tags": [],
+  "tags": [
+   "悬疑"
+  ],
   "id": "db34805594",
   "cover": "media/shelf/db34805594.webp",
   "format": "print",
