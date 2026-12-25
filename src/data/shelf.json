@@ -74,6 +74,38 @@
   "updated": "2026-12-25"
  },
  {
+  "id": "db35126598",
+  "title": "东方快车谋杀案",
+  "category": "book",
+  "format": "print",
+  "year": 2020,
+  "aka": [],
+  "creators": [
+   "[英] 阿加莎·克里斯蒂"
+  ],
+  "cast": [],
+  "press": "新星出版社",
+  "length": null,
+  "genres": [],
+  "tags": [
+   "悬疑",
+   "阿加莎"
+  ],
+  "source": "https://book.douban.com/subject/35126598/",
+  "cover": "media/shelf/db35126598.webp",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-01-13",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-25"
+ },
+ {
   "title": "宝可梦 风",
   "category": "game",
   "year": 2027,
@@ -16348,35 +16380,6 @@
   "tags": [],
   "source": "https://book.douban.com/subject/26840298/",
   "cover": "media/shelf/db26840298.webp",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-01-13",
-    "rating": 5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-13"
- },
- {
-  "id": "db35126598",
-  "title": "东方快车谋杀案",
-  "category": "book",
-  "format": "print",
-  "year": 2020,
-  "aka": [],
-  "creators": [
-   "[英] 阿加莎·克里斯蒂"
-  ],
-  "cast": [],
-  "press": "新星出版社",
-  "length": null,
-  "genres": [],
-  "tags": [],
-  "source": "https://book.douban.com/subject/35126598/",
-  "cover": "media/shelf/db35126598.webp",
   "rounds": [
    {
     "state": "done",
