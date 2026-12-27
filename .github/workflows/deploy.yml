@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      pages_name: ${{ steps.pages_name.outputs.name }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -96,9 +98,14 @@ jobs:
       - name: Verify combined output
         run: npm run verify:academic
 
+      - name: Identify this build on reruns
+        id: pages_name
+        run: echo "name=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ steps.pages_name.outputs.name }}
           path: dist
 
   deploy:
@@ -111,3 +118,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.pages_name }}

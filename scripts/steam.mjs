@@ -112,6 +112,7 @@ export async function sync(shelf, previous, read = get, api = null) {
     }
     items[work.id]={...(old?.id===id ? old : {}),id,...data,date:day()};
   }
+  console.log("Steam shelf coverage: hours",Object.values(items).filter(i=>i.hours != null).length,"achievements",Object.values(items).filter(i=>i.total).length);
   console.log('Steam: recent',rows.length,'library',hours.size,'shelf matches',Object.keys(items).length);
   if (!rows.length) console.warn('::warning::Steam recent activity unavailable, retaining previous snapshot');
   return {date:rows.length ? day() : previous.date,recent:rows.length ? rows : previous.recent,items};
