@@ -58,14 +58,14 @@ test('API pulls full library but emits only shelf matches and no credentials', a
   });
   assert.equal(api.owned.size,2);
   const result=await sync([{id:'new',title:'动物井',aka:['ANIMAL WELL'],format:'game'}],{date:'',recent:[],items:{}},async()=>'',api);
-  assert.equal(requests.length,2);
+  assert.equal(requests.length,3);
   for(const [url,opts] of requests) {
     assert.equal(url.hostname,'api.steampowered.com');
     assert.ok(!url.href.includes('test-only'));
     assert.equal(opts.headers['x-webapi-key'],'test-only');
     assert.equal(opts.redirect,'error');
   }
-  assert.equal(requests[1][0].searchParams.get('appid'),'813230');
+  assert.equal(requests[2][0].searchParams.get('appid'),'813230');
   assert.equal(result.items.new.hours,1.5);
   assert.equal(result.items.new.earned,1);
   assert.equal(result.items.new.total,2);
@@ -76,4 +76,12 @@ test('no credentials, denied library, failed network and ambiguous games',async(
   assert.equal(await loadLibrary('mock',async()=>({ok:false})),null);
   assert.equal(await loadLibrary('mock',async()=>{throw Error('network')}),null);
   assert.equal(matchGame({title:'A'},[{id:1,name:'a'},{id:2,name:'A'}]),undefined);
+});
+test('recently played titles can supply hours outside the owned list',async()=>{
+  const api=await loadLibrary('test-only',async url=>({ok:true,json:async()=>({response:{games:[
+    url.pathname.includes('GetOwnedGames') ? {appid:100,name:'A',playtime_forever:95} : {appid:4115450,name:'Phantom Blade Zero',playtime_forever:180}
+  ]}})}));
+  const result=await sync([{format:'game',id:'bgm437526'}],{date:'',recent:[],items:{}},async()=>'',api);
+  assert.equal(result.items.bgm437526.hours,3);
+  assert.equal(api.ownedIds.has(4115450),false);
 });

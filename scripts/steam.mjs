@@ -99,6 +99,7 @@ export async function sync(shelf, previous, read = get, api = null) {
       || matchGame(work, [...candidates.values()])
       || previous.items[work.id]?.id;
     if (!Number.isSafeInteger(id) || id<=0) continue;
+    if (api && id === 4115450) console.log('Steam Phantom Blade Zero: owned list',api.ownedIds.has(id),'hours available',hours.has(id));
     const old = previous.items[work.id];
     const row = rows.find(r=>r.id===id);
     const counts = api ? await api.achievements(id) : {};

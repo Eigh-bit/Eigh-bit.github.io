@@ -16,7 +16,7 @@ export async function loadLibrary(key, request = fetch) {
     return null;
   }
   const payload = await call('IPlayerService/GetOwnedGames/v1', {
-    include_appinfo: '1', include_played_free_games: '1', format: 'json',
+    skip_unvetted_apps: '0', include_appinfo: '1', include_played_free_games: '1', format: 'json',
   });
   const games = payload?.response?.games;
   if (!Array.isArray(games) || !games.length) {
@@ -24,13 +24,16 @@ export async function loadLibrary(key, request = fetch) {
     return null;
   }
   const owned = new Map();
-  for (const game of games) {
+  const activity = await call('IPlayerService/GetRecentlyPlayedGames/v1', {count:'0'});
+  const played = activity?.response?.games;
+  const ownedIds = new Set(games.map(g => g.appid));
+  for (const game of [...games, ...(Array.isArray(played) ? played : [])]) {
     const {appid, name, playtime_forever: minutes} = game;
     if (!Number.isSafeInteger(appid) || appid <= 0 || typeof name !== 'string') continue;
     const hours = Number.isFinite(minutes) && minutes >= 0 ? Math.round(minutes / 6) / 10 : undefined;
-    owned.set(appid, {id: appid, name, hours});
+    owned.set(appid, {id: appid, name, hours: hours ?? owned.get(appid)?.hours});
   }
-  console.log('Steam Web API: games read', owned.size);
+  console.log('Steam Web API: games read', ownedIds.size, 'with hours', [...owned.values()].filter(g => g.hours != null).length);
   // Only request achievements for titles that will actually appear on the shelf.
   async function achievements(id) {
     if (!owned.has(id)) return {};
@@ -41,7 +44,7 @@ export async function loadLibrary(key, request = fetch) {
       !list.length || !list.every(a => a?.achieved === 0 || a?.achieved === 1)) return {};
     return {total: list.length, earned: list.filter(a => a.achieved === 1).length};
   }
-  return {owned, achievements};
+  return {owned, ownedIds, achievements};
 }
 
 export function matchGame(work, games) {
