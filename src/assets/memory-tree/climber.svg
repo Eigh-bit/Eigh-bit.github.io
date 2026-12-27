@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 160" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="bark" x2=".75" y2=".4">
+      <stop stop-color="#3b7980"/><stop offset=".25" stop-color="#d2b677"/><stop offset=".37" stop-color="#305458"/>
+      <stop offset=".63" stop-color="#284749"/><stop offset=".93" stop-color="#a58d56"/><stop offset="1" stop-color="#294747"/>
+    </linearGradient>
+    <linearGradient id="blade" x1=".05" y1=".8" x2=".85" y2=".3">
+      <stop stop-color="#153739"/><stop offset=".46" stop-color="#386d62"/><stop offset=".51" stop-color="#74957b"/>
+      <stop offset=".59" stop-color="#447771"/><stop offset="1" stop-color="#108182"/>
+    </linearGradient>
+    <linearGradient id="vein" x2=".12" y2="1">
+      <stop stop-color="#ae9059"/><stop offset=".3" stop-color="#ffe2a0"/><stop offset=".55" stop-color="#817551"/>
+      <stop offset=".8" stop-color="#efca85"/><stop offset="1" stop-color="#ae9059"/>
+    </linearGradient>
+    <g id="leaf">
+      <path d="M0 0Q-8-17 5-27L12-34Q9-28 11-21Q12-7 0 0Z" fill="url(#blade)" stroke="url(#vein)" stroke-width=".8"/>
+      <path d="M0 1Q6-10 5-17Q6-26 12-34M3-7L9-16M5-16L1-23" stroke="#f5d797" stroke-width=".65"/>
+    </g>
+  </defs>
+  <!-- The cut ends meet at x=34 in the gutters, even as a row grows. -->
+  <path d="M31-1C30 24 55 42 40 72C32 89 12 103 23 131Q31 146 31 161H37C37 141 21 124 32 107C47 82 58 75 54 48C51 26 37 22 37-1Z" fill="#04282f"/>
+  <path d="M34-1C34 23 59 42 44 74C36 91 14 103 27 131Q34 146 34 161" stroke="url(#bark)" stroke-width="6"/>
+  <path d="M32-1C31 23 57 42 42 74C32 94 11 105 25 131Q32 146 32 161" stroke="url(#vein)" stroke-width="1.45"/>
+  <path d="M37-1C37 22 55 37 52 59S37 90 30 108Q23 120 32 138" stroke="#669686" stroke-width="1.2"/>
+  <path d="M27 127C18 103 48 85 62 78Q78 70 81 52Q73 69 60 74C48 79 44 83 39 87Q20 103 27 127" fill="url(#bark)"/>
+  <path d="M24 118Q25 91 60 75Q76 68 82 51M57 77Q70 73 87 79M48 66Q52 41 60 31M44 43Q28 36 20 20M27 110Q13 96 13 79M29 131Q40 123 53 122" stroke="url(#vein)" stroke-width="1.35"/>
+  <use xlink:href="#leaf" transform="translate(82 52) rotate(8) scale(.73)"/>
+  <use xlink:href="#leaf" transform="translate(87 79) rotate(133) scale(.45)"/>
+  <use xlink:href="#leaf" transform="translate(35 37) rotate(-66) scale(.78)"/>
+  <use xlink:href="#leaf" transform="translate(59 33) rotate(-10) scale(.62)"/>
+  <use xlink:href="#leaf" transform="translate(14 89) rotate(-36) scale(.7)"/>
+  <use xlink:href="#leaf" transform="translate(50 123) rotate(42) scale(.77)"/>
+  <use xlink:href="#leaf" transform="translate(36 127) rotate(115) scale(.54)"/>
+</svg>
