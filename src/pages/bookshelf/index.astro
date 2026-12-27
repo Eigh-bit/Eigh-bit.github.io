@@ -47,6 +47,8 @@ const done = library.filter((item) => current(item).state === 'done').length;
       <p class="shelf-masthead__stat">
         <span><strong data-stat="total">{library.length}</strong>收藏</span>
         <span><strong data-stat="done">{done}</strong>阅毕</span>
+        <span><strong>{library.filter(item => current(item).state === "doing").length}</strong>在读</span>
+        <span><strong>{library.filter(item => current(item).state === "wish").length}</strong>想要</span>
       </p>
       <ShelfEditor />
     </header>

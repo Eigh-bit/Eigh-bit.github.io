@@ -26,7 +26,7 @@ test('separate totals, no double count, sorting by recent activity, hours and co
   const older={...g,id:'steam2'};
   const list=[g,older,setState({...g,id:'wish'},'wish',g.updated),{...g,id:'tv',format:'series' as const}];
   assert.deepEqual(statsFor(list,records,true).map(s=>s[0]),['2','13','1','12']);
-  assert.deepEqual(statsFor(list,records,false).map(s=>s[0]),['1','1']);
+  assert.deepEqual(statsFor(list,records,false).map(s=>s[0]),['1','1','0','0']);
   assert.equal(orderGames([g,older],records,'ratio')[0],older);
   assert.equal(orderGames([g,older],records,'recent')[0],older);
   assert.equal(orderGames([g,older],records,'hours')[0],g);

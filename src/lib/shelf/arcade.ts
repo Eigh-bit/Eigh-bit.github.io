@@ -31,7 +31,8 @@ export function hours(item: ShelfItem, r?: SteamRecord) {
 
 export function statsFor(items: ShelfItem[], records: Records, games: boolean): [string,string][] {
   const played = items.filter(i => inState(i, games, 'done'));
-  if (!games) return [[String(items.filter(i=>i.format!=='game').length),'收藏'],[String(played.length),'阅毕']];
+  if (!games) return [[String(items.filter(i=>i.format!=="game").length),"收藏"],[String(played.length),"阅毕"],
+    [String(items.filter(i=>inState(i,false,"doing")).length),"在读"],[String(items.filter(i=>inState(i,false,"wish")).length),"想要"]];
   let time = 0, perfect = 0, earned = 0;
   for (const item of played) {
     const r = records[item.id];

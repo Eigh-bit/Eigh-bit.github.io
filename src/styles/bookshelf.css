@@ -2753,11 +2753,9 @@ html:has(.shelf-detail[open]) {
 }
 .arc-filters option { background: #10283e; color: #ecf4fc; }
 .arc-filters select:hover, .arc-filters select:focus { color: var(--shelf-gold); }
-.is-arcade .shelf-cabinet__head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 22px; }
-.is-arcade .shelf-cabinet__tools { flex: 1 1 auto; }
-.is-arcade .shelf-steam { flex: 1 0 100%; margin: 0; }
-.is-arcade .shelf-masthead__stat { gap: clamp(14px,2vw,32px); }
-.is-arcade .shelf-masthead__stat span { align-items: center; flex-direction: column; gap: 4px; font-size: 13px; }
+.is-arcade .shelf-steam { margin: 14px 2%; }
+.shelf-masthead__stat { gap: clamp(14px,2vw,32px); }
+.shelf-masthead__stat span { align-items: center; flex-direction: column; gap: 4px; font-size: 13px; }
 .is-arcade .shelf-masthead__stat span:nth-child(3) strong { color: var(--shelf-gold); }
 .arc-time, .arc-medal, .arc-star {
   position: absolute;
@@ -2807,20 +2805,73 @@ html:has(.shelf-detail[open]) {
   .shelf-item--game.shelf-item--doing .shelf-item__object { animation: arcade-glow 3s ease-in-out infinite alternate; }
   @keyframes arcade-glow { to { box-shadow: 0 0 17px #78e4ffad; } }
 }
+
+/* Both collections use the same header and shelf geometry. */
+.shelf-outgoing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: inherit;
+  grid-template-rows: inherit;
+  column-gap: inherit;
+  padding: inherit;
+  pointer-events: none;
+}
+.shelf-options { position: relative; color: var(--shelf-soft); font: 500 15px/1.5 var(--shelf-ui); }
+.shelf-options summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  cursor: pointer;
+  list-style: none;
+}
+.shelf-options summary::-webkit-details-marker { display: none; }
+.shelf-options summary span { max-width: 7em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shelf-options summary svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+.shelf-options summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.shelf-options[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.shelf-options:is([open],.has-filter,:hover) summary { color: var(--shelf-accent); }
+.shelf-options__panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: min(252px,78vw);
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid #99ccda66;
+  background: linear-gradient(145deg,#153850fa,#061a2dfc);
+  box-shadow: 0 12px 26px #010c1bc9;
+}
+.shelf-options .arc-filters:not([hidden]) { display: block; }
+.shelf-options__panel label:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--shelf-gold);
+}
+.shelf-options__panel select { width: 72%; max-width: 72%; font-size: 15px; }
+.shelf-cabinet__tools:has(.shelf-options[open]) { z-index: 20; }
 @media (max-width: 900px) {
-  .is-arcade .shelf-masthead { flex-wrap: wrap; row-gap: 14px; }
-  .is-arcade .shelf-masthead__stat { order: 5; flex: 1 0 100%; justify-content: space-around; }
-  .is-arcade .shelf-masthead__title { margin-right: auto; }
-  .is-arcade .shelf-cabinet__tools { flex-basis: 100%; }
-  .arc-filters { width: 100%; justify-content: space-between; }
-  .arc-filters select { max-width: 34%; padding-inline: 0; font-size: clamp(12px,3.6vw,14px); }
+  .shelf-masthead { flex-wrap: wrap; row-gap: 10px; }
+  .shelf-masthead__stat { order: 5; flex: 1 0 100%; justify-content: center; }
+  .shelf-masthead__stat span { width: 22%; }
+  .shelf-masthead__title { margin-right: auto; }
+  .shelf-states { flex: 1 0 100%; justify-content: space-between; }
+  .shelf-cabinet__tools { row-gap: 0; }
+  .shelf-options__panel { left: 0; right: auto; }
+  .shelf-options summary span { max-width: 5em; }
 }
 @media (max-width: 520px) {
-  .is-arcade .shelf-tabs__list { gap: 16px; }
-  .is-arcade .shelf-tab { font-size: 16px; gap: 4px; }
-  .is-arcade .shelf-tab__count { font-size: 12px; }
-  .is-arcade .shelf-cabinet__tools { row-gap: 0; }
-  .is-arcade .shelf-states { justify-content: space-between; }
-  .is-arcade .shelf-search { padding-left: 0; border: none; }
-  .arc-star { font-size: 18px; }
+  .shelf-tabs__list { gap: 16px; }
+  .shelf-tab { font-size: 16px; gap: 4px; }
+  .shelf-tab__count { font-size: 12px; }
 }

@@ -70,7 +70,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     activity.replaceChildren(summary, ...snapshot.recent.map(game => steamLine(document, game, game.name)));
   };
   updateActivity(steam);
-  cabinet.querySelector('.shelf-cabinet__head')!.append(activity);
+  cabinet.append(activity);
   const planks = root.querySelector<HTMLElement>('[data-planks]')!;
   const tabList = root.querySelector<HTMLElement>('[role="tablist"]')!;
   const glow = root.querySelector<HTMLElement>('.shelf-tabs__glow')!;
@@ -129,8 +129,6 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       button.textContent = labels[i];
       button.setAttribute('aria-pressed', String(button.dataset.stateFilter === view.state));
     });
-    page.querySelector('.shelf-masthead__cn')!.textContent = games ? '游戏馆' : '书架';
-    page.querySelector('.shelf-masthead__en')!.textContent = games ? 'Arcade' : 'Bookshelf';
     stats.title = games ? '已记录的游玩时长及 Steam 成就统计' : '';
     stats.replaceChildren(...statsFor(items,records,games).map(([value,label])=>{
       const span = document.createElement('span');
@@ -141,6 +139,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     }));
     tools.hidden = !games;
     award.hidden = view.state === 'wish';
+    award.closest('label')!.hidden = award.hidden;
     if (award.hidden) award.value = '';
     search.placeholder = games ? '游戏或开发商' : '作品或作者';
     const pool = items.filter(eligible);
@@ -190,6 +189,25 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     placeGlow();
   };
 
+  const optionsMenu = root.querySelector<HTMLDetailsElement>('.shelf-options')!;
+  const menuLabel = optionsMenu.querySelector<HTMLElement>('summary span')!;
+  const updateMenu = () => {
+    const active = !!(genre.value || award.value || order.value !== 'recent');
+    menuLabel.textContent = games ? '筛选排序' : view.tag || '全部标签';
+    optionsMenu.classList.toggle('has-filter', !!view.tag || (games && active));
+  };
+  document.addEventListener('pointerdown', event => {
+    if (!optionsMenu.contains(event.target as Node)) optionsMenu.open = false;
+  });
+  optionsMenu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    optionsMenu.open = false;
+    optionsMenu.querySelector('summary')!.focus();
+  });
+  optionsMenu.addEventListener('focusout', event => {
+    if (event.relatedTarget && !optionsMenu.contains(event.relatedTarget as Node)) optionsMenu.open = false;
+  });
+
   const drawTagFilter = () => {
     const counts = new Map<string, number>();
     for (const item of items.filter(eligible)) for (const tag of item.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
@@ -199,6 +217,8 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     tagFilter.replaceChildren(...options);
     tagFilter.value = view.tag;
     tagFilter.closest<HTMLElement>('.shelf-tagfilter')!.hidden = counts.size === 0;
+    optionsMenu.hidden = !games && !counts.size;
+    updateMenu();
   };
 
   const placeGlow = () => {
@@ -223,7 +243,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   };
 
   let shown: HTMLButtonElement[] = [];
-  let busy: Promise<unknown> = Promise.resolve();
+  let renderId = 0;
 
   const renderPager = (count: number) => {
     const total = Math.max(1, Math.ceil(count / perPage()));
@@ -321,32 +341,50 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     }, 600);
   };
 
-  const render = ({ direction = 1, animate = true } = {}) => {
-    const run = async () => {
-      activity.hidden = !games || activity.childElementCount < 2 || view.state === 'wish' || !['all','steam'].includes(view.tab);
-      const list = matching();
-      const size = perPage();
-      const total = Math.max(1, Math.ceil(list.length / size));
-      view.page = Math.min(view.page, total - 1);
-      if (animate) await animateOut(direction);
-      const next = list.slice(view.page * size, view.page * size + size).map((item) => nodeFor(item).node);
-      // Clear the outgoing fill while buttons are still connected. Detached
-      // buttons can report no animations, then regain opacity: 0 on reuse.
-      for (const node of shown) node.getAnimations().forEach((animation) => animation.cancel());
-      planks.replaceChildren(...next, empty);
-      shown = next;
-      for (const node of shown) node.classList.toggle('is-held', dialog.open && node.dataset.id === openId);
-      empty.hidden = shown.length > 0;
-      if (!shown.length) {
-        empty.textContent = view.query || view.tag || (games && (genre.value || award.value)) ? '没有找到符合条件的作品。' : '这一层还空着。';
+  const render = async ({ direction = 1, animate = true, switching = false } = {}) => {
+    const id = ++renderId;
+    for (const node of shown) node.getAnimations().forEach(a=>a.cancel());
+    const fade = switching && !reduced();
+    activity.hidden = !games || activity.childElementCount < 2 || view.state === 'wish' || !['all','steam'].includes(view.tab);
+    const list = matching();
+    const size = perPage();
+    const total = Math.max(1, Math.ceil(list.length / size));
+    view.page = Math.min(view.page, total - 1);
+    if (animate && !switching) {
+      try { await animateOut(direction); } catch { /* A newer request cancelled the outgoing cards. */ }
+      if (id !== renderId) return;
+    }
+    const next = list.slice(view.page * size, view.page * size + size).map((item) => nodeFor(item).node);
+    // Clear the outgoing fill while buttons are still connected. Detached
+    // buttons can report no animations, then regain opacity: 0 on reuse.
+    for (const node of shown) node.getAnimations().forEach((animation) => animation.cancel());
+    // Overlap both sets of covers on the same stationary planks.
+    if (fade && shown.length) {
+      const previous = document.createElement('div');
+      previous.className = 'shelf-outgoing';
+      previous.inert = true;
+      previous.append(...shown);
+      planks.replaceChildren(previous, ...next, empty);
+      const out = previous.animate([{opacity:1},{opacity:0,translate: (-8*direction)+'px 0'}],
+        {duration:280,easing:'ease-in-out',fill:'forwards'});
+      out.onfinish = () => previous.remove();
+    } else planks.replaceChildren(...next, empty);
+    shown = next;
+    for (const node of shown) node.classList.toggle('is-held', dialog.open && node.dataset.id === openId);
+    empty.hidden = shown.length > 0;
+    if (!shown.length) {
+      empty.textContent = view.query || view.tag || (games && (genre.value || award.value)) ? '没有找到符合条件的作品。' : '这一层还空着。';
+    }
+    renderPager(list.length);
+    syncUrl();
+    if (fade) {
+      const frames = [{opacity:0,translate:(8*direction)+'px 0'},{opacity:1,translate:'0 0'}];
+      for (const node of shown) node.animate(frames,{duration:320,easing:'ease-out'});
+      for (const el of [stats,tabList,cabinet.querySelector('.shelf-cabinet__tools')!]) {
+        el.animate([{opacity:.5},{opacity:1}],{duration:250,easing:'ease-out'});
       }
-      renderPager(list.length);
-      syncUrl();
-      if (animate) animateIn(direction);
-      prefetchAround(list, size);
-    };
-    busy = busy.then(run, run);
-    return busy;
+    } else if (animate && !switching) animateIn(direction);
+    prefetchAround(list, size);
   };
 
   const selectTab = (tab: HTMLButtonElement, focus = false) => {
@@ -402,33 +440,44 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       view.state = button.dataset.stateFilter!;
       drawTabs();
       drawTagFilter();
-      tabList.scrollLeft = tabs.find(tab => tab.dataset.tab === view.tab)?.offsetLeft ?? 0;
+      tabList.parentElement!.scrollLeft = tabs.find(tab => tab.dataset.tab === view.tab)?.offsetLeft ?? 0;
       view.page = 0;
       render();
     });
   }
 
+  const saved = new Map<boolean,{view:View;genre:string;award:string;order:string;search:string;scroll:number}>();
   for (const button of rooms) button.addEventListener('click', () => {
     const next = button.dataset.room === 'arcade';
     if (games === next) return;
-    games = next;
     window.clearTimeout(typing);
-    Object.assign(view,{tab:'all',state:'done',query:'',tag:'',page:0});
-    genre.value = award.value = search.value = '';
-    order.value = 'recent';
+    saved.set(games,{view:{...view,query:search.value.trim().toLowerCase()},genre:genre.value,
+      award:award.value,order:order.value,search:search.value,scroll:tabList.parentElement!.scrollLeft});
+    games = next;
+    const prior = saved.get(games);
+    Object.assign(view,prior?.view ?? {tab:'all',state:'done',query:'',tag:'',page:0});
+    initialGenre = prior?.genre ?? '';
+    genre.value = '';
+    award.value = prior?.award ?? '';
+    search.value = prior?.search ?? '';
+    order.value = prior?.order ?? 'recent';
+    optionsMenu.open = false;
     activity.open = false;
     drawTabs();
     drawTagFilter();
-    tabList.scrollLeft = 0;
-    render({direction:games ? 1 : -1});
+    tabList.parentElement!.scrollLeft = prior?.scroll ?? 0;
+    render({direction:games ? 1 : -1, switching:true});
   });
   for (const filter of [genre,order,award]) filter.addEventListener('change',()=>{
+    updateMenu();
     view.page = 0;
     render();
   });
 
   tagFilter.addEventListener('change', () => {
     view.tag = tagFilter.value;
+    updateMenu();
+    optionsMenu.open = false;
     view.page = 0;
     render();
   });
