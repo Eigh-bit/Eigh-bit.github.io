@@ -39,37 +39,130 @@ function header(item: Memory) {
   return row;
 }
 
-function art(index: number) {
-  const el = node('span','mem-art');
-  el.setAttribute('aria-hidden','true');
-  const shapes = [
-    '<path d="M29 80L115 64L178 80L137 108L66 106Z" fill="#8ccbe9"/><path d="M29 80L89 93L137 108L66 106Z" fill="#d8f8ff"/><path d="M89 93L112 43L141 85Z" fill="#eefcff"/><path d="M112 43L114 89L141 85Z" fill="#a4d6ff"/><path d="M89 93L178 80L137 108Z" fill="#6397c8"/><path d="M29 80L89 93L99 71Z" fill="#5284ac"/>',
-    '<path d="M16 68L98 78L55 17L128 64L173 36L151 78L111 87L79 113Z" fill="#c5ccff"/><path d="M55 17L113 91L128 64Z" fill="#f4faff"/><path d="M16 68L113 91L79 113Z" fill="#96aaea"/><path d="M79 113L98 83L113 91Z" fill="#6383c5"/><path d="M113 91L173 36L151 78Z" fill="#dbe7ff"/><path d="M151 78L173 36L192 53L170 49Z" fill="#98afe2"/>',
-    '<path d="M22 75L65 43L118 42L158 67L191 35L181 70L193 100L158 77L87 104Z" fill="#96dace"/><path d="M22 75L89 76L65 43Z" fill="#efffff"/><path d="M65 43L118 42L89 76Z" fill="#b5fbef"/><path d="M89 76L158 67L118 42Z" fill="#79b5c3"/><path d="M89 76L87 104L158 77L158 67Z" fill="#548fa4"/><path d="M22 75L87 104L89 76Z" fill="#88c6d7"/><path d="M158 67L191 35L181 70Z" fill="#cefff9"/><path d="M92 76L130 105L117 77Z" fill="#c6fff6"/>'
-  ];
-  // The SVG contains only static artwork, never journal text.
-  el.innerHTML = '<svg viewBox="0 0 210 140"><g fill="currentColor"><path d="M15 94l11 4-7 6zm40 21l18 1-8 4zm111-95l9-7-2 12zM37 46l-9-17 16 9zm132 70 27-8-16 12z"/><path opacity=".4" d="M18 121h124l-41 2zm65 6h100l-67 2zm-6 6h52l-27 1z"/></g>' + shapes[index % 3] + '</svg>';
-  const echo = el.querySelector('svg')!.cloneNode(true) as SVGElement;
-  echo.classList.add('echo');
-  el.append(echo);
-  return el;
+const STAR = '星标';
+let category = '';
+const expanded = new Set<string>();
+
+function topic(item: Memory) {
+  return item.tags.find(t => t !== STAR) ?? '未分类';
+}
+
+function filters(list: Memory[]) {
+  const group = byId('mem-filters');
+  const counts = new Map<string, number>();
+  for (const entry of list) {
+    const key = topic(entry);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  if (!counts.has(category)) category = '';
+  group.replaceChildren();
+  for (const [key,count] of [['',list.length] as const, ...counts]) {
+    const button = node('button','',key || '全部');
+    button.append(node('small','',String(count)));
+    button.setAttribute('aria-pressed',String(category === key));
+    button.onclick = () => {
+      category = key;
+      for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b === button));
+      renderRows(list);
+    };
+    group.append(button);
+  }
 }
 
 function memoryDate(item: Memory) {
   const time = node('time','mem-date');
   time.dateTime = item.date;
-  time.append(node('b','',item.date.slice(8)),item.date.slice(0,7).replace('-', ' . '));
+  time.append(node('b','',item.date.slice(8)),item.date.slice(0,7).replace('-', '.'));
   return time;
 }
 
-// Keep the illustrated corners at a fixed size on long entries.
-const pageSize = new ResizeObserver(entries => {
-  for (const {target,contentRect} of entries)
-    target.classList.toggle('long', contentRect.height > contentRect.width * .82);
-});
+function content(entry: Memory, compact = false) {
+  const body = node('div','mem-body');
+  for (const paragraph of entry.body.split(/\r?\n\s*\r?\n/)) {
+    const p = node('p');
+    for (const part of parts(paragraph)) {
+      if (!part.href) {
+        p.append(part.text.replace(/^[ \t]+(?=[，。！；？、])/,'\u2060'));
+        continue;
+      }
+      const host = new URL(part.href).hostname;
+      const label = host === 'pan.quark.cn' ? '打开网盘' : host;
+      const link = node('a','',compact ? label + ' ↗' : part.text);
+      link.title = part.href;
+      link.href = part.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      p.append(link);
+    }
+    body.append(p);
+  }
+  if (entry.attachments?.length) body.append(fileList(entry.attachments));
+  return body;
+}
+
+function leaf(item: Memory, index: number) {
+  const row = node('article','mem-row');
+  row.dataset.tone = String(index % 6);
+  const starred = item.tags.includes(STAR);
+  row.classList.toggle('starred',starred);
+  const heading = node('h2');
+  const toggle = node('button','mem-card');
+  const title = node('span','mem-title');
+  if (starred) title.append(node('span','mem-star','✦'));
+  title.append(node('span','mem-name',item.title),node('span','mem-tag',topic(item)));
+  if (item.attachments?.length) title.append(fileCount(item.attachments));
+  toggle.append(title,node('span','mem-chevron'));
+  heading.append(toggle);
+
+  const fold = node('div','mem-fold');
+  fold.id = 'fold-' + index;
+  toggle.setAttribute('aria-controls',fold.id);
+  const inner = node('div','mem-inner');
+  const full = node('a','mem-full','查看全文 ›');
+  full.href = '#' + item.id;
+  full.setAttribute('aria-label','查看全文：' + item.title);
+  const remove = node('button','mem-remove','删除');
+  remove.setAttribute('aria-label','删除记忆：' + item.title);
+  remove.onclick = () => open('delete',item);
+  const actions = node('div','mem-actions');
+  actions.append(full,remove);
+  fold.append(inner);
+  row.append(memoryDate(item),heading,fold);
+
+  function reveal(show: boolean) {
+    if (show && !inner.childElementCount) inner.append(content(item,true),actions);
+    row.classList.toggle('expanded',show);
+    fold.inert = !show;
+    toggle.setAttribute('aria-expanded',String(show));
+    if (show) expanded.add(item.id);
+    else expanded.delete(item.id);
+  }
+  reveal(expanded.has(item.id));
+  toggle.onclick = () => reveal(!expanded.has(item.id));
+  return row;
+}
+
+function renderRows(list: Memory[]) {
+  const term = query.value.trim();
+  let count = 0;
+  let year = '';
+  const fragment = document.createDocumentFragment();
+  list.forEach((item,i) => {
+    if (category && topic(item) !== category) return;
+    if (term && !matchesMemory(item,term)) return;
+    const nextYear = item.date.slice(0,4);
+    if (year && year !== nextYear) fragment.append(node('h2','mem-year',nextYear));
+    year = nextYear;
+    fragment.append(leaf(item,i));
+    count++;
+  });
+  const countText = (term ? '找到 ' : '共 ') + count + ' 条';
+  byId('mem-count').textContent = countText;
+  if (!count) fragment.append(node('p','mem-empty',term ? '没有匹配的记忆，换个关键词试试。' : '还没有留下记忆。'));
+  view.replaceChildren(fragment);
+}
 
 function render() {
-  pageSize.disconnect();
   const id = location.hash.slice(1);
   const list = [...items].sort((a,b) => b.date.localeCompare(a.date));
   byId('mem-search').hidden = !!id;
@@ -95,26 +188,9 @@ function render() {
     title.querySelector('h2')?.replaceWith(node('h1','',current.title));
     const page = node('section','leaf');
     const rail = node('aside','folio');
-    rail.append(memoryDate(current),art(index));
+    rail.append(memoryDate(current));
     const prose = node('div','prose');
-    const body = node('div','mem-body');
-    for (const paragraph of current.body.split(/\r?\n\s*\r?\n/)) {
-      const p = node('p');
-      for (const part of parts(paragraph)) {
-        if (!part.href) {
-          p.append(part.text.replace(/^[ \t]+(?=[，。！；？、])/,'\u2060'));
-          continue;
-        }
-        const a = node('a','',part.text);
-        a.href = part.href;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        p.append(a);
-      }
-      body.append(p);
-    }
-    prose.append(body);
-    if (current.attachments?.length) prose.append(fileList(current.attachments));
+    prose.append(content(current));
     prose.append(node('div','endmark','✦'));
     page.append(rail,prose);
     article.append(bar,title,page);
@@ -132,31 +208,9 @@ function render() {
       article.append(nav);
     }
     view.append(article);
-    pageSize.observe(page);
   } else {
-    const term = query.value.trim();
-    let count = 0;
-    list.forEach((item,i) => {
-      if (term && !matchesMemory(item, term)) return;
-      count++;
-      const card = node('a','mem-card');
-      card.href = '#' + item.id;
-      const time = memoryDate(item);
-      const copy = node('div','mem-copy');
-      copy.append(header(item),node('p','',item.body.replace(/\s+/g,' ').slice(0,320)));
-      card.append(time,copy,art(i));
-      const row = node('div', 'mem-row');
-      row.dataset.tone = String(i % 3);
-      const remove = node('button', 'mem-remove');
-      remove.setAttribute('aria-label', '删除记忆：' + item.title);
-      remove.title = '删除记忆';
-      remove.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>';
-      remove.onclick = () => open('delete',item);
-      row.append(card,remove);
-      view.append(row);
-    });
-    byId('mem-count').textContent = (term ? '找到 ' : '共 ') + count + ' 条';
-    if (!count) view.append(node('p','mem-empty',term ? '没有匹配的记忆，换个关键词试试。' : '还没有留下记忆。'));
+    filters(list);
+    renderRows(list);
   }
 }
 
@@ -165,7 +219,6 @@ async function open(kind: typeof action, entry?: Memory) {
   action = kind;
   form.reset();
   editFiles(entry?.attachments);
-  byId('mem-error').textContent = '';
   byId('mem-error').textContent = '';
   if (!unlocked && (store = resume<Memory>('memory'))) {
     unlocked = true;
@@ -183,7 +236,8 @@ async function open(kind: typeof action, entry?: Memory) {
   input('date').value = entry?.date ?? new Date(now.getTime() - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
   input('heading').value = entry?.title ?? '';
   input('body').value = entry?.body ?? '';
-  input('tags').value = entry?.tags.join('，') ?? '';
+  input('tags').value = entry?.tags.filter(t => t !== STAR).join('，') ?? '';
+  input('star').checked = entry?.tags.includes(STAR) ?? false;
   dialog.showModal();
 }
 
@@ -207,6 +261,7 @@ form.onsubmit = async event => {
       date: input('date').value, tags: parseTags(input('tags').value), body: input('body').value.trim()
     };
     if (next && (!next.title || !next.body)) throw new Error('请输入标题和正文。');
+    if (next && input('star').checked && !next.tags.includes(STAR)) next.tags.push(STAR);
     if (next) attachTo(next);
     const files = fileChanges(selected,next);
     if (preview) {
@@ -223,6 +278,7 @@ form.onsubmit = async event => {
     }
     files.remember();
     dialog.close();
+    if (selected && !next) expanded.delete(selected.id);
     location.hash = next?.id ?? '';
     render();
   } catch (error) {
@@ -246,7 +302,7 @@ byId('write').onclick = () => open('new');
 byId('lock').onclick = () => { logOut(); unlocked = false; store = undefined; byId('lock').hidden = true; status.textContent = '已锁定'; };
 let listPosition = 0;
 view.addEventListener('click', event => {
-  if ((event.target as Element).closest('.mem-card')) listPosition = window.scrollY;
+  if ((event.target as Element).closest('.mem-full')) listPosition = window.scrollY;
 });
 window.addEventListener('hashchange', () => {
   render();

@@ -3,33 +3,30 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import entries from '../../data/memory.json';
 import '../../styles/home-background.css';
 import '../../styles/memory.css';
-import '../../styles/memory-hall.css';
-import '../../styles/memory-drift.css';
+
 
 const base = import.meta.env.BASE_URL;
 ---
 <SiteLayout title="记忆 Memory | Shiyao Chen" description="记忆，留在心灵海洋里的片段。" homeBackground>
-  <div class="reflections" aria-hidden="true">
-    <div class="sea-base"><div class="sea-sky"></div></div>
-    <div class="glints">
-      <div class="top-optics"><div class="reflected-surface"></div></div>
-      <div class="deep-optics"><div class="bed"></div></div>
-    </div>
+  <div slot="background" class="tide-tree" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i>
   </div>
   <section id="memories" aria-label="记忆">
     <header class="mem-head">
+      <a href={base} class="mem-home" aria-label="返回首页">‹</a>
+      <h1>记忆 <em lang="en">Memory</em></h1>
       <div class="mem-tools">
-        <a href={base} aria-label="返回首页"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>首页</a>
         <span role="status" id="mem-status"></span>
-        <button id="write"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L18 2l4 4L9 19zM15 5l4 4"/></svg>写记忆</button>
+        <button id="write"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L18 2l4 4L9 19zM15 5l4 4"/></svg>写记忆</button>
         <button id="lock" hidden>锁定</button>
       </div>
-      <div class="mem-heading"><h1>记忆</h1><em lang="en">Memory</em></div>
-
     </header>
-    <div id="mem-search" role="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      <input type="search" id="query" aria-label="搜索记忆和附件" placeholder="搜索标题、标签、正文、日期或附件" aria-controls="mem-view"/>
+    <div id="mem-search">
+      <div id="mem-filters" role="group" aria-label="按分类筛选"></div>
+      <label class="mem-find">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="query" aria-label="搜索记忆和附件" placeholder="搜索记忆" aria-controls="mem-view"/>
+      </label>
       <span id="mem-count" role="status"></span>
     </div>
     <div id="mem-view"></div>
@@ -43,7 +40,8 @@ const base = import.meta.env.BASE_URL;
         <fieldset id="mem-fields">
           <label>标题<input name="heading" maxlength="120" required/></label>
           <label>日期<input type="date" name="date" required/></label>
-          <label>标签<input name="tags" placeholder="用逗号分隔" maxlength="160"/></label>
+          <label>标签（首个标签用作分类）<input name="tags" placeholder="用逗号分隔" maxlength="160"/></label>
+          <label><input name="star" type="checkbox"/> 星标记忆</label>
           <label>正文<textarea name="body" rows="5" required placeholder="写下此刻，网址会自动变成链接。"></textarea></label>
           <div class="file-line"><label class="file-picker">＋ 添加附件<input id="mem-files" type="file" multiple aria-describedby="file-help"/></label><span id="file-usage" aria-live="polite"></span></div>
           <p id="file-help">最多 3 个，合计 5 MB。发布后任何人都可下载，移除后 Git 历史仍会保留文件。</p>
@@ -57,6 +55,5 @@ const base = import.meta.env.BASE_URL;
   </section>
   <script>
     import '../../scripts/memory';
-    import '../../scripts/memory-hall.js';
   </script>
 </SiteLayout>
