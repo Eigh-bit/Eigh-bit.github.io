@@ -55,7 +55,7 @@ export function library(html) {
 
 export function personalStats(html) {
   // Steam sends missing game profiles back to the account's recent activity.
-  if (/class="recent_game|class="profile_header_bg/i.test(html)) return {};
+  if (/class="recent_game/i.test(html)) return {};
   return stats(html);
 }
 
@@ -82,7 +82,9 @@ export async function sync(shelf, previous, read = get) {
     if (!Number.isSafeInteger(id) || id<=0) continue;
     const old = previous.items[work.id];
     const row = rows.find(r=>r.id===id);
-    const data = row || personalStats(await read(profile+'stats/'+id+'/?tab=achievements&l=english'));
+    const detail = row ? "" : await read(profile+"stats/"+id+"/?tab=achievements&l=english");
+    const data = row || personalStats(detail);
+    console.log("Steam app",id, row ? "recent" : detail ? "stats page" : "no page",Object.keys(data).join(","));
     if (hours.has(id)) data.hours = hours.get(id);
     if (data.hours == null && data.total == null) {
       if (old?.id===id) items[work.id]=old;

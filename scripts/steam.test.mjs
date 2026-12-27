@@ -33,3 +33,7 @@ test('parse Steam public games page with minutes or formatted hours',()=>{
   const attr=JSON.stringify({rgGames:[{appid:1,playtime_forever:90},{appid:2,hours_forever:'1,201.5'}]}).replaceAll('"','&quot;');
   assert.deepEqual([...library('data-profile-gameslist="'+attr+'"')],[[1,1.5],[2,1201.5]]);
 });
+test('shared Steam header on a personal achievement page is valid',async()=>{
+  const result=await sync([{format:'game',id:'bgm437526'}],{date:'',recent:[],items:{}},async u=>u.includes('/stats/')?'<div class="profile_header_bg"></div>66 of 66 (100%) achievements earned':'');
+  assert.equal(result.items.bgm437526.earned,66);
+});
