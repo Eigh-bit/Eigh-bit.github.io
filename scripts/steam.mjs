@@ -60,10 +60,18 @@ export function personalStats(html) {
 }
 
 const day = () => new Date().toISOString().slice(0,10);
+export function validDestination(requested, final) {
+  const game = new URL(requested).pathname.match(/\/stats\/(\d+)/)?.[1];
+  if (!game) return true;
+  const destination = new URL(final);
+  return destination.hostname === 'steamcommunity.com' &&
+    (destination.pathname.split('/').includes(game) || destination.searchParams.get('appid') === game);
+}
+
 async function get(url) {
   try {
     const r = await fetch(url,{signal:AbortSignal.timeout(9000)});
-    if (url.includes('/stats/') && !new URL(r.url).pathname.includes('/stats/')) return '';
+    if (!validDestination(url, r.url)) return '';
     if (r.ok && new URL(r.url).hostname === new URL(url).hostname) return await r.text();
   } catch {}
   return '';

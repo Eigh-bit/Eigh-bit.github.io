@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sync, stats, recent, library} from './steam.mjs';
+import {sync, stats, recent, library, validDestination} from './steam.mjs';
 
 const page = '<div class="recent_game"><div class="game_name"><a href="https://steamcommunity.com/app/813230">ANIMAL WELL</a></div>33 hrs on record <span>38 / 42 Achievements</span></div>';
 const shelf = [{id:'bgm415363',format:'game',title:'动物井',aka:[]},{id:'other',format:'print'}];
@@ -36,4 +36,11 @@ test('parse Steam public games page with minutes or formatted hours',()=>{
 test('shared Steam header on a personal achievement page is valid',async()=>{
   const result=await sync([{format:'game',id:'bgm437526'}],{date:'',recent:[],items:{}},async u=>u.includes('/stats/')?'<div class="profile_header_bg"></div>66 of 66 (100%) achievements earned':'');
   assert.equal(result.items.bgm437526.earned,66);
+});
+test('redirects must preserve game identity',()=>{
+  const base='https://steamcommunity.com/profiles/76561198261346191/';
+  const request=base+'stats/4115450/?tab=achievements';
+  assert.ok(validDestination(request,base+'achievements/4115450'));
+  assert.ok(!validDestination(request,base));
+  assert.ok(!validDestination(request,base+'stats/813230/'));
 });
