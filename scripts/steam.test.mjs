@@ -24,3 +24,12 @@ test('public Steam data: retain previous values on partial or failed fetch',asyn
   assert.equal(partial.items.bgm415363.hours,1);
   assert.equal(partial.items.bgm415363.earned,3);
 });
+test('a redirect to recent activity cannot assign Cuphead stats to an unrelated title',async()=>{
+  const previous={date:'2026-12-27',recent:[],items:{}};
+  const result=await sync([{format:'game',id:'bgm584744'}],previous,async()=>page);
+  assert.deepEqual(result.items,{});
+});
+test('parse Steam public games page with minutes or formatted hours',()=>{
+  const attr=JSON.stringify({rgGames:[{appid:1,playtime_forever:90},{appid:2,hours_forever:'1,201.5'}]}).replaceAll('"','&quot;');
+  assert.deepEqual([...library('data-profile-gameslist="'+attr+'"')],[[1,1.5],[2,1201.5]]);
+});

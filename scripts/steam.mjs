@@ -39,13 +39,31 @@ export function library(html) {
     const h = game[1].match(/<hoursOnRecord>([\d,.]+)/)?.[1];
     if (id && h && Number.isFinite(num(h))) result.set(Number(id),num(h));
   }
+  const attr = html.match(/data-profile-gameslist="([^"]+)"/)?.[1];
+  if (attr) {
+    try {
+      const list = JSON.parse(attr.replaceAll('&quot;','"').replaceAll('&#34;','"').replaceAll('&amp;','&'));
+      for (const game of list.rgGames ?? []) {
+        const minutes = game.playtime_forever ?? game.minutes_forever;
+        const h = Number.isFinite(minutes) ? Math.round(minutes / 6) / 10 : num(String(game.hours_forever));
+        if (Number.isFinite(h) && h > 0) result.set(Number(game.appid), h);
+      }
+    } catch { console.warn('Steam library format unavailable'); }
+  }
   return result;
+}
+
+export function personalStats(html) {
+  // Steam sends missing game profiles back to the account's recent activity.
+  if (/class="recent_game|class="profile_header_bg/i.test(html)) return {};
+  return stats(html);
 }
 
 const day = () => new Date().toISOString().slice(0,10);
 async function get(url) {
   try {
     const r = await fetch(url,{signal:AbortSignal.timeout(9000)});
+    if (url.includes('/stats/') && !new URL(r.url).pathname.includes('/stats/')) return '';
     if (r.ok && new URL(r.url).hostname === new URL(url).hostname) return await r.text();
   } catch {}
   return '';
@@ -55,6 +73,7 @@ export async function sync(shelf, previous, read = get) {
   const [page, games] = await Promise.all([read(profile+'?l=english'),read(profile+'games/?tab=all&xml=1&l=english')]);
   const rows = recent(page);
   const hours = library(games);
+  if (!hours.size) for (const [id,h] of library(await read(profile+'games/?tab=all&l=english'))) hours.set(id,h);
   const items = {};
   for (const work of shelf.filter(w=>w.format==='game')) {
     const id = apps[work.id] || Number(work.source?.match(/^https:\/\/store\.steampowered\.com\/app\/(\d+)/)?.[1])
@@ -63,7 +82,7 @@ export async function sync(shelf, previous, read = get) {
     if (!Number.isSafeInteger(id) || id<=0) continue;
     const old = previous.items[work.id];
     const row = rows.find(r=>r.id===id);
-    const data = row || stats(await read(profile+'stats/'+id+'/?tab=achievements&l=english'));
+    const data = row || personalStats(await read(profile+'stats/'+id+'/?tab=achievements&l=english'));
     if (hours.has(id)) data.hours = hours.get(id);
     if (data.hours == null && data.total == null) {
       if (old?.id===id) items[work.id]=old;
@@ -81,8 +100,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   let previous = JSON.parse(await readFile(file));
   try {
     const last = JSON.parse(await get('https://eigh-bit.github.io/bookshelf/steam.json'));
-    if (Array.isArray(last.recent) && last.items && last.date>=previous.date) previous = last;
+    if (last.version === 2 && Array.isArray(last.recent) && last.items && last.date>=previous.date) previous = last;
   } catch {}
   const result = await sync(shelf,previous);
-  await writeFile(file,JSON.stringify(result,null,2)+'\n');
+  await writeFile(file,JSON.stringify({version:2,...result},null,2)+'\n');
 }
