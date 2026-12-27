@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import {loadLibrary} from './steam-api.mjs';
 import {apps} from './steam.mjs';
 
-const norm = s => s.normalize('NFKC').toLowerCase().replace(/[™®©]/g,'').replace(/[^\p{L}\p{N}]/gu,'');
+const norm = s => s.replace(/[™®©]/g,'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 export function matches(game, shelf, extra = '') {
   const names = [game.name,extra].filter(Boolean).map(norm).filter(Boolean);
   return shelf.find(w=>w.format==='game' && (w.id==='steam'+game.id || apps[w.id]===game.id ||
@@ -14,7 +14,7 @@ export function matches(game, shelf, extra = '') {
 }
 
 export function entry(game, meta, today) {
-  if (!(game.minutes>0) || (meta?.type && !['game','demo','mod'].includes(meta.type))) return null;
+  if ([431960,1281930].includes(game.id) || !(game.minutes>0) || (meta?.type && !['game','demo','mod'].includes(meta.type))) return null;
   const title = meta?.name?.trim() || game.name;
   const id = 'steam'+game.id;
   const date = game.last>0 ? new Date((game.last+28800)*1000).toISOString().slice(0,10) : today;

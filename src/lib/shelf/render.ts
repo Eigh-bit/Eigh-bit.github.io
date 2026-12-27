@@ -284,7 +284,7 @@ export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: 
   info.append(rounds);
 
   if (item.source) {
-    const link = el(doc, 'a', 'shelf-detail__source', /douban/.test(item.source) ? '豆瓣条目' : /bgm\.tv|bangumi/.test(item.source) ? 'Bangumi 条目' : '来源');
+    const link = el(doc, 'a', 'shelf-detail__source', /douban/.test(item.source) ? '豆瓣条目' : /bgm\.tv|bangumi/.test(item.source) ? 'Bangumi 条目' : item.source.startsWith('https://store.steampowered.com/app/') ? 'Steam 商店' : '来源');
     link.setAttribute('href', item.source);
     link.setAttribute('target', '_blank');
     link.setAttribute('rel', 'noopener noreferrer');

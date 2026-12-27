@@ -215,10 +215,12 @@
   "updated": "2026-12-25"
  },
  {
-  "title": "The Binding of Isaac: Rebirth",
+  "title": "以撒的结合：重生",
   "category": "game",
   "year": 2014,
-  "aka": [],
+  "aka": [
+   "The Binding of Isaac: Rebirth"
+  ],
   "creators": [
    "Nicalis, Inc.",
    "Edmund McMillen"
@@ -247,10 +249,12 @@
   "updated": "2026-12-25"
  },
  {
-  "title": "Cuphead",
+  "title": "茶杯头",
   "category": "game",
   "year": 2017,
-  "aka": [],
+  "aka": [
+   "Cuphead"
+  ],
   "creators": [
    "Studio MDHR Entertainment Inc."
   ],
@@ -311,10 +315,12 @@
   "updated": "2026-12-24"
  },
  {
-  "title": "Stardew Valley",
+  "title": "星露谷物语",
   "category": "game",
   "year": 2016,
-  "aka": [],
+  "aka": [
+   "Stardew Valley"
+  ],
   "creators": [
    "ConcernedApe"
   ],
@@ -651,10 +657,12 @@
   "updated": "2026-12-16"
  },
  {
-  "title": "Hollow Knight: Silksong",
+  "title": "空洞骑士：丝之歌",
   "category": "game",
   "year": 2025,
-  "aka": [],
+  "aka": [
+   "Hollow Knight: Silksong"
+  ],
   "creators": [
    "Team Cherry"
   ],
@@ -684,10 +692,12 @@
   "updated": "2026-12-14"
  },
  {
-  "title": "The Great Ace Attorney Chronicles",
+  "title": "大逆转裁判1＆2 成步堂龙之介的冒险与觉悟",
   "category": "game",
   "year": 2021,
-  "aka": [],
+  "aka": [
+   "The Great Ace Attorney Chronicles"
+  ],
   "creators": [
    "CAPCOM Co., Ltd."
   ],
@@ -761,15 +771,21 @@
  {
   "title": "雀魂麻将",
   "category": "game",
-  "year": null,
+  "year": 2020,
   "aka": [
    "雀魂麻将(MahjongSoul)"
   ],
-  "creators": [],
+  "creators": [
+   "Catfood Studio"
+  ],
   "cast": [],
   "press": null,
   "length": null,
-  "genres": [],
+  "genres": [
+   "麻将",
+   "策略",
+   "休闲"
+  ],
   "source": "https://store.steampowered.com/app/1329410/",
   "tags": [],
   "id": "steam1329410",
@@ -902,10 +918,12 @@
   "updated": "2026-11-06"
  },
  {
-  "title": "THE KING OF FIGHTERS XIII STEAM EDITION",
+  "title": "拳皇 XIII Steam 版",
   "category": "game",
   "year": 2013,
-  "aka": [],
+  "aka": [
+   "THE KING OF FIGHTERS XIII STEAM EDITION"
+  ],
   "creators": [
    "SNK CORPORATION"
   ],
@@ -1485,10 +1503,12 @@
   "updated": "2026-09-11"
  },
  {
-  "title": "Hollow Knight",
+  "title": "空洞骑士",
   "category": "game",
   "year": 2017,
-  "aka": [],
+  "aka": [
+   "Hollow Knight"
+  ],
   "creators": [
    "Team Cherry"
   ],
@@ -1518,10 +1538,12 @@
   "updated": "2026-09-11"
  },
  {
-  "title": "Borderlands: The Pre-Sequel",
+  "title": "无主之地：前传",
   "category": "game",
   "year": 2014,
-  "aka": [],
+  "aka": [
+   "Borderlands: The Pre-Sequel"
+  ],
   "creators": [
    "2K Australia",
    "Gearbox Software",
@@ -1591,10 +1613,11 @@
   "updated": "2026-09-05"
  },
  {
-  "title": "冰与火之舞 A Dance of Fire and Ice",
+  "title": "冰与火之舞",
   "category": "game",
   "year": 2019,
   "aka": [
+   "冰与火之舞 A Dance of Fire and Ice",
    "A Dance of Fire and Ice"
   ],
   "creators": [
@@ -1771,10 +1794,12 @@
   "updated": "2026-08-30"
  },
  {
-  "title": "Sherlock Holmes The Awakened",
+  "title": "福尔摩斯：觉醒",
   "category": "game",
   "year": 2023,
-  "aka": [],
+  "aka": [
+   "Sherlock Holmes The Awakened"
+  ],
   "creators": [
    "Frogwares"
   ],
@@ -2495,10 +2520,12 @@
   "updated": "2026-08-18"
  },
  {
-  "title": "The Mr. Rabbit Magic Show",
+  "title": "兔子先生的魔术秀",
   "category": "game",
   "year": 2025,
-  "aka": [],
+  "aka": [
+   "The Mr. Rabbit Magic Show"
+  ],
   "creators": [
    "Rusty Lake"
   ],
@@ -2707,10 +2734,12 @@
   "updated": "2026-08-16"
  },
  {
-  "title": "Borderlands 2",
+  "title": "无主之地 2",
   "category": "game",
   "year": 2012,
-  "aka": [],
+  "aka": [
+   "Borderlands 2"
+  ],
   "creators": [
    "Gearbox Software",
    "Aspyr (Mac)",
@@ -3317,10 +3346,12 @@
   "updated": "2026-07-30"
  },
  {
-  "title": "Slay the Spire 2",
+  "title": "杀戮尖塔 2",
   "category": "game",
   "year": 2026,
-  "aka": [],
+  "aka": [
+   "Slay the Spire 2"
+  ],
   "creators": [
    "Mega Crit"
   ],
@@ -3617,43 +3648,6 @@
     "start": null,
     "end": "2026-07-08",
     "rating": 4,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-07-08"
- },
- {
-  "title": "Wallpaper Engine：壁纸引擎",
-  "category": "game",
-  "year": 2018,
-  "aka": [
-   "Wallpaper Engine"
-  ],
-  "creators": [
-   "Wallpaper Engine Team"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "休闲",
-   "独立",
-   "动画制作和建模",
-   "设计和插画",
-   "照片编辑"
-  ],
-  "source": "https://store.steampowered.com/app/431960/",
-  "tags": [],
-  "id": "steam431960",
-  "cover": "media/shelf/steam431960.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
     "progress": null,
     "notes": []
    }
@@ -4045,10 +4039,12 @@
   "updated": "2026-06-18"
  },
  {
-  "title": "Dead Cells",
+  "title": "死亡细胞",
   "category": "game",
   "year": 2018,
-  "aka": [],
+  "aka": [
+   "Dead Cells"
+  ],
   "creators": [
    "Motion Twin"
   ],
@@ -4996,10 +4992,12 @@
   "updated": "2026-05-17"
  },
  {
-  "title": "Overcooked! 2",
+  "title": "胡闹厨房 2",
   "category": "game",
   "year": 2018,
-  "aka": [],
+  "aka": [
+   "Overcooked! 2"
+  ],
   "creators": [
    "Ghost Town Games Ltd.",
    "Team17"
@@ -5539,10 +5537,12 @@
   "updated": "2026-03-11"
  },
  {
-  "title": "Slay the Spire",
+  "title": "杀戮尖塔",
   "category": "game",
   "year": 2019,
-  "aka": [],
+  "aka": [
+   "Slay the Spire"
+  ],
   "creators": [
    "Mega Crit"
   ],
@@ -5606,10 +5606,12 @@
   "updated": "2026-03-06"
  },
  {
-  "title": "Celeste",
+  "title": "蔚蓝",
   "category": "game",
   "year": 2018,
-  "aka": [],
+  "aka": [
+   "Celeste"
+  ],
   "creators": [
    "Maddy Makes Games Inc.",
    "Extremely OK Games, Ltd."
@@ -6390,10 +6392,12 @@
   "updated": "2026-02-01"
  },
  {
-  "title": "Phoenix Wright: Ace Attorney Trilogy",
+  "title": "逆转裁判123 成步堂精选集",
   "category": "game",
   "year": 2019,
-  "aka": [],
+  "aka": [
+   "Phoenix Wright: Ace Attorney Trilogy"
+  ],
   "creators": [
    "CAPCOM Co., Ltd."
   ],
@@ -6497,10 +6501,12 @@
   "updated": "2026-01-29"
  },
  {
-  "title": "ATRI -My Dear Moments-",
+  "title": "亚托莉 -我挚爱的时光-",
   "category": "game",
   "year": 2020,
-  "aka": [],
+  "aka": [
+   "ATRI -My Dear Moments-"
+  ],
   "creators": [
    "Frontwing",
    "枕"
@@ -17047,10 +17053,12 @@
   "updated": "2026-01-14"
  },
  {
-  "title": "Underground Blossom",
+  "title": "地铁繁花",
   "category": "game",
   "year": 2023,
-  "aka": [],
+  "aka": [
+   "Underground Blossom"
+  ],
   "creators": [
    "Rusty Lake"
   ],
@@ -18842,10 +18850,12 @@
   "updated": "2026-01-13"
  },
  {
-  "title": "The White Door",
+  "title": "白门",
   "category": "game",
   "year": 2020,
-  "aka": [],
+  "aka": [
+   "The White Door"
+  ],
   "creators": [
    "Rusty Lake"
   ],
@@ -18874,10 +18884,12 @@
   "updated": "2026-01-05"
  },
  {
-  "title": "Cube Escape: Paradox",
+  "title": "逃离方块：悖论",
   "category": "game",
   "year": 2018,
-  "aka": [],
+  "aka": [
+   "Cube Escape: Paradox"
+  ],
   "creators": [
    "Rusty Lake"
   ],
@@ -18907,10 +18919,12 @@
   "updated": "2026-01-01"
  },
  {
-  "title": "Cube Escape Collection",
+  "title": "逃离方块合集",
   "category": "game",
   "year": 2020,
-  "aka": [],
+  "aka": [
+   "Cube Escape Collection"
+  ],
   "creators": [
    "Rusty Lake"
   ],
@@ -18936,10 +18950,12 @@
   "updated": "2025-12-27"
  },
  {
-  "title": "Rusty Lake Paradise",
+  "title": "锈湖：天堂岛",
   "category": "game",
   "year": 2018,
-  "aka": [],
+  "aka": [
+   "Rusty Lake Paradise"
+  ],
   "creators": [
    "Rusty Lake"
   ],
@@ -18968,10 +18984,12 @@
   "updated": "2025-12-22"
  },
  {
-  "title": "Rusty Lake Hotel",
+  "title": "锈湖：旅馆",
   "category": "game",
   "year": 2016,
-  "aka": [],
+  "aka": [
+   "Rusty Lake Hotel"
+  ],
   "creators": [
    "Rusty Lake"
   ],
@@ -19000,10 +19018,12 @@
   "updated": "2025-12-22"
  },
  {
-  "title": "Samsara Room",
+  "title": "轮回的房间",
   "category": "game",
   "year": 2020,
-  "aka": [],
+  "aka": [
+   "Samsara Room"
+  ],
   "creators": [
    "Rusty Lake"
   ],
@@ -19033,10 +19053,12 @@
   "updated": "2025-12-22"
  },
  {
-  "title": "Rusty Lake: Roots",
+  "title": "锈湖：根源",
   "category": "game",
   "year": 2016,
-  "aka": [],
+  "aka": [
+   "Rusty Lake: Roots"
+  ],
   "creators": [
    "Rusty Lake"
   ],
@@ -19065,10 +19087,12 @@
   "updated": "2025-12-21"
  },
  {
-  "title": "Terraria",
+  "title": "泰拉瑞亚",
   "category": "game",
   "year": 2011,
-  "aka": [],
+  "aka": [
+   "Terraria"
+  ],
   "creators": [
    "Re-Logic"
   ],
@@ -19099,10 +19123,11 @@
   "updated": "2025-11-10"
  },
  {
-  "title": "WILL: A Wonderful World /  WILL：美好世界",
+  "title": "WILL：美好世界",
   "category": "game",
   "year": 2017,
   "aka": [
+   "WILL: A Wonderful World /  WILL：美好世界",
    "WILL: A Wonderful World"
   ],
   "creators": [
@@ -19136,10 +19161,12 @@
   "updated": "2025-11-10"
  },
  {
-  "title": "Hades II",
+  "title": "哈迪斯 II",
   "category": "game",
   "year": 2025,
-  "aka": [],
+  "aka": [
+   "Hades II"
+  ],
   "creators": [
    "Supergiant Games"
   ],
@@ -19169,10 +19196,12 @@
   "updated": "2025-11-09"
  },
  {
-  "title": "STEINS;GATE: Linear Bounded Phenogram",
+  "title": "命运石之门：线形拘束的表征图",
   "category": "game",
   "year": 2019,
-  "aka": [],
+  "aka": [
+   "STEINS;GATE: Linear Bounded Phenogram"
+  ],
   "creators": [
    "MAGES. Inc."
   ],
@@ -19200,45 +19229,11 @@
   "updated": "2025-10-16"
  },
  {
-  "title": "tModLoader",
-  "category": "game",
-  "year": 2020,
-  "aka": [],
-  "creators": [
-   "TML Team"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "冒险",
-   "独立",
-   "角色扮演",
-   "免费开玩"
-  ],
-  "source": "https://store.steampowered.com/app/1281930/",
-  "tags": [],
-  "id": "steam1281930",
-  "cover": "media/shelf/steam1281930.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2025-08-12"
- },
- {
-  "title": "逆轉裁判456　王泥喜精選集",
+  "title": "逆转裁判456 王泥喜精选集",
   "category": "game",
   "year": 2024,
   "aka": [
+   "逆轉裁判456　王泥喜精選集",
    "Apollo Justice: Ace Attorney Trilogy"
   ],
   "creators": [
@@ -19303,10 +19298,12 @@
   "updated": "2025-07-12"
  },
  {
-  "title": "STEINS;GATE: My Darling's Embrace",
+  "title": "命运石之门：比翼恋理的爱人",
   "category": "game",
   "year": 2019,
-  "aka": [],
+  "aka": [
+   "STEINS;GATE: My Darling's Embrace"
+  ],
   "creators": [
    "MAGES. Inc."
   ],
@@ -19404,10 +19401,12 @@
   "updated": "2025-02-11"
  },
  {
-  "title": "Goose Goose Duck",
+  "title": "鹅鸭杀",
   "category": "game",
   "year": 2021,
-  "aka": [],
+  "aka": [
+   "Goose Goose Duck"
+  ],
   "creators": [
    "Gaggle Studios, Inc."
   ],
@@ -19439,10 +19438,12 @@
   "updated": "2025-02-05"
  },
  {
-  "title": "STEINS;GATE 0",
+  "title": "命运石之门 0",
   "category": "game",
   "year": 2018,
-  "aka": [],
+  "aka": [
+   "STEINS;GATE 0"
+  ],
   "creators": [
    "MAGES. Inc."
   ],
@@ -19572,10 +19573,12 @@
   "updated": "2024-12-18"
  },
  {
-  "title": "Digimon Story Cyber Sleuth: Complete Edition",
+  "title": "数码宝贝物语 网络侦探 骇客追忆",
   "category": "game",
   "year": 2019,
-  "aka": [],
+  "aka": [
+   "Digimon Story Cyber Sleuth: Complete Edition"
+  ],
   "creators": [
    "h.a.n.d., Inc.",
    "Media.Vision Inc."
@@ -19604,10 +19607,12 @@
   "updated": "2024-12-18"
  },
  {
-  "title": "Evoland Legendary Edition",
+  "title": "进化之地：传奇版",
   "category": "game",
   "year": 2019,
-  "aka": [],
+  "aka": [
+   "Evoland Legendary Edition"
+  ],
   "creators": [
    "Shiro Games"
   ],
@@ -19742,10 +19747,12 @@
   "updated": "2024-12-18"
  },
  {
-  "title": "Sherlock Holmes: Crimes and Punishments",
+  "title": "福尔摩斯：罪与罚",
   "category": "game",
   "year": 2014,
-  "aka": [],
+  "aka": [
+   "Sherlock Holmes: Crimes and Punishments"
+  ],
   "creators": [
    "Frogwares"
   ],
@@ -19773,10 +19780,12 @@
   "updated": "2024-12-18"
  },
  {
-  "title": "AI: The Somnium Files",
+  "title": "AI：梦境档案",
   "category": "game",
   "year": 2019,
-  "aka": [],
+  "aka": [
+   "AI: The Somnium Files"
+  ],
   "creators": [
    "Spike Chunsoft Co., Ltd."
   ],
@@ -19804,10 +19813,11 @@
   "updated": "2024-12-18"
  },
  {
-  "title": "Castle Crashers®",
+  "title": "城堡破坏者",
   "category": "game",
   "year": 2012,
   "aka": [
+   "Castle Crashers®",
    "Castle Crashers"
   ],
   "creators": [
@@ -19841,10 +19851,11 @@
   "updated": "2024-12-18"
  },
  {
-  "title": "To the Moon《去月球》",
+  "title": "去月球",
   "category": "game",
   "year": 2012,
   "aka": [
+   "To the Moon《去月球》",
    "To the Moon"
   ],
   "creators": [
@@ -19876,10 +19887,12 @@
   "updated": "2024-12-18"
  },
  {
-  "title": "What Remains of Edith Finch",
+  "title": "艾迪芬奇的记忆",
   "category": "game",
   "year": 2017,
-  "aka": [],
+  "aka": [
+   "What Remains of Edith Finch"
+  ],
   "creators": [
    "Giant Sparrow"
   ],
@@ -20014,10 +20027,11 @@
   "updated": "2024-07-03"
  },
  {
-  "title": "Life is Strange - Episode 1",
+  "title": "奇异人生 第一章",
   "category": "game",
   "year": 2015,
   "aka": [
+   "Life is Strange - Episode 1",
    "Life is Strange™"
   ],
   "creators": [
@@ -20050,10 +20064,12 @@
   "updated": "2024-06-26"
  },
  {
-  "title": "Guilty Gear X2 #Reload",
+  "title": "罪恶装备 XX #Reload",
   "category": "game",
   "year": 2014,
-  "aka": [],
+  "aka": [
+   "Guilty Gear X2 #Reload"
+  ],
   "creators": [
    "Arc System Works"
   ],
@@ -20081,10 +20097,11 @@
   "updated": "2024-06-24"
  },
  {
-  "title": "Sekiro™: Shadows Die Twice - GOTY Edition",
+  "title": "只狼：影逝二度 年度版",
   "category": "game",
   "year": 2019,
   "aka": [
+   "Sekiro™: Shadows Die Twice - GOTY Edition",
    "Sekiro™: Shadows Die Twice"
   ],
   "creators": [
@@ -20115,10 +20132,12 @@
   "updated": "2024-03-02"
  },
  {
-  "title": "Alan Wake",
+  "title": "心灵杀手",
   "category": "game",
   "year": 2012,
-  "aka": [],
+  "aka": [
+   "Alan Wake"
+  ],
   "creators": [
    "Remedy Entertainment"
   ],
@@ -20147,10 +20166,11 @@
   "updated": "2024-02-26"
  },
  {
-  "title": "Finding Paradise《寻找天堂》",
+  "title": "寻找天堂",
   "category": "game",
   "year": 2017,
   "aka": [
+   "Finding Paradise《寻找天堂》",
    "Finding Paradise"
   ],
   "creators": [
@@ -20182,10 +20202,11 @@
   "updated": "2024-02-25"
  },
  {
-  "title": "Tales of Berseria™",
+  "title": "狂战传说",
   "category": "game",
   "year": 2017,
   "aka": [
+   "Tales of Berseria™",
    "Tales of Berseria"
   ],
   "creators": [
@@ -20216,10 +20237,12 @@
   "updated": "2024-01-30"
  },
  {
-  "title": "Blasphemous",
+  "title": "渎神",
   "category": "game",
   "year": 2019,
-  "aka": [],
+  "aka": [
+   "Blasphemous"
+  ],
   "creators": [
    "The Game Kitchen"
   ],
@@ -20249,10 +20272,12 @@
   "updated": "2024-01-18"
  },
  {
-  "title": "Bloodstained: Ritual of the Night",
+  "title": "赤痕：夜之仪式",
   "category": "game",
   "year": 2019,
-  "aka": [],
+  "aka": [
+   "Bloodstained: Ritual of the Night"
+  ],
   "creators": [
    "ArtPlay"
   ],
@@ -20315,10 +20340,12 @@
   "updated": "2024-01-09"
  },
  {
-  "title": "Zero Escape: Zero Time Dilemma",
+  "title": "极限脱出：零时困境",
   "category": "game",
   "year": 2016,
-  "aka": [],
+  "aka": [
+   "Zero Escape: Zero Time Dilemma"
+  ],
   "creators": [
    "Spike Chunsoft Co., Ltd."
   ],
@@ -20380,10 +20407,12 @@
   "updated": "2023-08-28"
  },
  {
-  "title": "Ori and the Will of the Wisps",
+  "title": "奥日与萤火意志",
   "category": "game",
   "year": 2020,
-  "aka": [],
+  "aka": [
+   "Ori and the Will of the Wisps"
+  ],
   "creators": [
    "Moon Studios GmbH"
   ],
@@ -20444,10 +20473,12 @@
   "updated": "2023-06-12"
  },
  {
-  "title": "Zero Escape: The Nonary Games",
+  "title": "极限脱出：九人游戏",
   "category": "game",
   "year": 2017,
-  "aka": [],
+  "aka": [
+   "Zero Escape: The Nonary Games"
+  ],
   "creators": [
    "Spike Chunsoft Co., Ltd."
   ],
@@ -20475,10 +20506,12 @@
   "updated": "2023-01-21"
  },
  {
-  "title": "Raging Loop",
+  "title": "人狼村之谜",
   "category": "game",
   "year": 2017,
-  "aka": [],
+  "aka": [
+   "Raging Loop"
+  ],
   "creators": [
    "KEMCO"
   ],
@@ -20507,10 +20540,12 @@
   "updated": "2022-12-24"
  },
  {
-  "title": "THE KING OF FIGHTERS 2002 UNLIMITED MATCH",
+  "title": "拳皇 2002 无限对决",
   "category": "game",
   "year": 2015,
-  "aka": [],
+  "aka": [
+   "THE KING OF FIGHTERS 2002 UNLIMITED MATCH"
+  ],
   "creators": [
    "SNK CORPORATION",
    "Code Mystics"
@@ -20607,10 +20642,12 @@
   "updated": "2022-10-04"
  },
  {
-  "title": "Shovel Knight: Treasure Trove",
+  "title": "铲子骑士：宝藏",
   "category": "game",
   "year": 2014,
-  "aka": [],
+  "aka": [
+   "Shovel Knight: Treasure Trove"
+  ],
   "creators": [
    "Yacht Club Games"
   ],
@@ -20640,10 +20677,12 @@
   "updated": "2022-10-01"
  },
  {
-  "title": "Hades",
+  "title": "哈迪斯",
   "category": "game",
   "year": 2020,
-  "aka": [],
+  "aka": [
+   "Hades"
+  ],
   "creators": [
    "Supergiant Games"
   ],
@@ -20673,10 +20712,12 @@
   "updated": "2022-08-03"
  },
  {
-  "title": "STEINS;GATE",
+  "title": "命运石之门",
   "category": "game",
   "year": 2016,
-  "aka": [],
+  "aka": [
+   "STEINS;GATE"
+  ],
   "creators": [
    "MAGES. Inc."
   ],
@@ -20704,10 +20745,12 @@
   "updated": "2022-08-02"
  },
  {
-  "title": "Children of Morta",
+  "title": "莫塔之子",
   "category": "game",
   "year": 2019,
-  "aka": [],
+  "aka": [
+   "Children of Morta"
+  ],
   "creators": [
    "Dead Mage"
   ],
@@ -20738,10 +20781,12 @@
   "updated": "2022-08-02"
  },
  {
-  "title": "Papers, Please",
+  "title": "请出示文件",
   "category": "game",
   "year": 2013,
-  "aka": [],
+  "aka": [
+   "Papers, Please"
+  ],
   "creators": [
    "Lucas Pope"
   ],
@@ -20873,10 +20918,11 @@
   "updated": "2021-08-12"
  },
  {
-  "title": "Disco Elysium - The Final Cut",
+  "title": "极乐迪斯科：最终剪辑版",
   "category": "game",
   "year": 2019,
   "aka": [
+   "Disco Elysium - The Final Cut",
    "Disco Elysium"
   ],
   "creators": [
@@ -20906,10 +20952,11 @@
   "updated": "2021-08-10"
  },
  {
-  "title": "Sid Meier’s Civilization® VI",
+  "title": "文明 VI",
   "category": "game",
   "year": 2016,
   "aka": [
+   "Sid Meier’s Civilization® VI",
    "Sid Meier's Civilization VI"
   ],
   "creators": [
