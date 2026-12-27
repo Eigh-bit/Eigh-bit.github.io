@@ -207,3 +207,16 @@ test('only active covers have a gauge, and an unknown total is never a made-up p
   assert.equal(active(30, 20).byClass('shelf-item__progress')?.style.getPropertyValue('--progress'), '1');
   assert.equal((renderItem(fakeDocument, item(), '/') as unknown as FakeElement).byClass('shelf-item__progress'), null);
 });
+
+test('game details show Steam achievements independently in both modes', () => {
+  for (const editing of [false, true]) {
+    const root = new FakeElement('div');
+    const game = item({format:'game',category:'game'});
+    const steam = {id:813230,hours:14.5,earned:20,total:20};
+    renderDetail(fakeDocument, root as unknown as HTMLElement, game, {...ctx, editing, steam});
+    const line = root.byClass('shelf-steam-line');
+    assert.ok(line && line.classList.contains('is-perfect'));
+    assert.match(line.textContent,/14.5 小时.*全成就 20 \/ 20/);
+    assert.equal(game.rounds[0].progress,null);
+  }
+});

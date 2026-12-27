@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sync, stats, recent, library} from './steam.mjs';
+
+const page = '<div class="recent_game"><div class="game_name"><a href="https://steamcommunity.com/app/813230">ANIMAL WELL</a></div>33 hrs on record <span>38 / 42 Achievements</span></div>';
+const shelf = [{id:'bgm415363',format:'game',title:'动物井',aka:[]},{id:'other',format:'print'}];
+const before = {date:'2026-01-01',recent:[],items:{bgm415363:{id:813230,hours:1,earned:2,total:3}}};
+test('public Steam data: parse hours and distinct achievement formats',()=>{
+  assert.deepEqual(recent(page),[{id:813230,name:'ANIMAL WELL',hours:33,earned:38,total:42}]);
+  assert.deepEqual(stats('1,100.5 hours played 0 of 20 (0%) achievements earned'),{hours:1100.5,earned:0,total:20});
+  assert.deepEqual(stats('private profile 12 / 0 achievements'),{});
+  assert.equal(library('<game><appID>7</appID><hoursOnRecord>1,432.5</hoursOnRecord></game>').get(7),1432.5);
+});
+test('public Steam data: only shelf matches, no writes to original records',async()=>{
+  const result = await sync(shelf,before,async u=>u.includes('/games/')?'':page);
+  assert.deepEqual(Object.keys(result.items),['bgm415363']);
+  assert.equal(result.items.bgm415363.earned,38);
+  assert.equal(before.items.bgm415363.earned,2);
+  assert.equal(shelf[0].hours,undefined);
+});
+test('public Steam data: retain previous values on partial or failed fetch',async()=>{
+  assert.deepEqual(await sync(shelf,before,async()=>''),before);
+  const partial=await sync(shelf,before,async u=>u.includes('/stats/')?'3 of 3 achievements earned':'');
+  assert.equal(partial.items.bgm415363.hours,1);
+  assert.equal(partial.items.bgm415363.earned,3);
+});

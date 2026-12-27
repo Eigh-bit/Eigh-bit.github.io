@@ -2660,3 +2660,38 @@ html:has(.shelf-detail[open]) {
   .shelf { --gap: clamp(9px, 3.2vw, 16px); --row: clamp(148px, 45vw, 228px); }
   .shelf-planks .shelf-item { width: 100%; }
 }
+
+/* Keep Steam activity independent of the shelf's status and manual progress. */
+.shelf-steam {
+  position: relative;
+  z-index: 1;
+  margin-block: 12px;
+  color: var(--shelf-soft);
+  font-size: 13px;
+}
+.shelf-steam summary { cursor: pointer; padding: 6px 0; width: fit-content; }
+.shelf-steam summary:hover, .shelf-steam-line:hover { color: var(--shelf-glow); }
+.shelf-steam-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-block: 12px;
+  color: var(--shelf-soft);
+  text-decoration: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.shelf-steam-line strong { margin-right: auto; font-weight: 500; overflow-wrap: anywhere; }
+.shelf-steam-line i {
+  flex: 0 0 100%;
+  height: 3px;
+  background: linear-gradient(to right, var(--shelf-glow) calc(var(--progress) * 100%), rgb(255 255 255 / 12%) 0);
+  box-shadow: 0 0 7px rgb(143 214 245 / 22%);
+}
+.shelf-steam-line.is-perfect { --shelf-glow: #eed29b; }
+.shelf-steam-line.is-perfect span:last-of-type { color: var(--shelf-glow); }
+@media (max-width: 540px) {
+  .shelf-steam-line strong { flex-basis: 100%; }
+  .shelf-steam-line span:last-of-type { margin-left: auto; }
+}

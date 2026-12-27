@@ -137,7 +137,35 @@ export function tabCounts(items: ShelfItem[]): TabCounts {
   return counts;
 }
 
+export interface SteamRecord {
+  id: number;
+  hours?: number;
+  earned?: number;
+  total?: number;
+  date?: string;
+}
+
+export function steamLine(doc: Doc, record: SteamRecord, label: string) {
+  const { id, hours, earned, total } = record;
+  const link = el(doc, 'a', 'shelf-steam-line');
+  link.href = 'https://steamcommunity.com/profiles/76561198261346191/stats/' + id + '/?tab=achievements';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.append(el(doc, 'strong', '', label));
+  if (hours != null) link.append(el(doc, 'span', '', hours + ' 小时'));
+  if (total && earned != null) {
+    const full = earned === total;
+    if (full) link.classList.add('is-perfect');
+    link.append(el(doc, 'span', '', (full ? '✦ 全成就 ' : '成就 ') + earned + ' / ' + total));
+    const meter = el(doc, 'i', '');
+    meter.style.setProperty('--progress', String(earned / total));
+    link.append(meter);
+  }
+  return link;
+}
+
 export interface DetailContext {
+  steam?: SteamRecord;
   base: string;
   editing: boolean;
   covers?: CoverIndex;
@@ -245,6 +273,9 @@ export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: 
   if (!ctx.editing) for (const tag of item.tags) chips.append(el(doc, 'span', 'shelf-detail__chip shelf-detail__chip--mine', `# ${tag}`));
   if (chips.children.length) info.append(chips);
 
+  if (item.format === 'game' && ctx.steam) {
+    info.append(steamLine(doc, ctx.steam, 'Steam' + (ctx.steam.date ? ' · ' + ctx.steam.date : '')));
+  }
   if (ctx.editing) info.append(renderEditPanel(doc, item, ctx.allTags ?? []));
 
   const rounds = el(doc, 'div', 'shelf-rounds');

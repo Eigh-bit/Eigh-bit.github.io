@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "23 21 * * *"
 
 permissions:
   contents: read
@@ -81,6 +83,10 @@ jobs:
             git checkout -- src/assets/fonts/
             echo "::warning::Font subsetting failed; using the committed fonts. New characters may fall back to system serif."
           fi
+
+      - name: Refresh public Steam activity
+        run: node scripts/steam.mjs
+        continue-on-error: true
 
       - name: Build static site
         run: npm run build

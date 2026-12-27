@@ -1,0 +1,88 @@
+// Public Steam Community pages only. Keep statistics separate from editable shelf data.
+import {readFile, writeFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+
+const profile = 'https://steamcommunity.com/profiles/76561198261346191/';
+const file = new URL('../src/data/steam.json', import.meta.url);
+const apps = {bgm368119:1875580, bgm415363:813230, db35151783:2651280, bgm584744:3751230, bgm437526:4115450};
+const plain = s => s.replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
+const num = s => Number(s.replaceAll(',',''));
+export function stats(html) {
+  const text = plain(html);
+  const h = text.match(/([\d,.]+) (?:hrs?|hours?) (?:on record|played)/i);
+  const a = text.match(/([\d,]+)\s*(?:\/|of)\s*([\d,]+)\s*(?:\([^)]*%\)\s*)?achievements?\b/i);
+  const result = {};
+  if (h && Number.isFinite(num(h[1]))) result.hours = num(h[1]);
+  if (a && num(a[2]) > 0 && num(a[1]) <= num(a[2])) {
+    result.earned = num(a[1]);
+    result.total = num(a[2]);
+  }
+  return result;
+}
+
+export function recent(html) {
+  const list = [];
+  for (const block of html.split(/<div\s+class="recent_game"[^>]*>/i).slice(1,4)) {
+    const title = block.match(/class="game_name"[^>]*>\s*<a[^>]*href="[^"]*\/app\/(\d+)[^"]*"[^>]*>([\s\S]*?)<\/a>/i);
+    if (!title) continue;
+    const name = plain(title[2]).slice(0,120);
+    const data = stats(block.split(/class="(?:recentgame_quicklinks|commentthread_area)/)[0]);
+    if (name && data.hours != null) list.push({id:Number(title[1]),name,...data});
+  }
+  return list;
+}
+
+export function library(html) {
+  const result = new Map();
+  for (const game of html.matchAll(/<game>([\s\S]*?)<\/game>/g)) {
+    const id = game[1].match(/<appID>(\d+)/)?.[1];
+    const h = game[1].match(/<hoursOnRecord>([\d,.]+)/)?.[1];
+    if (id && h && Number.isFinite(num(h))) result.set(Number(id),num(h));
+  }
+  return result;
+}
+
+const day = () => new Date().toISOString().slice(0,10);
+async function get(url) {
+  try {
+    const r = await fetch(url,{signal:AbortSignal.timeout(9000)});
+    if (r.ok && new URL(r.url).hostname === new URL(url).hostname) return await r.text();
+  } catch {}
+  return '';
+}
+
+export async function sync(shelf, previous, read = get) {
+  const [page, games] = await Promise.all([read(profile+'?l=english'),read(profile+'games/?tab=all&xml=1&l=english')]);
+  const rows = recent(page);
+  const hours = library(games);
+  const items = {};
+  for (const work of shelf.filter(w=>w.format==='game')) {
+    const id = apps[work.id] || Number(work.source?.match(/^https:\/\/store\.steampowered\.com\/app\/(\d+)/)?.[1])
+      || rows.find(r=>[work.title,...work.aka].some(n=>n.toLowerCase()===r.name.toLowerCase()))?.id
+      || previous.items[work.id]?.id;
+    if (!Number.isSafeInteger(id) || id<=0) continue;
+    const old = previous.items[work.id];
+    const row = rows.find(r=>r.id===id);
+    const data = row || stats(await read(profile+'stats/'+id+'/?tab=achievements&l=english'));
+    if (hours.has(id)) data.hours = hours.get(id);
+    if (data.hours == null && data.total == null) {
+      if (old?.id===id) items[work.id]=old;
+      continue;
+    }
+    items[work.id]={...(old?.id===id ? old : {}),id,...data,date:day()};
+  }
+  console.log('Steam: recent',rows.length,'library',hours.size,'shelf matches',Object.keys(items).length);
+  if (!rows.length) console.warn('::warning::Steam recent activity unavailable, retaining previous snapshot');
+  return {date:rows.length ? day() : previous.date,recent:rows.length ? rows : previous.recent,items};
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const shelf = JSON.parse(await readFile(new URL('../src/data/shelf.json',import.meta.url)));
+  let previous = JSON.parse(await readFile(file));
+  try {
+    const last = JSON.parse(await get('https://eigh-bit.github.io/bookshelf/steam.json'));
+    if (Array.isArray(last.recent) && last.items && last.date>=previous.date) previous = last;
+  } catch {}
+  const result = await sync(shelf,previous);
+  await writeFile(file,JSON.stringify(result,null,2)+'\n');
+}

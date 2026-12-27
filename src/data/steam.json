@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-27",
+  "recent": [
+    { "id": 268910, "name": "Cuphead", "hours": 33, "earned": 38, "total": 42 },
+    { "id": 250900, "name": "The Binding of Isaac: Rebirth", "hours": 473, "earned": 641, "total": 641 },
+    { "id": 413150, "name": "Stardew Valley", "hours": 144, "earned": 49, "total": 49 }
+  ],
+  "items": {}
+}

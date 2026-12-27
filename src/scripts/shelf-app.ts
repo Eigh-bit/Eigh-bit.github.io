@@ -7,7 +7,8 @@ import type { Op } from '../lib/shelf/ops';
 import { applyOps } from '../lib/shelf/ops';
 import { current } from '../lib/shelf/model';
 import { sections } from '../lib/shelf/catalog';
-import { renderDetail, renderItem, searchText, tabCounts, thumbSrc } from '../lib/shelf/render';
+import steam from '../data/steam.json';
+import { steamLine, type SteamRecord, renderDetail, renderItem, searchText, tabCounts, thumbSrc } from '../lib/shelf/render';
 
 export interface ShelfApp {
   items(): ShelfItem[];
@@ -52,6 +53,14 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   };
   cabinet.addEventListener('animationend', settle);
   cabinet.addEventListener('animationcancel', settle);
+  const records: Record<string, SteamRecord> = steam.items;
+  const activity = document.createElement('details');
+  activity.className = 'shelf-steam';
+  activity.hidden = true;
+  const summary = document.createElement('summary');
+  summary.textContent = 'Steam 近期游玩 · ' + steam.date;
+  activity.append(summary, ...steam.recent.map(game => steamLine(document, game, game.name)));
+  cabinet.querySelector('.shelf-cabinet__head')!.append(activity);
   const planks = root.querySelector<HTMLElement>('[data-planks]')!;
   const tabList = root.querySelector<HTMLElement>('[role="tablist"]')!;
   const glow = root.querySelector<HTMLElement>('.shelf-tabs__glow')!;
@@ -248,6 +257,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   const render = ({ direction = 1, animate = true } = {}) => {
     const run = async () => {
+      activity.hidden = view.tab !== 'game' || !steam.recent.length;
       const list = matching();
       const size = perPage();
       const total = Math.max(1, Math.ceil(list.length / size));
@@ -383,7 +393,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     if (!item) return;
     const allTags = editing ? [...new Set(items.flatMap((entry) => entry.tags))] : [];
     detailBody.dataset.id = item.id;
-    renderDetail(document, detailBody, withCover(item), { base: opts.base, editing, allTags, covers });
+    renderDetail(document, detailBody, withCover(item), { base: opts.base, editing, allTags, covers, steam: records[item.id] });
     const info = detailBody.querySelector<HTMLElement>('.shelf-detail__info')!;
     // Keep the already decoded thumbnail visible while the original downloads.
     const thumb = slot()?.querySelector('img');
