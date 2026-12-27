@@ -84,7 +84,9 @@ jobs:
             echo "::warning::Font subsetting failed; using the committed fonts. New characters may fall back to system serif."
           fi
 
-      - name: Refresh public Steam activity
+      - name: Refresh Steam activity
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
         run: node scripts/steam.mjs
         continue-on-error: true
 

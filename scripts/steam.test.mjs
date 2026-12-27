@@ -44,3 +44,36 @@ test('redirects must preserve game identity',()=>{
   assert.ok(!validDestination(request,base));
   assert.ok(!validDestination(request,base+'stats/813230/'));
 });
+
+import {loadLibrary, matchGame} from './steam-api.mjs';
+test('API pulls full library but emits only shelf matches and no credentials', async()=>{
+  const requests=[];
+  const api=await loadLibrary('test-only',async(url,opts)=>{
+    requests.push([url,opts]);
+    const payload=requests.length===1 ? {response:{games:[
+      {appid:813230,name:'Animal Well',playtime_forever:90},
+      {appid:100,name:'unlisted title',playtime_forever:1000}
+    ]}} : {playerstats:{success:true,steamID:'76561198261346191',achievements:[{achieved:1},{achieved:0}]}};
+    return {ok:true,json:async()=>payload};
+  });
+  assert.equal(api.owned.size,2);
+  const result=await sync([{id:'new',title:'动物井',aka:['ANIMAL WELL'],format:'game'}],{date:'',recent:[],items:{}},async()=>'',api);
+  assert.equal(requests.length,2);
+  for(const [url,opts] of requests) {
+    assert.equal(url.hostname,'api.steampowered.com');
+    assert.ok(!url.href.includes('test-only'));
+    assert.equal(opts.headers['x-webapi-key'],'test-only');
+    assert.equal(opts.redirect,'error');
+  }
+  assert.equal(requests[1][0].searchParams.get('appid'),'813230');
+  assert.equal(result.items.new.hours,1.5);
+  assert.equal(result.items.new.earned,1);
+  assert.equal(result.items.new.total,2);
+  assert.doesNotMatch(JSON.stringify(result),/unlisted title|test-only/);
+});
+test('no credentials, denied library, failed network and ambiguous games',async()=>{
+  assert.equal(await loadLibrary('',()=>assert.fail()),null);
+  assert.equal(await loadLibrary('mock',async()=>({ok:false})),null);
+  assert.equal(await loadLibrary('mock',async()=>{throw Error('network')}),null);
+  assert.equal(matchGame({title:'A'},[{id:1,name:'a'},{id:2,name:'A'}]),undefined);
+});

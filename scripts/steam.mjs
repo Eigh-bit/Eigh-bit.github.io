@@ -1,4 +1,5 @@
-// Public Steam Community pages only. Keep statistics separate from editable shelf data.
+// Public Steam Community fallback and optional Web API enrichment.
+import {loadLibrary, matchGame} from './steam-api.mjs';
 import {readFile, writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 
@@ -77,22 +78,33 @@ async function get(url) {
   return '';
 }
 
-export async function sync(shelf, previous, read = get) {
-  const [page, games] = await Promise.all([read(profile+'?l=english'),read(profile+'games/?tab=all&xml=1&l=english')]);
-  const rows = recent(page);
-  const hours = library(games);
-  if (!hours.size) for (const [id,h] of library(await read(profile+'games/?tab=all&l=english'))) hours.set(id,h);
+export async function sync(shelf, previous, read = get, api = null) {
+  const rows = recent(await read(profile+'?l=english'));
+  const hours = new Map();
+  if (api) {
+    for (const {id,hours:h} of api.owned.values()) if (h != null) hours.set(id,h);
+  } else {
+    for (const suffix of ['&xml=1','']) {
+      const result = library(await read(profile+'games/?tab=all&l=english'+suffix));
+      for (const [id,h] of result) hours.set(id,h);
+      if (hours.size) break;
+    }
+  }
+  const candidates = new Map(rows.map(r=>[r.id,r]));
+  if (api) for (const [id,game] of api.owned) candidates.set(id,game);
+  for (const row of rows) if (hours.has(row.id)) row.hours = hours.get(row.id);
   const items = {};
   for (const work of shelf.filter(w=>w.format==='game')) {
     const id = apps[work.id] || Number(work.source?.match(/^https:\/\/store\.steampowered\.com\/app\/(\d+)/)?.[1])
-      || rows.find(r=>[work.title,...work.aka].some(n=>n.toLowerCase()===r.name.toLowerCase()))?.id
+      || matchGame(work, [...candidates.values()])
       || previous.items[work.id]?.id;
     if (!Number.isSafeInteger(id) || id<=0) continue;
     const old = previous.items[work.id];
     const row = rows.find(r=>r.id===id);
-    const detail = row ? "" : await read(profile+"stats/"+id+"/?tab=achievements&l=english");
-    const data = row || personalStats(detail);
-    console.log("Steam app",id, row ? "recent" : detail ? "stats page" : "no page",Object.keys(data).join(","));
+    const counts = api ? await api.achievements(id) : {};
+    const fallback = row || (counts.total ? {} : personalStats(await read(profile+'stats/'+id+'/?tab=achievements&l=english')));
+    const data = {...fallback,...counts};
+    if (row) Object.assign(row,counts);
     if (hours.has(id)) data.hours = hours.get(id);
     if (data.hours == null && data.total == null) {
       if (old?.id===id) items[work.id]=old;
@@ -112,6 +124,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const last = JSON.parse(await get('https://eigh-bit.github.io/bookshelf/steam.json'));
     if (last.version === 2 && Array.isArray(last.recent) && last.items && last.date>=previous.date) previous = last;
   } catch {}
-  const result = await sync(shelf,previous);
+  const api = await loadLibrary(process.env.STEAM_API_KEY);
+  if (!api) console.log('Steam: using public pages');
+  const result = await sync(shelf,previous,get,api);
   await writeFile(file,JSON.stringify({version:2,...result},null,2)+'\n');
 }
