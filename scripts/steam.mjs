@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 
 const profile = 'https://steamcommunity.com/profiles/76561198261346191/';
 const file = new URL('../src/data/steam.json', import.meta.url);
-const apps = {bgm368119:1875580, bgm415363:813230, db35151783:2651280, bgm584744:3751230, bgm437526:4115450};
+export const apps = {bgm368119:1875580, bgm415363:813230, db35151783:2651280, bgm584744:3751230, bgm437526:4115450};
 const plain = s => s.replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 const num = s => Number(s.replaceAll(',',''));
 export function stats(html) {

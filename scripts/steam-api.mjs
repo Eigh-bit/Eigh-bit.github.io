@@ -31,7 +31,7 @@ export async function loadLibrary(key, request = fetch) {
     const {appid, name, playtime_forever: minutes} = game;
     if (!Number.isSafeInteger(appid) || appid <= 0 || typeof name !== 'string') continue;
     const hours = Number.isFinite(minutes) && minutes >= 0 ? Math.round(minutes / 6) / 10 : undefined;
-    owned.set(appid, {id: appid, name, hours: hours ?? owned.get(appid)?.hours});
+    owned.set(appid, {id: appid, name, minutes: minutes ?? owned.get(appid)?.minutes, last: game.rtime_last_played || owned.get(appid)?.last, hours: hours ?? owned.get(appid)?.hours});
   }
   console.log('Steam Web API: games read', ownedIds.size, 'with hours', [...owned.values()].filter(g => g.hours != null).length);
   // Only request achievements for titles that will actually appear on the shelf.
