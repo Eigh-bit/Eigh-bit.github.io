@@ -3,6 +3,7 @@
 // pass a small fake.
 
 import type { Category, CoverIndex, Round, ShelfItem, State, Unit } from './types.ts';
+import { hours, ratio, platform, platforms } from './arcade.ts';
 import { current, roundLabel } from './model.ts';
 import { sectionById, stateLabel, stateNames } from './catalog.ts';
 
@@ -90,7 +91,7 @@ export function searchText(item: ShelfItem): string {
   return [item.title, ...item.aka, ...item.creators, ...item.tags].join(' ').toLowerCase();
 }
 
-export function renderItem(doc: Doc, item: ShelfItem, base: string, covers: CoverIndex = {}): HTMLButtonElement {
+export function renderItem(doc: Doc, item: ShelfItem, base: string, covers: CoverIndex = {}, record?: SteamRecord): HTMLButtonElement {
   const round = current(item);
   const button = el(doc, 'button', `shelf-item shelf-item--${item.format} shelf-item--${round.state}`);
   button.type = 'button';
@@ -103,7 +104,29 @@ export function renderItem(doc: Doc, item: ShelfItem, base: string, covers: Cove
 
   const body = el(doc, 'span', 'shelf-item__body');
   body.append(renderObject(doc, item, base, covers));
-  if (round.state === 'doing') {
+  if (item.format === 'game' && round.state !== 'wish') {
+    const fraction = ratio(record);
+    const time = hours(item, record);
+    const label = [item.cleared ? '已通关' : '', time != null ? time + ' 小时' : '',
+      fraction >= 0 ? (fraction === 1 ? '全成就 ' : '成就 ') + record!.earned + '/' + record!.total : ''].filter(Boolean).join('，');
+    if (label) button.setAttribute('aria-label', button.getAttribute('aria-label') + '，' + label);
+    if (fraction >= 0) {
+      const bar = el(doc,'span','shelf-item__progress');
+      bar.style.setProperty('--progress',String(fraction));
+      bar.title = label;
+      button.append(bar);
+    }
+    if (fraction === 1) {
+      button.classList.add('is-perfect');
+      body.append(el(doc,'span','arc-star','✦'));
+    }
+    if (item.cleared) {
+      const medal = el(doc,'span','arc-medal','✓');
+      medal.title = '已通关';
+      body.append(medal);
+    }
+    if (time != null) body.append(el(doc,'span','arc-time',time + ' h'));
+  } else if (round.state === 'doing') {
     const progress = round.progress;
     const total = progress?.all ?? (progress?.unit === '%' ? 100 : null);
     const value = Math.max(0, progress?.value ?? 0);
@@ -138,6 +161,7 @@ export function tabCounts(items: ShelfItem[]): TabCounts {
 }
 
 export interface SteamRecord {
+  last?: number;
   id: number;
   hours?: number;
   earned?: number;
@@ -223,7 +247,7 @@ export function renderRound(doc: Doc, item: ShelfItem, index: number, showLabel:
   if (round.rating) head.append(stars(doc, round.rating, 'large'));
   node.append(head);
 
-  if (round.progress && round.state === 'doing' && !editing) {
+  if (item.format !== 'game' && round.progress && round.state === 'doing' && !editing) {
     const progress = el(doc, 'div', 'shelf-detail__progress');
     const bar = el(doc, 'span');
     progress.style.setProperty('--progress', String(round.progress.all ? Math.min(1, round.progress.value / round.progress.all) : 0));
@@ -264,6 +288,10 @@ export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: 
     [item.format === 'print' ? '页数' : item.format === 'game' ? '时长' : '集数',
       item.length && item.format !== 'film' ? `${item.length} ${section.unit}` : null],
   ];
+  if (item.format === 'game') {
+    rows.unshift(['平台', platforms[platform(item,ctx.steam)] + (item.cleared ? '  ·  已通关' : '')]);
+    if (ctx.steam?.hours != null) rows[3][1] = null;
+  }
   const meta = el(doc, 'dl', 'shelf-detail__meta');
   for (const [term, value] of rows) if (value) meta.append(el(doc, 'dt', '', term), el(doc, 'dd', '', value));
   if (meta.children.length) info.append(meta);
@@ -276,7 +304,7 @@ export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: 
   if (item.format === 'game' && ctx.steam) {
     info.append(steamLine(doc, ctx.steam, 'Steam' + (ctx.steam.date ? ' · ' + ctx.steam.date : '')));
   }
-  if (ctx.editing) info.append(renderEditPanel(doc, item, ctx.allTags ?? []));
+  if (ctx.editing) info.append(renderEditPanel(doc, item, ctx.allTags ?? [], ctx.steam));
 
   const rounds = el(doc, 'div', 'shelf-rounds');
   const many = item.rounds.length > 1;
@@ -309,7 +337,7 @@ function field(doc: Doc, label: string, control: HTMLElement, className = 'shelf
 }
 
 /** Controls for the current round and the work's tags and notes. */
-export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[]): HTMLElement {
+export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], record?: SteamRecord): HTMLElement {
   const round = current(item);
   const panel = el(doc, 'div', 'shelf-edit');
 
@@ -321,16 +349,27 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[]): H
     const button = action(doc, 'state', stateLabel[state][item.format], 'shelf-edit__state', state);
     button.dataset.state = state;
     button.setAttribute('aria-pressed', String(round.state === state));
-    button.title = stateNames[state];
+    button.title = item.format === 'game' ? stateLabel[state].game : stateNames[state];
     states.append(button);
   }
   panel.append(states);
-  if (round.state === 'done') {
+  if (item.format === 'game') {
+    const group = el(doc,'div','arc-edit');
+    for (const [key,label] of Object.entries(platforms)) {
+      const b = action(doc, 'platform', label, 'shelf-edit__button', key);
+      b.setAttribute('aria-pressed', String(platform(item,record) === key));
+      group.append(b);
+    }
+    const cleared = action(doc, 'cleared', item.cleared ? '✓ 已通关' : '标记通关');
+    cleared.setAttribute('aria-pressed', String(!!item.cleared));
+    if (round.state !== 'wish') group.append(cleared);
+    panel.append(group);
+  } else if (round.state === 'done') {
     panel.append(el(doc, 'p', 'shelf-edit__hint', `改为${stateLabel.doing[item.format]}/${stateLabel.wish[item.format]}将开始${roundLabel(item.rounds.length)}`));
   }
 
   // Progress, while the round is under way (or wished for: dragging starts it).
-  if (round.state !== 'done') {
+  if (round.state !== 'done' && item.format !== 'game') {
     const progress = round.progress ?? { value: 0, all: item.format === 'film' ? 100 : item.length, unit: ({ series: '集', film: '%', print: '页', game: '小时' } as const)[item.format] };
     const box = el(doc, 'div', 'shelf-edit__progress');
     box.style.setProperty('--progress', String(progress.all ? Math.min(1, progress.value / progress.all) : 0));

@@ -38,6 +38,10 @@ function withRound(item: ShelfItem, round: Round, today: string): ShelfItem {
 export function setState(item: ShelfItem, to: State, today: string): ShelfItem {
   const round = current(item);
   if (round.state === to) return item;
+  // Moving a game in or out of the active list is not another playthrough.
+  if (item.format === 'game') return withRound(item, {
+    ...round, state: to, start: to === 'doing' ? round.start ?? today : round.start,
+  }, today);
 
   if (round.state === 'done') {
     // Going back to something already finished: a new round.
@@ -77,7 +81,7 @@ export function setProgress(item: ShelfItem, value: number, today: string): Shel
   const all = progress.all;
   const clamped = Math.max(0, all ? Math.min(value, all) : value);
   next = withRound(next, { ...round, progress: { ...progress, value: Number.isFinite(clamped) ? clamped : 0 } }, today);
-  if (all && clamped >= all) next = setState(next, 'done', today);
+  if (item.format !== 'game' && all && clamped >= all) next = setState(next, 'done', today);
   return next;
 }
 
@@ -143,7 +147,7 @@ export function setTags(item: ShelfItem, tags: string[], today: string): ShelfIt
 }
 
 export type DetailsPatch = Partial<Pick<ShelfItem,
-  'title' | 'category' | 'format' | 'year' | 'aka' | 'creators' | 'cast' | 'press' | 'length' | 'genres' | 'source' | 'cover'>>;
+  'title' | 'category' | 'format' | 'year' | 'aka' | 'creators' | 'cast' | 'press' | 'length' | 'genres' | 'source' | 'cover' | 'platform' | 'cleared'>>;
 
 export function updateDetails(item: ShelfItem, patch: DetailsPatch, today: string): ShelfItem {
   const next = { ...item, ...patch, updated: today };
@@ -159,7 +163,7 @@ export function createItem(fields: NewItemFields, state: State, today: string): 
   const round: Round = {
     state,
     start: state === 'wish' ? null : today,
-    end: state === 'done' ? today : null,
+    end: state === 'done' && format !== 'game' ? today : null,
     rating: null,
     progress: state === 'doing' ? freshProgress(base) : null,
     notes: [],

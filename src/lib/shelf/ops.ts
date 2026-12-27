@@ -29,7 +29,7 @@ export type Op =
   | { kind: 'create'; item: ShelfItem }
   | { kind: 'delete'; id: string };
 
-const DETAIL_KEYS = ['title', 'category', 'format', 'year', 'aka', 'creators', 'cast', 'press', 'length', 'genres', 'source', 'cover'] as const;
+const DETAIL_KEYS = ['title', 'category', 'format', 'year', 'aka', 'creators', 'cast', 'press', 'length', 'genres', 'source', 'cover', 'platform', 'cleared'] as const;
 
 function cleanPatch(patch: Record<string, unknown>): DetailsPatch {
   const out: Record<string, unknown> = {};

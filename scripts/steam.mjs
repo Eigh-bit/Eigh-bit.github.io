@@ -101,6 +101,7 @@ export async function sync(shelf, previous, read = get, api = null) {
     if (!Number.isSafeInteger(id) || id<=0) continue;
     if (api && id === 4115450) console.log('Steam Phantom Blade Zero: owned list',api.ownedIds.has(id),'hours available',hours.has(id));
     const old = previous.items[work.id];
+    const last = api?.owned.get(id)?.last;
     const row = rows.find(r=>r.id===id);
     const counts = api ? await api.achievements(id) : {};
     const fallback = row || (counts.total ? {} : personalStats(await read(profile+'stats/'+id+'/?tab=achievements&l=english')));
@@ -111,7 +112,7 @@ export async function sync(shelf, previous, read = get, api = null) {
       if (old?.id===id) items[work.id]=old;
       continue;
     }
-    items[work.id]={...(old?.id===id ? old : {}),id,...data,date:day()};
+    items[work.id]={...(old?.id===id ? old : {}),id,...data,...(last ? {last} : {}),date:day()};
   }
   console.log("Steam shelf coverage: hours",Object.values(items).filter(i=>i.hours != null).length,"achievements",Object.values(items).filter(i=>i.total).length);
   console.log('Steam: recent',rows.length,'library',hours.size,'shelf matches',Object.keys(items).length);

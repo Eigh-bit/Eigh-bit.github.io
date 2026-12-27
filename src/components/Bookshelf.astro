@@ -15,6 +15,17 @@ const states = [
 ---
 
 <section class="shelf" data-shelf data-revision={process.env.GITHUB_RUN_NUMBER || "0"} aria-label="书架">
+  <div class="collections" role="group" aria-label="收藏分区">
+    <button type="button" data-room="library" aria-pressed="true">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>
+      书影音
+    </button>
+    <i aria-hidden="true">✦</i>
+    <button type="button" data-room="arcade" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6H6Q3 6 2 13t4 5l3-3h6l3 3q5 2 4-5t-4-7H8ZM5 11h5M7.5 8.5v5M15 12h.5m2-2h.5"/></svg>
+      游戏馆
+    </button>
+  </div>
   <nav class="shelf-tabs" aria-label="分类">
     <div class="shelf-tabs__list" role="tablist">
       <span class="shelf-tabs__glow" aria-hidden="true"></span>
@@ -45,6 +56,21 @@ const states = [
           <input type="search" placeholder="作品或作者" autocomplete="off" data-search />
         </label>
       </div>
+      <div class="arc-filters" data-arc-filters hidden>
+        <select aria-label="游戏类型" data-genre></select>
+        <select aria-label="游戏筛选" data-award>
+          <option value="">全部记录</option>
+          <option value="perfect">全成就</option>
+          <option value="cleared">已通关</option>
+        </select>
+        <select aria-label="游戏排序" data-order>
+          <option value="recent">最近游玩</option>
+          <option value="hours">游玩时长</option>
+          <option value="ratio">成就完成率</option>
+          <option value="rating">个人评分</option>
+          <option value="year">发行年份</option>
+        </select>
+      </div>
     </header>
 
     <div class="shelf-scene">
@@ -57,7 +83,7 @@ const states = [
           }
         </script>
         {/* Show a small first batch while the responsive shelf loads. */}
-        {shelf.filter(item => current(item).state === 'done').slice(0, 9).map((item) => (
+        {shelf.filter(item => item.format !== 'game' && current(item).state === 'done').slice(0, 9).map((item) => (
           <span class={`shelf-item shelf-item--${item.format} shelf-item--${current(item).state}`} title={item.title}>
             <span class="shelf-item__body">
               <span class="shelf-item__object" data-medium={item.category}>

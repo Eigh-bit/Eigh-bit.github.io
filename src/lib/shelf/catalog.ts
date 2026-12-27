@@ -26,7 +26,7 @@ export const sectionById = (id: Category): ShelfSection => sections.find((sectio
 
 export const stateLabel: Record<State, Record<Format, string>> = {
   done: { series: '看过', film: '看过', print: '读过', game: '玩过' },
-  doing: { series: '在看', film: '在看', print: '在读', game: '在玩' },
+  doing: { series: '在看', film: '在看', print: '在读', game: '正在玩' },
   wish: { series: '想看', film: '想看', print: '想读', game: '想玩' },
 };
 

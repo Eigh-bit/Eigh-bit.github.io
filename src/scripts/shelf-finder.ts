@@ -51,7 +51,7 @@ export function mountFinder(app: ShelfApp, editor: ShelfEditor, form: ShelfForm)
     if (!editor.isEditing()) return;
     const params = new URLSearchParams(location.search);
     const tab = params.get('shelf');
-    if (tab && tab !== 'all') category.value = tab;
+    category.value = tab && tab !== 'all' ? tab : 'anime';
     if (!dialog.open) dialog.showModal();
     query.focus();
     query.select();

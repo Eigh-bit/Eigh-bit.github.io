@@ -61,6 +61,8 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
   /** Labels that depend on the kind of work. */
   const syncCategory = () => {
     const format = formatFor(category.value as ShelfItem['category']);
+    const labels = format === 'game' ? ['玩过','正在玩','想玩'] : ['已阅','在读','想要'];
+    form.querySelectorAll('input[name="state"] + span').forEach((el,i) => el.textContent = labels[i]);
     const section = sectionById(category.value as ShelfItem['category']);
     dialog.querySelector('[data-creator-label]')!.textContent = section.creatorRole;
     dialog.querySelector('[data-length-label]')!.textContent = format === 'print' ? '页数' : format === 'game' ? '时长（小时）' : format === 'film' ? '片长（分钟）' : '集数';

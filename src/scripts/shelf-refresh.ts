@@ -1,6 +1,6 @@
-import type { ShelfApp } from './shelf-app';
+import type { ShelfApp, SteamSnapshot } from './shelf-app';
 import type { CoverIndex, ShelfItem } from '../lib/shelf/types';
-import { current } from '../lib/shelf/model';
+
 
 export function watchPublicShelf(app: ShelfApp, root: HTMLElement, blocked: () => boolean, published: (items: ShelfItem[], revision: number) => boolean) {
   if (!/^https?:$/.test(location.protocol) || !root.dataset.revision) return;
@@ -22,16 +22,12 @@ export function watchPublicShelf(app: ShelfApp, root: HTMLElement, blocked: () =
     try {
       const latest = await get('version', Math.floor(Date.now() / 10000));
       if (!Number.isSafeInteger(latest.revision) || latest.revision <= revision) return;
-      const data: {revision:number;items:ShelfItem[];covers:CoverIndex} = await get('snapshot',Math.floor(Date.now() / 10000));
+      const data: {revision:number;items:ShelfItem[];covers:CoverIndex;steam?:SteamSnapshot} = await get('snapshot',Math.floor(Date.now() / 10000));
       if (!reading() || app.items() !== before || data.revision !== latest.revision ||
         !Array.isArray(data.items) || !data.covers) return;
       if (!published(data.items, data.revision)) return;
-      app.replace(data.items, data.covers);
+      app.replace(data.items, data.covers, false, data.steam);
       revision = data.revision;
-      const total = document.querySelector('[data-stat="total"]');
-      const done = document.querySelector('[data-stat="done"]');
-      if (total) total.textContent = String(data.items.length);
-      if (done) done.textContent = String(data.items.filter(item => current(item).state === 'done').length);
     } catch {
       // Keep the embedded or previously loaded copy if offline or during deployment.
     } finally { checking = false; }

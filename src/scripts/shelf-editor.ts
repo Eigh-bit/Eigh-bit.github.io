@@ -228,7 +228,6 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     app.setEditing(false);
     if (deferred) {
       app.replace(confirmed?.items ?? publicItems, undefined, true);
-      refreshStats();
       hint('本机有待上传的修改 · 点此登录继续保存');
     } else showPublication();
     window.dispatchEvent(new Event('shelf:check'));
@@ -289,7 +288,6 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     onRemote: (items, saved) => {
       remember(saved);
       if (!sameItems(items, app.items())) app.replace(items);
-      refreshStats();
     },
   });
 
@@ -316,7 +314,6 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       setStatus(error instanceof AuthError ? 'auth' : 'error', '无法读取仓库里的书架');
     }
     app.setEditing(true);
-    refreshStats();
     if (pending.length && status !== 'auth') void queue.flush();
   };
 
@@ -332,7 +329,6 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       if (activeStore !== store || queue?.size || app.items() !== before) return;
       remember(remote.items);
       if (!sameItems(remote.items, app.items())) app.replace(remote.items);
-      refreshStats();
     } catch {
       // Offline: keep what is shown; the next save re-reads anyway.
     }
@@ -352,20 +348,11 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   });
 
   // ---- edits ----
-  const refreshStats = () => {
-    const items = app.items();
-    const total = document.querySelector('[data-stat="total"]');
-    const done = document.querySelector('[data-stat="done"]');
-    if (total) total.textContent = String(items.length);
-    if (done) done.textContent = String(items.filter((item) => current(item).state === 'done').length);
-  };
-
   const emit = (op: Op, files: QueueFile[] = []) => {
     if (!queue) return;
     rememberFocus();
     app.apply(op);
     queue.push(op, files);
-    refreshStats();
   };
 
   const itemById = (id: string | null) => app.items().find((item) => item.id === id) ?? null;
@@ -470,6 +457,13 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     if (!target || !item || !editing) return;
     const at = today();
     switch (target.dataset.edit) {
+      case 'platform':
+      case 'cleared': {
+        if (item.format !== 'game') break;
+        const patch = target.dataset.edit === 'platform' ? {platform: target.dataset.value} : {cleared: !item.cleared};
+        emit({kind: 'details', id: item.id, patch, at});
+        break;
+      }
       case 'state': {
         const to = target.dataset.value as 'done' | 'doing' | 'wish';
         const from = current(item).state;
@@ -589,7 +583,6 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       const ops = queue.restore();
       if (ops.length) {
         app.replace(applyOps(before, ops));
-        refreshStats();
         void queue.flush();
         return;
       }
@@ -600,7 +593,6 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       if (editing || queue?.size || before !== app.items() || hasPending()) return;
       remember(remote.items);
       if (!sameItems(remote.items,before)) app.replace(remote.items);
-      refreshStats();
       showPublication();
     } catch (error) {
       if (editing) return;
@@ -630,14 +622,12 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       if (confirmed) {
         confirmed = null;
         app.replace(publicItems, undefined, true);
-        refreshStats();
         showPublication();
       }
       return;
     }
     confirmed = cached;
     app.replace(cached.items);
-    refreshStats();
     showPublication();
   };
   window.addEventListener('storage', event => {
