@@ -1,5 +1,50 @@
 [
  {
+  "title": "海绵宝宝 第三季",
+  "category": "anime",
+  "year": 2002,
+  "aka": [
+   "SpongeBob SquarePants Season 3"
+  ],
+  "creators": [
+   "Alan Smart"
+  ],
+  "cast": [
+   "汤姆·肯尼",
+   "比尔·法格巴克",
+   "玛丽·乔·卡特利特",
+   "欧内斯特·博格宁",
+   "罗德格尔·邦帕斯",
+   "卡罗琳·劳伦斯"
+  ],
+  "press": null,
+  "length": 20,
+  "genres": [
+   "喜剧",
+   "动画"
+  ],
+  "source": "https://movie.douban.com/subject/3215138/",
+  "tags": [],
+  "id": "db3215138",
+  "cover": "media/shelf/db3215138.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "doing",
+    "start": "2026-12-28",
+    "end": null,
+    "rating": null,
+    "progress": {
+     "value": 0,
+     "all": 20,
+     "unit": "集"
+    },
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-28"
+ },
+ {
   "title": "海绵宝宝 第二季",
   "category": "anime",
   "year": 2000,
