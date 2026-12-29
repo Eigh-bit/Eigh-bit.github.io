@@ -150,13 +150,38 @@ test('updateDetails derives format from a new category', () => {
   assert.equal(updateDetails(make(), { category: 'game' }, today).format, 'game');
 });
 
-test('every edit stamps updated', () => {
-  const base = make({ state: 'doing', end: null, progress: { value: 0, all: 11, unit: '集' } });
+test('only state entry, rewatch and rating advance updated', () => {
+  const doing = make({ state: 'doing', end: null, rating: 3, progress: { value: 0, all: 11, unit: '集' } });
+  const done = make({ state: 'done', end: '2026-08-09', rating: 4 });
+  const wish = make({ state: 'wish', end: null, rating: null });
+
+  // Actions that should advance updated: rewatch, entering doing/done, re-rating.
   for (const next of [
-    setState(base, 'done', today), setProgress(base, 1, today), setRating(base, 3, today),
-    addNote(base, 'x', null, today), setTags(base, ['a'], today), updateDetails(base, { title: 'x' }, today),
-    setProgressTotal(base, 5, '集', today),
+    setState(done, 'doing', today),
+    setState(done, 'wish', today),
+    setState(doing, 'done', today),
+    setState(wish, 'doing', today),
+    setState(wish, 'done', today),
+    setRating(done, 5, today),
+    setProgress(doing, 11, today),
   ]) assert.equal(next.updated, today);
+
+  // Actions that should keep updated unchanged: tags, notes, progress ticks, total, reopen, details, clearing rating.
+  const noted = addNote(done, 'x', null, today);
+  for (const next of [
+    noted,
+    editNote(noted, noted.rounds[0].notes[0].id, 'y', today),
+    deleteNote(noted, noted.rounds[0].notes[0].id, today),
+    setTags(done, ['a'], today),
+    setProgress(doing, 1, today),
+    setProgressTotal(doing, 5, '集', today),
+    setState(doing, 'wish', today),
+    setRating(done, null, today),
+    updateDetails(done, { cleared: true }, today),
+  ]) assert.equal(next.updated, '2026-08-09');
+
+  // Re-applying the exact same rating is a no-op.
+  assert.equal(setRating(done, 4, today), done);
 });
 
 test('formatFor maps categories', () => {

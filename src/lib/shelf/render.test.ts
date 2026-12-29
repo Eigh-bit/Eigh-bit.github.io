@@ -108,9 +108,10 @@ test('editing detail shows controls only when editing', () => {
   const edit = new FakeElement('div');
   renderDetail(fakeDocument, edit as unknown as HTMLElement, doingItem(12), { base: '/', editing: true, allTags: ['治愈'] });
   const kinds = new Set(edit.findAll((el) => 'edit' in el.dataset).map((el) => el.dataset.edit));
-  for (const kind of ['state', 'progress', 'total', 'unit', 'rating', 'tag-input', 'note-text', 'note-ref', 'note-add', 'note-edit', 'note-delete', 'details', 'delete-item']) {
+  for (const kind of ['state', 'progress', 'total', 'unit', 'rating', 'tag-input', 'note-text', 'note-ref', 'note-add', 'note-edit', 'note-delete', 'delete-item']) {
     assert.ok(kinds.has(kind), `missing ${kind}`);
   }
+  assert.equal(kinds.has('details'), false, 'details edit button should be removed');
   const pressed = edit.findAll((el) => el.dataset.edit === 'state' && el.getAttribute('aria-pressed') === 'true');
   assert.deepEqual(pressed.map((el) => el.dataset.value), ['doing']);
   assert.equal(edit.findAll((el) => el.dataset.edit === 'rating').length, 10);

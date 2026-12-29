@@ -55,7 +55,7 @@ export interface ShelfItem {
   cover: string | null;
   /** Oldest first; the last one is the current round. */
   rounds: Round[];
-  /** Date of the last change; the shelf sorts by it. */
+  /** Date used for shelf ordering (added time, or latest rewatch / re-rating). */
   updated: string;
 }
 

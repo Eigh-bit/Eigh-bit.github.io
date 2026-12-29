@@ -1,8 +1,7 @@
-// The add/edit form's data: string values in, checked item fields out.
+// The add form's data: string values in, checked item fields out.
 // Kept free of the DOM so it can be tested directly.
 
-import type { Category, ShelfItem, SourceDetails } from './types.ts';
-import type { DetailsPatch } from './model.ts';
+import type { Category, SourceDetails } from './types.ts';
 
 export const CATEGORIES: Category[] = ['anime', 'tv', 'movie', 'variety', 'game', 'book', 'comic'];
 
@@ -78,23 +77,6 @@ export function parseForm(values: FormValues): { fields: FormFields; errors: For
   };
 }
 
-/** Prefill values for editing an item. */
-export function formValues(item: ShelfItem): FormValues {
-  return {
-    title: item.title,
-    category: item.category,
-    year: item.year ? String(item.year) : '',
-    aka: item.aka.join('、'),
-    creators: item.creators.join('、'),
-    cast: item.cast.join('、'),
-    press: item.press ?? '',
-    length: item.length ? String(item.length) : '',
-    genres: item.genres.join('、'),
-    tags: item.tags.join('、'),
-    source: item.source ?? '',
-  };
-}
-
 /** Prefill values from a picked search result. */
 export function valuesFromDetails(details: SourceDetails): FormValues {
   return {
@@ -110,17 +92,6 @@ export function valuesFromDetails(details: SourceDetails): FormValues {
     tags: '',
     source: details.source ?? '',
   };
-}
-
-const DETAIL_FIELDS = ['title', 'category', 'year', 'aka', 'creators', 'cast', 'press', 'length', 'genres', 'source'] as const;
-
-/** The detail fields the form changed (tags travel as their own op). */
-export function changedDetails(item: ShelfItem, fields: FormFields): DetailsPatch {
-  const patch: Record<string, unknown> = {};
-  for (const key of DETAIL_FIELDS) {
-    if (JSON.stringify(item[key]) !== JSON.stringify(fields[key])) patch[key] = fields[key];
-  }
-  return patch as DetailsPatch;
 }
 
 export const newItemId = (now = Date.now()) => `m${now.toString(36)}`;

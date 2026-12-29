@@ -321,7 +321,7 @@ export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: 
 
   if (ctx.editing) {
     const actions = el(doc, 'div', 'shelf-edit__actions');
-    actions.append(action(doc, 'details', '编辑信息'), action(doc, 'delete-item', '删除作品', 'shelf-edit__button shelf-edit__button--danger'));
+    actions.append(action(doc, 'delete-item', '删除作品', 'shelf-edit__button shelf-edit__button--danger'));
     info.append(actions);
   }
 

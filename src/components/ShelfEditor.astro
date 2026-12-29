@@ -77,18 +77,6 @@ import { sections } from '../lib/shelf/catalog';
       </button>
     </header>
     <div class="shelf-form__body">
-      <div class="shelf-form__cover">
-        <div class="shelf-form__drop" data-cover-drop tabindex="0" role="button" aria-label="选择封面图片">
-          <img data-cover-preview alt="" hidden />
-          <span class="shelf-form__drop-text" data-cover-text>拖入、粘贴或点击<br />选择封面</span>
-        </div>
-        <input type="file" accept="image/*" data-cover-file hidden />
-        <div class="shelf-form__cover-url">
-          <input type="url" placeholder="或粘贴图片链接" data-cover-url aria-label="封面图片链接" />
-          <button type="button" class="shelf-edit__button" data-cover-fetch>读取</button>
-        </div>
-        <p class="shelf-form__note" data-cover-error role="alert" hidden></p>
-      </div>
       <div class="shelf-form__fields">
         <label data-manual-field class="shelf-form__field shelf-form__field--wide">
           <span>标题 *</span>
@@ -101,45 +89,6 @@ import { sections } from '../lib/shelf/catalog';
             {sections.map((section) => <option value={section.id}>{section.label}</option>)}
           </select>
           <em data-error="category"></em>
-        </label>
-        <label class="shelf-form__field">
-          <span>年份</span>
-          <input name="year" inputmode="numeric" autocomplete="off" />
-          <em data-error="year"></em>
-        </label>
-        <label class="shelf-form__field shelf-form__field--wide">
-          <span>又名</span>
-          <input name="aka" autocomplete="off" placeholder="多个用顿号或逗号分开" />
-        </label>
-        <label class="shelf-form__field">
-          <span data-creator-label>作者 / 导演</span>
-          <input name="creators" autocomplete="off" />
-        </label>
-        <label class="shelf-form__field" data-field-cast>
-          <span>主演</span>
-          <input name="cast" autocomplete="off" />
-        </label>
-        <label class="shelf-form__field" data-field-press>
-          <span>出版</span>
-          <input name="press" autocomplete="off" />
-        </label>
-        <label class="shelf-form__field">
-          <span data-length-label>集数</span>
-          <input name="length" inputmode="numeric" autocomplete="off" />
-          <em data-error="length"></em>
-        </label>
-        <label class="shelf-form__field">
-          <span>类型</span>
-          <input name="genres" autocomplete="off" placeholder="如 科幻、悬疑" />
-        </label>
-        <label class="shelf-form__field">
-          <span>我的标签</span>
-          <input name="tags" autocomplete="off" />
-        </label>
-        <label class="shelf-form__field shelf-form__field--wide">
-          <span>来源链接</span>
-          <input name="source" type="url" autocomplete="off" placeholder="豆瓣 / Bangumi 条目地址" />
-          <em data-error="source"></em>
         </label>
         <fieldset class="shelf-form__field shelf-form__field--wide shelf-form__new" data-form-new>
           <legend>状态</legend>
@@ -161,7 +110,7 @@ import { sections } from '../lib/shelf/catalog';
     <p class="shelf-login__error" data-form-error role="alert" hidden></p>
     <footer class="shelf-form__actions">
       <button type="button" class="shelf-edit__button" data-form-cancel>取消</button>
-      <button type="submit" class="shelf-edit__button shelf-edit__button--primary" data-form-submit>保存</button>
+      <button type="submit" class="shelf-edit__button shelf-edit__button--primary" data-form-submit>加入书架</button>
     </footer>
   </form>
 </dialog>

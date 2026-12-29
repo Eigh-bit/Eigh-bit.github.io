@@ -496,9 +496,6 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       case 'note-delete':
         if (confirm('删除这条评语？')) emit({ kind: 'note-delete', id: item.id, noteId: target.dataset.noteId!, at });
         break;
-      case 'details':
-        document.dispatchEvent(new CustomEvent('shelf:edit-details', { detail: item }));
-        break;
       case 'delete-item':
         if (confirm(`从书架上删除《${item.title}》？这会删掉它所有的记录和评语。`)) emit({ kind: 'delete', id: item.id });
         break;

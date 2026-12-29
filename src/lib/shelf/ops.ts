@@ -68,6 +68,22 @@ function edit(item: ShelfItem, op: EditOp): ShelfItem {
   }
 }
 
+/** True when an edit should move the work ahead of older or same-day entries. */
+function bumpsOrder(prev: ShelfItem, next: ShelfItem, op: EditOp): boolean {
+  if (next === prev) return false;
+  if (next.updated !== prev.updated) return true;
+  if (op.kind === 'rating') return current(next).rating !== null;
+  if (op.kind === 'state') {
+    if (next.rounds.length > prev.rounds.length) return true;
+    const to = current(next).state;
+    const from = current(prev).state;
+    if (prev.format === 'game') return from === 'wish' && to !== 'wish';
+    return to === 'done' || (from === 'wish' && to === 'doing');
+  }
+  if (op.kind === 'progress') return current(next).state !== current(prev).state;
+  return false;
+}
+
 /** Apply one op. Ops on an unknown id leave the list unchanged. */
 export function applyOp(items: ShelfItem[], op: Op): ShelfItem[] {
   if (op.kind === 'create') {
@@ -76,8 +92,14 @@ export function applyOp(items: ShelfItem[], op: Op): ShelfItem[] {
   if (op.kind === 'delete') return items.filter((item) => item.id !== op.id);
   const index = items.findIndex((item) => item.id === op.id);
   if (index < 0) return items;
+  const prev = items[index];
+  const updated = edit(prev, op);
+  if (updated === prev) return items;
+  if (bumpsOrder(prev, updated, op)) {
+    return [updated, ...items.slice(0, index), ...items.slice(index + 1)];
+  }
   const next = items.slice();
-  next[index] = edit(items[index], op);
+  next[index] = updated;
   return next;
 }
 

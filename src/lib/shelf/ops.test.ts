@@ -54,9 +54,37 @@ test('details patch ignores unknown and protected keys', () => {
   assert.ok(!('junk' in next));
 });
 
-test('applyOps sorts by updated', () => {
-  const items = [item('a', '2026-03-01'), item('b', '2026-02-01')];
-  assert.deepEqual(applyOps(items, [{ kind: 'rating', id: 'b', rating: 3, at }]).map((x) => x.id), ['b', 'a']);
+test('applyOps only bumps order on rewatch or re-rating, not tags or notes', () => {
+  const items = [item('a', '2026-03-01', 'done'), item('b', '2026-02-01', 'done')];
+
+  // Tags and notes keep shelf order and updated unchanged.
+  const tagged = applyOps(items, [{ kind: 'tags', id: 'b', add: ['悬疑'], remove: [], at }]);
+  assert.deepEqual(tagged.map((x) => x.id), ['a', 'b']);
+  assert.equal(tagged[1].updated, '2026-02-01');
+
+  const noted = applyOps(items, [
+    { kind: 'note-add', id: 'b', noteId: 'n1', text: '不错', ref: null, at },
+    { kind: 'note-edit', id: 'b', noteId: 'n1', text: '很好', at },
+  ]);
+  assert.deepEqual(noted.map((x) => x.id), ['a', 'b']);
+  assert.equal(noted[1].updated, '2026-02-01');
+
+  // Re-rating bumps b ahead of a.
+  const rated = applyOps(items, [{ kind: 'rating', id: 'b', rating: 4.5, at }]);
+  assert.deepEqual(rated.map((x) => x.id), ['b', 'a']);
+  assert.equal(rated[0].updated, at);
+
+  // Starting a rewatch (二刷) bumps b ahead of a.
+  const rewatched = applyOps(items, [{ kind: 'state', id: 'b', to: 'doing', from: 'done', rounds: 1, at }]);
+  assert.deepEqual(rewatched.map((x) => x.id), ['b', 'a']);
+  assert.equal(rewatched[0].updated, at);
+
+  // Even on the same day, re-rating bumps ahead while tags/notes do not, and replaying the same rating is idempotent.
+  const sameDay = [item('a', at, 'done'), item('b', at, 'done')];
+  assert.deepEqual(applyOps(sameDay, [{ kind: 'tags', id: 'b', add: ['x'], remove: [], at }]).map((x) => x.id), ['a', 'b']);
+  const bumped = applyOps(sameDay, [{ kind: 'rating', id: 'b', rating: 5, at }]);
+  assert.deepEqual(bumped.map((x) => x.id), ['b', 'a']);
+  assert.deepEqual(applyOps(bumped, [{ kind: 'rating', id: 'b', rating: 5, at }]), bumped);
 });
 
 test('coalesce keeps last progress per id but keeps state ops in order', () => {

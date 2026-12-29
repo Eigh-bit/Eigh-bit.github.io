@@ -1,14 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { changedDetails, coverPath, formValues, newItemId, parseForm, splitList } from './form.ts';
-import type { ShelfItem } from './types.ts';
-
-const item: ShelfItem = {
-  id: 'db1', title: '四叠半神话大系', category: 'anime', format: 'series', year: 2010, aka: ['The Tatami Galaxy'],
-  creators: ['汤浅政明'], cast: [], press: null, length: 11, genres: ['动画'], tags: ['京都'], source: 'https://movie.douban.com/subject/1/',
-  cover: 'media/shelf/db1.webp', updated: '2026-08-09',
-  rounds: [{ state: 'done', start: null, end: '2026-08-09', rating: 4.5, progress: null, notes: [] }],
-};
+import { coverPath, newItemId, parseForm, splitList } from './form.ts';
 
 test('splitList accepts ASCII and CJK separators', () => {
   assert.deepEqual(splitList(' a, b，c、 d ;e；; '), ['a', 'b', 'c', 'd', 'e']);
@@ -33,20 +25,6 @@ test('parseForm requires a title and checks numbers and URLs', () => {
 
 test('parseForm rejects unknown categories', () => {
   assert.ok(parseForm({ title: 'x', category: 'opera' }).errors.category);
-});
-
-test('formValues round-trips through parseForm', () => {
-  const { fields, errors } = parseForm(formValues(item));
-  assert.deepEqual(errors, {});
-  assert.equal(fields.title, item.title);
-  assert.deepEqual(fields.aka, item.aka);
-  assert.equal(fields.year, 2010);
-  assert.equal(fields.source, item.source);
-});
-
-test('changedDetails keeps only edited keys and never tags', () => {
-  const { fields } = parseForm({ ...formValues(item), title: '四叠半', tags: '新标签' });
-  assert.deepEqual(changedDetails(item, fields), { title: '四叠半' });
 });
 
 test('newItemId and coverPath', () => {
