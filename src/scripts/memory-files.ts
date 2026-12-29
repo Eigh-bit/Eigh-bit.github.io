@@ -105,7 +105,7 @@ async function localStore<T>(key: string, items?: Memory[], removed: string[] = 
 }
 export const localNotes = (items?: Memory[], removed?: string[]) => localStore<Memory[]>('notes',items,removed);
 
-async function download(file: Attachment) {
+export async function download(file: Attachment) {
   const path = filePath(file.id);
   let blob = recent.get(file.id);
   if (!blob && preview) blob = await localStore<Blob>(file.id);

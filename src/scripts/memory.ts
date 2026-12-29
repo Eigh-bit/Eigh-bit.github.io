@@ -1,3 +1,4 @@
+import { growLeaf, memoryTree, water, STAR, topic, node } from './memory-tree';
 import { editFiles, attachTo, fileList, fileCount, localNotes, fileChanges } from './memory-files';
 import { filePath } from '../lib/memory-files';
 import { matchesMemory, change, parseTags, parts, type Memory } from '../lib/memory';
@@ -6,6 +7,8 @@ import { authorize, logOut, preview, resume } from '../lib/editor-access';
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const view = byId('mem-view');
+const refreshTree = memoryTree(view);
+water();
 const query = byId<HTMLInputElement>('query');
 query.addEventListener('input', render);
 const status = byId('mem-status');
@@ -17,19 +20,12 @@ const key = 'memory-preview-v1';
 let items: Memory[] = JSON.parse(byId('mem-data').textContent || '[]');
 if (preview) {
   try { items = JSON.parse(localStorage.getItem(key) || 'null') ?? items; } catch {}
-  status.textContent = '本地预览';
+  status.textContent = '仅保存在本机';
 }
 let store: GitHubStore<Memory> | undefined;
 let selected: Memory | undefined;
 let action: 'new' | 'edit' | 'delete' = 'new';
 let busy = false;
-
-function node<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') {
-  const el = document.createElement(tag);
-  el.className = cls;
-  el.textContent = text;
-  return el;
-}
 
 function header(item: Memory) {
   const row = node('div','mem-title');
@@ -39,13 +35,8 @@ function header(item: Memory) {
   return row;
 }
 
-const STAR = '星标';
 let category = '';
 const expanded = new Set<string>();
-
-function topic(item: Memory) {
-  return item.tags.find(t => t !== STAR) ?? '未分类';
-}
 
 function filters(list: Memory[]) {
   const group = byId('mem-filters');
@@ -57,8 +48,10 @@ function filters(list: Memory[]) {
   if (!counts.has(category)) category = '';
   group.replaceChildren();
   for (const [key,count] of [['',list.length] as const, ...counts]) {
-    const button = node('button','',key || '全部');
-    button.append(node('small','',String(count)));
+    const button = node('button');
+    button.append(node('span','',key || '全部'),node('small','',String(count)));
+    button.setAttribute('aria-label',(key||'全部')+'，'+count+' 条');
+    if(key.length>8)button.title=key;
     button.setAttribute('aria-pressed',String(category === key));
     button.onclick = () => {
       category = key;
@@ -87,12 +80,15 @@ function content(entry: Memory, compact = false) {
       }
       const host = new URL(part.href).hostname;
       const label = host === 'pan.quark.cn' ? '打开网盘' : host;
-      const link = node('a','',compact ? label + ' ↗' : part.text);
+      const solo=paragraph.trim()===part.text;
+      const link = node('a','',solo?label+' ↗':part.text);
+      link.setAttribute('aria-label',label+' '+part.href);
       link.title = part.href;
       link.href = part.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       p.append(link);
+      if(solo)p.append(node('span','address',part.text));
     }
     body.append(p);
   }
@@ -107,30 +103,15 @@ function leaf(item: Memory, index: number) {
   row.classList.toggle('starred',starred);
   const heading = node('h2');
   const toggle = node('button','mem-card');
-  const title = node('span','mem-title');
-  if (starred) title.append(node('span','mem-star','✦'));
-  title.append(node('span','mem-name',item.title),node('span','mem-tag',topic(item)));
-  if (item.attachments?.length) title.append(fileCount(item.attachments));
-  toggle.append(title,node('span','mem-chevron'));
   heading.append(toggle);
 
   const fold = node('div','mem-fold');
   fold.id = 'fold-' + index;
   toggle.setAttribute('aria-controls',fold.id);
-  const inner = node('div','mem-inner');
-  const full = node('a','mem-full','查看全文 ›');
-  full.href = '#' + item.id;
-  full.setAttribute('aria-label','查看全文：' + item.title);
-  const remove = node('button','mem-remove','删除');
-  remove.setAttribute('aria-label','删除记忆：' + item.title);
-  remove.onclick = () => open('delete',item);
-  const actions = node('div','mem-actions');
-  actions.append(full,remove);
-  fold.append(inner);
-  row.append(memoryDate(item),heading,fold);
+  row.append(heading,fold);
+  growLeaf(row,item.id);
 
   function reveal(show: boolean) {
-    if (show && !inner.childElementCount) inner.append(content(item,true),actions);
     row.classList.toggle('expanded',show);
     fold.inert = !show;
     toggle.setAttribute('aria-expanded',String(show));
@@ -139,20 +120,19 @@ function leaf(item: Memory, index: number) {
   }
   reveal(expanded.has(item.id));
   toggle.onclick = () => reveal(!expanded.has(item.id));
+  row.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&expanded.has(item.id)){reveal(false);toggle.focus({preventScroll:true});}
+  });
   return row;
 }
 
 function renderRows(list: Memory[]) {
   const term = query.value.trim();
   let count = 0;
-  let year = '';
   const fragment = document.createDocumentFragment();
   list.forEach((item,i) => {
     if (category && topic(item) !== category) return;
     if (term && !matchesMemory(item,term)) return;
-    const nextYear = item.date.slice(0,4);
-    if (year && year !== nextYear) fragment.append(node('h2','mem-year',nextYear));
-    year = nextYear;
     fragment.append(leaf(item,i));
     count++;
   });
@@ -160,17 +140,18 @@ function renderRows(list: Memory[]) {
   byId('mem-count').textContent = countText;
   if (!count) fragment.append(node('p','mem-empty',term ? '没有匹配的记忆，换个关键词试试。' : '还没有留下记忆。'));
   view.replaceChildren(fragment);
+  refreshTree(items,!!term || !!category);
 }
 
 function render() {
   const id = location.hash.slice(1);
   const list = [...items].sort((a,b) => b.date.localeCompare(a.date));
   byId('mem-search').hidden = !!id;
-  view.replaceChildren();
+  if (id) { view.replaceChildren(); refreshTree(items); }
   const current = list.find(m => m.id === id);
   document.title = (current ? current.title + ' · ' : '') + '记忆 Memory | Shiyao Chen';
   if (id) {
-    const back = node('a','mem-back','←  全部记忆');
+    const back = node('a','mem-back','←  返回列表');
     back.href = '#';
     view.append(back);
     if (!current) { view.append(node('p','mem-empty','这条记忆已移走。')); return; }
@@ -266,7 +247,8 @@ form.onsubmit = async event => {
     const files = fileChanges(selected,next);
     if (preview) {
       const updated = change(items,selected,next);
-      await localNotes(updated,files.removed);
+      try { await localNotes(updated,files.removed); }
+      catch { throw new Error('浏览器无法保存，请检查此页面的本地存储权限及剩余空间。'); }
       items = updated;
     } else if (store) {
       const latest = await store.read();
@@ -279,6 +261,7 @@ form.onsubmit = async event => {
     files.remember();
     dialog.close();
     if (selected && !next) expanded.delete(selected.id);
+    if(action==='new'){category='';query.value='';listPosition=0;}
     location.hash = next?.id ?? '';
     render();
   } catch (error) {
@@ -309,7 +292,7 @@ window.addEventListener('hashchange', () => {
   window.scrollTo(0, location.hash ? 0 : listPosition);
 });
 if (preview) {
-  byId('file-help').textContent = '最多 3 个，合计 5 MB。预览文件仅保存在当前浏览器。';
+  byId('file-help').textContent = '仅保存在当前浏览器，不会发布。最多 3 个附件，合计 5 MB。';
   localNotes().then(saved => { if (saved) items = saved; })
     .catch(() => { status.textContent = '当前浏览器不支持本地保存'; }).finally(render);
 } else render();
