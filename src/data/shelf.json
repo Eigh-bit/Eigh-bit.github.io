@@ -1,5 +1,43 @@
 [
  {
+  "title": "链锯人",
+  "category": "anime",
+  "year": 2022,
+  "aka": [
+   "チェンソーマン",
+   "Chainsaw Man",
+   "电锯人"
+  ],
+  "creators": [
+   "中山竜"
+  ],
+  "cast": [],
+  "press": null,
+  "length": 12,
+  "genres": [
+   "MAPPA",
+   "漫画改",
+   "藤本树",
+   "战斗"
+  ],
+  "source": "https://bgm.tv/subject/321885",
+  "tags": [],
+  "id": "bgm321885",
+  "cover": "media/shelf/bgm321885.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "拳愿奥米迦",
   "category": "comic",
   "year": 2019,
