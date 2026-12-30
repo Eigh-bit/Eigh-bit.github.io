@@ -14961,7 +14961,9 @@
    "动画",
    "冒险"
   ],
-  "tags": [],
+  "tags": [
+   "少年"
+  ],
   "source": "https://movie.douban.com/subject/35427283",
   "cover": "media/shelf/db35427283.webp",
   "rounds": [
