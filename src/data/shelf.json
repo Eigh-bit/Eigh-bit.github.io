@@ -1,5 +1,43 @@
 [
  {
+  "title": "莫里哀：音乐剧",
+  "category": "movie",
+  "year": 2025,
+  "aka": [
+   "Molière",
+   "le spectacle musical"
+  ],
+  "creators": [
+   "Ladislas Chollat"
+  ],
+  "cast": [
+   "David Alexis",
+   "Abi Bernadoth",
+   "Lou Jean",
+   "Shaina Pronzola",
+   "Tommy Tremblay"
+  ],
+  "press": null,
+  "length": null,
+  "genres": [],
+  "source": "https://movie.douban.com/subject/37442893/",
+  "tags": [],
+  "id": "db37442893",
+  "cover": "media/shelf/db37442893.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "耶稣基督万世巨星",
   "category": "movie",
   "year": 2000,
