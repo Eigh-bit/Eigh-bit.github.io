@@ -17535,40 +17535,6 @@
   "updated": "2026-01-16"
  },
  {
-  "id": "dbcus_6968e3d16d938a9ad5081b84",
-  "title": "电锯人 剧场版：蕾塞篇",
-  "category": "movie",
-  "format": "film",
-  "year": null,
-  "aka": [],
-  "creators": [],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [],
-  "tags": [],
-  "source": "",
-  "cover": null,
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-01-15",
-    "rating": 5,
-    "progress": null,
-    "notes": [
-     {
-      "id": "n1",
-      "text": "神中神",
-      "ref": null,
-      "date": "2026-01-15"
-     }
-    ]
-   }
-  ],
-  "updated": "2026-01-15"
- },
- {
   "id": "db36638192",
   "title": "败犬女主太多了！",
   "category": "anime",
