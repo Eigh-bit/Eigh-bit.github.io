@@ -16424,7 +16424,9 @@
   "press": "四川文艺出版社",
   "length": 272,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "悬疑"
+  ],
   "source": "https://book.douban.com/subject/35459904/",
   "cover": "media/shelf/db35459904.webp",
   "rounds": [
