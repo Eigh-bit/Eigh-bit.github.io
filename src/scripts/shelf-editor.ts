@@ -1,10 +1,10 @@
 // Owner editing on the live page. The detail dialog's controls (drawn by
-// renderEditPanel) are handled here by their data-edit kind: each one turns
-// into an Op, applied at once on the page and queued for a commit.
+// renderEditPanel) collect changes locally before the footer confirms them.
 
 import type { ShelfApp } from './shelf-app';
 import type { Op } from '../lib/shelf/ops';
 import type { ShelfItem, Unit } from '../lib/shelf/types';
+import { renderEditPanel, renderRound } from '../lib/shelf/render';
 import { applyOps } from '../lib/shelf/ops';
 import { current, newNoteId, setProgress } from '../lib/shelf/model';
 import { AuthError, GitHubStore } from '../lib/shelf/github';
@@ -223,7 +223,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     queue?.stop();
     activeStore = null;
     editing = false;
-    resetStatus();
+    resetDraft();
     queue = null;
     keyRoot.classList.remove('is-editing');
     delete keyRoot.dataset.status;
@@ -396,14 +396,80 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     toastTimer = window.setTimeout(() => { toast.hidden = true; }, 260);
   };
 
-  // Never enqueue status changes until the footer button is pressed.
+  function commitDraft(ops: Op[]) {
+    if (!queue || !ops.length) return;
+    app.replace(applyOps(app.items(), ops));
+    queue.pushMany(ops);
+  }
+
+  // Never enqueue detail drafts until the footer button is pressed.
+  const tagChanges = new Set<string>();
+  const noteChanges = new Map<string, Extract<Op, { kind: 'note-add' | 'note-delete' | 'note-edit' }>>();
+  let rating: number | null | undefined;
+  let inline: { id: string; text: string } | undefined;
+
+  function newRound(item: ShelfItem) {
+    return pending?.from === 'done' && item.format !== 'game';
+  }
+
+  function collect(item: ShelfItem, includeInputs: boolean): Op[] {
+    const id = item.id, at = today();
+    const ops: Op[] = [];
+    const add = [...tagChanges].filter(tag => !item.tags.includes(tag));
+    let remove = [...tagChanges].filter(tag => item.tags.includes(tag));
+    if (includeInputs) {
+      for (const tag of splitTags(drafts.tag)) {
+        if (item.tags.includes(tag)) remove = remove.filter(t => t !== tag);
+        else if (!add.includes(tag)) add.push(tag);
+      }
+    }
+    if (add.length || remove.length) ops.push({ kind: 'tags', id, add, remove, at });
+    const baseRating = newRound(item) ? null : current(item).rating;
+    if (rating !== undefined && rating !== baseRating) {
+      ops.push({ kind: 'rating', id, rating, rounds: item.rounds.length + Number(newRound(item)), at });
+    }
+    const notes = new Map(noteChanges);
+    if (includeInputs && inline) {
+      const text = inline.text.trim();
+      const previous = notes.get(inline.id);
+      if (previous?.kind === 'note-add') notes.set(inline.id, { ...previous, text });
+      else {
+        const original = item.rounds.flatMap(r => r.notes).find(n => n.id === inline!.id);
+        if (original?.text === text) notes.delete(inline.id);
+        else notes.set(inline.id, { kind: 'note-edit', id, noteId: inline.id, text, at });
+      }
+    }
+    ops.push(...notes.values());
+    if (includeInputs && drafts.text.trim()) {
+      ops.push({ kind: 'note-add', id, text: drafts.text.trim(), ref: drafts.ref.trim() || null, at });
+    }
+    return ops;
+  }
+
+  const splitTags = (value: string) => [...new Set(value.split(/[,，]/).map(t => t.trim()).filter(Boolean))];
+
+  function updateSave(item: ShelfItem) {
+    const save = detailBody.querySelector<HTMLButtonElement>('[data-edit="state-save"]')!;
+    save.disabled = !pending && pendingCleared === undefined && !collect(item, true).length;
+  }
+
+  function redrawDraft(item: ShelfItem) {
+    rememberFocus();
+    app.openDetail(item.id);
+  }
   type State = ReturnType<typeof current>['state'];
   let pending: { from: State; to: State; rounds: number; progress?: number } | null = null;
   let pendingCleared: boolean | undefined;
 
-  function resetStatus() {
+  function resetDraft() {
     pending = null;
     pendingCleared = undefined;
+    tagChanges.clear();
+    noteChanges.clear();
+    rating = undefined;
+    inline = undefined;
+    drafts = { id: '', text: '', ref: '', tag: '' };
+    openField = '';
   }
 
   function syncStatus(item: ShelfItem) {
@@ -427,8 +493,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       range.value = number.value = String(value);
       range.closest<HTMLElement>('.shelf-edit__progress')?.style.setProperty('--progress', String(Math.min(1, value / (Number(range.max) || 1))));
     }
-    const save = detailBody.querySelector<HTMLButtonElement>('[data-edit="state-save"]')!;
-    save.disabled = !pending && pendingCleared === undefined;
+    updateSave(item);
   }
 
   const progressTo = (item: ShelfItem, value: number) => {
@@ -457,7 +522,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   const rememberFocus = () => { focusKey = keyOf(document.activeElement); };
 
   let openField = '';
-  detailBody.closest('dialog')?.addEventListener('close', () => { openField = ''; resetStatus(); });
+  detailBody.closest('dialog')?.addEventListener('close', resetDraft);
 
   function showField(root: HTMLElement, key: string) {
     openField = key;
@@ -470,7 +535,23 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   }
 
   app.onDetail((item, info) => {
-    if (drafts.id !== item.id) resetStatus();
+    if (drafts.id !== item.id) resetDraft();
+    const ops = collect(item, false);
+    const preview = applyOps([item], ops)[0];
+    if (ops.length || newRound(item)) {
+      const panelItem = newRound(item) ? { ...preview, rounds: preview.rounds.map((round, i) =>
+        i === preview.rounds.length - 1 ? { ...round, rating: rating ?? null } : round) } : preview;
+      const tags = [...new Set(app.items().flatMap(entry => entry.tags))];
+      info.querySelector('.shelf-edit')!.replaceWith(renderEditPanel(document, panelItem, tags));
+      if (noteChanges.size) {
+        const rounds = info.querySelector('.shelf-rounds')!;
+        rounds.replaceChildren();
+        for (let i = preview.rounds.length - 1; i >= 0; i--) {
+          rounds.append(renderRound(document, preview, i, preview.rounds.length > 1, true));
+        }
+      }
+    }
+    if (inline) editNoteInline(preview, inline.id, false);
     syncStatus(item);
     showField(info, drafts.id === item.id ? openField : '');
     if (drafts.id !== item.id) drafts = { id: item.id, text: '', ref: '', tag: '' };
@@ -487,22 +568,23 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   });
 
   const addTag = (item: ShelfItem, input: HTMLInputElement) => {
-    const added = input.value.split(/[,，]/).map((tag) => tag.trim()).filter(Boolean);
-    input.value = '';
+    for (const tag of splitTags(input.value)) {
+      if (item.tags.includes(tag)) tagChanges.delete(tag);
+      else tagChanges.add(tag);
+    }
     drafts.tag = '';
-    if (!added.length) return;
-    const add = [...new Set(added)].filter((tag) => !item.tags.includes(tag));
-    if (!add.length) return;
-    emit({ kind: 'tags', id: item.id, add, remove: [], at: today() });
+    redrawDraft(item);
   };
 
-  const editNoteInline = (item: ShelfItem, noteId: string) => {
+  const editNoteInline = (item: ShelfItem, noteId: string, focus = true) => {
     const block = detailBody.querySelector<HTMLElement>(`.shelf-note[data-note-id="${CSS.escape(noteId)}"]`);
     const note = item.rounds.flatMap((round) => round.notes).find((entry) => entry.id === noteId);
     if (!block || !note) return;
     const area = document.createElement('textarea');
     area.className = 'shelf-edit__textarea';
-    area.value = note.text;
+    if (!inline) inline = { id: noteId, text: note.text };
+    area.value = inline.text;
+    area.dataset.edit = 'inline-note';
     area.rows = Math.min(10, Math.max(3, note.text.split('\n').length + 1));
     area.setAttribute('aria-label', '编辑评语');
     const row = document.createElement('div');
@@ -511,20 +593,13 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     cancel.type = 'button';
     cancel.className = 'shelf-edit__button';
     cancel.textContent = '取消';
-    const save = document.createElement('button');
-    save.type = 'button';
-    save.className = 'shelf-edit__button shelf-edit__button--primary';
-    save.textContent = '保存';
-    row.append(cancel, save);
+    row.append(cancel);
     block.replaceChildren(area, row);
     block.classList.add('is-editing');
-    area.focus();
-    cancel.addEventListener('click', () => app.openDetail(item.id));
-    save.addEventListener('click', () => {
-      const text = area.value.trim();
-      if (!text && !confirm('评语为空，将删除这条评语。继续？')) return;
-      if (text === note.text) app.openDetail(item.id);
-      else emit({ kind: 'note-edit', id: item.id, noteId, text, at: today() });
+    if (focus) area.focus();
+    cancel.addEventListener('click', () => {
+      inline = undefined;
+      app.openDetail(item.id);
     });
   };
 
@@ -556,33 +631,45 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         const from = current(item).state;
         if (to === from) pending = null;
         else if (to !== pending?.to) pending = { from, to, rounds: item.rounds.length };
-        syncStatus(item);
+        redrawDraft(item);
         break;
       }
       case 'state-save': {
+        if (inline && !inline.text.trim() && !confirm('评语为空，将删除这条评语。继续？')) break;
+        const ops: Op[] = [];
         const change = pending;
         const cleared = pendingCleared;
-        resetStatus();
-        syncStatus(item);
+
         if (change) {
           const { from, to, rounds, progress } = change;
           if (progress === undefined) {
-            emit({ kind: 'state', id: item.id, from, to, rounds, at });
+            ops.push({ kind: 'state', id: item.id, from, to, rounds, at });
           } else {
-            emit({ kind: 'progress', id: item.id, value: progress, rounds, at });
+            ops.push({ kind: 'progress', id: item.id, value: progress, rounds, at });
             if (to === 'done') showToast('《' + item.title + '》已归入已阅', () => emit({ kind: 'reopen', id: item.id, rounds, at: today() }));
           }
         }
-        if (cleared !== undefined) emit({ kind: 'details', id: item.id, patch: { cleared }, at });
+        if (cleared !== undefined) ops.push({ kind: 'details', id: item.id, patch: { cleared }, at });
+        for (const op of collect(item, true)) {
+          if (op.kind === 'note-add' && !op.noteId) op.noteId = newNoteId();
+          ops.push(op);
+        }
+        resetDraft();
+        commitDraft(ops);
         break;
       }
       case 'rating': {
         const value = Number(target.dataset.value);
-        emit({ kind: 'rating', id: item.id, rating: current(item).rating === value ? null : value, rounds: item.rounds.length, at });
+        const base = newRound(item) ? null : current(item).rating;
+        const next = (rating === undefined ? base : rating) === value ? null : value;
+        rating = next === base ? undefined : next;
+        redrawDraft(item);
         break;
       }
       case 'tag-remove':
-        emit({ kind: 'tags', id: item.id, add: [], remove: [target.dataset.value!], at });
+        if (item.tags.includes(target.dataset.value!)) tagChanges.add(target.dataset.value!);
+        else tagChanges.delete(target.dataset.value!);
+        redrawDraft(item);
         break;
       case 'note-add': {
         const text = detailBody.querySelector<HTMLTextAreaElement>('[data-edit="note-text"]')!.value.trim();
@@ -594,14 +681,26 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         drafts.text = '';
         drafts.ref = '';
         openField = '';
-        emit({ kind: 'note-add', id: item.id, noteId: newNoteId(), text, ref: ref || null, at });
+        const noteId = newNoteId();
+        noteChanges.set(noteId, { kind: 'note-add', id: item.id, noteId, text, ref: ref || null, at });
+        redrawDraft(item);
         break;
       }
       case 'note-edit':
-        editNoteInline(item, target.dataset.noteId!);
+        event.stopPropagation();
+        if (inline) {
+          detailBody.querySelector<HTMLElement>('[data-edit="inline-note"]')?.focus();
+          break;
+        }
+        editNoteInline(applyOps([item], collect(item, false))[0], target.dataset.noteId!);
         break;
       case 'note-delete':
-        if (confirm('删除这条评语？')) emit({ kind: 'note-delete', id: item.id, noteId: target.dataset.noteId!, at });
+        if (confirm('删除这条评语？')) {
+          const noteId = target.dataset.noteId!;
+          if (noteChanges.get(noteId)?.kind === 'note-add') noteChanges.delete(noteId);
+          else noteChanges.set(noteId, { kind: 'note-delete', id: item.id, noteId, at });
+          redrawDraft(item);
+        }
         break;
       case 'delete-item':
         if (confirm(`从书架上删除《${item.title}》？这会删掉它所有的记录和评语。`)) emit({ kind: 'delete', id: item.id });
@@ -621,6 +720,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         if (number) number.value = target.value;
         break;
       }
+      case 'inline-note': if (inline) inline.text = target.value; break;
       case 'note-text': drafts.text = target.value; break;
       case 'note-ref': drafts.ref = target.value; break;
       case 'tag-input': {
@@ -631,6 +731,8 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         break;
       }
     }
+    const item = openItem();
+    if (item && editing) updateSave(item);
   });
 
   detailBody.addEventListener('change', (event) => {

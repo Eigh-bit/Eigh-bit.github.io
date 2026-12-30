@@ -466,7 +466,7 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
   const input = el(doc, 'input', 'shelf-edit__tag-input');
   input.type = 'text';
   input.dataset.edit = 'tag-input';
-  input.setAttribute('placeholder', '添加标签，回车确认');
+  input.setAttribute('placeholder', '输入标签，回车分隔');
   input.setAttribute('list', 'shelf-edit-tags');
   input.setAttribute('aria-label', '添加标签');
   const list = el(doc, 'datalist');
@@ -496,7 +496,7 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
   ref.setAttribute('placeholder', `位置（如 第43${({ series: '集', film: '分钟', print: '页', game: '章' } as const)[item.format]}），可不填`);
   ref.setAttribute('aria-label', '位置');
   const row = el(doc, 'div', 'shelf-edit__note-row');
-  row.append(ref, action(doc, 'note-add', '添加评语', 'shelf-edit__button shelf-edit__button--primary'));
+  row.append(ref, action(doc, 'note-add', '暂存评语', 'shelf-edit__button shelf-edit__button--primary'));
   note.append(text, row);
   const noteField = field(doc, item.rounds.length > 1 ? `${roundLabel(item.rounds.length - 1)}评语` : '评语', note, 'shelf-edit__field shelf-edit__field--note');
   noteField.id = 'shelf-edit-note';
