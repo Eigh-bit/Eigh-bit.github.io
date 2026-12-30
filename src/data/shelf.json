@@ -16292,7 +16292,10 @@
   "press": "南海出版公司",
   "length": 1248,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "村上春树",
+   "科幻"
+  ],
   "source": "https://book.douban.com/subject/20428299/",
   "cover": "media/shelf/db20428299.webp",
   "rounds": [
