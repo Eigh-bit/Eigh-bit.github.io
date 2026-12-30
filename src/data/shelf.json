@@ -28,9 +28,11 @@
    "传记"
   ],
   "source": "https://movie.douban.com/subject/1958976/",
-  "tags": [],
+  "tags": [
+   "音乐剧"
+  ],
   "id": "db1958976",
-  "cover": null,
+  "cover": "media/shelf/db1958976.webp",
   "format": "film",
   "rounds": [
    {
