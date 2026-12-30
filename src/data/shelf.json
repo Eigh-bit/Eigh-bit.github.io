@@ -11082,7 +11082,10 @@
    "科幻",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "科幻",
+   "EVA"
+  ],
   "source": "https://movie.douban.com/subject/1457573/",
   "cover": "media/shelf/db1457573.webp",
   "rounds": [
