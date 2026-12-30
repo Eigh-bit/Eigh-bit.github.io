@@ -1,5 +1,44 @@
 [
  {
+  "title": "欺诈游戏",
+  "category": "comic",
+  "year": 2005,
+  "aka": [
+   "LIAR GAME",
+   "詐欺游戲",
+   "ライアーゲーム",
+   "LG"
+  ],
+  "creators": [
+   "甲斐谷忍"
+  ],
+  "cast": [],
+  "press": "集英社",
+  "length": 201,
+  "genres": [
+   "漫画",
+   "甲斐谷忍",
+   "推理",
+   "智斗"
+  ],
+  "source": "https://bgm.tv/subject/1651",
+  "tags": [],
+  "id": "bgm1651",
+  "cover": "media/shelf/bgm1651.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "弥留之国的爱丽丝",
   "category": "comic",
   "year": 2011,
