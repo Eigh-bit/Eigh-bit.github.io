@@ -13733,7 +13733,10 @@
    "科幻",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "EVA",
+   "剧场版"
+  ],
   "source": "https://movie.douban.com/subject/2567646",
   "cover": "media/shelf/db2567646.webp",
   "rounds": [
@@ -13778,7 +13781,10 @@
    "科幻",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "EVA",
+   "剧场版"
+  ],
   "source": "https://movie.douban.com/subject/1968790",
   "cover": "media/shelf/db1968790.webp",
   "rounds": [
