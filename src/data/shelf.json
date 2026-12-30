@@ -1,5 +1,45 @@
 [
  {
+  "title": "猫",
+  "category": "movie",
+  "year": 1998,
+  "aka": [
+   "Great Performances: Cats"
+  ],
+  "creators": [
+   "戴维·马利特"
+  ],
+  "cast": [
+   "伊莲·佩姬",
+   "约翰·米尔斯",
+   "肯·帕吉",
+   "罗斯玛丽·福特",
+   "Michael Gruber",
+   "约翰·帕特里奇"
+  ],
+  "press": null,
+  "length": 120,
+  "genres": [
+   "音乐"
+  ],
+  "source": "https://movie.douban.com/subject/24882759/",
+  "tags": [],
+  "id": "db24882759",
+  "cover": null,
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "悲惨世界",
   "category": "movie",
   "year": 2012,
@@ -28,7 +68,9 @@
    "歌舞"
   ],
   "source": "https://movie.douban.com/subject/6860160/",
-  "tags": [],
+  "tags": [
+   "音乐剧"
+  ],
   "id": "db6860160",
   "cover": "media/shelf/db6860160.webp",
   "format": "film",
