@@ -15974,7 +15974,11 @@
   "press": "台海出版社",
   "length": null,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "雾切",
+   "轻小说",
+   "悬疑"
+  ],
   "source": "https://book.douban.com/subject/36136682/",
   "cover": "media/shelf/db36136682.webp",
   "rounds": [
