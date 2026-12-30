@@ -11131,7 +11131,10 @@
    "科幻",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "EVA",
+   "剧场版"
+  ],
   "source": "https://movie.douban.com/subject/10428501/",
   "cover": "media/shelf/db10428501.webp",
   "rounds": [
