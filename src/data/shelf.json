@@ -12774,7 +12774,9 @@
    "爱情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "爱情"
+  ],
   "source": "https://movie.douban.com/subject/3184594/",
   "cover": "media/shelf/db3184594.webp",
   "rounds": [
