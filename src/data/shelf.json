@@ -11835,7 +11835,10 @@
    "奇幻",
    "冒险"
   ],
-  "tags": [],
+  "tags": [
+   "Re0",
+   "奇幻"
+  ],
   "source": "https://movie.douban.com/subject/30353116/",
   "cover": "media/shelf/db30353116.webp",
   "rounds": [
