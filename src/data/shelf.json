@@ -12601,7 +12601,10 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "爱情",
+   "后宫"
+  ],
   "source": "https://movie.douban.com/subject/25850625/",
   "cover": "media/shelf/db25850625.webp",
   "rounds": [
@@ -12642,7 +12645,9 @@
    "爱情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "春物"
+  ],
   "source": "https://movie.douban.com/subject/32493713/",
   "cover": "media/shelf/db32493713.webp",
   "rounds": [
