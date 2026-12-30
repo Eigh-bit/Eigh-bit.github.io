@@ -6,7 +6,8 @@ import type { ShelfApp } from './shelf-app';
 import type { Op } from '../lib/shelf/ops';
 import type { ShelfItem, Unit } from '../lib/shelf/types';
 import { applyOps } from '../lib/shelf/ops';
-import { current, newNoteId } from '../lib/shelf/model';
+import { stateLabel } from '../lib/shelf/catalog';
+import { current, newNoteId, roundLabel, setProgress } from '../lib/shelf/model';
 import { AuthError, GitHubStore } from '../lib/shelf/github';
 import { CONFIRMED, readConfirmed, type Confirmed } from '../lib/shelf/confirmed';
 import { QUEUE_KEY, SaveQueue, type QueueFile, type SaveStatus, type ShelfStore } from '../lib/shelf/queue';
@@ -395,16 +396,63 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     toastTimer = window.setTimeout(() => { toast.hidden = true; }, 260);
   };
 
+  // Never enqueue a status change until the user explicitly accepts it.
+  const confirmStatus = (item: ShelfItem, message: string, accept: () => void, cancel?: () => void) => {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'shelf-edit__confirm';
+    dialog.setAttribute('aria-labelledby', 'shelf-confirm-title');
+    dialog.setAttribute('aria-describedby', 'shelf-confirm-message');
+    const title = document.createElement('strong');
+    title.id = 'shelf-confirm-title';
+    title.textContent = item.title;
+    const description = document.createElement('p');
+    description.id = 'shelf-confirm-message';
+    description.textContent = message;
+    const actions = document.createElement('div');
+    actions.className = 'shelf-edit__note-row shelf-edit__note-row--end';
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'shelf-edit__button';
+    back.textContent = '取消';
+    back.autofocus = true;
+    back.onclick = () => dialog.close();
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'shelf-edit__button shelf-edit__button--primary';
+    ok.textContent = '确认';
+    ok.onclick = () => dialog.close('confirm');
+    actions.append(back, ok);
+    dialog.append(title, description, actions);
+    dialog.addEventListener('click', event => {
+      event.stopPropagation();
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      if (!editing || openItem() !== item) return;
+      if (dialog.returnValue === 'confirm') accept();
+      else cancel?.();
+    }, { once: true });
+    detailBody.querySelector('.shelf-edit')!.append(dialog);
+    dialog.showModal();
+  };
+
   /** Move progress; reaching the end files the work under done, with an undo. */
   const progressTo = (item: ShelfItem, value: number) => {
     if (!Number.isFinite(value)) return;
-    const wasDone = current(item).state === 'done';
-    emit({ kind: 'progress', id: item.id, value, rounds: item.rounds.length, at: today() });
-    const after = itemById(item.id);
-    if (after && !wasDone && current(after).state === 'done') {
-      const rounds = after.rounds.length;
-      showToast(`《${after.title}》已归入已阅`, () => emit({ kind: 'reopen', id: item.id, rounds, at: today() }));
-    }
+    const at = today();
+    const from = current(item).state;
+    const to = current(setProgress(item, value, at)).state;
+    const save = () => {
+      emit({ kind: 'progress', id: item.id, value, rounds: item.rounds.length, at });
+      if (from !== 'done' && to === 'done') {
+        const rounds = item.rounds.length;
+        showToast('《' + item.title + '》已归入已阅', () => emit({ kind: 'reopen', id: item.id, rounds, at: today() }));
+      }
+    };
+    if (from === to) save();
+    else confirmStatus(item, '保存此进度会将状态改为「' + stateLabel[to][item.format] + '」，确认更改吗？',
+      save, () => app.openDetail(item.id));
   };
 
   // Drafts survive the redraw that follows every edit.
@@ -506,13 +554,20 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       case 'cleared': {
         if (item.format !== 'game') break;
         const patch = target.dataset.edit === 'platform' ? {platform: target.dataset.value} : {cleared: !item.cleared};
-        emit({kind: 'details', id: item.id, patch, at});
+        const save = () => emit({kind: 'details', id: item.id, patch, at});
+        if (target.dataset.edit === 'cleared') {
+          confirmStatus(item, item.cleared ? '取消「已通关」标记吗？' : '标记为「已通关」吗？', save);
+        } else save();
         break;
       }
       case 'state': {
         const to = target.dataset.value as 'done' | 'doing' | 'wish';
         const from = current(item).state;
-        if (from !== to) emit({ kind: 'state', id: item.id, to, from, rounds: item.rounds.length, at });
+        if (from === to) break;
+        const next = from === 'done' && item.format !== 'game'
+          ? '确认后将开始' + roundLabel(item.rounds.length) + '。' : '';
+        const message = '从「' + stateLabel[from][item.format] + '」改为「' + stateLabel[to][item.format] + '」？' + next;
+        confirmStatus(item, message, () => emit({ kind: 'state', id: item.id, to, from, rounds: item.rounds.length, at }));
         break;
       }
       case 'rating': {
