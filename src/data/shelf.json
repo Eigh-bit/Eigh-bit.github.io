@@ -16086,7 +16086,10 @@
   "press": "台海出版社",
   "length": 216,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "轻小说",
+   "雾切"
+  ],
   "source": "https://book.douban.com/subject/36186301/",
   "cover": "media/shelf/db36186301.webp",
   "rounds": [
