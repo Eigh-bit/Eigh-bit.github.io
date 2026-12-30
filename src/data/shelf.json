@@ -14931,7 +14931,10 @@
    "动画",
    "奇幻"
   ],
-  "tags": [],
+  "tags": [
+   "奇幻",
+   "悬疑"
+  ],
   "source": "https://movie.douban.com/subject/26940008/",
   "cover": "media/shelf/db26940008.webp",
   "rounds": [
