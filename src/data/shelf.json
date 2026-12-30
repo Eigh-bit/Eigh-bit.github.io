@@ -1,5 +1,51 @@
 [
  {
+  "title": "歌剧魅影",
+  "category": "movie",
+  "year": 2004,
+  "aka": [
+   "The Phantom of the Opera",
+   "歌声魅影(港)",
+   "安德鲁洛伊韦伯之歌剧魅影(台)",
+   "歌剧院幽灵",
+   "剧院魅影"
+  ],
+  "creators": [
+   "乔·舒马赫"
+  ],
+  "cast": [
+   "杰拉德·巴特勒",
+   "埃米·罗森",
+   "帕特里克·威尔森",
+   "米兰达·理查森",
+   "明妮·德里弗",
+   "塞伦·希德"
+  ],
+  "press": null,
+  "length": 143,
+  "genres": [
+   "剧情",
+   "爱情",
+   "惊悚"
+  ],
+  "source": "https://movie.douban.com/subject/1291554/",
+  "tags": [],
+  "id": "db1291554",
+  "cover": null,
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "猫",
   "category": "movie",
   "year": 1998,
