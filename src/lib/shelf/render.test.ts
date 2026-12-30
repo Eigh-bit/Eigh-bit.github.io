@@ -111,6 +111,10 @@ test('editing detail shows controls only when editing', () => {
   for (const kind of ['state', 'progress', 'total', 'unit', 'rating', 'tag-input', 'note-text', 'note-ref', 'note-add', 'note-edit', 'note-delete', 'delete-item']) {
     assert.ok(kinds.has(kind), `missing ${kind}`);
   }
+  const [remove, save] = edit.allByClass('shelf-edit__actions')[0].findAll(el => el.tagName === 'button');
+  assert.equal(remove.dataset.edit, 'delete-item');
+  assert.equal(save.dataset.edit, 'state-save');
+  assert.equal(save.disabled, true);
   assert.equal(kinds.has('details'), false, 'details edit button should be removed');
   const pressed = edit.findAll((el) => el.dataset.edit === 'state' && el.getAttribute('aria-pressed') === 'true');
   assert.deepEqual(pressed.map((el) => el.dataset.value), ['doing']);

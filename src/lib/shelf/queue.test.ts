@@ -277,3 +277,23 @@ test('hold waits for background enrichment so create, details and cover land in 
   assert.match(store.commits[0].message, /添加 复仇者联盟/);
   queue.stop();
 });
+
+test('one confirmed detail draft persists and commits together', async () => {
+  const store = new FakeStore([item('a')]);
+  const { queue, statuses } = makeQueue(store);
+  const id = 'a', at = '2026-12-30';
+  queue.pushMany([
+    { kind: 'state', id, to: 'doing', at },
+    rate(id, 4),
+    { kind: 'tags', id, add: ['小说'], remove: [], at },
+    { kind: 'note-add', id, noteId: 'n1', text: '开篇', ref: null, at },
+  ]);
+  assert.equal(statuses.filter(s => s === 'pending').length, 1);
+  await queue.flush();
+  assert.equal(store.commits.length, 1);
+  const [saved] = store.remote;
+  assert.deepEqual(saved.tags, ['小说']);
+  assert.equal(saved.rounds[0].state, 'doing');
+  assert.equal(saved.rounds[0].rating, 4);
+  assert.equal(saved.rounds[0].notes[0].text, '开篇');
+});

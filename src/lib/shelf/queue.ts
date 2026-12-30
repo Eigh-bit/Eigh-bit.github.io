@@ -174,7 +174,11 @@ export class SaveQueue {
   }
 
   push(op: Op, files: QueueFile[] = []): void {
-    this.entries.push({ uid: newUid(), op });
+    this.pushMany([op], files);
+  }
+
+  pushMany(ops: Op[], files: QueueFile[] = []): void {
+    for (const op of ops) this.entries.push({ uid: newUid(), op });
     for (const file of files) {
       this.files = this.files.filter((existing) => existing.path !== file.path);
       this.files.push(file);
