@@ -1,5 +1,45 @@
 [
  {
+  "title": "六个皇后",
+  "category": "movie",
+  "year": 2025,
+  "aka": [
+   "Six the Musical Live!"
+  ],
+  "creators": [
+   "莉兹·克莱尔"
+  ],
+  "cast": [
+   "贾奈娅·理查德-诺埃尔",
+   "米莉·奥康奈尔",
+   "娜塔莉·帕里斯",
+   "亚历克西亚·麦金托什",
+   "艾米·阿特金森",
+   "玛雅·宽萨-布里德"
+  ],
+  "press": null,
+  "length": 80,
+  "genres": [
+   "歌舞"
+  ],
+  "source": "https://movie.douban.com/subject/37200150/",
+  "tags": [],
+  "id": "db37200150",
+  "cover": "media/shelf/db37200150.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "歌剧魅影2：真爱不死",
   "category": "movie",
   "year": 2012,
