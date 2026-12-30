@@ -1679,7 +1679,9 @@
   "press": null,
   "length": 26,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "图图"
+  ],
   "source": "https://movie.douban.com/subject/34938005/",
   "cover": "media/shelf/db34938005.webp",
   "rounds": [
@@ -1757,7 +1759,8 @@
    "动画"
   ],
   "tags": [
-   "童年"
+   "童年",
+   "图图"
   ],
   "source": "https://movie.douban.com/subject/25711821/",
   "cover": "media/shelf/db25711821.webp",
