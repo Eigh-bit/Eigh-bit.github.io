@@ -16319,7 +16319,9 @@
   "press": "人民文学出版社",
   "length": 269,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "欧美"
+  ],
   "source": "https://book.douban.com/subject/1254731/",
   "cover": "media/shelf/db1254731.webp",
   "rounds": [
