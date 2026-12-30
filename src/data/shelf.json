@@ -1,5 +1,44 @@
 [
  {
+  "title": "擅长捉弄的高木同学 第二季",
+  "category": "anime",
+  "year": 2019,
+  "aka": [
+   "からかい上手の高木さん②",
+   "Karakai Jouzu no Takagi-san 2",
+   "Teasing Master Takagi-san: Season 2",
+   "からかい上手の高木さん2"
+  ],
+  "creators": [
+   "赤城博昭"
+  ],
+  "cast": [],
+  "press": null,
+  "length": 12,
+  "genres": [
+   "恋爱",
+   "校园",
+   "狗粮",
+   "日常"
+  ],
+  "source": "https://bgm.tv/subject/271151",
+  "tags": [],
+  "id": "bgm271151",
+  "cover": "media/shelf/bgm271151.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "欺诈游戏",
   "category": "comic",
   "year": 2005,
