@@ -11710,7 +11710,9 @@
    "爱情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "笨测"
+  ],
   "source": "https://movie.douban.com/subject/4840374/",
   "cover": "media/shelf/db4840374.webp",
   "rounds": [
