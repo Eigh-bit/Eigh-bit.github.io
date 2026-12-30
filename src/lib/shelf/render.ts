@@ -314,6 +314,9 @@ export function renderDetailInfo(doc: Doc, item: ShelfItem, ctx: DetailContext):
   if (ctx.editing) {
     const actions = el(doc, 'div', 'shelf-edit__actions');
     actions.append(action(doc, 'delete-item', '删除作品', 'shelf-edit__button shelf-edit__button--danger'));
+    const confirm = action(doc, 'state-save', '确定', 'shelf-edit__button shelf-edit__button--primary');
+    confirm.disabled = true;
+    actions.append(confirm);
     info.append(actions);
   }
 
