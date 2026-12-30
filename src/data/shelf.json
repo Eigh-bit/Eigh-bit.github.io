@@ -10,7 +10,9 @@
   "length": null,
   "genres": [],
   "source": "https://bgm.tv/subject/485990",
-  "tags": [],
+  "tags": [
+   "Beastars"
+  ],
   "id": "bgm485990",
   "cover": "media/shelf/bgm485990.webp",
   "format": "series",
@@ -37,7 +39,9 @@
   "length": null,
   "genres": [],
   "source": "https://bgm.tv/subject/341139",
-  "tags": [],
+  "tags": [
+   "Beastars"
+  ],
   "id": "bgm341139",
   "cover": "media/shelf/bgm341139.webp",
   "format": "series",
