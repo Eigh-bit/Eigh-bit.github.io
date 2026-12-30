@@ -16,7 +16,10 @@
    "冒险"
   ],
   "source": "https://store.steampowered.com/app/787480/",
-  "tags": [],
+  "tags": [
+   "悬疑",
+   "逆转裁判"
+  ],
   "id": "steam787480",
   "cover": "media/shelf/steam787480.webp",
   "format": "game",
