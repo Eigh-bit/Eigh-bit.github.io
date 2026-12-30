@@ -1,5 +1,86 @@
 [
  {
+  "title": "动物狂想曲 最终季 第二部分",
+  "category": "anime",
+  "year": 2026,
+  "aka": [],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [],
+  "source": "https://bgm.tv/subject/485990",
+  "tags": [],
+  "id": "bgm485990",
+  "cover": "media/shelf/bgm485990.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
+  "title": "动物狂想曲 最终季 第一部分",
+  "category": "anime",
+  "year": 2024,
+  "aka": [],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [],
+  "source": "https://bgm.tv/subject/341139",
+  "tags": [],
+  "id": "bgm341139",
+  "cover": "media/shelf/bgm341139.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
+  "title": "动物狂想曲 第二季",
+  "category": "anime",
+  "year": 2021,
+  "aka": [],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [],
+  "source": "https://bgm.tv/subject/297224",
+  "tags": [],
+  "id": "bgm297224",
+  "cover": "media/shelf/bgm297224.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "藤本树短篇集「22-26」",
   "category": "comic",
   "year": 2021,
