@@ -1,5 +1,44 @@
 [
  {
+  "title": "龙珠 完全版",
+  "category": "comic",
+  "year": 2002,
+  "aka": [
+   "DRAGON BALL 完全版",
+   "七龙珠",
+   "ドラゴンボール",
+   "DRAGON BALL"
+  ],
+  "creators": [
+   "鳥山明"
+  ],
+  "cast": [],
+  "press": "集英社",
+  "length": 519,
+  "genres": [
+   "鸟山明",
+   "漫画",
+   "热血",
+   "龙珠"
+  ],
+  "source": "https://bgm.tv/subject/26476",
+  "tags": [],
+  "id": "bgm26476",
+  "cover": "media/shelf/bgm26476.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "查理九世4·法老王之心",
   "category": "book",
   "year": 2011,
