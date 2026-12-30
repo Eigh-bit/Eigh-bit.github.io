@@ -1,5 +1,41 @@
 [
  {
+  "title": "龙珠超",
+  "category": "comic",
+  "year": 2016,
+  "aka": [
+   "ドラゴンボール超"
+  ],
+  "creators": [
+   "鳥山明"
+  ],
+  "cast": [],
+  "press": "集英社",
+  "length": null,
+  "genres": [
+   "漫画",
+   "龙珠",
+   "鸟山明",
+   "日本"
+  ],
+  "source": "https://bgm.tv/subject/185741",
+  "tags": [],
+  "id": "bgm185741",
+  "cover": "media/shelf/bgm185741.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "龙珠 完全版",
   "category": "comic",
   "year": 2002,
