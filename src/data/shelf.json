@@ -11662,7 +11662,11 @@
    "剧情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "喜剧",
+   "校园",
+   "笨测"
+  ],
   "source": "https://movie.douban.com/subject/4019449/",
   "cover": "media/shelf/db4019449.webp",
   "rounds": [
