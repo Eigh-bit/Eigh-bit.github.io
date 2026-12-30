@@ -417,7 +417,21 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   };
   const rememberFocus = () => { focusKey = keyOf(document.activeElement); };
 
+  let openField = '';
+  detailBody.closest('dialog')?.addEventListener('close', () => { openField = ''; });
+
+  function showField(root: HTMLElement, key: string) {
+    openField = key;
+    root.querySelectorAll<HTMLElement>('[data-edit="toggle-field"]').forEach(button => {
+      const expanded = button.dataset.value === key;
+      button.setAttribute('aria-expanded', String(expanded));
+      const field = root.querySelector<HTMLElement>('#' + button.getAttribute('aria-controls'))!;
+      field.hidden = !expanded;
+    });
+  }
+
   app.onDetail((item, info) => {
+    showField(info, drafts.id === item.id ? openField : '');
     if (drafts.id !== item.id) drafts = { id: item.id, text: '', ref: '', tag: '' };
     const text = info.querySelector<HTMLTextAreaElement>('[data-edit="note-text"]');
     const ref = info.querySelector<HTMLInputElement>('[data-edit="note-ref"]');
@@ -479,6 +493,15 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     if (!target || !item || !editing) return;
     const at = today();
     switch (target.dataset.edit) {
+      case 'toggle-field': {
+        const key = target.dataset.value!;
+        showField(detailBody, openField === key ? '' : key);
+        if (openField) {
+          const input = openField === 'tags' ? 'tag-input' : 'note-text';
+          detailBody.querySelector<HTMLElement>('[data-edit="' + input + '"]')?.focus();
+        }
+        break;
+      }
       case 'platform':
       case 'cleared': {
         if (item.format !== 'game') break;
@@ -509,6 +532,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         }
         drafts.text = '';
         drafts.ref = '';
+        openField = '';
         emit({ kind: 'note-add', id: item.id, noteId: newNoteId(), text, ref: ref || null, at });
         break;
       }

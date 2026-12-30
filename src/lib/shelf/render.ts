@@ -437,7 +437,19 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
     hits.append(button);
   }
   rating.append(hits);
-  panel.append(field(doc, item.rounds.length > 1 ? `${roundLabel(item.rounds.length - 1)}评分` : '评分', rating));
+  const bar = el(doc, 'div', 'shelf-edit__bar');
+  const tools = el(doc, 'div', 'shelf-edit__tools');
+  for (const [key, label] of [['tags', '标签'], ['note', '评语']] as const) {
+    const count = key === 'tags' && item.tags.length ? String(item.tags.length) : '';
+    const toggle = action(doc, 'toggle-field', count, 'shelf-edit__toggle', key);
+    toggle.title = label;
+    toggle.setAttribute('aria-label', count ? label + '（' + count + '）' : label);
+    toggle.setAttribute('aria-controls', 'shelf-edit-' + key);
+    toggle.setAttribute('aria-expanded', 'false');
+    tools.append(toggle);
+  }
+  bar.append(rating, tools);
+  panel.append(field(doc, item.rounds.length > 1 ? `${roundLabel(item.rounds.length - 1)}评分` : '评分', bar));
 
   // Tags.
   const tags = el(doc, 'div', 'shelf-edit__tags');
@@ -463,7 +475,10 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
     list.append(option);
   }
   tags.append(input, list);
-  panel.append(field(doc, '标签', tags, 'shelf-edit__field shelf-edit__field--tags'));
+  const tagsField = field(doc, '标签', tags, 'shelf-edit__field shelf-edit__field--tags');
+  tagsField.id = 'shelf-edit-tags';
+  tagsField.hidden = true;
+  panel.append(tagsField);
 
   // A new note for the current round.
   const note = el(doc, 'div', 'shelf-edit__note');
@@ -480,7 +495,10 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
   const row = el(doc, 'div', 'shelf-edit__note-row');
   row.append(ref, action(doc, 'note-add', '添加评语', 'shelf-edit__button shelf-edit__button--primary'));
   note.append(text, row);
-  panel.append(field(doc, item.rounds.length > 1 ? `${roundLabel(item.rounds.length - 1)}评语` : '评语', note, 'shelf-edit__field shelf-edit__field--note'));
+  const noteField = field(doc, item.rounds.length > 1 ? `${roundLabel(item.rounds.length - 1)}评语` : '评语', note, 'shelf-edit__field shelf-edit__field--note');
+  noteField.id = 'shelf-edit-note';
+  noteField.hidden = true;
+  panel.append(noteField);
 
   return panel;
 }
