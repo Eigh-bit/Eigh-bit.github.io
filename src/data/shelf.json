@@ -13026,42 +13026,6 @@
   "updated": "2026-01-16"
  },
  {
-  "id": "db26287389",
-  "title": "弥留之国的爱丽丝 game2",
-  "category": "anime",
-  "format": "film",
-  "year": 2014,
-  "aka": [],
-  "creators": [
-   "橘秀树"
-  ],
-  "cast": [
-   "细谷佳正",
-   "铃木达央",
-   "代永翼",
-   "坂本真绫"
-  ],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动画"
-  ],
-  "tags": [],
-  "source": "https://movie.douban.com/subject/26287389/",
-  "cover": "media/shelf/db26287389.webp",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-01-16",
-    "rating": 5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-16"
- },
- {
   "id": "db1460932",
   "title": "死神",
   "category": "anime",
