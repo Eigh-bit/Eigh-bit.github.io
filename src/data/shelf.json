@@ -1,5 +1,45 @@
 [
  {
+  "title": "1789：巴士底恋人",
+  "category": "movie",
+  "year": 2012,
+  "aka": [
+   "1789 : Les Amants de la Bastille"
+  ],
+  "creators": [
+   "Giuliano Peparini"
+  ],
+  "cast": [
+   "Rod Janois",
+   "Jean-Pierre Pilot",
+   "Olivier Schultheis",
+   "William Rousseau"
+  ],
+  "press": null,
+  "length": 131,
+  "genres": [
+   "歌舞"
+  ],
+  "source": "https://movie.douban.com/subject/30313964/",
+  "tags": [
+   "音乐剧"
+  ],
+  "id": "db30313964",
+  "cover": "media/shelf/db30313964.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "莫里哀：音乐剧",
   "category": "movie",
   "year": 2025,
