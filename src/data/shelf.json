@@ -16261,7 +16261,10 @@
   "press": "四川文艺出版社",
   "length": 752,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "恐怖",
+   "欧美"
+  ],
   "source": "https://book.douban.com/subject/35816492/",
   "cover": "media/shelf/db35816492.webp",
   "rounds": [
