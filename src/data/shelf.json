@@ -25,7 +25,9 @@
    "漫画改"
   ],
   "source": "https://bgm.tv/subject/470660",
-  "tags": [],
+  "tags": [
+   "电锯人"
+  ],
   "id": "bgm470660",
   "cover": "media/shelf/bgm470660.webp",
   "format": "series",
@@ -36,7 +38,14 @@
     "end": "2026-12-30",
     "rating": 5,
     "progress": null,
-    "notes": []
+    "notes": [
+     {
+      "id": "nmyaae0by9zed",
+      "text": "神中神",
+      "ref": null,
+      "date": "2026-12-30"
+     }
+    ]
    }
   ],
   "updated": "2026-12-30"
