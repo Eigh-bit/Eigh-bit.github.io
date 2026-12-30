@@ -1,5 +1,51 @@
 [
  {
+  "id": "db1291838",
+  "title": "红猪",
+  "category": "anime",
+  "format": "film",
+  "year": 2023,
+  "aka": [
+   "飞天红猪侠(港)",
+   "Porco Rosso",
+   "Crimson Pig"
+  ],
+  "creators": [
+   "宫崎骏"
+  ],
+  "cast": [
+   "森山周一郎",
+   "加藤登纪子",
+   "冈村明美",
+   "桂三枝",
+   "上条恒彦",
+   "大塚明夫"
+  ],
+  "press": null,
+  "length": null,
+  "genres": [
+   "喜剧",
+   "动画",
+   "冒险"
+  ],
+  "tags": [
+   "宫崎骏"
+  ],
+  "source": "https://movie.douban.com/subject/1291838/",
+  "cover": "media/shelf/db1291838.webp",
+  "rounds": [
+   {
+    "state": "done",
+    "start": "2026-06-20",
+    "end": "2026-12-30",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "总之就是非常可爱",
   "category": "comic",
   "year": 2018,
@@ -4533,50 +4579,6 @@
   "tags": [],
   "source": "https://movie.douban.com/subject/38194362/",
   "cover": "media/shelf/db38194362.webp",
-  "rounds": [
-   {
-    "state": "wish",
-    "start": "2026-06-20",
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-06-20"
- },
- {
-  "id": "db1291838",
-  "title": "红猪",
-  "category": "anime",
-  "format": "film",
-  "year": 2023,
-  "aka": [
-   "飞天红猪侠(港)",
-   "Porco Rosso",
-   "Crimson Pig"
-  ],
-  "creators": [
-   "宫崎骏"
-  ],
-  "cast": [
-   "森山周一郎",
-   "加藤登纪子",
-   "冈村明美",
-   "桂三枝",
-   "上条恒彦",
-   "大塚明夫"
-  ],
-  "press": null,
-  "length": null,
-  "genres": [
-   "喜剧",
-   "动画",
-   "冒险"
-  ],
-  "tags": [],
-  "source": "https://movie.douban.com/subject/1291838/",
-  "cover": "media/shelf/db1291838.webp",
   "rounds": [
    {
     "state": "wish",
