@@ -31,6 +31,6 @@ export function change(items: Memory[], before: Memory | undefined, next: Memory
 
 export function matchesMemory(entry: Memory, query: string) {
   const normalize = (s: string) => s.normalize('NFKC').toLowerCase();
-  const text = normalize([entry.title, ...entry.tags, entry.body, entry.date, ...(entry.attachments ?? []).map(f => f.name)].join(' '));
+  const text = normalize([entry.title, entry.body, entry.date, ...(entry.attachments ?? []).map(f => f.name)].join(' '));
   return normalize(query).trim().split(/\s+/).every(word => text.includes(word));
 }
