@@ -15133,7 +15133,9 @@
    "动画",
    "惊悚"
   ],
-  "tags": [],
+  "tags": [
+   "火影"
+  ],
   "source": "https://movie.douban.com/subject/2053598",
   "cover": "media/shelf/db2053598.webp",
   "rounds": [
