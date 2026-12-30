@@ -15051,7 +15051,9 @@
    "奇幻",
    "冒险"
   ],
-  "tags": [],
+  "tags": [
+   "少年"
+  ],
   "source": "https://movie.douban.com/subject/34982902",
   "cover": "media/shelf/db34982902.webp",
   "rounds": [
