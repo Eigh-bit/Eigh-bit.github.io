@@ -1,5 +1,50 @@
 [
  {
+  "title": "耶稣基督万世巨星",
+  "category": "movie",
+  "year": 2000,
+  "aka": [
+   "Great Performances: Jesus Christ Superstar",
+   "耶稣基督超级巨星",
+   "万世巨星"
+  ],
+  "creators": [
+   "Gale Edwards",
+   "尼克·莫里斯"
+  ],
+  "cast": [
+   "格伦·卡特",
+   "杰罗姆·普拉顿",
+   "Renée Castle",
+   "Fred Johanson",
+   "里克·梅奥尔",
+   "Frederick B. Owens"
+  ],
+  "press": null,
+  "length": 107,
+  "genres": [
+   "剧情",
+   "音乐",
+   "传记"
+  ],
+  "source": "https://movie.douban.com/subject/1958976/",
+  "tags": [],
+  "id": "db1958976",
+  "cover": null,
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "欢乐岁月",
   "category": "movie",
   "year": 2025,
