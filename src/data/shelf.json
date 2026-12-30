@@ -1,5 +1,42 @@
 [
  {
+  "title": "弥留之国的爱丽丝",
+  "category": "comic",
+  "year": 2011,
+  "aka": [
+   "今際の国のアリス",
+   "Alice in Borderland"
+  ],
+  "creators": [
+   "麻生羽呂"
+  ],
+  "cast": [],
+  "press": "小学館",
+  "length": 65,
+  "genres": [
+   "漫画",
+   "生存游戏",
+   "麻生羽呂",
+   "智斗"
+  ],
+  "source": "https://bgm.tv/subject/57597",
+  "tags": [],
+  "id": "bgm57597",
+  "cover": "media/shelf/bgm57597.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "朋友游戏",
   "category": "comic",
   "year": 2014,
@@ -1782,35 +1819,6 @@
    }
   ],
   "updated": "2026-10-22"
- },
- {
-  "id": "db6399114",
-  "title": "今際の国のアリス 1",
-  "category": "comic",
-  "format": "print",
-  "year": 2011,
-  "aka": [],
-  "creators": [
-   "麻生 羽呂"
-  ],
-  "cast": [],
-  "press": "小学馆",
-  "length": 157,
-  "genres": [],
-  "tags": [],
-  "source": "https://book.douban.com/subject/6399114/",
-  "cover": "media/shelf/db6399114.webp",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-10-12",
-    "rating": 5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-10-12"
  },
  {
   "id": "db2129389",
