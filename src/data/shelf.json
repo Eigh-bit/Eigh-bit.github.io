@@ -14490,7 +14490,10 @@
    "悬疑",
    "惊悚"
   ],
-  "tags": [],
+  "tags": [
+   "悬疑",
+   "柯南"
+  ],
   "source": "https://movie.douban.com/subject/1463371",
   "cover": "media/shelf/db1463371.webp",
   "rounds": [
