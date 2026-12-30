@@ -1,5 +1,45 @@
 [
  {
+  "title": "摇滚莫扎特",
+  "category": "movie",
+  "year": 2009,
+  "aka": [
+   "Mozart L'Opéra Rock"
+  ],
+  "creators": [
+   "奥利维埃·达昂"
+  ],
+  "cast": [
+   "米开朗琪罗·勒孔特",
+   "弗洛朗 莫特",
+   "梅丽莎·玛斯",
+   "迪亚娜·达西妮",
+   "Maeva Méline",
+   "Solal"
+  ],
+  "press": null,
+  "length": 121,
+  "genres": [
+   "歌舞"
+  ],
+  "source": "https://movie.douban.com/subject/25754522/",
+  "tags": [],
+  "id": "db25754522",
+  "cover": "media/shelf/db25754522.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "六个皇后",
   "category": "movie",
   "year": 2025,
