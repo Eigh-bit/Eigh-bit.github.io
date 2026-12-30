@@ -1,5 +1,48 @@
 [
  {
+  "title": "欢乐岁月",
+  "category": "movie",
+  "year": 2025,
+  "aka": [
+   "Merrily We Roll Along",
+   "欢乐岁月 百老汇官摄版电影",
+   "友谊万岁",
+   "我们快乐地向前滚"
+  ],
+  "creators": [
+   "玛丽亚·弗里德曼"
+  ],
+  "cast": [
+   "丹尼尔·雷德克里夫",
+   "乔纳森·格罗夫",
+   "琳赛·门德兹",
+   "瑞格·罗杰斯",
+   "克里斯托·乔伊·布朗",
+   "凯蒂·罗斯·克拉克"
+  ],
+  "press": null,
+  "length": 145,
+  "genres": [
+   "歌舞"
+  ],
+  "source": "https://movie.douban.com/subject/37303803/",
+  "tags": [],
+  "id": "db37303803",
+  "cover": "media/shelf/db37303803.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "芝加哥",
   "category": "movie",
   "year": 2002,
