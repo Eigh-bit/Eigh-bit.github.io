@@ -1,5 +1,47 @@
 [
  {
+  "title": "链锯人",
+  "category": "comic",
+  "year": 2019,
+  "aka": [
+   "チェンソーマン",
+   "电锯人",
+   "Chainsaw man",
+   "チェンソーマン 公安編",
+   "链锯人 第一部"
+  ],
+  "creators": [
+   "藤本タツキ"
+  ],
+  "cast": [],
+  "press": "集英社",
+  "length": 97,
+  "genres": [
+   "藤本タツキ",
+   "漫画",
+   "战斗",
+   "邪道"
+  ],
+  "source": "https://bgm.tv/subject/268279",
+  "tags": [
+   "电锯人"
+  ],
+  "id": "bgm268279",
+  "cover": null,
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "剧场版 链锯人 蕾塞篇",
   "category": "anime",
   "year": 2025,
