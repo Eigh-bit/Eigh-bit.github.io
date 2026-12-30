@@ -1,5 +1,36 @@
 [
  {
+  "title": "Epic",
+  "category": "anime",
+  "year": 2028,
+  "aka": [],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动画",
+   "歌舞",
+   "奇幻"
+  ],
+  "source": "https://movie.douban.com/subject/38436395/",
+  "tags": [],
+  "id": "db38436395",
+  "cover": "media/shelf/db38436395.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "罗密欧与朱丽叶",
   "category": "movie",
   "year": 2002,
