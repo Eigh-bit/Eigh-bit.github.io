@@ -29,9 +29,11 @@
    "惊悚"
   ],
   "source": "https://movie.douban.com/subject/1291554/",
-  "tags": [],
+  "tags": [
+   "音乐剧"
+  ],
   "id": "db1291554",
-  "cover": null,
+  "cover": "media/shelf/db1291554.webp",
   "format": "film",
   "rounds": [
    {
