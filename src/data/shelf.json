@@ -9943,7 +9943,10 @@
    "悬疑",
    "恐怖"
   ],
-  "tags": [],
+  "tags": [
+   "恐怖",
+   "宗教"
+  ],
   "source": "https://movie.douban.com/subject/1305611/",
   "cover": "media/shelf/db1305611.webp",
   "rounds": [
