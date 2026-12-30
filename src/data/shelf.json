@@ -12218,7 +12218,10 @@
    "爱情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "爱情",
+   "剧场版"
+  ],
   "source": "https://movie.douban.com/subject/25796222/",
   "cover": "media/shelf/db25796222.webp",
   "rounds": [
