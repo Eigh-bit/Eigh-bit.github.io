@@ -12,7 +12,9 @@
   "length": 208,
   "genres": [],
   "source": "https://book.douban.com/subject/36122667/",
-  "tags": [],
+  "tags": [
+   "藤本树"
+  ],
   "id": "db36122667",
   "cover": "media/shelf/db36122667.webp",
   "format": "print",
@@ -11109,7 +11111,9 @@
    "剧情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "藤本树"
+  ],
   "source": "https://movie.douban.com/subject/36765646/",
   "cover": "media/shelf/db36765646.webp",
   "rounds": [
