@@ -18805,7 +18805,10 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "科幻",
+   "石纪元"
+  ],
   "source": "https://movie.douban.com/subject/30377498",
   "cover": "media/shelf/db30377498.webp",
   "rounds": [
