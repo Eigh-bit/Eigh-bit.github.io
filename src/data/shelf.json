@@ -26,7 +26,9 @@
    "犯罪"
   ],
   "source": "https://movie.douban.com/subject/1307697/",
-  "tags": [],
+  "tags": [
+   "音乐剧"
+  ],
   "id": "db1307697",
   "cover": "media/shelf/db1307697.webp",
   "format": "film",
