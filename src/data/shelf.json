@@ -15712,7 +15712,10 @@
   "press": "講談社",
   "length": null,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "轻小说",
+   "弹丸论破零"
+  ],
   "source": "https://book.douban.com/subject/6866338/",
   "cover": "media/shelf/db6866338.webp",
   "rounds": [
