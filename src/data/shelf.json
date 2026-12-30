@@ -1,5 +1,34 @@
 [
  {
+  "title": "FIRE PUNCH炎拳1",
+  "category": "book",
+  "year": 2017,
+  "aka": [],
+  "creators": [
+   "藤本樹"
+  ],
+  "cast": [],
+  "press": "東立出版社有限公司",
+  "length": 208,
+  "genres": [],
+  "source": "https://book.douban.com/subject/27047659/",
+  "tags": [],
+  "id": "db27047659",
+  "cover": "media/shelf/db27047659.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "id": "db1291838",
   "title": "红猪",
   "category": "anime",
