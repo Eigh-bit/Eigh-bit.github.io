@@ -1,5 +1,47 @@
 [
  {
+  "title": "剧场版 链锯人 蕾塞篇",
+  "category": "anime",
+  "year": 2025,
+  "aka": [
+   "劇場版 チェンソーマン レゼ篇",
+   "Chainsaw Man: Reze-hen",
+   "Chainsaw Man – The Movie: Reze Arc",
+   "劇場版 鏈鋸人 蕾潔篇",
+   "剧场版 链锯人 雷赛篇",
+   "剧场版 电锯人 蕾塞篇",
+   "剧场版 电锯人 雷赛篇"
+  ],
+  "creators": [
+   "吉原達矢"
+  ],
+  "cast": [],
+  "press": null,
+  "length": 1,
+  "genres": [
+   "剧场版",
+   "MAPPA",
+   "藤本树",
+   "漫画改"
+  ],
+  "source": "https://bgm.tv/subject/470660",
+  "tags": [],
+  "id": "bgm470660",
+  "cover": "media/shelf/bgm470660.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "链锯人",
   "category": "anime",
   "year": 2022,
