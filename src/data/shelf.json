@@ -16395,7 +16395,9 @@
   "press": "文汇出版社",
   "length": 297,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "悬疑"
+  ],
   "source": "https://book.douban.com/subject/35776311/",
   "cover": "media/shelf/db35776311.webp",
   "rounds": [
