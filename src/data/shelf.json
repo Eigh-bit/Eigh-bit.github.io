@@ -10875,7 +10875,9 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "童年"
+  ],
   "source": "https://movie.douban.com/subject/6104783/",
   "cover": "media/shelf/db6104783.webp",
   "rounds": [
