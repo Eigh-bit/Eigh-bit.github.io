@@ -11923,7 +11923,10 @@
    "爱情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "爱情",
+   "奇幻"
+  ],
   "source": "https://movie.douban.com/subject/4202090/",
   "cover": "media/shelf/db4202090.webp",
   "rounds": [
