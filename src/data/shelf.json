@@ -1,5 +1,42 @@
 [
  {
+  "title": "死亡笔记",
+  "category": "anime",
+  "year": 2006,
+  "aka": [
+   "DEATH NOTE",
+   "デスノート"
+  ],
+  "creators": [
+   "荒木哲郎"
+  ],
+  "cast": [],
+  "press": null,
+  "length": 37,
+  "genres": [
+   "推理",
+   "死亡笔记",
+   "智斗",
+   "MADHouse"
+  ],
+  "source": "https://bgm.tv/subject/1773",
+  "tags": [],
+  "id": "bgm1773",
+  "cover": "media/shelf/bgm1773.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "链锯人",
   "category": "comic",
   "year": 2019,
