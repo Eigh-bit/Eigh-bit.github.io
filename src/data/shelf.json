@@ -19823,7 +19823,9 @@
    "歌舞",
    "历史"
   ],
-  "tags": [],
+  "tags": [
+   "音乐剧"
+  ],
   "source": "https://movie.douban.com/subject/34961898/",
   "cover": "media/shelf/db34961898.webp",
   "rounds": [
