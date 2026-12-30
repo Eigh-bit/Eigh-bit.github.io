@@ -7726,7 +7726,11 @@
    "科幻",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "科幻",
+   "公路",
+   "星际牛仔"
+  ],
   "source": "https://movie.douban.com/subject/1424406",
   "cover": "media/shelf/db1424406.webp",
   "rounds": [
