@@ -19152,7 +19152,9 @@
    "动画",
    "音乐"
   ],
-  "tags": [],
+  "tags": [
+   "乐队"
+  ],
   "source": "https://movie.douban.com/subject/36352095/",
   "cover": "media/shelf/db36352095.webp",
   "rounds": [
