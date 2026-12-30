@@ -1,5 +1,48 @@
 [
  {
+  "title": "摇滚红与黑",
+  "category": "movie",
+  "year": 2016,
+  "aka": [
+   "Le Rouge et le Noir"
+  ],
+  "creators": [
+   "François Chouquet",
+   "Laurent Seroussi"
+  ],
+  "cast": [
+   "Côme",
+   "Haylen",
+   "Julie Fournier",
+   "Yoann Launay",
+   "洛朗·班",
+   "Philippe Escande"
+  ],
+  "press": null,
+  "length": 138,
+  "genres": [
+   "剧情",
+   "音乐",
+   "歌舞"
+  ],
+  "source": "https://movie.douban.com/subject/30484534/",
+  "tags": [],
+  "id": "db30484534",
+  "cover": "media/shelf/db30484534.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "动物狂想曲 最终季 第二部分",
   "category": "anime",
   "year": 2026,
