@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { ShelfItem } from './types.ts';
-import { renderDetail, renderItem, tabCounts, thumbSrc } from './render.ts';
+import { renderDetail, renderDetailInfo, renderItem, tabCounts, thumbSrc } from './render.ts';
 import { FakeElement, fakeDocument } from './fake-dom.ts';
 
 const item = (extra: Partial<ShelfItem> = {}): ShelfItem => ({
@@ -220,4 +220,18 @@ test('game details show Steam achievements independently in both modes', () => {
     assert.match(line.textContent,/14.5 小时.*全成就 20 \/ 20/);
     assert.equal(game.rounds[0].progress,null);
   }
+});
+
+test('renderDetailInfo builds only the info panel and external preview covers set safe attributes', () => {
+  const info = renderDetailInfo(fakeDocument, item(), { base: '/', editing: true }) as unknown as FakeElement;
+  assert.equal(info.className, 'shelf-detail__info');
+  assert.equal(info.byClass('shelf-detail__cover'), null);
+  assert.ok(info.textContent.includes('四叠半神话大系'));
+
+  const proxied = renderItem(fakeDocument, item({ cover: 'https://eigh-bit-shelf.pages.dev/image?url=https%3A%2F%2Fimg1.doubanio.com%2Fa.jpg' }), '/') as unknown as FakeElement;
+  assert.equal(proxied.find((el) => el.tagName === 'img')?.getAttribute('crossorigin'), 'anonymous');
+
+  const direct = renderItem(fakeDocument, item({ cover: 'https://lain.bgm.tv/pic/cover/c/a.jpg' }), '/') as unknown as FakeElement;
+  assert.equal(direct.find((el) => el.tagName === 'img')?.getAttribute('referrerpolicy'), 'no-referrer');
+  assert.equal(direct.find((el) => el.tagName === 'img')?.getAttribute('crossorigin'), null);
 });

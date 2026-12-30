@@ -79,7 +79,12 @@ export function renderObject(doc: Doc, item: ShelfItem, base: string, covers: Co
       img.remove();
       standIn?.remove();
     });
-    img.setAttribute('src', size === 'thumb' ? thumbSrc(item.cover, base, covers) : full);
+    const src = size === 'thumb' ? thumbSrc(item.cover, base, covers) : full;
+    if (/^https?:/.test(src)) {
+      if (src.includes('/image?url=')) img.setAttribute('crossorigin', 'anonymous');
+      else img.setAttribute('referrerpolicy', 'no-referrer');
+    }
+    img.setAttribute('src', src);
     if (!img.complete) img.classList.add('is-loading');
     else if (img.naturalWidth) dropStandIn();
     object.append(img);
@@ -259,22 +264,9 @@ export function renderRound(doc: Doc, item: ShelfItem, index: number, showLabel:
   return node;
 }
 
-/** Fill the dialog's info column (and cover) for one work. */
-export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: DetailContext): void {
+/** Build the dialog's info column for one work (can be swapped without rebuilding the 3D cover). */
+export function renderDetailInfo(doc: Doc, item: ShelfItem, ctx: DetailContext): HTMLElement {
   const section = sectionById(item.category);
-  const cover = el(doc, 'div', `shelf-detail__cover shelf-item--${item.format}`);
-  const floating = el(doc, 'div', 'shelf-detail__float');
-  const volume = el(doc, 'div', 'shelf-volume');
-  volume.setAttribute('data-medium', item.category);
-  for (const side of ['back', 'left', 'right', 'top', 'bottom']) {
-    const face = el(doc, 'span', `shelf-volume__face shelf-volume__${side}`);
-    face.setAttribute('aria-hidden', 'true');
-    volume.append(face);
-  }
-  volume.append(renderObject(doc, item, ctx.base, ctx.covers, 'full'));
-  floating.append(volume);
-  cover.append(floating);
-
   const info = el(doc, 'div', 'shelf-detail__info');
   info.append(el(doc, 'p', 'shelf-detail__kicker', [section.label, item.year].filter(Boolean).join('  ·  ')));
   const title = el(doc, 'h2', 'shelf-detail__title', item.title);
@@ -325,7 +317,25 @@ export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: 
     info.append(actions);
   }
 
-  root.replaceChildren(cover, info);
+  return info;
+}
+
+/** Fill the dialog's info column (and cover) for one work. */
+export function renderDetail(doc: Doc, root: HTMLElement, item: ShelfItem, ctx: DetailContext): void {
+  const cover = el(doc, 'div', `shelf-detail__cover shelf-item--${item.format}`);
+  const floating = el(doc, 'div', 'shelf-detail__float');
+  const volume = el(doc, 'div', 'shelf-volume');
+  volume.setAttribute('data-medium', item.category);
+  for (const side of ['back', 'left', 'right', 'top', 'bottom']) {
+    const face = el(doc, 'span', `shelf-volume__face shelf-volume__${side}`);
+    face.setAttribute('aria-hidden', 'true');
+    volume.append(face);
+  }
+  volume.append(renderObject(doc, item, ctx.base, ctx.covers, 'full'));
+  floating.append(volume);
+  cover.append(floating);
+
+  root.replaceChildren(cover, renderDetailInfo(doc, item, ctx));
 }
 
 const UNITS: Unit[] = ['集', '页', '小时', '%'];

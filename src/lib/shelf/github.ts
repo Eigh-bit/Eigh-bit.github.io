@@ -47,6 +47,7 @@ export class GitHubStore<Item = ShelfItem> {
   private session: string;
   private fetchImpl: typeof fetch;
   private ref: RepoRef;
+  private trees = new Map<string, string>();
 
   constructor(session: string, fetchImpl?: typeof fetch, ref: RepoRef = defaultRef) {
     this.session = session;
@@ -102,15 +103,25 @@ export class GitHubStore<Item = ShelfItem> {
   async commit(items: Item[], files: { path: string; base64: string }[], message: string, parent: string, remove: string[] = []): Promise<string> {
     const blob = (content: string) => this.json<{ sha: string }>('POST', `${this.repoUrl}/git/blobs`, { content, encoding: 'base64' });
     const entries = [{ path: this.ref.path, base64: encodeUtf8Base64(serialiseShelf(items)) }, ...files];
+    const cachedTree = this.trees.get(parent);
+    const [blobs, baseTree] = await Promise.all([
+      Promise.all(entries.map((entry) => blob(entry.base64))),
+      cachedTree
+        ? Promise.resolve(cachedTree)
+        : this.json<{ tree: { sha: string } }>('GET', `${this.repoUrl}/git/commits/${parent}`).then((c) => {
+          this.trees.set(parent, c.tree.sha);
+          return c.tree.sha;
+        }),
+    ]);
     const tree: { path: string; mode: '100644'; type: 'blob'; sha: string | null }[] = [];
     for (const path of remove) tree.push({ path, mode: '100644', type: 'blob', sha: null });
-    for (const entry of entries) {
-      tree.push({ path: entry.path, mode: '100644', type: 'blob', sha: (await blob(entry.base64)).sha });
-    }
-    const parentCommit = await this.json<{ tree: { sha: string } }>('GET', `${this.repoUrl}/git/commits/${parent}`);
-    const newTree = await this.json<{ sha: string }>('POST', `${this.repoUrl}/git/trees`, { base_tree: parentCommit.tree.sha, tree });
+    entries.forEach((entry, i) => {
+      tree.push({ path: entry.path, mode: '100644', type: 'blob', sha: blobs[i].sha });
+    });
+    const newTree = await this.json<{ sha: string }>('POST', `${this.repoUrl}/git/trees`, { base_tree: baseTree, tree });
     const commit = await this.json<{ sha: string }>('POST', `${this.repoUrl}/git/commits`, { message, tree: newTree.sha, parents: [parent] });
     await this.json('PATCH', `${this.repoUrl}/git/refs/heads/${this.ref.branch}`, { sha: commit.sha, force: false });
+    this.trees.set(commit.sha, newTree.sha);
     return commit.sha;
   }
 

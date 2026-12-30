@@ -1,4 +1,4 @@
-import { proxyOrigin } from '../lib/shelf/route';
+import { proxyOrigin, warmProxy } from '../lib/shelf/route';
 // The search dialog behind 添加: Douban (through the Worker) and Bangumi
 // side by side. Picking a result fetches its details and opens the add form
 // prefilled, cover included.
@@ -49,6 +49,7 @@ export function mountFinder(app: ShelfApp, editor: ShelfEditor, form: ShelfForm)
 
   const open = () => {
     if (!editor.isEditing()) return;
+    warmProxy();
     const params = new URLSearchParams(location.search);
     const tab = params.get('shelf');
     category.value = tab && tab !== 'all' ? tab : 'anime';
@@ -154,6 +155,22 @@ export function mountFinder(app: ShelfApp, editor: ShelfEditor, form: ShelfForm)
       app.openDetail(hit.id);
       return;
     }
+    if (hit.title.trim()) {
+      close();
+      form.add({
+        id: hit.id,
+        values: {
+          title: hit.title,
+          category: hit.kind,
+          year: hit.year ? String(hit.year) : '',
+          source: hit.url,
+        },
+        coverUrl: hit.cover,
+        previewCoverUrl: thumb(hit.cover),
+        details: fetchDetails(hit),
+      });
+      return;
+    }
     button?.classList.add('is-loading');
     const job = ++searchJob;
     const details = await fetchDetails(hit);
@@ -163,7 +180,7 @@ export function mountFinder(app: ShelfApp, editor: ShelfEditor, form: ShelfForm)
     const values = valuesFromDetails(details);
     if (!values.title?.trim()) values.title = hit.title;
     if (!values.source) values.source = hit.url;
-    form.add({ id: hit.id, values, coverUrl: details.coverUrl });
+    form.add({ id: hit.id, values, coverUrl: details.coverUrl, previewCoverUrl: thumb(details.coverUrl) });
   };
 
   results.addEventListener('click', (event) => {

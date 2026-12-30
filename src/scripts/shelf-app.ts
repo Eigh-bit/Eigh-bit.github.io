@@ -8,7 +8,7 @@ import { applyOps } from '../lib/shelf/ops';
 import { inState, orderGames, platform, platforms, ratio, statsFor } from '../lib/shelf/arcade';
 import { sections } from '../lib/shelf/catalog';
 import steam from '../data/steam.json';
-import { steamLine, type SteamRecord, renderDetail, renderItem, searchText, tabCounts, thumbSrc } from '../lib/shelf/render';
+import { steamLine, type SteamRecord, renderDetail, renderDetailInfo, renderItem, searchText, tabCounts, thumbSrc } from '../lib/shelf/render';
 
 export interface SteamSnapshot {
   items: Record<string,SteamRecord>;
@@ -520,14 +520,27 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   // ---- detail dialog ----
   let openId: string | null = null;
+  let openCover: string | null | undefined;
   let opener: HTMLElement | null = null;
 
   const drawDetail = () => {
     const item = items.find((entry) => entry.id === openId);
     if (!item) return;
+    const shownItem = withCover(item);
     const allTags = editing ? [...new Set(items.flatMap((entry) => entry.tags))] : [];
+    const ctx = { base: opts.base, editing, allTags, covers, steam: records[item.id] };
+    const existingInfo = detailBody.dataset.id === item.id ? detailBody.querySelector<HTMLElement>('.shelf-detail__info') : null;
+    if (existingInfo && openCover === shownItem.cover) {
+      const scrollTop = existingInfo.scrollTop;
+      const nextInfo = renderDetailInfo(document, shownItem, ctx);
+      existingInfo.replaceWith(nextInfo);
+      nextInfo.scrollTop = scrollTop;
+      if (editing) for (const handler of detailHandlers) handler(item, nextInfo);
+      return;
+    }
     detailBody.dataset.id = item.id;
-    renderDetail(document, detailBody, withCover(item), { base: opts.base, editing, allTags, covers, steam: records[item.id] });
+    openCover = shownItem.cover;
+    renderDetail(document, detailBody, shownItem, ctx);
     const info = detailBody.querySelector<HTMLElement>('.shelf-detail__info')!;
     // Keep the already decoded thumbnail visible while the original downloads.
     const thumb = slot()?.querySelector('img');
@@ -651,6 +664,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     document.documentElement.style.removeProperty('--shelf-gutter');
     slot()?.classList.remove('is-held');
     openId = null;
+    openCover = undefined;
     const node = opener?.dataset.id ? nodes.get(opener.dataset.id)?.node : null;
     (node?.isConnected ? node : null)?.focus({ preventScroll: true });
   });
@@ -705,7 +719,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     setLocalCover(id, url) {
       localCovers.set(id, url);
       nodes.delete(id);
-      redraw();
+      if (items.some((item) => item.id === id)) redraw();
     },
   };
 }

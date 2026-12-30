@@ -228,3 +228,52 @@ test('only acknowledged changes reach the browser snapshot while the next edit i
   assert.equal(snapshots[1].length, 3);
   queue.stop();
 });
+
+test('prime skips redundant read on save and falls back to read on conflict', async () => {
+  const store = new FakeStore([item('a')]);
+  let reads = 0;
+  const origRead = store.read.bind(store);
+  store.read = async () => { reads += 1; return origRead(); };
+
+  const { queue } = makeQueue(store);
+  queue.prime([item('a')], 'H0');
+  queue.push(rate('a', 4));
+  await queue.flush();
+  assert.equal(reads, 0, 'primed queue commits without an extra read');
+  assert.equal(store.commits.length, 1);
+
+  // Another device advances remote head -> conflict clears cache and falls back to read.
+  store.remote = [...store.remote, item('other')];
+  store.head = 'H-other';
+  queue.push(rate('a', 5));
+  await queue.flush();
+  assert.equal(reads, 1, 'conflict triggers a single fallback read');
+  assert.equal(store.commits.length, 2);
+  assert.deepEqual(store.remote.map((it) => it.id).sort(), ['a', 'other']);
+  assert.equal(store.remote.find((it) => it.id === 'a')!.rounds[0].rating, 5);
+  queue.stop();
+});
+
+test('hold waits for background enrichment so create, details and cover land in one commit', async () => {
+  const store = new FakeStore([item('a')]);
+  const { queue } = makeQueue(store);
+  let finish!: () => void;
+  const pending = new Promise<void>((resolve) => { finish = resolve; });
+
+  queue.hold(pending);
+  queue.push({ kind: 'create', item: item('b', '复仇者联盟') });
+  await wait(50);
+  assert.equal(store.commits.length, 0, 'commit waits while hold is active');
+
+  queue.push(
+    { kind: 'details', id: 'b', patch: { year: 2012, cover: 'media/shelf/b.webp' }, at: '2026-12-30' },
+    [{ path: 'public/media/shelf/b.webp', base64: 'AAAA' }],
+  );
+  finish();
+  await queue.flush();
+  assert.equal(store.commits.length, 1, 'create + details + cover land in one commit');
+  assert.equal(store.commits[0].items.find((it) => it.id === 'b')!.year, 2012);
+  assert.deepEqual(store.commits[0].files.map((f) => f.path), ['public/media/shelf/b.webp']);
+  assert.match(store.commits[0].message, /添加 复仇者联盟/);
+  queue.stop();
+});

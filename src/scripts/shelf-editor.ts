@@ -10,6 +10,7 @@ import { current, newNoteId } from '../lib/shelf/model';
 import { AuthError, GitHubStore } from '../lib/shelf/github';
 import { CONFIRMED, readConfirmed, type Confirmed } from '../lib/shelf/confirmed';
 import { QUEUE_KEY, SaveQueue, type QueueFile, type SaveStatus, type ShelfStore } from '../lib/shelf/queue';
+import { warmProxy } from '../lib/shelf/route';
 import { logIn, logOut, savedSession } from '../lib/editor-access';
 
 /** Removes what the old token login left in this browser (a plain or an encrypted GitHub token). */
@@ -53,6 +54,8 @@ export function today(): string {
 export interface ShelfEditor {
   /** Apply an edit on the page and queue it, with any files it needs. */
   emit(op: Op, files?: QueueFile[]): void;
+  /** Delay the next commit briefly while background enrichment settles. */
+  hold(promise: Promise<unknown>): void;
   isEditing(): boolean;
   blockPublicRefresh(): boolean;
   published(items: ShelfItem[], revision: number): boolean;
@@ -277,7 +280,9 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
 
   const storeFor = async (session: string): Promise<ShelfStore> => (fakeMode ? getFake() : new GitHubStore(session));
 
-  const sameItems = (a: ShelfItem[], b: ShelfItem[]) => a.length === b.length && JSON.stringify(a) === JSON.stringify(b);
+  const sameItems = (a: ShelfItem[], b: ShelfItem[]) => a === b || (a.length === b.length && JSON.stringify(a) === JSON.stringify(b));
+
+  let commits = 0;
 
   const makeQueue = (store: ShelfStore) => new SaveQueue({
     store,
@@ -286,35 +291,47 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     pollMs: fakeMode ? 1500 : 15000,
     onStatus: setStatus,
     onRemote: (items, saved) => {
+      commits += 1;
       remember(saved);
       if (!sameItems(items, app.items())) app.replace(items);
     },
   });
 
-  /** Load the latest shelf from the repository, replay unsaved edits, show the controls. */
+  /** Unlock edit controls immediately, then reconcile with the repository in the background. */
   const enter = async (session: string) => {
     const store = await storeFor(session);
     queue?.stop();
     activeStore = store;
-    queue = makeQueue(store);
+    const activeQueue = makeQueue(store);
+    queue = activeQueue;
+    const startCommits = commits;
     editing = true;
     keyRoot.classList.add('is-editing');
-    setStatus('saving');
-    keyLabel.textContent = '读取中…';
-    const pending = queue.restore();
+    const pending = activeQueue.restore();
+    if (pending.length) app.replace(applyOps(app.items(), pending));
+    app.setEditing(true);
+    setStatus(pending.length ? 'pending' : 'idle');
     try {
       const remote = await store.read();
-      if (store !== activeStore) return;
+      if (store !== activeStore || queue !== activeQueue || commits !== startCommits) return;
+      activeQueue.prime(remote.items, remote.head);
       remember(remote.items);
-      app.replace(applyOps(remote.items, pending));
-      setStatus(pending.length ? 'pending' : 'idle');
+      const latestPending = activeQueue.restore();
+      const merged = latestPending.length ? applyOps(remote.items, latestPending) : remote.items;
+      if (!sameItems(merged, app.items())) app.replace(merged);
+      if (latestPending.length) {
+        if (status !== 'auth') void activeQueue.flush();
+      } else if (status === 'error') {
+        setStatus('idle');
+      }
     } catch (error) {
-      if (store !== activeStore) return;
-      if (pending.length) app.replace(applyOps(app.items(), pending));
-      setStatus(error instanceof AuthError ? 'auth' : 'error', '无法读取仓库里的书架');
+      if (store !== activeStore || queue !== activeQueue) return;
+      if (error instanceof AuthError) {
+        setStatus('auth');
+      } else if (!activeQueue.size) {
+        setStatus('error', '无法读取仓库里的书架');
+      }
     }
-    app.setEditing(true);
-    if (pending.length && status !== 'auth') void queue.flush();
   };
 
   // A tab left open (common on phones) refreshes from the repository when it
@@ -327,6 +344,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     try {
       const remote = await store.read();
       if (activeStore !== store || queue?.size || app.items() !== before) return;
+      queue.prime(remote.items, remote.head, true);
       remember(remote.items);
       if (!sameItems(remote.items, app.items())) app.replace(remote.items);
     } catch {
@@ -335,7 +353,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   });
 
   const flushOnHide = () => {
-    if (queue?.size && status !== 'auth') void queue.flush();
+    if (queue?.size && status !== 'auth') void queue.flush(false);
   };
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) flushOnHide();
@@ -353,6 +371,10 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     rememberFocus();
     app.apply(op);
     queue.push(op, files);
+  };
+
+  const hold = (promise: Promise<unknown>) => {
+    queue?.hold(promise);
   };
 
   const itemById = (id: string | null) => app.items().find((item) => item.id === id) ?? null;
@@ -632,9 +654,10 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     if (event.key === QUEUE_KEY && !event.newValue && !editing && !queue?.size) showPublication();
   });
   restoreConfirmed();
+  if (sessionOnDevice()) warmProxy();
   void resume();
   return {
-    emit, isEditing: () => editing, added: title => showToast('已加入书架 · ' + title),
+    emit, hold, isEditing: () => editing, added: title => showToast('已加入书架 · ' + title),
     blockPublicRefresh: () => editing || !!queue?.size || reading,
     published,
   };

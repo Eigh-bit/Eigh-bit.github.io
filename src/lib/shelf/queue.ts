@@ -82,7 +82,25 @@ export class SaveQueue {
   private pollToken = 0;
   private stopped = false;
   private durable = true;
+  private known: { items: ShelfItem[]; head: string } | null = null;
+  private holds = new Set<Promise<unknown>>();
   get persisted() { return this.durable; }
+
+  /** Remember the latest remote state so the next save can skip an extra read unless a conflict happens. */
+  prime(items: ShelfItem[], head: string, force = false): void {
+    if (force || (!this.saving && !this.known)) this.known = { items, head };
+  }
+
+  /** Delay scheduled saves while background enrichment (details / cover) settles so it lands in one commit. */
+  hold(promise: Promise<unknown>): void {
+    const done = promise.catch(() => {}).finally(() => {
+      this.holds.delete(done);
+      if (!this.holds.size && (this.entries.length || this.files.length) && !this.stopped) {
+        this.schedule();
+      }
+    });
+    this.holds.add(done);
+  }
 
   stop(): void {
     this.stopped = true;
@@ -169,12 +187,17 @@ export class SaveQueue {
 
   private schedule(): void {
     if (this.timer) clearTimeout(this.timer);
+    if (this.holds.size) { this.timer = null; return; }
     this.timer = setTimeout(() => { this.timer = null; void this.flush(); }, this.opts.delayMs);
   }
 
-  /** Saves everything queued now. Waits for a save already under way first. */
-  async flush(): Promise<void> {
+  /** Saves everything queued now. Waits for active holds (when requested) and any save already under way first. */
+  async flush(waitHolds = true): Promise<void> {
     if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+    if (waitHolds && this.holds.size) {
+      await Promise.allSettled([...this.holds]);
+      if (this.stopped) return;
+    }
     while (this.saving) await this.saving;
     if (this.stopped) return;
     this.sync();
@@ -196,22 +219,27 @@ export class SaveQueue {
     let sha = '';
     try {
       for (let attempt = 0; attempt < 2 && !merged; attempt += 1) {
-        const remote = await this.opts.store.read();
+        const usedKnown = attempt === 0 && !!this.known;
+        const remote = usedKnown ? this.known! : await this.opts.store.read();
         if (this.stopped) return;
         const next = applyOps(remote.items, coalesce(ops));
         if (!files.length && JSON.stringify(next) === JSON.stringify(remote.items)) {
           // Already there: an earlier commit landed, or another tab saved these ops.
+          this.known = { items: remote.items, head: remote.head };
           merged = next;
           break;
         }
         try {
           sha = await this.opts.store.commit(next, files, commitMessage(ops, remote.items, next), remote.head);
+          this.known = { items: next, head: sha };
           merged = next;
         } catch (error) {
+          this.known = null;
           if (!(error instanceof ConflictError) || attempt === 1) throw error;
         }
       }
     } catch (error) {
+      this.known = null;
       if (this.stopped) return;
       if (error instanceof AuthError) this.opts.onStatus('auth', error.message);
       else this.opts.onStatus('error', error instanceof ConflictError ? '远端冲突，请重试' : (error as Error).message);
