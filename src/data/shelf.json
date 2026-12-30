@@ -1,5 +1,34 @@
 [
  {
+  "title": "查理九世4·法老王之心",
+  "category": "book",
+  "year": 2011,
+  "aka": [],
+  "creators": [
+   "雷欧幻像"
+  ],
+  "cast": [],
+  "press": "浙江少年儿童出版社",
+  "length": null,
+  "genres": [],
+  "source": "https://bgm.tv/subject/698371",
+  "tags": [],
+  "id": "bgm698371",
+  "cover": "media/shelf/bgm698371.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "希区柯克短篇小说集",
   "category": "book",
   "year": null,
