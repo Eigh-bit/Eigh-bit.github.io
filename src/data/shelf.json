@@ -15682,7 +15682,9 @@
   "press": "民主与建设出版社",
   "length": 216,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "神话"
+  ],
   "source": "https://book.douban.com/subject/30389943/",
   "cover": "media/shelf/db30389943.webp",
   "rounds": [
