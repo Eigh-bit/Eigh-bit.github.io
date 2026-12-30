@@ -1,5 +1,48 @@
 [
  {
+  "title": "芝加哥",
+  "category": "movie",
+  "year": 2002,
+  "aka": [
+   "Chicago",
+   "漫舞芝加哥"
+  ],
+  "creators": [
+   "罗伯·马歇尔"
+  ],
+  "cast": [
+   "泰雅·迪格斯",
+   "凯瑟琳·泽塔-琼斯",
+   "蕾妮·齐薇格",
+   "多米尼克·韦斯特",
+   "杰恩·伊斯特伍德",
+   "约翰·C·赖利"
+  ],
+  "press": null,
+  "length": 113,
+  "genres": [
+   "喜剧",
+   "歌舞",
+   "犯罪"
+  ],
+  "source": "https://movie.douban.com/subject/1307697/",
+  "tags": [],
+  "id": "db1307697",
+  "cover": "media/shelf/db1307697.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "伊丽莎白",
   "category": "movie",
   "year": 2005,
