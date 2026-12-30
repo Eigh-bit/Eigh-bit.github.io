@@ -10,7 +10,9 @@
   "length": null,
   "genres": [],
   "source": "https://bgm.tv/subject/354986",
-  "tags": [],
+  "tags": [
+   "藤本树"
+  ],
   "id": "bgm354986",
   "cover": "media/shelf/bgm354986.webp",
   "format": "print",
