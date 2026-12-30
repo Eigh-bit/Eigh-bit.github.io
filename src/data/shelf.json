@@ -14,7 +14,9 @@
    "奇幻"
   ],
   "source": "https://movie.douban.com/subject/38436395/",
-  "tags": [],
+  "tags": [
+   "音乐剧"
+  ],
   "id": "db38436395",
   "cover": "media/shelf/db38436395.webp",
   "format": "series",
