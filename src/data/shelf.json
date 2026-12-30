@@ -7320,7 +7320,10 @@
    "喜剧",
    "爱情"
   ],
-  "tags": [],
+  "tags": [
+   "Hina",
+   "番外"
+  ],
   "source": "https://movie.douban.com/subject/5237005/",
   "cover": "media/shelf/db5237005.webp",
   "rounds": [
