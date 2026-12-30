@@ -1,5 +1,47 @@
 [
  {
+  "title": "歌剧魅影2：真爱不死",
+  "category": "movie",
+  "year": 2012,
+  "aka": [
+   "Love Never Dies",
+   "真愛無盡(台)"
+  ],
+  "creators": [
+   "布雷特·沙利文",
+   "Simon Lee Phillips"
+  ],
+  "cast": [
+   "本·刘易斯",
+   "Anna O'Byrne",
+   "María Mercedes",
+   "Simon Gleeson",
+   "Sharon Millerchip"
+  ],
+  "press": null,
+  "length": 121,
+  "genres": [
+   "爱情",
+   "歌舞"
+  ],
+  "source": "https://movie.douban.com/subject/10600877/",
+  "tags": [],
+  "id": "db10600877",
+  "cover": "media/shelf/db10600877.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 3,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "歌剧魅影",
   "category": "movie",
   "year": 2004,
