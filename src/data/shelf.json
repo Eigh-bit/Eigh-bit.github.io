@@ -13787,7 +13787,10 @@
    "悬疑",
    "惊悚"
   ],
-  "tags": [],
+  "tags": [
+   "剧场版",
+   "柯南"
+  ],
   "source": "https://movie.douban.com/subject/2357703",
   "cover": "media/shelf/db2357703.webp",
   "rounds": [
