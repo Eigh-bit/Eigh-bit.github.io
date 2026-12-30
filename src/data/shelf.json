@@ -17622,7 +17622,10 @@
   "press": "新星出版社",
   "length": 304,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "悬疑",
+   "阿加莎"
+  ],
   "source": "https://book.douban.com/subject/26840298/",
   "cover": "media/shelf/db26840298.webp",
   "rounds": [
