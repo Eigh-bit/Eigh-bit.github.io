@@ -1,5 +1,32 @@
 [
  {
+  "title": "总之就是非常可爱",
+  "category": "comic",
+  "year": 2018,
+  "aka": [],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [],
+  "source": "https://bgm.tv/subject/236926",
+  "tags": [],
+  "id": "bgm236926",
+  "cover": "media/shelf/bgm236926.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "擅长捉弄的高木同学 第二季",
   "category": "anime",
   "year": 2019,
