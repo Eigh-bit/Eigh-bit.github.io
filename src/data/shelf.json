@@ -20,7 +20,9 @@
    "生存游戏"
   ],
   "source": "https://bgm.tv/subject/90597",
-  "tags": [],
+  "tags": [
+   "智斗"
+  ],
   "id": "bgm90597",
   "cover": "media/shelf/bgm90597.webp",
   "format": "print",
@@ -13053,47 +13055,6 @@
     "start": null,
     "end": "2026-01-16",
     "rating": 5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-16"
- },
- {
-  "id": "db35651813",
-  "title": "朋友游戏",
-  "category": "anime",
-  "format": "series",
-  "year": 2022,
-  "aka": [
-   "Friend Game"
-  ],
-  "creators": [
-   "小仓宏文"
-  ],
-  "cast": [
-   "小林千晃",
-   "滨野大辉",
-   "宫本侑芽",
-   "大野智敬",
-   "天野聪美",
-   "高山南"
-  ],
-  "press": null,
-  "length": 12,
-  "genres": [
-   "动画",
-   "悬疑"
-  ],
-  "tags": [],
-  "source": "https://movie.douban.com/subject/35651813/",
-  "cover": "media/shelf/db35651813.webp",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-01-16",
-    "rating": 4,
     "progress": null,
     "notes": []
    }
