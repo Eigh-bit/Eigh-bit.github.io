@@ -7273,7 +7273,10 @@
    "爱情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "Hina",
+   "爱情"
+  ],
   "source": "https://movie.douban.com/subject/1940510/",
   "cover": "media/shelf/db1940510.webp",
   "rounds": [
