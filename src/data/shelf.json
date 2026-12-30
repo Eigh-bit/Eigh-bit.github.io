@@ -6353,7 +6353,11 @@
   "press": "台海出版社",
   "length": 288,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "雾切",
+   "轻小说",
+   "悬疑"
+  ],
   "source": "https://book.douban.com/subject/37009860/",
   "cover": "media/shelf/db37009860.webp",
   "rounds": [
