@@ -18504,7 +18504,9 @@
    "动画",
    "冒险"
   ],
-  "tags": [],
+  "tags": [
+   "Jojo"
+  ],
   "source": "https://movie.douban.com/subject/36056267/",
   "cover": "media/shelf/db36056267.webp",
   "rounds": [
