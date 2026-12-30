@@ -1,5 +1,45 @@
 [
  {
+  "title": "拳愿奥米迦",
+  "category": "comic",
+  "year": 2019,
+  "aka": [
+   "ケンガンオメガ",
+   "拳愿奥米伽",
+   "拳願奧米伽",
+   "拳愿奥米茄",
+   "拳愿Omega"
+  ],
+  "creators": [
+   "サンドロビッチ・ヤバ子"
+  ],
+  "cast": [],
+  "press": "小学館",
+  "length": null,
+  "genres": [
+   "漫画",
+   "格斗",
+   "战斗",
+   "2019"
+  ],
+  "source": "https://bgm.tv/subject/272351",
+  "tags": [],
+  "id": "bgm272351",
+  "cover": "media/shelf/bgm272351.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 3.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "龙珠超",
   "category": "comic",
   "year": 2016,
