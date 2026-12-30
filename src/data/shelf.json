@@ -6134,7 +6134,9 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "拳愿"
+  ],
   "source": "https://movie.douban.com/subject/36576289",
   "cover": "media/shelf/db36576289.webp",
   "rounds": [
