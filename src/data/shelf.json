@@ -11159,7 +11159,9 @@
    "剧情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "科幻"
+  ],
   "source": "https://movie.douban.com/subject/36497736",
   "cover": "media/shelf/db36497736.webp",
   "rounds": [
