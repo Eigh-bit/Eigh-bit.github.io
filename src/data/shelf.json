@@ -11172,7 +11172,9 @@
    "动画",
    "奇幻"
   ],
-  "tags": [],
+  "tags": [
+   "友情"
+  ],
   "source": "https://movie.douban.com/subject/36673952/",
   "cover": "media/shelf/db36673952.webp",
   "rounds": [
