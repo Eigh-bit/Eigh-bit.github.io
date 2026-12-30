@@ -16208,7 +16208,9 @@
   "press": "人民文学出版社",
   "length": 1314,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "经典"
+  ],
   "source": "https://book.douban.com/subject/1008357/",
   "cover": "media/shelf/db1008357.webp",
   "rounds": [
