@@ -14579,7 +14579,10 @@
    "喜剧",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "悬疑",
+   "喜剧"
+  ],
   "source": "https://movie.douban.com/subject/2950496",
   "cover": "media/shelf/db2950496.webp",
   "rounds": [
