@@ -14667,7 +14667,9 @@
    "悬疑",
    "惊悚"
   ],
-  "tags": [],
+  "tags": [
+   "悬疑"
+  ],
   "source": "https://movie.douban.com/subject/35351365",
   "cover": "media/shelf/db35351365.webp",
   "rounds": [
