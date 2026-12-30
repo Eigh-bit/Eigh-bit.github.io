@@ -11036,7 +11036,9 @@
    "科幻",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "科幻"
+  ],
   "source": "https://movie.douban.com/subject/1291936/",
   "cover": "media/shelf/db1291936.webp",
   "rounds": [
