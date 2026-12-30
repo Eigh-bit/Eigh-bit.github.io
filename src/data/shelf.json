@@ -5652,7 +5652,9 @@
   "press": "机械工业出版社",
   "length": 194,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "心理学"
+  ],
   "source": "https://book.douban.com/subject/26369699",
   "cover": "media/shelf/db26369699.webp",
   "rounds": [
