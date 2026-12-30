@@ -1,5 +1,48 @@
 [
  {
+  "title": "歧路旅人 II",
+  "category": "game",
+  "year": 2023,
+  "aka": [
+   "OCTOPATH TRAVELER II"
+  ],
+  "creators": [
+   "Square Enix",
+   "ACQUIRE Corp."
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "角色扮演"
+  ],
+  "source": "https://store.steampowered.com/app/1971650/",
+  "tags": [
+   "八方"
+  ],
+  "id": "steam1971650",
+  "cover": "media/shelf/steam1971650.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": [
+     {
+      "id": "nmyacirdw20zh",
+      "text": "玩过最神的jrpg，相较于一代好了不止一点。八个人的剧情不再是独立的，而是在最后连在了一块，每个人的玩法也得到了质的提升，Boss体验更不用多说。我希望多年过后还能回想起通关八方2的感觉，这是我能给出最高的评价了。",
+      "ref": null,
+      "date": "2026-12-31"
+     }
+    ]
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "歧路旅人",
   "category": "game",
   "year": 2019,
@@ -8243,40 +8286,6 @@
    }
   ],
   "updated": "2026-01-29"
- },
- {
-  "title": "歧路旅人 II",
-  "category": "game",
-  "year": 2023,
-  "aka": [
-   "OCTOPATH TRAVELER II"
-  ],
-  "creators": [
-   "Square Enix",
-   "ACQUIRE Corp."
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "角色扮演"
-  ],
-  "source": "https://store.steampowered.com/app/1971650/",
-  "tags": [],
-  "id": "steam1971650",
-  "cover": "media/shelf/steam1971650.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-28"
  },
  {
   "id": "db37406355",
