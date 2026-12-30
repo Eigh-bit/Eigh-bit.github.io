@@ -4913,7 +4913,9 @@
    "动画",
    "儿童"
   ],
-  "tags": [],
+  "tags": [
+   "动画片"
+  ],
   "source": "https://movie.douban.com/subject/5683891/",
   "cover": "media/shelf/db5683891.webp",
   "rounds": [
