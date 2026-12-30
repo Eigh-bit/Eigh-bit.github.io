@@ -10,7 +10,9 @@
   "length": null,
   "genres": [],
   "source": "https://bgm.tv/subject/236926",
-  "tags": [],
+  "tags": [
+   "爱情"
+  ],
   "id": "bgm236926",
   "cover": "media/shelf/bgm236926.webp",
   "format": "print",
@@ -12781,49 +12783,6 @@
     "start": null,
     "end": "2026-01-16",
     "rating": 5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-16"
- },
- {
-  "id": "db33377767",
-  "title": "总之就是非常可爱",
-  "category": "anime",
-  "format": "series",
-  "year": 2020,
-  "aka": [
-   "TONIKAWA: Over the Moon for You",
-   "Fly Me to the Moon"
-  ],
-  "creators": [
-   "博史池畠",
-   "吉田俊司",
-   "所俊克"
-  ],
-  "cast": [
-   "榎木淳弥",
-   "鬼头明里",
-   "芹泽优",
-   "上坂堇",
-   "小原好美"
-  ],
-  "press": null,
-  "length": 12,
-  "genres": [
-   "爱情",
-   "动画"
-  ],
-  "tags": [],
-  "source": "https://movie.douban.com/subject/33377767/",
-  "cover": "media/shelf/db33377767.webp",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-01-16",
-    "rating": 4.5,
     "progress": null,
     "notes": []
    }
