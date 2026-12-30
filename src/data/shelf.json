@@ -12731,7 +12731,9 @@
    "剧情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "春物"
+  ],
   "source": "https://movie.douban.com/subject/25851657/",
   "cover": "media/shelf/db25851657.webp",
   "rounds": [
