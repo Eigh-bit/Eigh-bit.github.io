@@ -1,5 +1,50 @@
 [
  {
+  "title": "悲惨世界",
+  "category": "movie",
+  "year": 2012,
+  "aka": [
+   "Les Misérables",
+   "孤星泪(港)",
+   "音乐剧《悲惨世界》电影版",
+   "Les Miserables"
+  ],
+  "creators": [
+   "汤姆·霍伯"
+  ],
+  "cast": [
+   "休·杰克曼",
+   "罗素·克劳",
+   "安妮·海瑟薇",
+   "阿曼达·塞弗里德",
+   "萨莎·拜伦·科恩",
+   "海伦娜·伯翰·卡特"
+  ],
+  "press": null,
+  "length": 157,
+  "genres": [
+   "剧情",
+   "爱情",
+   "歌舞"
+  ],
+  "source": "https://movie.douban.com/subject/6860160/",
+  "tags": [],
+  "id": "db6860160",
+  "cover": "media/shelf/db6860160.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "摇滚红与黑",
   "category": "movie",
   "year": 2016,
