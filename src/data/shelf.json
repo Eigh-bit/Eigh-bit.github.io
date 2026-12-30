@@ -1,5 +1,42 @@
 [
  {
+  "title": "朋友游戏",
+  "category": "comic",
+  "year": 2014,
+  "aka": [
+   "トモダチゲーム",
+   "Friends Games"
+  ],
+  "creators": [
+   "山口ミコト"
+  ],
+  "cast": [],
+  "press": "講談社",
+  "length": 127,
+  "genres": [
+   "漫画",
+   "智斗",
+   "悬疑",
+   "生存游戏"
+  ],
+  "source": "https://bgm.tv/subject/90597",
+  "tags": [],
+  "id": "bgm90597",
+  "cover": "media/shelf/bgm90597.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-30",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "死亡笔记",
   "category": "anime",
   "year": 2006,
