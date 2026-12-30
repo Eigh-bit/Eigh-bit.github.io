@@ -16366,7 +16366,9 @@
   "press": "江苏凤凰文艺出版社",
   "length": 225,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "悬疑"
+  ],
   "source": "https://book.douban.com/subject/26348596/",
   "cover": "media/shelf/db26348596.webp",
   "rounds": [
