@@ -15533,7 +15533,10 @@
    "动画",
    "奇幻"
   ],
-  "tags": [],
+  "tags": [
+   "海贼王",
+   "剧场版"
+  ],
   "source": "https://movie.douban.com/subject/35675082/",
   "cover": "media/shelf/db35675082.webp",
   "rounds": [
@@ -15575,7 +15578,8 @@
    "奇幻"
   ],
   "tags": [
-   "海贼王"
+   "海贼王",
+   "番外"
   ],
   "source": "https://movie.douban.com/subject/37069540/",
   "cover": "media/shelf/db37069540.webp",
@@ -17702,7 +17706,10 @@
    "动画",
    "奇幻"
   ],
-  "tags": [],
+  "tags": [
+   "海贼王",
+   "剧场版"
+  ],
   "source": "https://movie.douban.com/subject/1856675",
   "cover": "media/shelf/db1856675.webp",
   "rounds": [
