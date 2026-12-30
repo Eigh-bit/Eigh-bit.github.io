@@ -1,5 +1,42 @@
 [
  {
+  "title": "宝可梦 Pokopia",
+  "category": "game",
+  "year": 2026,
+  "aka": [
+   "宝可梦 Pokopia ぽこ あ ポケモン",
+   "Pokémon Pokopia"
+  ],
+  "creators": [
+   "Game Freak",
+   "Inc.",
+   "Koei Tecmo"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "模拟"
+  ],
+  "source": "https://www.douban.com/game/37523504/",
+  "tags": [],
+  "id": "db37523504",
+  "cover": "media/shelf/db37523504.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "wish",
+    "start": null,
+    "end": null,
+    "rating": null,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-30"
+ },
+ {
   "title": "复仇者联盟",
   "category": "movie",
   "year": 2012,
