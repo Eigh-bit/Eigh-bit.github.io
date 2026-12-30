@@ -21,9 +21,10 @@ test('Memory changes retain unrelated remote entries and reject stale edits', ()
   assert.throws(() => change([{...a,body:'remote'}],a,{...a,body:'local'}));
 });
 
-test('Search combines words across tags, titles, dates and body without case sensitivity', () => {
+test('Search combines words across titles, dates and body, ignoring legacy tags, without case sensitivity', () => {
   const entry = { id:'1', title:'蓝色时刻', body:'Blue sea', date:'2026-12-10', tags:['摄影'] };
-  assert.ok(matchesMemory(entry,' 摄影  蓝色 BLUE 2026-12 '));
+  assert.ok(!matchesMemory(entry,'摄影'));
+  assert.ok(matchesMemory(entry,' 蓝色 BLUE 2026-12 '));
   assert.ok(matchesMemory(entry,'   '));
   assert.ok(!matchesMemory(entry,'蓝色 雨'));
 });

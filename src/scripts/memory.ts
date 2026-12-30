@@ -1,7 +1,7 @@
-import { growLeaf, memoryTree, water, STAR, topic, node } from './memory-tree';
+import { growLeaf, memoryTree, water, STAR, shorten, node } from './memory-tree';
 import { editFiles, attachTo, fileList, fileCount, localNotes, fileChanges } from './memory-files';
 import { filePath } from '../lib/memory-files';
-import { matchesMemory, change, parseTags, parts, type Memory } from '../lib/memory';
+import { matchesMemory, change, parts, type Memory } from '../lib/memory';
 import { type GitHubStore, AuthError } from '../lib/shelf/github';
 import { authorize, logOut, preview, resume } from '../lib/editor-access';
 
@@ -10,7 +10,6 @@ const view = byId('mem-view');
 const refreshTree = memoryTree(view);
 water();
 const query = byId<HTMLInputElement>('query');
-query.addEventListener('input', render);
 const status = byId('mem-status');
 const dialog = byId<HTMLDialogElement>('mem-dialog');
 const form = byId<HTMLFormElement>('mem-form');
@@ -30,37 +29,11 @@ let busy = false;
 function header(item: Memory) {
   const row = node('div','mem-title');
   row.append(node('h2','',item.title));
-  for (const tag of item.tags) row.append(node('span','mem-tag',tag));
   if (item.attachments?.length) row.append(fileCount(item.attachments));
   return row;
 }
 
-let category = '';
 const expanded = new Set<string>();
-
-function filters(list: Memory[]) {
-  const group = byId('mem-filters');
-  const counts = new Map<string, number>();
-  for (const entry of list) {
-    const key = topic(entry);
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-  if (!counts.has(category)) category = '';
-  group.replaceChildren();
-  for (const [key,count] of [['',list.length] as const, ...counts]) {
-    const button = node('button');
-    button.append(node('span','',key || '全部'),node('small','',String(count)));
-    button.setAttribute('aria-label',(key||'全部')+'，'+count+' 条');
-    if(key.length>8)button.title=key;
-    button.setAttribute('aria-pressed',String(category === key));
-    button.onclick = () => {
-      category = key;
-      for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b === button));
-      renderRows(list);
-    };
-    group.append(button);
-  }
-}
 
 function memoryDate(item: Memory) {
   const time = node('time','mem-date');
@@ -69,7 +42,7 @@ function memoryDate(item: Memory) {
   return time;
 }
 
-function content(entry: Memory, compact = false) {
+function content(entry: Memory) {
   const body = node('div','mem-body');
   for (const paragraph of entry.body.split(/\r?\n\s*\r?\n/)) {
     const p = node('p');
@@ -119,7 +92,7 @@ function leaf(item: Memory, index: number) {
     else expanded.delete(item.id);
   }
   reveal(expanded.has(item.id));
-  toggle.onclick = () => reveal(!expanded.has(item.id));
+  toggle.onclick = () => { reveal(!expanded.has(item.id)); pulse(row); };
   row.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&expanded.has(item.id)){reveal(false);toggle.focus({preventScroll:true});}
   });
@@ -131,7 +104,6 @@ function renderRows(list: Memory[]) {
   let count = 0;
   const fragment = document.createDocumentFragment();
   list.forEach((item,i) => {
-    if (category && topic(item) !== category) return;
     if (term && !matchesMemory(item,term)) return;
     fragment.append(leaf(item,i));
     count++;
@@ -140,7 +112,8 @@ function renderRows(list: Memory[]) {
   byId('mem-count').textContent = countText;
   if (!count) fragment.append(node('p','mem-empty',term ? '没有匹配的记忆，换个关键词试试。' : '还没有留下记忆。'));
   view.replaceChildren(fragment);
-  refreshTree(items,!!term || !!category);
+  refreshTree(items,!!term);
+  decorateResults(term);
 }
 
 function render() {
@@ -189,8 +162,8 @@ function render() {
       article.append(nav);
     }
     view.append(article);
+    decorateDetail(article);
   } else {
-    filters(list);
     renderRows(list);
   }
 }
@@ -217,7 +190,6 @@ async function open(kind: typeof action, entry?: Memory) {
   input('date').value = entry?.date ?? new Date(now.getTime() - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
   input('heading').value = entry?.title ?? '';
   input('body').value = entry?.body ?? '';
-  input('tags').value = entry?.tags.filter(t => t !== STAR).join('，') ?? '';
   input('star').checked = entry?.tags.includes(STAR) ?? false;
   dialog.showModal();
 }
@@ -239,7 +211,7 @@ form.onsubmit = async event => {
     }
     const next = action === 'delete' ? undefined : {
       id: selected?.id ?? crypto.randomUUID(), title: input('heading').value.trim(),
-      date: input('date').value, tags: parseTags(input('tags').value), body: input('body').value.trim()
+      date: input('date').value, tags: selected?.tags.filter(tag => tag !== STAR) ?? [], body: input('body').value.trim()
     };
     if (next && (!next.title || !next.body)) throw new Error('请输入标题和正文。');
     if (next && input('star').checked && !next.tags.includes(STAR)) next.tags.push(STAR);
@@ -261,7 +233,7 @@ form.onsubmit = async event => {
     files.remember();
     dialog.close();
     if (selected && !next) expanded.delete(selected.id);
-    if(action==='new'){category='';query.value='';listPosition=0;}
+    if(action==='new'){query.value='';listPosition=0;}
     location.hash = next?.id ?? '';
     render();
   } catch (error) {
@@ -284,15 +256,236 @@ byId('dismiss').onclick = () => dialog.close();
 byId('write').onclick = () => open('new');
 byId('lock').onclick = () => { logOut(); unlocked = false; store = undefined; byId('lock').hidden = true; status.textContent = '已锁定'; };
 let listPosition = 0;
-view.addEventListener('click', event => {
-  if ((event.target as Element).closest('.mem-full')) listPosition = window.scrollY;
+const reduce = matchMedia('(prefers-reduced-motion:reduce)');
+const svgNS = 'http://www.w3.org/2000/svg';
+const normalized = (value: string) => value.normalize('NFKC').toLowerCase();
+function hits(text: string) {
+  const terms = normalized(query.value).trim().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  const s = normalized(text),
+    all: [number, number][] = [];
+  for (const term of terms) {
+    let pos = 0;
+    while ((pos = s.indexOf(term, pos)) >= 0) {
+      all.push([pos, pos + term.length]);
+      pos += term.length;
+    }
+  }
+  const result: [number, number][] = [];
+  for (const pair of all.sort((a, b) => a[0] - b[0])) {
+    const prev = result.at(-1);
+    if (prev && prev[1] >= pair[0]) prev[1] = Math.max(pair[1], prev[1]);
+    else result.push(pair);
+  }
+  return result;
+}
+function highlight(element: Element | null) {
+  if (!element) return;
+  const txt = element.textContent || '',
+    ranges = hits(txt);
+  if (!ranges.length) return;
+  const svg = element.namespaceURI === svgNS;
+  let cursor = 0;
+  element.replaceChildren();
+  for (const [a, b] of ranges) {
+    const tag = svg ? document.createElementNS(svgNS, 'tspan') : node('mark');
+    if (svg) tag.setAttribute('fill', '#ffdf90');
+    tag.textContent = txt.slice(a, b);
+    element.append(txt.slice(cursor, a), tag);
+    cursor = b;
+  }
+  element.append(txt.slice(cursor));
+}
+function decorateResults(term: string) {
+  byId('mem-search').classList.toggle('searching', !!term);
+  if (!term) return;
+  for (const row of view.querySelectorAll<HTMLElement>('.mem-row')) {
+    const note = items.find((d) => d.id === row.dataset.key);
+    if (!note) continue;
+    let file = note.attachments?.find((a) => hits(a.name).length);
+    const sample = file?.name || (!hits(note.title).length && hits(note.body).length ? note.body : '');
+    for (const svg of row.querySelectorAll('.inscription')) {
+      const rest = svg.querySelector('.rest')!,
+        title = rest.querySelector('text')!,
+        phone = svg.classList.contains('small');
+      if (sample) {
+        const txt = sample.replace(/\s+/g, ' ').trim(),
+          start = hits(txt)[0]?.[0] || 0;
+        const offset = Math.max(0, start - (phone ? 4 : 9));
+        const line = shorten(
+          (file ? '附件 · ' : '') + (offset ? '…' : '') + txt.slice(offset),
+          phone ? 16 : 30,
+        );
+        const detail = document.createElementNS(svgNS, 'text');
+        for (const key of ['x', 'font-family', 'font-weight'])
+          detail.setAttribute(key, title.getAttribute(key)!);
+        const center = +title.getAttribute('y')! - (phone ? 15 : 14);
+        title.setAttribute('y', String(center - (phone ? 8 : 5)));
+        title.setAttribute('font-size', String(phone ? 41 : 35));
+        detail.setAttribute('y', String(center + (phone ? 45 : 36)));
+        detail.setAttribute('font-size', String(phone ? 31 : 23));
+        detail.setAttribute('fill', '#c9dfd6');
+        detail.classList.add('excerpt');
+        detail.textContent = line;
+        rest.querySelectorAll(':scope > :not(:first-child)').forEach((el) => el.remove());
+        rest.append(detail);
+        highlight(detail);
+        row.querySelector('.mem-card')?.setAttribute('aria-description', sample.slice(offset, offset + 100));
+      }
+      highlight(title);
+      highlight(svg.querySelector('.awake text'));
+      svg.querySelectorAll(':scope > text').forEach(highlight);
+    }
+  }
+}
+function decorateDetail(el: HTMLElement) {
+  if (!query.value.trim()) return;
+  el.querySelectorAll('.mem-title h1,.downloads button span,.mem-body p a,.address').forEach(highlight);
+  for (const para of el.querySelectorAll('.mem-body p')) {
+    for (const child of [...para.childNodes]) {
+      if (child.nodeType !== 3 || !hits(child.textContent || '').length) continue;
+      const span = node('span', '', child.textContent || '');
+      highlight(span);
+      child.replaceWith(span);
+    }
+  }
+}
+function pulse(row: Element) {
+  if (reduce.matches) return;
+  const light = row.querySelector('.halo');
+  light?.animate([{ scale: 1 }, { scale: 1.32, opacity: 1, offset: 0.36 }, { scale: 1 }], {
+    duration: 480,
+    easing: 'ease-out',
+  });
+}
+let lastOpened = '',
+  wasKeyboard = false;
+history.scrollRestoration = 'manual';
+query.addEventListener('input', (e) => {
+  if (!(e as InputEvent).isComposing) render();
 });
+query.addEventListener('compositionend', () => render());
+byId('mem-search').addEventListener('click', (e) => {
+  if (e.target === byId('mem-search')) query.focus();
+});
+view.addEventListener('click', (e) => {
+  const more = (e.target as Element).closest('.mem-full');
+  if (more) {
+    listPosition = window.scrollY;
+    lastOpened = more.closest<HTMLElement>('.mem-row')!.dataset.key || '';
+    wasKeyboard = !e.detail;
+  }
+});
+function step(direction: number) {
+  const a = view.querySelector<HTMLAnchorElement>(direction > 0 ? '.turn .older' : '.turn .newer');
+  if (a) location.hash = a.hash;
+}
+document.addEventListener('keydown', (e) => {
+  if (e.isComposing || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || dialog.open) return;
+  if (e.key === 'Escape' && location.hash) {
+    e.preventDefault();
+    location.hash = '';
+    return;
+  }
+  if (location.hash) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      step(e.key === 'ArrowRight' ? 1 : -1);
+    }
+    return;
+  }
+  if (e.key === '/' && e.target !== query) {
+    e.preventDefault();
+    query.focus();
+    query.select();
+    return;
+  }
+  if (e.key === 'Escape' && e.target === query) {
+    e.preventDefault();
+    if (query.value) {
+      query.value = '';
+      render();
+    } else query.blur();
+    return;
+  }
+  if (e.key === 'Enter' && e.target === query) {
+    const row = view.querySelector('.mem-row'),
+      btn = row?.querySelector<HTMLButtonElement>('.mem-card');
+    if (!row || !btn) return;
+    e.preventDefault();
+    query.blur();
+    btn.focus({ preventScroll: true });
+    if (!row.classList.contains('expanded')) btn.click();
+    row.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'instant' : 'smooth' });
+    return;
+  }
+  if ((e.target as Element).closest('.mem-card') && ['ArrowDown', 'ArrowUp'].includes(e.key)) {
+    e.preventDefault();
+    const row = (e.target as Element).closest('.mem-row')!;
+    const next = e.key === 'ArrowDown' ? row.nextElementSibling : row.previousElementSibling;
+    next?.querySelector<HTMLButtonElement>('.mem-card')?.focus();
+  }
+});
+let finger: Touch | null = null;
+view.addEventListener(
+  'touchstart',
+  (e) => {
+    finger =
+      location.hash && e.touches.length === 1 && !(e.target as Element).closest('button,a')
+        ? e.touches[0]
+        : null;
+  },
+  { passive: true },
+);
+view.addEventListener(
+  'touchend',
+  (e) => {
+    if (!finger || !location.hash) return;
+    const x = finger.clientX,
+      dx = e.changedTouches[0].clientX - x,
+      dy = e.changedTouches[0].clientY - finger.clientY;
+    finger = null;
+    if (
+      x > 30 &&
+      x < innerWidth - 30 &&
+      Math.abs(dx) > 86 &&
+      Math.abs(dy) < 38 &&
+      !getSelection()?.toString()
+    )
+      step(dx < 0 ? 1 : -1);
+  },
+  { passive: true },
+);
 window.addEventListener('hashchange', () => {
   render();
-  window.scrollTo(0, location.hash ? 0 : listPosition);
+  window.scrollTo({ top: location.hash ? 0 : listPosition, behavior: 'instant' });
+  if (!location.hash) {
+    const row = [...view.querySelectorAll<HTMLElement>('.mem-row')].find((a) => a.dataset.key === lastOpened);
+    if (row) {
+      if (wasKeyboard)
+        (
+          row.querySelector<HTMLElement>('.mem-full:last-child') ||
+          row.querySelector<HTMLButtonElement>('.mem-card')
+        )?.focus({ preventScroll: true });
+      pulse(row);
+    }
+  } else if (wasKeyboard) {
+    const title = view.querySelector<HTMLElement>('.mem-title h1');
+    if (title) {
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
+  }
 });
+
 if (preview) {
   byId('file-help').textContent = '仅保存在当前浏览器，不会发布。最多 3 个附件，合计 5 MB。';
-  localNotes().then(saved => { if (saved) items = saved; })
-    .catch(() => { status.textContent = '当前浏览器不支持本地保存'; }).finally(render);
+  localNotes()
+    .then((saved) => {
+      if (saved) items = saved;
+    })
+    .catch(() => {
+      status.textContent = '当前浏览器不支持本地保存';
+    })
+    .finally(render);
 } else render();

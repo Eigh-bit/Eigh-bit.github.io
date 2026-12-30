@@ -2,9 +2,6 @@ import { parts, type Memory } from '../lib/memory';
 import { download } from './memory-files';
 
 export const STAR = '星标';
-export function topic(item: Memory) {
-  return item.tags.find(t => t !== STAR) ?? '未分类';
-}
 
 export function node<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') {
   const el = document.createElement(tag);
@@ -29,7 +26,7 @@ const lagoon = [
 // Text is live SVG and links are native HTML. No background slices change on click.
 const safeInk=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const units=(c:string)=>/[WwMm@%]/.test(c)?1.15:/[A-Z]/.test(c)?.86:c.codePointAt(0)!<128?.65:1;
-function shorten(s:string,budget:number){
+export function shorten(s:string,budget:number){
   const a=Array.from(s);
   let size=0;
   for(let i=0;i<a.length;i++){
@@ -68,19 +65,16 @@ function inkCard(item:Memory,slot:number,mobile:boolean){
   const titleX=mobile?350:g.x+253;
   const tone=item.tags.includes('星标')?'#ffdb93':'#fff9ed';
   const note=summary(item).note;
-  const tag=shorten(topic(item),mobile?6:5);
   const name=shorten(item.title,mobile?10.8:13.25);
   const approx=Array.from(name).reduce((n,c)=>n+units(c),0);
   const arrowX=mobile?874:1304;
   const titleSz=mobile?43:41;
-  const tagX=mobile?titleX:Math.min(1118,titleX+Math.ceil(approx*titleSz)+42);
-  const tagY=mobile?y+48:y+8;
-  const tagWidth=Array.from(tag).reduce((n,c)=>n+units(c),0)*(mobile?32:24);
-  const clipX=Math.min(1210,tagX+tagWidth+(mobile?30:26));
+  const clipY=y+(mobile?11:9);
+  const clipX=Math.min(mobile?762:1174,titleX+Math.ceil(approx*titleSz)+(mobile?26:36));
   const count=item.attachments?.length||0;
   const digit='Georgia, Times New Roman, serif';
   let detail='';
-  if(count && (mobile||clipX<1180))detail=`<g transform="translate(${clipX} ${tagY-(mobile?23:16)}) scale(${mobile?1.15:.83})" fill="none" stroke="#d6e8da" stroke-width="1.55" stroke-linecap="round"><path d="m20 11-9 9a6 6 0 0 1-8.5-8.5L12 2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8L14 6"/></g>`+label(clipX+(mobile?32:23),tagY,mobile?27:17,String(count),'#d7e2cf',digit,'start',400);
+  if(count && (mobile||clipX<1180))detail=`<g transform="translate(${clipX} ${clipY-(mobile?23:16)}) scale(${mobile?1.15:.83})" fill="none" stroke="#d6e8da" stroke-width="1.55" stroke-linecap="round"><path d="m20 11-9 9a6 6 0 0 1-8.5-8.5L12 2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8L14 6"/></g>`+label(clipX+(mobile?32:23),clipY,mobile?27:17,String(count),'#d7e2cf',digit,'start',400);
   const copy=mobile?'':note?label(titleX,y+37,23,caption(item),'#d9ebe4',serif,'start',500):'';
   const route=(mobile?['M16 162 Q54 104 127 126','M10 166 Q55 93 128 116','M12 149 Q52 84 127 109']:['M83 161 C106 99 154 68 212 81','M62 146 C110 81 170 73 240 84','M108 133 C111 101 146 58 212 77'])[slot];
   const light=(r:number)=>`<circle class="sap" opacity="0" r="${r}" fill="#fffbd8" style="offset-path:path('${route}')"/>`;
@@ -90,7 +84,7 @@ function inkCard(item:Memory,slot:number,mobile:boolean){
     ${flag}${label(dateX,y-1,mobile?59:50,item.date.slice(8),tone,digit,'middle',400)}
     ${label(dateX,y+(mobile?35:32),mobile?31:24,item.date.slice(0,7).replace('-','.'),'#e0eee6',digit,'middle',400)}
     <path d="M${divide} ${y-37}v74" stroke="#c6ede2" stroke-opacity=".45" stroke-width="1.1"/>
-    <g class="rest">${label(titleX,y+(mobile?-1:14),titleSz,name,tone)}${label(tagX,tagY,mobile?32:24,tag,'#ccdfd8')}${detail}</g>
+    <g class="rest">${label(titleX,y+(mobile?15:14),titleSz,name,tone)}${detail}</g>
     <g class="awake">${label(titleX,y-(mobile?8:5),mobile?41:35,name,'#fff5db')}${copy}</g>
     <g transform="translate(${arrowX} ${y})"><g class="toggle-tip"><path d="M-10 -5 0 5 10 -5" stroke="#f4fbef" fill="none" stroke-width="${mobile?3.2:2.3}" stroke-linejoin="round" stroke-linecap="round"/></g></g>
     </svg>`;
@@ -128,13 +122,14 @@ function actionLayout(item:Memory,slot:number,mobile:boolean){
 }
 export function growLeaf(row:HTMLElement,id:string){
   let n=0;for(const ch of id)n=(n*31+ch.charCodeAt(0))>>>0;
+  if(!row.classList.contains('starred')) row.style.setProperty('--pearl',['119 248 217','158 239 210','124 232 241','161 245 220'][n%4]);
   row.style.setProperty('--delay',-(n%55)/10+'s');
   row.dataset.key=id;
 }
 function letterpress(row:HTMLElement,slot:number,item:Memory){
   const key=row.querySelector<HTMLElement>('.mem-card')!;
   key.innerHTML=inkCard(item,slot,false)+inkCard(item,slot,true);
-  key.setAttribute('aria-label',[item.title,topic(item),item.date,item.attachments?.length?item.attachments.length+' 个附件':''].join(' '));
+  key.setAttribute('aria-label',[item.title,item.date,item.attachments?.length?item.attachments.length+' 个附件':''].join(' '));
   if(shorten(item.title,10.8)!==item.title)key.title=item.title;
   const fold=row.querySelector<HTMLElement>('.mem-fold')!;
   const {url}=summary(item);
@@ -178,18 +173,18 @@ function fitInscriptions(view:HTMLElement){
   const small=matchMedia('(max-width:760px)').matches;
   const changes:Array<[SVGTextElement,number]>=[];
   for(const svg of view.querySelectorAll<SVGSVGElement>(small?'.inscription.small':'.inscription.wide')){
-    const [name,tag]=Array.from(svg.querySelectorAll<SVGTextElement>('.rest text'));
+    const [name,attachment]=Array.from(svg.querySelectorAll<SVGTextElement>('.rest text'));
     const [open,note]=Array.from(svg.querySelectorAll<SVGTextElement>('.awake text'));
     const start=Number(name.getAttribute('x'));
     const boundary=small?837:1255;
-    const edge=small?boundary:Number(tag.getAttribute('x'))-32;
+    const edge=attachment && !attachment.classList.contains('excerpt') ? Number(attachment.getAttribute('x'))-(small?60:50) : boundary;
     const fit=(label:SVGTextElement,end:number)=>{
       const width=label.getComputedTextLength();
       const size=Number(label.getAttribute('font-size'));
       const available=end-Number(label.getAttribute('x'));
       if(width>available&&available>0)changes.push([label,size*available/width]);
     };
-    fit(name,edge);fit(open,boundary);fit(tag,boundary);
+    fit(name,edge);fit(open,boundary);
     if(note){
       const first=svg.closest('.mem-row')?.querySelector<HTMLElement>('.ink-link');
       if(first)fit(note,Math.max(start+20,parseFloat(first.style.getPropertyValue('--dx'))*15.85-24));

@@ -23,10 +23,9 @@ const base = import.meta.env.BASE_URL;
       </div>
     </header>
     <div id="mem-search">
-      <div id="mem-filters" role="group" aria-label="按分类筛选"></div>
       <label class="mem-find">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input type="search" id="query" aria-label="搜索记忆和附件" placeholder="搜索记忆" aria-controls="mem-view"/>
+        <input type="search" id="query" autocomplete="off" aria-keyshortcuts="/" title="搜索标题、日期、正文和附件（/）" aria-label="搜索记忆和附件" placeholder="搜索记忆" aria-controls="mem-view"/>
       </label>
       <span id="mem-count" role="status"></span>
     </div>
@@ -41,7 +40,6 @@ const base = import.meta.env.BASE_URL;
         <fieldset id="mem-fields">
           <label>标题<input name="heading" maxlength="120" required/></label>
           <label>日期<input type="date" name="date" required/></label>
-          <label>标签（首个标签用作分类）<input name="tags" placeholder="用逗号分隔" maxlength="160"/></label>
           <label><input name="star" type="checkbox"/> 星标记忆</label>
           <label>正文<textarea name="body" rows="5" required placeholder="写下此刻，网址会自动变成链接。"></textarea></label>
           <div class="file-line"><label class="file-picker">＋ 添加附件<input id="mem-files" type="file" multiple aria-describedby="file-help"/></label><span id="file-usage" aria-live="polite"></span></div>
