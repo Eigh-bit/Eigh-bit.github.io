@@ -1943,7 +1943,9 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "图图"
+  ],
   "source": "https://movie.douban.com/subject/25711819/",
   "cover": "media/shelf/db25711819.webp",
   "rounds": [
@@ -2782,7 +2784,9 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "图图"
+  ],
   "source": "https://movie.douban.com/subject/25710909/",
   "cover": "media/shelf/db25710909.webp",
   "rounds": [
