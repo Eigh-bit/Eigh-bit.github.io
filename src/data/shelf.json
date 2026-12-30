@@ -23,9 +23,11 @@
    "音乐"
   ],
   "source": "https://movie.douban.com/subject/24882759/",
-  "tags": [],
+  "tags": [
+   "音乐剧"
+  ],
   "id": "db24882759",
-  "cover": null,
+  "cover": "media/shelf/db24882759.webp",
   "format": "film",
   "rounds": [
    {
