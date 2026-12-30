@@ -11000,7 +11000,9 @@
    "科幻",
    "冒险"
   ],
-  "tags": [],
+  "tags": [
+   "童年"
+  ],
   "source": "https://movie.douban.com/subject/25782698/",
   "cover": "media/shelf/db25782698.webp",
   "rounds": [
