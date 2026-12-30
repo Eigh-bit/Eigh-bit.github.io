@@ -25,7 +25,9 @@
    "歌舞"
   ],
   "source": "https://movie.douban.com/subject/10600877/",
-  "tags": [],
+  "tags": [
+   "音乐剧"
+  ],
   "id": "db10600877",
   "cover": "media/shelf/db10600877.webp",
   "format": "film",
