@@ -14534,7 +14534,9 @@
    "动画",
    "悬疑"
   ],
-  "tags": [],
+  "tags": [
+   "悬疑"
+  ],
   "source": "https://movie.douban.com/subject/35332568",
   "cover": "media/shelf/db35332568.webp",
   "rounds": [
