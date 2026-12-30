@@ -4387,7 +4387,10 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "童年",
+   "御兽"
+  ],
   "source": "https://movie.douban.com/subject/5282439/",
   "cover": "media/shelf/db5282439.webp",
   "rounds": [
