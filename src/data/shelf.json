@@ -3025,7 +3025,9 @@
    "动画",
    "冒险"
   ],
-  "tags": [],
+  "tags": [
+   "石纪元"
+  ],
   "source": "https://movie.douban.com/subject/37005376/",
   "cover": "media/shelf/db37005376.webp",
   "rounds": [
@@ -3067,7 +3069,9 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "石纪元"
+  ],
   "source": "https://movie.douban.com/subject/36700351",
   "cover": "media/shelf/db36700351.webp",
   "rounds": [
@@ -3107,7 +3111,9 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "石纪元"
+  ],
   "source": "https://movie.douban.com/subject/37005375/",
   "cover": "media/shelf/db37005375.webp",
   "rounds": [
