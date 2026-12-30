@@ -22,7 +22,9 @@
    "智斗"
   ],
   "source": "https://bgm.tv/subject/1651",
-  "tags": [],
+  "tags": [
+   "智斗"
+  ],
   "id": "bgm1651",
   "cover": "media/shelf/bgm1651.webp",
   "format": "print",
@@ -33,7 +35,14 @@
     "end": "2026-12-30",
     "rating": 4,
     "progress": null,
-    "notes": []
+    "notes": [
+     {
+      "id": "nmyaavuvhd6fo",
+      "text": "可惜了，抢椅子游戏和走私游戏都不赖，后期真是虎头蛇尾了，结尾更是戛然而止",
+      "ref": null,
+      "date": "2026-12-30"
+     }
+    ]
    }
   ],
   "updated": "2026-12-30"
