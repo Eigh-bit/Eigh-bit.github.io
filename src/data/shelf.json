@@ -17883,7 +17883,9 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "小圆"
+  ],
   "source": "https://movie.douban.com/subject/10569151",
   "cover": "media/shelf/db10569151.webp",
   "rounds": [
