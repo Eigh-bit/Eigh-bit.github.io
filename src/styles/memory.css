@@ -172,7 +172,7 @@ body.home-wallpaper .site-shell{
 }
 .home-wallpaper .site-main{width:100%;display:block}
 #memories,.home-wallpaper .site-header,.home-wallpaper .site-footer{
-  --u:clamp(.595px,.06309148cqw,1.32px);--top:330;
+  --u:calc(100cqw / 1585);--top:330;
 }
 #memories{padding:0;--ink:#fffaf1;--gold:#f4da9b;--song:MemorySerif,'Noto Serif SC','Source Han Serif SC','Songti SC',SimSun,serif;position:relative}
 .home-wallpaper .site-header{position:absolute;top:0;left:3.25%;height:calc(68 * var(--u));min-height:0;width:auto;z-index:3}
@@ -261,7 +261,7 @@ body.home-wallpaper .site-shell{
 }
 @media(max-width:760px){
  .paint{background-image:url("../assets/memory-tree/phone.webp")}
- #memories,.home-wallpaper .site-header,.home-wallpaper .site-footer{--u:clamp(.375px,.1062699cqw,.67px);--top:556}
+ #memories,.home-wallpaper .site-header,.home-wallpaper .site-footer{--u:calc(100cqw / 941);--top:556}
  .canopy{background-size:100% 300.719424%}
  .site-shell .site-header{left:5.3%;height:calc(122 * var(--u))}
  .home-wallpaper .site-mark{font-size:clamp(15px,4.2vw,22px)}
@@ -372,9 +372,6 @@ body.home-wallpaper .site-shell{
  .action-ink{transition:filter .23s,color .23s}
  .mem-detail{animation:reveal-page .3s both}
  @keyframes reveal-page{from{opacity:0;translate:0 9px}}
-}
-@media(min-width:761px) and (min-aspect-ratio:17/10){
- #memories,.home-wallpaper .site-header,.home-wallpaper .site-footer{--u:clamp(.595px,min(.06309148cqw,max(.054cqw,.112svh)),1.32px)}
 }
 @media(max-width:760px){
  #memories .mem-card{clip-path:polygon(0 9%,100% 9%,100% 94%,0 94%)}
