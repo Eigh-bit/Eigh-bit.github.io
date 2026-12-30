@@ -6390,7 +6390,9 @@
    "剧情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "女武神"
+  ],
   "source": "https://movie.douban.com/subject/37273892/",
   "cover": "media/shelf/db37273892.webp",
   "rounds": [
@@ -6477,7 +6479,9 @@
    "动画",
    "奇幻"
   ],
-  "tags": [],
+  "tags": [
+   "女武神"
+  ],
   "source": "https://movie.douban.com/subject/35573327/",
   "cover": "media/shelf/db35573327.webp",
   "rounds": [
