@@ -6714,7 +6714,10 @@
    "喜剧",
    "动作"
   ],
-  "tags": [],
+  "tags": [
+   "星际牛仔",
+   "剧场版"
+  ],
   "source": "https://movie.douban.com/subject/1307031/",
   "cover": "media/shelf/db1307031.webp",
   "rounds": [
