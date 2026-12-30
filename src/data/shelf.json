@@ -1,5 +1,45 @@
 [
  {
+  "title": "罗密欧与朱丽叶",
+  "category": "movie",
+  "year": 2002,
+  "aka": [
+   "Roméo & Juliette: De la haine à l'amour"
+  ],
+  "creators": [
+   "Redha",
+   "Gilles Amado"
+  ],
+  "cast": [
+   "达米安·萨格",
+   "希西莉亚·卡拉",
+   "葛里高利·巴奎特"
+  ],
+  "press": null,
+  "length": 140,
+  "genres": [
+   "剧情",
+   "爱情",
+   "歌舞"
+  ],
+  "source": "https://movie.douban.com/subject/25928148/",
+  "tags": [],
+  "id": "db25928148",
+  "cover": "media/shelf/db25928148.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "莫扎特！",
   "category": "movie",
   "year": 2015,
