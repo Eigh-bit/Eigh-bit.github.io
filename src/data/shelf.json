@@ -15923,7 +15923,11 @@
   "press": "中国致公出版社",
   "length": 240,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "轻小说",
+   "Fate",
+   "FP"
+  ],
   "source": "https://book.douban.com/subject/30236446/",
   "cover": "media/shelf/db30236446.webp",
   "rounds": [
