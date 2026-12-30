@@ -15864,7 +15864,11 @@
   "press": "云南美术出版社",
   "length": 224,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "轻小说",
+   "Fate",
+   "FP"
+  ],
   "source": "https://book.douban.com/subject/27155670/",
   "cover": "media/shelf/db27155670.webp",
   "rounds": [
@@ -15893,7 +15897,11 @@
   "press": "云南美术出版社",
   "length": null,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "轻小说",
+   "Fate",
+   "FP"
+  ],
   "source": "https://book.douban.com/subject/27612651/",
   "cover": "media/shelf/db27612651.webp",
   "rounds": [
