@@ -1,5 +1,50 @@
 [
  {
+  "title": "巴黎圣母院",
+  "category": "movie",
+  "year": 1998,
+  "aka": [
+   "Notre Dame de Paris",
+   "钟楼怪人"
+  ],
+  "creators": [
+   "Gilles Maheu"
+  ],
+  "cast": [
+   "海伦娜·赛加拉",
+   "加劳",
+   "丹尼尔·拉沃伊",
+   "布鲁诺·佩尔蒂埃",
+   "帕特里克·费欧里",
+   "拉克·默维尔"
+  ],
+  "press": null,
+  "length": 150,
+  "genres": [
+   "剧情",
+   "爱情",
+   "音乐"
+  ],
+  "source": "https://movie.douban.com/subject/20326557/",
+  "tags": [
+   "音乐剧"
+  ],
+  "id": "db20326557",
+  "cover": "media/shelf/db20326557.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "Epic",
   "category": "anime",
   "year": 2028,
