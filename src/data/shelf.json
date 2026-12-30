@@ -11371,7 +11371,10 @@
    "奇幻",
    "冒险"
   ],
-  "tags": [],
+  "tags": [
+   "奇幻",
+   "宫崎骏"
+  ],
   "source": "https://movie.douban.com/subject/1308807",
   "cover": "media/shelf/db1308807.webp",
   "rounds": [
