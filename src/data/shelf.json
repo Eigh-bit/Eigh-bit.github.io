@@ -4987,7 +4987,10 @@
   "press": "外语教学与研究出版社",
   "length": 120,
   "genres": [],
-  "tags": [],
+  "tags": [
+   "欧美",
+   "科幻"
+  ],
   "source": "https://book.douban.com/subject/1228395/",
   "cover": "media/shelf/db1228395.webp",
   "rounds": [
