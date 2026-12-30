@@ -12,7 +12,10 @@
   "length": 208,
   "genres": [],
   "source": "https://book.douban.com/subject/27047659/",
-  "tags": [],
+  "tags": [
+   "藤本树",
+   "奇幻"
+  ],
   "id": "db27047659",
   "cover": "media/shelf/db27047659.webp",
   "format": "print",
