@@ -12051,7 +12051,10 @@
    "喜剧",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "爱情",
+   "喜剧"
+  ],
   "source": "https://movie.douban.com/subject/10759936/",
   "cover": "media/shelf/db10759936.webp",
   "rounds": [
