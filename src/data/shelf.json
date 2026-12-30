@@ -1,5 +1,34 @@
 [
  {
+  "title": "再见绘梨",
+  "category": "book",
+  "year": 2023,
+  "aka": [],
+  "creators": [
+   "[日] 藤本树"
+  ],
+  "cast": [],
+  "press": "中信出版社",
+  "length": 208,
+  "genres": [],
+  "source": "https://book.douban.com/subject/36122667/",
+  "tags": [],
+  "id": "db36122667",
+  "cover": "media/shelf/db36122667.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "FIRE PUNCH炎拳1",
   "category": "book",
   "year": 2017,
