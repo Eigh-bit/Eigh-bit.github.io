@@ -64,7 +64,9 @@
   "length": null,
   "genres": [],
   "source": "https://bgm.tv/subject/297224",
-  "tags": [],
+  "tags": [
+   "Beastars"
+  ],
   "id": "bgm297224",
   "cover": "media/shelf/bgm297224.webp",
   "format": "series",
