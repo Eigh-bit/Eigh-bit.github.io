@@ -3,16 +3,29 @@
   "title": "莫扎特！",
   "category": "movie",
   "year": 2015,
-  "aka": [],
-  "creators": [],
-  "cast": [],
+  "aka": [
+   "Mozart! Das Musical"
+  ],
+  "creators": [
+   "Harry Kupfer"
+  ],
+  "cast": [
+   "Oedo Kuipers",
+   "Thomas Borchert",
+   "Mark Seibert",
+   "Franziska Schuster"
+  ],
   "press": null,
-  "length": null,
-  "genres": [],
+  "length": 146,
+  "genres": [
+   "歌舞"
+  ],
   "source": "https://movie.douban.com/subject/27666513/",
-  "tags": [],
+  "tags": [
+   "音乐剧"
+  ],
   "id": "db27666513",
-  "cover": null,
+  "cover": "media/shelf/db27666513.webp",
   "format": "film",
   "rounds": [
    {
