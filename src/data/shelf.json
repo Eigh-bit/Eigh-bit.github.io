@@ -1,5 +1,50 @@
 [
  {
+  "title": "异形：夺命舰",
+  "category": "movie",
+  "year": 2024,
+  "aka": [
+   "Alien: Romulus",
+   "异形：罗穆卢斯(港)",
+   "异形：罗穆路斯(台)",
+   "异形9"
+  ],
+  "creators": [
+   "费德·阿尔瓦雷兹"
+  ],
+  "cast": [
+   "卡莉·史派妮",
+   "戴维·荣松",
+   "阿奇·雷诺",
+   "伊莎贝拉·莫塞德",
+   "斯派克·费恩",
+   "吴爱玲"
+  ],
+  "press": null,
+  "length": 119,
+  "genres": [
+   "科幻",
+   "惊悚",
+   "恐怖"
+  ],
+  "source": "https://movie.douban.com/subject/35792500/",
+  "tags": [],
+  "id": "db35792500",
+  "cover": "media/shelf/db35792500.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "黑神话：悟空",
   "category": "game",
   "year": 2024,
@@ -11313,33 +11358,6 @@
     "start": null,
     "end": "2026-01-16",
     "rating": 3.5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-16"
- },
- {
-  "id": "dbcus_696a09352d9f24d9a2118b31",
-  "title": "异形：夺命舰",
-  "category": "movie",
-  "format": "film",
-  "year": null,
-  "aka": [],
-  "creators": [],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [],
-  "tags": [],
-  "source": "",
-  "cover": null,
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-01-16",
-    "rating": 4,
     "progress": null,
     "notes": []
    }
