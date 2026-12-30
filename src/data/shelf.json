@@ -12428,7 +12428,9 @@
    "爱情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "爱情"
+  ],
   "source": "https://movie.douban.com/subject/26963810/",
   "cover": "media/shelf/db26963810.webp",
   "rounds": [
@@ -12516,7 +12518,10 @@
    "爱情",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "爱情",
+   "奇幻"
+  ],
   "source": "https://movie.douban.com/subject/30490226/",
   "cover": "media/shelf/db30490226.webp",
   "rounds": [
