@@ -14006,7 +14006,10 @@
    "犯罪",
    "冒险"
   ],
-  "tags": [],
+  "tags": [
+   "柯南",
+   "剧场版"
+  ],
   "source": "https://movie.douban.com/subject/2279152",
   "cover": "media/shelf/db2279152.webp",
   "rounds": [
@@ -14016,7 +14019,14 @@
     "end": "2026-01-16",
     "rating": 4.5,
     "progress": null,
-    "notes": []
+    "notes": [
+     {
+      "id": "nmyaanz7iqpgg",
+      "text": "不多说，剧情是经典的基德偷宝物，探索宝物秘密，抓真凶套路，但是无论是电影质感、感情线、剧情节奏、故事完整度、人设塑造都几近完美，已经超越迷宫的十字路口晋升为我的top2甚至可以成为top1。",
+      "ref": null,
+      "date": "2026-12-30"
+     }
+    ]
    }
   ],
   "updated": "2026-01-16"
