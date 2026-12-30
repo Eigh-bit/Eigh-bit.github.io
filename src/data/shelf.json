@@ -1,5 +1,32 @@
 [
  {
+  "title": "藤本树短篇集「17-21」",
+  "category": "comic",
+  "year": 2021,
+  "aka": [],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [],
+  "source": "https://bgm.tv/subject/347264",
+  "tags": [],
+  "id": "bgm347264",
+  "cover": "media/shelf/bgm347264.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2026-12-31",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2026-12-31"
+ },
+ {
   "title": "再见绘梨",
   "category": "book",
   "year": 2023,
