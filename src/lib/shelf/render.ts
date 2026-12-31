@@ -272,26 +272,18 @@ export function renderDetailInfo(doc: Doc, item: ShelfItem, ctx: DetailContext):
   const title = el(doc, 'h2', 'shelf-detail__title', item.title);
   title.id = 'shelf-detail-title';
   info.append(title);
-  if (item.aka.length) info.append(el(doc, 'p', 'shelf-detail__aka', item.aka.join(' / ')));
 
-  const rows: [string, string | null][] = [
-    [section.creatorRole, item.creators.join('、') || null],
-    item.format === 'print' ? ['出版', item.press] : ['主演', item.cast.join('、') || null],
-    [item.format === 'print' ? '页数' : item.format === 'game' ? '时长' : '集数',
-      item.length && item.format !== 'film' ? `${item.length} ${section.unit}` : null],
-  ];
   if (item.format === 'game') {
-    rows.unshift(['平台', platforms[platform(item,ctx.steam)] + (item.cleared ? '  ·  已通关' : '')]);
-    if (ctx.steam?.hours != null) rows[3][1] = null;
+    const meta = el(doc, 'dl', 'shelf-detail__meta');
+    meta.append(el(doc, 'dt', '', '平台'), el(doc, 'dd', '', platforms[platform(item, ctx.steam)] + (item.cleared ? '  ·  已通关' : '')));
+    info.append(meta);
   }
-  const meta = el(doc, 'dl', 'shelf-detail__meta');
-  for (const [term, value] of rows) if (value) meta.append(el(doc, 'dt', '', term), el(doc, 'dd', '', value));
-  if (meta.children.length) info.append(meta);
 
-  const chips = el(doc, 'div', 'shelf-detail__chips');
-  for (const genre of item.genres) chips.append(el(doc, 'span', 'shelf-detail__chip', genre));
-  if (!ctx.editing) for (const tag of item.tags) chips.append(el(doc, 'span', 'shelf-detail__chip shelf-detail__chip--mine', `# ${tag}`));
-  if (chips.children.length) info.append(chips);
+  if (!ctx.editing && item.tags.length) {
+    const chips = el(doc, 'div', 'shelf-detail__chips');
+    for (const tag of item.tags) chips.append(el(doc, 'span', 'shelf-detail__chip shelf-detail__chip--mine', `# ${tag}`));
+    info.append(chips);
+  }
 
   if (item.format === 'game' && ctx.steam) {
     info.append(steamLine(doc, ctx.steam, 'Steam' + (ctx.steam.date ? ' · ' + ctx.steam.date : '')));

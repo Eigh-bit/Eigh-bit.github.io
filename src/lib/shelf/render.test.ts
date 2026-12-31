@@ -242,11 +242,21 @@ test('game details show Steam achievements independently in both modes', () => {
   }
 });
 
-test('renderDetailInfo builds only the info panel and external preview covers set safe attributes', () => {
-  const info = renderDetailInfo(fakeDocument, item(), { base: '/', editing: true }) as unknown as FakeElement;
-  assert.equal(info.className, 'shelf-detail__info');
-  assert.equal(info.byClass('shelf-detail__cover'), null);
-  assert.ok(info.textContent.includes('四叠半神话大系'));
+test('renderDetailInfo builds only the info panel with minimalist metadata and safe preview cover attributes', () => {
+  const rich = item({
+    cast: ['浅沼晋太郎'], press: '某出版社', tags: ['神作'], source: 'https://movie.douban.com/subject/1/',
+  });
+  const viewInfo = renderDetailInfo(fakeDocument, rich, { base: '/', editing: false }) as unknown as FakeElement;
+  assert.equal(viewInfo.className, 'shelf-detail__info');
+  assert.equal(viewInfo.byClass('shelf-detail__cover'), null);
+  assert.equal(viewInfo.byClass('shelf-detail__aka'), null);
+  assert.equal(viewInfo.byClass('shelf-detail__meta'), null);
+  assert.ok(viewInfo.textContent.includes('四叠半神话大系'));
+  assert.ok(viewInfo.textContent.includes('# 神作'));
+  assert.equal(viewInfo.textContent.includes('汤浅政明'), false);
+  assert.equal(viewInfo.textContent.includes('浅沼晋太郎'), false);
+  assert.equal(viewInfo.textContent.includes('The Tatami Galaxy'), false);
+  assert.equal(viewInfo.allByClass('shelf-detail__chip').length, 1);
 
   const proxied = renderItem(fakeDocument, item({ cover: 'https://eigh-bit-shelf.pages.dev/image?url=https%3A%2F%2Fimg1.doubanio.com%2Fa.jpg' }), '/') as unknown as FakeElement;
   assert.equal(proxied.find((el) => el.tagName === 'img')?.getAttribute('crossorigin'), 'anonymous');
