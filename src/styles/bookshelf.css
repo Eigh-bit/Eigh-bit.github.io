@@ -2497,7 +2497,15 @@ html:has(.shelf-detail[open]) {
 .shelf-form__rating {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.shelf-form__rating > .shelf-form__rating-value {
+  color: var(--shelf-gold);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
 }
 
 .shelf-form__actions {

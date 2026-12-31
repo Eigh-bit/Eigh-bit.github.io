@@ -79,8 +79,29 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
   let coverJob = 0;
   let pendingEnrich: Promise<EnrichmentResult> | null = null;
   let enrichDone = true;
+  let selectedRating: number | null = null;
 
-  const ratingLabel = newOnly.querySelector<HTMLElement>('.shelf-form__rating')!;
+  const ratingLabel = newOnly.querySelector<HTMLElement>('[data-form-rating]')!;
+  const ratingStars = ratingLabel.querySelector<HTMLElement>('[data-rating-stars]')!;
+  const ratingValue = ratingLabel.querySelector<HTMLElement>('[data-rating-value]')!;
+  const ratingHits = [...ratingStars.querySelectorAll<HTMLButtonElement>('[data-rating-hit]')];
+
+  const setSelectedRating = (next: number | null) => {
+    selectedRating = next;
+    ratingStars.style.setProperty('--rating', String(next ?? 0));
+    ratingStars.setAttribute('aria-label', next ? `评分 ${next} / 5` : '未评分');
+    ratingValue.textContent = next ? String(next) : '';
+    for (const hit of ratingHits) {
+      hit.setAttribute('aria-pressed', String(Number(hit.dataset.ratingHit) === next));
+    }
+  };
+  ratingStars.addEventListener('click', (event) => {
+    const hit = (event.target as Element).closest<HTMLButtonElement>('[data-rating-hit]');
+    if (!hit) return;
+    const value = Number(hit.dataset.ratingHit);
+    setSelectedRating(selectedRating === value ? null : value);
+  });
+
   const syncRating = () => {
     ratingLabel.hidden = !!form.querySelector('input[name="state"][value="wish"]:checked');
   };
@@ -182,7 +203,7 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
     category.value = values.category || 'anime';
     syncCategory();
     form.querySelector<HTMLInputElement>('input[name="state"][value="wish"]')!.checked = true;
-    (form.elements.namedItem('rating') as HTMLSelectElement).value = '';
+    setSelectedRating(null);
     syncRating();
     open();
     if (options.details || options.coverUrl) {
@@ -229,7 +250,7 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
       return;
     }
     const state = (form.querySelector<HTMLInputElement>('input[name="state"]:checked')?.value ?? 'wish') as State;
-    const rating = Number((form.elements.namedItem('rating') as HTMLSelectElement).value) || null;
+    const rating = selectedRating;
     const { tags, ...details } = fields;
     const readyCover = cover;
     const preview = previewCoverUrl;

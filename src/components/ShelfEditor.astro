@@ -97,13 +97,24 @@ import { sections } from '../lib/shelf/catalog';
             <label class="shelf-form__radio"><input type="radio" name="state" value="doing" /><span>在读</span></label>
             <label class="shelf-form__radio"><input type="radio" name="state" value="wish" checked /><span>想要</span></label>
           </div>
-          <label class="shelf-form__rating">
+          <div class="shelf-form__rating" data-form-rating>
             <span>评分</span>
-            <select name="rating">
-              <option value="">不评分</option>
-              {[5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, 0.5].map((value) => <option value={value}>{'★'.repeat(Math.floor(value))}{value % 1 ? '½' : ''}  {value}</option>)}
-            </select>
-          </label>
+            <div class="shelf-edit__stars" data-rating-stars role="group" aria-label="未评分" style="--rating: 0">
+              <span class="shelf-stars shelf-stars--large"></span>
+              <span class="shelf-edit__star-hits">
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((half) => (
+                  <button
+                    type="button"
+                    class="shelf-edit__star-hit"
+                    data-rating-hit={half / 2}
+                    aria-label={`${half / 2} 星`}
+                    aria-pressed="false"
+                  ></button>
+                ))}
+              </span>
+            </div>
+            <span class="shelf-form__rating-value" data-rating-value></span>
+          </div>
         </fieldset>
       </div>
     </div>
