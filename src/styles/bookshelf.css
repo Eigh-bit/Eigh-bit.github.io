@@ -995,7 +995,7 @@ body.home-wallpaper:has(.shelf-page)::before {
 
 /* ---------- detail ---------- */
 
-/* Leave the shelf visible through the gap between jacket and text. */
+/* Underwater collection plate */
 html:has(.shelf-detail[open]) {
   overflow: hidden;
   scrollbar-gutter: var(--shelf-gutter, auto);
@@ -1004,7 +1004,7 @@ html:has(.shelf-detail[open]) {
 .shelf-item.is-held { visibility: hidden; }
 
 .shelf-detail {
-  width: min(1080px, 86vw);
+  width: min(1100px, 82vw);
   max-width: none;
   max-height: none;
   margin: auto;
@@ -1017,24 +1017,24 @@ html:has(.shelf-detail[open]) {
 
 .shelf-detail::backdrop {
   background:
-    radial-gradient(ellipse at 25% 30%, #103e5160, transparent 52%),
-    linear-gradient(105deg, #00101dc2 15%, #021521ed 62%, #01101dec);
-  backdrop-filter: blur(5px);
+    url("../assets/shipwreck/current.svg") center bottom / 100% 24% no-repeat,
+    linear-gradient(108deg, #02121e66, #031825d9 53%, #03121fee),
+    var(--ocean-background, linear-gradient(#165267, #031322)) center top / cover;
 }
 
-
 .shelf-detail__panel {
-  --shelf-ink: #f1f8ff;
+  --shelf-ink: #fcf4df;
   --shelf-soft: #d3e3f0;
-  --shelf-muted: #9fb8cc;
+  --shelf-muted: #a3bfc2;
   --shelf-glow: #8fd6f5;
-  --shelf-gold: #f0d8a0;
+  --shelf-gold: #e9c585;
   --shelf-serif: "Shelf Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
   --shelf-display: "Shelf Display", "Cormorant Garamond", Georgia, serif;
   font-family: var(--shelf-serif);
   -webkit-font-smoothing: antialiased;
   scrollbar-color: rgb(200 228 255 / 25%) transparent;
   scrollbar-width: thin;
+  color: var(--shelf-ink);
 }
 
 .shelf-detail__close {
@@ -1178,44 +1178,39 @@ html:has(.shelf-detail[open]) {
   .shelf-detail__cover.is-turning .shelf-volume { transition-duration: 95ms; }
 }
 
-
 .shelf-detail__cover.shelf-item--print .shelf-item__object { aspect-ratio: 5 / 7.2; }
 
 .shelf-detail__cover .shelf-item__blank { font-size: 32px; }
 
 .shelf-detail__info {
   min-width: 0;
-  max-height: 78dvh;
-  padding: 12px 18px 16px clamp(28px, 4vw, 64px);
-  border-left: 1px solid #aed8e63d;
+  max-height: 84dvh;
+  padding: 0 6px 12px;
   overflow: auto;
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
   scrollbar-width: thin;
-}
-
-.shelf-detail__kicker::before {
-  display: inline-block;
-  width: 28px;
-  height: 1px;
-  margin-right: 12px;
-  vertical-align: middle;
-  background: currentColor;
-  content: "";
+  border: none;
 }
 
 .shelf-detail__kicker {
-  margin: 4px 0 14px;
+  margin: 0 0 clamp(22px, 3.6dvh, 44px);
   color: var(--shelf-gold);
-  font-size: 15px;
+  font-size: clamp(14px, 1.2vw, 18px);
   font-weight: 600;
-  letter-spacing: .3em;
+  letter-spacing: .22em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #dbbd806b;
 }
 
 .shelf-detail__title {
-  margin: 0 44px 8px 0;
-  font: 600 clamp(28px, 3vw, 38px)/1.3 var(--shelf-serif);
-  letter-spacing: .03em;
+  margin: 0;
+  font: 600 clamp(34px, 3.65vw, 55px)/1.38 var(--shelf-serif);
+  letter-spacing: .045em;
+  text-wrap: balance;
 }
 
 .shelf-detail__aka {
@@ -1235,20 +1230,17 @@ html:has(.shelf-detail[open]) {
 }
 
 .shelf-detail__state {
-  padding: 4px 14px;
+  padding: 0;
   border-radius: 999px;
-  background: rgb(143 214 245 / 13%);
-  box-shadow: inset 0 0 0 1px rgb(143 214 245 / 28%);
-  font-size: 13px;
-  font-weight: 600;
+  background: none;
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 500;
   letter-spacing: .1em;
+  color: #e1e7e1;
 }
 
-.shelf-detail__state[data-state="wish"] {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px rgb(200 228 255 / 26%);
-  color: var(--shelf-soft);
-}
+.shelf-detail__state[data-state="wish"] { color: var(--shelf-soft); }
 
 .shelf-detail__progress {
   display: flex;
@@ -1300,31 +1292,65 @@ html:has(.shelf-detail[open]) {
 .shelf-detail__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 20px;
+  gap: 6px 18px;
+  margin-top: 15px;
 }
 
 .shelf-detail__chips:empty { display: none; }
 
 .shelf-detail__chip {
-  padding: 3px 11px;
+  padding: 0;
   border-radius: 6px;
-  background: rgb(200 228 255 / 8%);
-  color: var(--shelf-soft);
-  font-size: 12.5px;
+  background: none;
+  color: #9dc6c8;
+  font-size: 15px;
   letter-spacing: .08em;
-}
-
-.shelf-detail__chip--mine {
-  background: rgb(240 216 160 / 11%);
-  color: var(--shelf-gold);
 }
 
 .shelf-detail__body {
   display: grid;
-  grid-template-columns: min(34%, 46dvh) minmax(0, 1fr);
+  grid-template-columns: min(34%, 44dvh) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(40px, 6vw, 96px);
+  gap: clamp(48px, 8vw, 120px);
+}
+
+.shelf-detail .shelf-detail__close {
+  background: transparent;
+  border: 1px solid #d8c89d66;
+  width: 42px;
+  height: 42px;
+}
+
+.shelf-detail .shelf-detail__close:hover { background: #e9c5851c; }
+
+.shelf-detail__cover .shelf-item__object[data-medium] {
+  padding: 2%;
+  background: linear-gradient(115deg, #405763, #0d2630 18%, #061925 80%, #324751);
+  box-shadow: inset 0 0 0 1px #efdbac80, inset 2px 0 2px #fff3;
+  border-radius: 3px;
+}
+
+.shelf-detail__cover .shelf-item__object::before {
+  inset: 1%;
+  border: 1px solid #c8ac7699;
+  background: linear-gradient(90deg, #010b1544, #fff2 1.4%, #0003 2.5%, transparent 4%);
+  box-shadow: inset 0 0 12px #0005;
+}
+
+.shelf-detail__kicker::after {
+  content: "";
+  width: 42%;
+  height: clamp(72px, 12dvh, 118px);
+  background: url("../assets/shipwreck/whale.svg") right bottom / contain no-repeat;
+}
+
+.shelf-round__head .shelf-stars { --size: 21px; margin-left: auto; }
+
+.shelf-detail__source::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e9c585'%3E%3Cpath d='M3 13 13 3M4 3h9v9'/%3E%3C/svg%3E");
 }
 
 /* ---- rounds: 一刷, 二刷… newest first ---- */
@@ -1333,7 +1359,9 @@ html:has(.shelf-detail[open]) {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  margin-top: 22px;
+  margin-top: clamp(24px, 5dvh, 56px);
+  padding-block: 20px;
+  border-block: 1px solid #bbd5d333;
 }
 
 .shelf-round {
@@ -1373,7 +1401,7 @@ html:has(.shelf-detail[open]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 12px 20px;
 }
 
 .shelf-round__label {
@@ -1388,12 +1416,13 @@ html:has(.shelf-detail[open]) {
 .shelf-note {
   margin: 0 0 10px;
   padding: 14px 18px;
-  border-left: 2px solid rgb(143 214 245 / 50%);
-  border-radius: 0 12px 12px 0;
-  background: rgb(4 14 30 / 32%);
+  border-left: 1px solid #dbbd8077;
+  border-radius: 0;
+  background: transparent;
   color: #e6f0f8;
   font-size: 15.5px;
   line-height: 1.9;
+  padding-block: 2px;
 }
 
 .shelf-note p { margin: 0 0 .55em; }
@@ -1474,11 +1503,13 @@ html:has(.shelf-detail[open]) {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-top: 24px;
-  color: var(--shelf-muted);
-  font-size: 13px;
+  margin-top: 18px;
+  color: var(--shelf-gold);
+  font-size: 14px;
   letter-spacing: .14em;
   transition: color 200ms ease;
+  min-height: 32px;
+  text-decoration: none;
 }
 
 .shelf-detail__source:hover { color: var(--shelf-ink); }
@@ -1626,21 +1657,29 @@ html:has(.shelf-detail[open]) {
   .shelf-pager__page,
   .shelf-pager__step { min-width: min(34px, 9vw); height: 36px; padding: 0 3px; }
 
-  .shelf-detail { width: 90vw; }
+  .shelf-detail { width: 88vw; }
   .shelf-detail__body {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
     max-height: 90dvh;
-    gap: 3dvh;
+    gap: 2dvh;
   }
   .shelf-detail__cover { width: min(52vw, 26dvh); justify-self: center; }
-  .shelf-detail__info {
-    align-self: stretch;
-    border-left: 0;
-    border-top: 1px solid #aed8e63d;
-    padding: 18px 6px 12px;
-  }
-  .shelf-detail__title { margin-right: 0; }
+  .shelf-detail__info { align-self: stretch; padding-inline: 2px; }
+  .shelf-detail__kicker { margin-bottom: 16px; padding-bottom: 8px; }
+  .shelf-detail__kicker::after { height: min(7dvh, 58px); }
+  .shelf-detail__title { font-size: clamp(26px, 7vw, 36px); }
+  .shelf-detail__chips { margin-top: 9px; }
+  .shelf-detail .shelf-rounds { margin-top: 18px; padding-block: 14px; }
+  .shelf-detail .shelf-detail__state { font-size: 14px; }
+  .shelf-round__head .shelf-stars { --size: 17px; }
+  .shelf-detail__source { margin-top: 8px; }
+}
+
+@media (min-width: 761px) and (max-height: 480px) {
+  .shelf-detail__kicker::after { height: 48px; }
+  .shelf-detail__kicker { margin-bottom: 12px; }
+  .shelf-detail .shelf-rounds { padding-block: 12px; margin-top: 16px; }
 }
 
 /* ---------- editing: key, status, login ---------- */
