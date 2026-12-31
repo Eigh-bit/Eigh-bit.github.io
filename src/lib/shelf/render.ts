@@ -381,8 +381,8 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
     panel.append(el(doc, 'p', 'shelf-edit__hint', `改为${stateLabel.doing[item.format]}/${stateLabel.wish[item.format]}将开始${roundLabel(item.rounds.length)}`));
   }
 
-  // Progress, while the round is under way (or wished for: dragging starts it).
-  if (round.state !== 'done' && item.format !== 'game') {
+  // Progress: only while in progress (non-game).
+  if (round.state === 'doing' && item.format !== 'game') {
     const progress = round.progress ?? { value: 0, all: item.format === 'film' ? 100 : item.length, unit: ({ series: '集', film: '%', print: '页', game: '小时' } as const)[item.format] };
     const box = el(doc, 'div', 'shelf-edit__progress');
     box.style.setProperty('--progress', String(progress.all ? Math.min(1, progress.value / progress.all) : 0));
@@ -426,21 +426,6 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
     panel.append(field(doc, '进度', box, 'shelf-edit__field shelf-edit__field--progress'));
   }
 
-  // Stars: ten half-star targets over one star strip.
-  const rating = el(doc, 'div', 'shelf-edit__stars');
-  rating.style.setProperty('--rating', String(round.rating ?? 0));
-  rating.setAttribute('role', 'group');
-  rating.setAttribute('aria-label', round.rating ? `评分 ${round.rating} / 5` : '未评分');
-  rating.append(stars(doc, round.rating, 'large'));
-  const hits = el(doc, 'span', 'shelf-edit__star-hits');
-  for (let half = 1; half <= 10; half += 1) {
-    const button = action(doc, 'rating', '', 'shelf-edit__star-hit', String(half / 2));
-    button.setAttribute('aria-label', `${half / 2} 星`);
-    button.setAttribute('aria-pressed', String(round.rating === half / 2));
-    hits.append(button);
-  }
-  rating.append(hits);
-  const bar = el(doc, 'div', 'shelf-edit__bar');
   const tools = el(doc, 'div', 'shelf-edit__tools');
   for (const [key, label] of [['tags', '标签'], ['note', '评语']] as const) {
     const count = key === 'tags' && item.tags.length ? String(item.tags.length) : '';
@@ -451,8 +436,30 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
     toggle.setAttribute('aria-expanded', 'false');
     tools.append(toggle);
   }
-  bar.append(rating, tools);
-  panel.append(field(doc, item.rounds.length > 1 ? `${roundLabel(item.rounds.length - 1)}评分` : '评分', bar));
+
+  // Stars: only when completed.
+  if (round.state === 'done') {
+    const rating = el(doc, 'div', 'shelf-edit__stars');
+    rating.style.setProperty('--rating', String(round.rating ?? 0));
+    rating.setAttribute('role', 'group');
+    rating.setAttribute('aria-label', round.rating ? `评分 ${round.rating} / 5` : '未评分');
+    rating.append(stars(doc, round.rating, 'large'));
+    const hits = el(doc, 'span', 'shelf-edit__star-hits');
+    for (let half = 1; half <= 10; half += 1) {
+      const button = action(doc, 'rating', '', 'shelf-edit__star-hit', String(half / 2));
+      button.setAttribute('aria-label', `${half / 2} 星`);
+      button.setAttribute('aria-pressed', String(round.rating === half / 2));
+      hits.append(button);
+    }
+    rating.append(hits);
+    const bar = el(doc, 'div', 'shelf-edit__bar');
+    bar.append(rating, tools);
+    panel.append(field(doc, item.rounds.length > 1 ? `${roundLabel(item.rounds.length - 1)}评分` : '评分', bar));
+  } else {
+    const bar = el(doc, 'div', 'shelf-edit__bar');
+    bar.append(tools);
+    panel.append(bar);
+  }
 
   // Tags.
   const tags = el(doc, 'div', 'shelf-edit__tags');

@@ -103,7 +103,7 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
   });
 
   const syncRating = () => {
-    ratingLabel.hidden = !!form.querySelector('input[name="state"][value="wish"]:checked');
+    ratingLabel.hidden = !form.querySelector('input[name="state"][value="done"]:checked');
   };
   newOnly.addEventListener('change', syncRating);
 
@@ -257,7 +257,7 @@ export function mountForm(app: ShelfApp, editor: ShelfEditor): ShelfForm {
     const inflight = !enrichDone ? pendingEnrich : null;
 
     let item = createItem({ ...details, tags, id, cover: readyCover ? coverPath(id) : null }, state, at);
-    if (rating && state !== 'wish') item = setRating(item, rating, at);
+    if (rating && state === 'done') item = setRating(item, rating, at);
     if (readyCover) app.setLocalCover(id, readyCover.dataUrl);
     else if (preview) app.setLocalCover(id, preview);
 

@@ -99,28 +99,44 @@ const doingItem = (all: number | null) => item({
   rounds: [{ state: 'doing', start: '2026-01-01', end: null, rating: 3, progress: { value: 2, all, unit: '集' }, notes: [{ id: 'n1', text: '好看', ref: '第2集', date: '2026-01-02' }] }],
 });
 
-test('editing detail shows controls only when editing', () => {
+test('editing detail shows controls only when editing and matches state rules', () => {
   const view = new FakeElement('div');
   renderDetail(fakeDocument, view as unknown as HTMLElement, doingItem(12), ctx);
   assert.equal(view.findAll((el) => 'edit' in el.dataset).length, 0);
   assert.equal(view.byClass('shelf-edit'), null);
 
-  const edit = new FakeElement('div');
-  renderDetail(fakeDocument, edit as unknown as HTMLElement, doingItem(12), { base: '/', editing: true, allTags: ['治愈'] });
-  const kinds = new Set(edit.findAll((el) => 'edit' in el.dataset).map((el) => el.dataset.edit));
-  for (const kind of ['state', 'progress', 'total', 'unit', 'rating', 'tag-input', 'note-text', 'note-ref', 'note-add', 'note-edit', 'note-delete', 'delete-item']) {
-    assert.ok(kinds.has(kind), `missing ${kind}`);
+  // doing: progress only, no rating
+  const editDoing = new FakeElement('div');
+  renderDetail(fakeDocument, editDoing as unknown as HTMLElement, doingItem(12), { base: '/', editing: true, allTags: ['治愈'] });
+  const doingKinds = new Set(editDoing.findAll((el) => 'edit' in el.dataset).map((el) => el.dataset.edit));
+  for (const kind of ['state', 'progress', 'total', 'unit', 'tag-input', 'note-text', 'note-ref', 'note-add', 'note-edit', 'note-delete', 'delete-item']) {
+    assert.ok(doingKinds.has(kind), `missing ${kind}`);
   }
-  const [remove, save] = edit.allByClass('shelf-edit__actions')[0].findAll(el => el.tagName === 'button');
+  assert.equal(doingKinds.has('rating'), false, 'doing should not allow rating');
+  const [remove, save] = editDoing.allByClass('shelf-edit__actions')[0].findAll(el => el.tagName === 'button');
   assert.equal(remove.dataset.edit, 'delete-item');
   assert.equal(save.dataset.edit, 'state-save');
   assert.equal(save.disabled, true);
-  assert.equal(kinds.has('details'), false, 'details edit button should be removed');
-  const pressed = edit.findAll((el) => el.dataset.edit === 'state' && el.getAttribute('aria-pressed') === 'true');
+  assert.equal(doingKinds.has('details'), false, 'details edit button should be removed');
+  const pressed = editDoing.findAll((el) => el.dataset.edit === 'state' && el.getAttribute('aria-pressed') === 'true');
   assert.deepEqual(pressed.map((el) => el.dataset.value), ['doing']);
-  assert.equal(edit.findAll((el) => el.dataset.edit === 'rating').length, 10);
-  assert.ok(edit.find((el) => el.tagName === 'datalist')?.textContent === '' );
-  assert.equal(edit.find((el) => el.tagName === 'option' && el.value === '治愈')?.value, '治愈');
+  assert.ok(editDoing.find((el) => el.tagName === 'datalist')?.textContent === '' );
+  assert.equal(editDoing.find((el) => el.tagName === 'option' && el.value === '治愈')?.value, '治愈');
+
+  // done: rating only, no progress
+  const editDone = new FakeElement('div');
+  renderDetail(fakeDocument, editDone as unknown as HTMLElement, item(), { base: '/', editing: true });
+  const doneKinds = new Set(editDone.findAll((el) => 'edit' in el.dataset).map((el) => el.dataset.edit));
+  assert.equal(doneKinds.has('progress'), false, 'done should not allow progress');
+  assert.equal(editDone.findAll((el) => el.dataset.edit === 'rating').length, 10);
+
+  // wish: neither progress nor rating
+  const wishItem = item({ rounds: [{ state: 'wish', start: null, end: null, rating: null, progress: null, notes: [] }] });
+  const editWish = new FakeElement('div');
+  renderDetail(fakeDocument, editWish as unknown as HTMLElement, wishItem, { base: '/', editing: true });
+  const wishKinds = new Set(editWish.findAll((el) => 'edit' in el.dataset).map((el) => el.dataset.edit));
+  assert.equal(wishKinds.has('progress'), false, 'wish should not allow progress');
+  assert.equal(wishKinds.has('rating'), false, 'wish should not allow rating');
 });
 
 test('state control hint mentions 二刷 when done', () => {

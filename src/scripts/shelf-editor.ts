@@ -424,8 +424,9 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       }
     }
     if (add.length || remove.length) ops.push({ kind: 'tags', id, add, remove, at });
+    const effectiveState = pending?.to ?? current(item).state;
     const baseRating = newRound(item) ? null : current(item).rating;
-    if (rating !== undefined && rating !== baseRating) {
+    if (effectiveState === 'done' && rating !== undefined && rating !== baseRating) {
       ops.push({ kind: 'rating', id, rating, rounds: item.rounds.length + Number(newRound(item)), at });
     }
     const notes = new Map(noteChanges);
@@ -504,7 +505,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     const rounds = item.rounds.length;
     if (next.state !== from) {
       pending = { from, to: next.state, rounds, progress: next.progress?.value ?? value };
-      syncStatus(item);
+      redrawDraft(item);
     } else {
       if (pending?.progress !== undefined) pending = null;
       emit({ kind: 'progress', id: item.id, value, rounds, at });
@@ -538,9 +539,16 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     if (drafts.id !== item.id) resetDraft();
     const ops = collect(item, false);
     const preview = applyOps([item], ops)[0];
-    if (ops.length || newRound(item)) {
-      const panelItem = newRound(item) ? { ...preview, rounds: preview.rounds.map((round, i) =>
-        i === preview.rounds.length - 1 ? { ...round, rating: rating ?? null } : round) } : preview;
+    if (ops.length || pending) {
+      const panelItem = pending ? { ...preview, rounds: preview.rounds.map((round, i) =>
+        i === preview.rounds.length - 1 ? {
+          ...round,
+          state: pending!.to,
+          progress: pending!.progress !== undefined && round.progress
+            ? { ...round.progress, value: pending!.progress }
+            : (newRound(item) ? null : round.progress),
+          rating: pending!.to === 'done' ? (rating !== undefined ? rating : (newRound(item) ? null : round.rating)) : null,
+        } : round) } : preview;
       const tags = [...new Set(app.items().flatMap(entry => entry.tags))];
       info.querySelector('.shelf-edit')!.replaceWith(renderEditPanel(document, panelItem, tags));
       if (noteChanges.size) {
@@ -631,6 +639,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         const from = current(item).state;
         if (to === from) pending = null;
         else if (to !== pending?.to) pending = { from, to, rounds: item.rounds.length };
+        if (to !== 'done') rating = undefined;
         redrawDraft(item);
         break;
       }
@@ -644,6 +653,9 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
           const { from, to, rounds, progress } = change;
           if (progress === undefined) {
             ops.push({ kind: 'state', id: item.id, from, to, rounds, at });
+          } else if (from === 'done' && item.format !== 'game') {
+            ops.push({ kind: 'state', id: item.id, from, to, rounds, at });
+            ops.push({ kind: 'progress', id: item.id, value: progress, rounds: rounds + 1, at });
           } else {
             ops.push({ kind: 'progress', id: item.id, value: progress, rounds, at });
             if (to === 'done') showToast('《' + item.title + '》已归入已阅', () => emit({ kind: 'reopen', id: item.id, rounds, at: today() }));
