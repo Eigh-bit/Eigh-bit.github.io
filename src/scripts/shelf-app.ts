@@ -553,6 +553,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   // copy moves; its slot stays in the grid and keeps the page layout stable.
   const slot = () => openId ? nodes.get(openId)?.node : undefined;
   let flight: Animation | undefined;
+  let landing: Animation | undefined;
 
   const moveCover = (returning: boolean, origin?: DOMRect) => {
     const cover = detailBody.querySelector<HTMLElement>('.shelf-detail__cover');
@@ -560,17 +561,35 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     const current = cover.getBoundingClientRect();
     flight?.cancel();
     const dest = cover.getBoundingClientRect();
-    const target = returning ? slot()?.getBoundingClientRect() : origin;
+    const source = returning ? slot() : undefined;
+    const target = source?.getBoundingClientRect() ?? origin;
     const visible = target && target.width && target.bottom > 0 && target.top < innerHeight;
     const place = (rect: DOMRect) =>
       `translate(${rect.left - dest.left}px,${rect.top - dest.top}px) scale(${rect.width / dest.width},${rect.height / dest.height})`;
     const home = visible ? { transform: place(target) } : { opacity: 0, transform: 'translateY(12px) scale(.96)' };
     const held = { transform: place(current), opacity: 1 };
-    flight = cover.animate(returning ? [held, home] : [home, held], {
-      duration: returning ? 440 : 640,
-      easing: returning ? 'cubic-bezier(.4,0,.25,1)' : 'cubic-bezier(.18,.78,.22,1)',
-      fill: returning ? 'forwards' : 'none',
-    });
+    if (!returning) {
+      flight = cover.animate([home, held], { duration: 640, easing: 'cubic-bezier(.18,.78,.22,1)' });
+      return flight;
+    }
+
+    // Keep the real thumbnail painted underneath the jacket before releasing
+    // the dialog. The two images trade places only in the last few pixels.
+    const duration = visible ? 380 : 320;
+    const easing = 'cubic-bezier(.26,.32,.22,1)';
+    if (source && visible) {
+      landing = source.animate([
+        { visibility: 'visible', opacity: 0 },
+        { visibility: 'visible', opacity: 0, offset: .76 },
+        { visibility: 'visible', opacity: 1, offset: .90 },
+        { visibility: 'visible', opacity: 1 },
+      ], { duration, fill: 'both' });
+    }
+    flight = cover.animate(visible ? [
+      { ...held, easing },
+      { opacity: 1, offset: .82 },
+      { ...home, opacity: 0 },
+    ] : [held, home], { duration, fill: 'forwards' });
     return flight;
   };
 
@@ -621,9 +640,6 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     drawDetail();
     source?.classList.add('is-held');
     if (!opening) return;
-    if (innerWidth > document.documentElement.clientWidth) {
-      document.documentElement.style.setProperty('--shelf-gutter', 'stable');
-    }
     dialog.showModal();
     moveCover(false, rect);
   };
@@ -635,6 +651,17 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     openDetail(button.dataset.id!);
   });
 
+  // Native focus restoration and a stationary pointer should not lift a
+  // newly landed jacket. Keep the focus ring and resume on deliberate input.
+  const resumeLift = () => planks.classList.remove('at-rest');
+  planks.addEventListener('pointermove', event => {
+    if (event.movementX || event.movementY) resumeLift();
+  });
+  planks.addEventListener('pointerdown', resumeLift);
+  document.addEventListener('keydown', event => {
+    if (!dialog.open && event.key === 'Tab') resumeLift();
+  });
+
   const close = async () => {
     if (!dialog.open || dialog.classList.contains('is-closing')) return;
     dialog.classList.add('is-closing');
@@ -643,16 +670,18 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     if (floating && !reduced()) {
       const pose = getComputedStyle(floating).transform;
       floating.style.animation = 'none';
-      floating.animate([{ transform: pose }, { transform: 'none' }], { duration: 360, easing: 'ease-out' });
+      floating.animate([{ transform: pose }, { transform: 'none' }], { duration: 285, easing: 'ease-out' });
     }
     const trip = moveCover(true);
     if (trip) await trip.finished.catch(() => {});
+    planks.classList.add('at-rest');
+    slot()?.classList.remove('is-held');
+    landing?.cancel();
+    landing = undefined;
     dialog.close();
-    document.documentElement.style.removeProperty('--shelf-gutter');
     dialog.classList.remove('is-closing');
     flight?.cancel();
     flight = undefined;
-    slot()?.classList.remove('is-held');
   };
 
   dialog.addEventListener('cancel', (event) => {
@@ -661,7 +690,6 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
-    document.documentElement.style.removeProperty('--shelf-gutter');
     slot()?.classList.remove('is-held');
     openId = null;
     openCover = undefined;

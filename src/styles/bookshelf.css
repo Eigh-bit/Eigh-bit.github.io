@@ -763,7 +763,9 @@ body.home-wallpaper:has(.shelf-page)::before {
 .shelf-item__object[data-medium] {
   background: transparent;
   border-radius: 0;
-  padding: 4.2%;
+  --trim-x: 4.2%;
+  --trim-y: 4.2%;
+  padding: var(--trim-y) var(--trim-x);
 }
 
 .shelf-item__object::before {
@@ -815,13 +817,13 @@ body.home-wallpaper:has(.shelf-page)::before {
 .shelf-item--film { --h: calc(var(--row) - 30px); }
 .shelf-item--game { --h: calc(var(--row) - 48px); }
 
-.shelf-item__object[data-medium="book"] { --lines: url("../assets/editions/book.svg"); padding: 6.2%; }
-.shelf-item__object[data-medium="comic"] { --lines: url("../assets/editions/comic.svg"); padding: 4.8%; }
-.shelf-item__object[data-medium="anime"] { --lines: url("../assets/editions/anime.svg"); padding-block: 7.1%; }
-.shelf-item__object[data-medium="tv"] { --lines: url("../assets/editions/tv.svg"); padding-block: 5.8%; }
-.shelf-item__object[data-medium="movie"] { --lines: url("../assets/editions/movie.svg"); padding-inline: 5.9%; }
-.shelf-item__object[data-medium="variety"] { --lines: url("../assets/editions/variety.svg"); padding-block: 5.8%; }
-.shelf-item__object[data-medium="game"] { --lines: url("../assets/editions/game.svg"); padding: 5.8%; }
+.shelf-item__object[data-medium="book"] { --lines: url("../assets/editions/book.svg"); --trim-x: 6.2%; --trim-y: 6.2%; }
+.shelf-item__object[data-medium="comic"] { --lines: url("../assets/editions/comic.svg"); --trim-x: 4.8%; --trim-y: 4.8%; }
+.shelf-item__object[data-medium="anime"] { --lines: url("../assets/editions/anime.svg"); --trim-y: 7.1%; }
+.shelf-item__object[data-medium="tv"] { --lines: url("../assets/editions/tv.svg"); --trim-y: 5.8%; }
+.shelf-item__object[data-medium="movie"] { --lines: url("../assets/editions/movie.svg"); --trim-x: 5.9%; }
+.shelf-item__object[data-medium="variety"] { --lines: url("../assets/editions/variety.svg"); --trim-y: 5.8%; }
+.shelf-item__object[data-medium="game"] { --lines: url("../assets/editions/game.svg"); --trim-x: 5.8%; --trim-y: 5.8%; }
 
 /* What I only want to see: faint, not yet arrived. */
 .shelf-item--wish .shelf-item__body {
@@ -916,28 +918,28 @@ body.home-wallpaper:has(.shelf-page)::before {
 
 /* ---------- lift and drift ---------- */
 
-.shelf-item:is(:hover, :focus-visible) { z-index: 2; }
+:where(.shelf-planks:not(.at-rest)) .shelf-item:is(:hover, :focus-visible) { z-index: 2; }
 
-.shelf-item:is(:hover, :focus-visible) .shelf-item__body {
+:where(.shelf-planks:not(.at-rest)) .shelf-item:is(:hover, :focus-visible) .shelf-item__body {
   opacity: 1;
   filter: none;
   transform: translateY(-16px) scale(1.06);
 }
 
-.shelf-item:is(:hover, :focus-visible)::before {
+:where(.shelf-planks:not(.at-rest)) .shelf-item:is(:hover, :focus-visible)::before {
   opacity: .45;
   scale: .78 1;
   filter: blur(7px);
 }
 
-.shelf-item:is(:hover, :focus-visible) .shelf-item__object {
+:where(.shelf-planks:not(.at-rest)) .shelf-item:is(:hover, :focus-visible) .shelf-item__object {
   box-shadow: 0 18px 30px -12px rgb(0 0 0 / 72%), 0 0 26px rgb(143 214 245 / 24%);
 }
 
-.shelf-item:is(:hover, :focus-visible) .shelf-item__object::after { background-position: 0 0; }
+:where(.shelf-planks:not(.at-rest)) .shelf-item:is(:hover, :focus-visible) .shelf-item__object::after { background-position: 0 0; }
 
 /* It hangs just under the lifted work, in the water above the plank. */
-.shelf-item:is(:hover, :focus-visible) .shelf-item__tag {
+:where(.shelf-planks:not(.at-rest)) .shelf-item:is(:hover, :focus-visible) .shelf-item__tag {
   opacity: 1;
   translate: -50% 0;
   /* Only while shown: thirty hidden backdrop blurs still cost a frame. */
@@ -945,12 +947,12 @@ body.home-wallpaper:has(.shelf-page)::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .shelf-item:is(:hover, :focus-visible) .shelf-item__body {
+  :where(.shelf-planks:not(.at-rest)) .shelf-item:is(:hover, :focus-visible) .shelf-item__body {
     transform: perspective(720px) translateY(-16px) scale(1.06) rotateY(-5deg);
   }
 
   /* Once lifted, it keeps drifting, as if held by the water. */
-  .shelf-item:hover .shelf-item__object {
+  :where(.shelf-planks:not(.at-rest)) .shelf-item:hover .shelf-item__object {
     animation: shelf-drift 3.6s 520ms ease-in-out infinite;
   }
 
@@ -996,10 +998,9 @@ body.home-wallpaper:has(.shelf-page)::before {
 /* ---------- detail ---------- */
 
 /* Underwater collection plate */
-html:has(.shelf-detail[open]) {
-  overflow: hidden;
-  scrollbar-gutter: var(--shelf-gutter, auto);
-}
+/* Switching gutter policies also changes viewport units on Windows. */
+html:has(.shelf-page) { scrollbar-gutter: stable; }
+html:has(.shelf-detail[open]) { overflow: hidden; }
 
 .shelf-item.is-held { visibility: hidden; }
 
@@ -1083,12 +1084,8 @@ html:has(.shelf-detail[open]) {
 /* The cover lies at z=0. Each edge folds back to meet the rear board. */
 .shelf-volume {
   --depth: clamp(16px, 2.2vw, 29px);
-  transform: rotateX(-4deg) rotateY(17deg);
+  transform: rotateX(var(--pitch-base)) rotateY(var(--yaw-base));
 }
-
-.shelf-volume[data-medium="book"] { --depth: clamp(19px, 2.8vw, 38px); }
-.shelf-volume[data-medium="comic"] { --depth: clamp(13px, 1.75vw, 23px); }
-.shelf-volume[data-medium="movie"] { --depth: clamp(13px, 1.65vw, 22px); }
 
 .shelf-volume__face {
   position: absolute;
@@ -1166,7 +1163,7 @@ html:has(.shelf-detail[open]) {
   .shelf-detail__cover { touch-action: pan-y; cursor: grab; }
   .shelf-detail__cover:active { cursor: grabbing; }
   .shelf-volume {
-    transform: rotateX(calc(-4deg + var(--pitch, 0deg))) rotateY(calc(17deg + var(--yaw, 0deg)));
+    transform: rotateX(calc(var(--pitch-base) + var(--pitch, 0deg))) rotateY(clamp(-68deg, var(--yaw-base) + var(--yaw, 0deg), 68deg));
     transition: transform 380ms ease-out;
   }
 
@@ -1323,19 +1320,208 @@ html:has(.shelf-detail[open]) {
 
 .shelf-detail .shelf-detail__close:hover { background: #e9c5851c; }
 
-.shelf-detail__cover .shelf-item__object[data-medium] {
-  padding: 2%;
-  background: linear-gradient(115deg, #405763, #0d2630 18%, #061925 80%, #324751);
-  box-shadow: inset 0 0 0 1px #efdbac80, inset 2px 0 2px #fff3;
-  border-radius: 3px;
+/* Physical editions. All fittings live in the jacket's existing 3D space. */
+.shelf-volume {
+  --edge: #0a1c25;
+  --pitch-base: -6deg;
+  --yaw-base: 21deg;
+}
+.shelf-volume::before, .shelf-volume::after {
+  position: absolute;
+  pointer-events: none;
+}
+.shelf-volume :is(.shelf-volume__left,.shelf-volume__right)::before { content: none; }
+.shelf-volume :is(.shelf-volume__left,.shelf-volume__right,.shelf-volume__bottom,.shelf-volume__top) {
+  background: var(--edge);
+  box-shadow: inset 0 0 2px #0008;
 }
 
-.shelf-detail__cover .shelf-item__object::before {
-  inset: 1%;
-  border: 1px solid #c8ac7699;
-  background: linear-gradient(90deg, #010b1544, #fff2 1.4%, #0003 2.5%, transparent 4%);
-  box-shadow: inset 0 0 12px #0005;
+/* Casebound cloth, inset text block and a ribbon between the pages. */
+.shelf-volume[data-medium="book"] {
+  --depth: clamp(34px, 5vw, 68px);
+  --board: 5px;
+  --yaw-base: -24deg;
+  --pitch-base: -10deg;
+  --stock: repeating-linear-gradient(83deg,#ffffff0e 0 1px,transparent 1px 3px),#243830;
+  --finish: linear-gradient(90deg,#ffffff38, #0006 3.4%, #fff4 4.2%, transparent 6%);
+  --edge: linear-gradient(90deg,#132922,#4a6052 34%,#142923 94%);
 }
+.shelf-volume[data-medium="book"] .shelf-volume__left::before {
+  content: "";
+  inset: 8% 0;
+  background: none;
+  border-block: 6px double #b89655;
+}
+.shelf-volume:is([data-medium="book"],[data-medium="comic"]) .shelf-volume__right {
+  background: linear-gradient(90deg,#0005,transparent 18% 87%,#0005),
+    repeating-linear-gradient(90deg,#eadaba 0 1px,#c8b58f 1px 2px,#fef1d4 2px 4px);
+  border-inline: var(--board, 2px) solid #1e302b;
+}
+.shelf-volume:is([data-medium="book"],[data-medium="comic"]) :is(.shelf-volume__top,.shelf-volume__bottom) {
+  background: repeating-linear-gradient(#e0cca9 0 1px,#af9e82 1px 2px,#e7dabf 2px 4px);
+  border-block: var(--board, 2px) solid #1e302b;
+}
+.shelf-volume[data-medium="book"]::after {
+  content: "";
+  right: 17%; width: 6%; height: 9%;
+  background: linear-gradient(90deg,#862c1c,#d25e3a 30%,#ad4026 84%,#712914);
+  transform: translateZ(calc(-.37 * var(--depth))) rotateZ(-4deg);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 73%,0 100%);
+}
+
+/* Paperback with a folded, illustrated dust jacket. */
+.shelf-volume[data-medium="comic"] {
+  --depth: clamp(18px, 2.4vw, 32px);
+  --yaw-base: 29deg;
+  --finish: linear-gradient(90deg,#0005,#fff5 1%,transparent 3%,#0002 4%,transparent 5%);
+  --edge: linear-gradient(90deg,#b29f80,#faf0d9 25%,#fff9ea 74%,#c1af8f);
+}
+.shelf-volume[data-medium="comic"] .shelf-volume__left::before {
+  content: "";
+  inset: 4% 0;
+  border: 0;
+  background: linear-gradient(#ae3928 0 5%,transparent 5% 89%,#ad3829 89% 90%,transparent 90% 91%,#ad3829 91%);
+}
+.shelf-volume[data-medium="comic"] .shelf-item__object { aspect-ratio: 5 / 7.85; }
+
+/* A silver disc partially withdrawn from its smoked sleeve. */
+.shelf-volume[data-medium="movie"] {
+  --depth: clamp(8px,1.2vw,17px);
+  --edge: linear-gradient(90deg,#183241,#7998a2 20%,#112129 42%,#355567 90%);
+  --stock: linear-gradient(120deg,#6d8996,#162838 20%,#102030 81%,#416075);
+  --radius: 5px;
+  --finish: linear-gradient(90deg,transparent 1%,#ffffff70 1.4%,#05122299 2.8%,transparent 4%);
+}
+.shelf-volume[data-medium="movie"]::before {
+  content: "";
+  width: 104%; aspect-ratio: 1;
+  top: 50%;
+  transform: translate3d(0,-50%,calc(-1 * var(--depth) - 2px));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle,transparent 65%,#fff9 65.4%,#112536 66%,#748087 67%,#fafafa 68%,#5b636e 69%),
+    repeating-radial-gradient(circle,#fff1 0 1px,#14214214 1px 2px),
+    conic-gradient(from 15deg,#c2d9de,#616f82 9%,#fafae9 15%,#c3e7e4 16%,#8fa9c2 18%,#435469 22%,#cad9dc 33%,#eed7b3 35%,#bfb7c8 36%,#687587 39%,#e6eff2 50%,#717988 80%,#c2d9de);
+  box-shadow: 0 1px 1px #fff9,0 10px 25px #0007;
+}
+
+/* A box set with three individually bound cases. */
+.shelf-volume[data-medium="tv"] {
+  --depth: clamp(44px,6.8vw,94px);
+  --yaw-base: 30deg;
+  --pitch-base: -10deg;
+  --stock: #15242e;
+  --edge: repeating-linear-gradient(90deg,#030d14 0 2%,#233441 3%,#61747b 8%,#263d4a 14%,#14232f 29%,#080f15 33.333%);
+}
+.shelf-volume[data-medium="tv"] .shelf-volume__left::before {
+  content: "";
+  inset: 5% 0;
+  border: none;
+  background: linear-gradient(90deg,transparent 12%,#eac78a 12% 88%,transparent 88%) 0 0 / 33.333% 2px repeat-x,
+    linear-gradient(90deg,transparent 28%,#cea869 28% 72%,transparent 72%) 0 98% / 33.333% 4% repeat-x;
+}
+.shelf-volume[data-medium="tv"] :is(.shelf-volume__top,.shelf-volume__bottom) {
+  background: repeating-linear-gradient(#445766,#1a2933 24%,#050d12 31%,#849298 33.333%);
+}
+
+/* Animation cels mounted on perforated film. */
+.shelf-volume[data-medium="anime"] {
+  --depth: 5px;
+  --stock: #151a20;
+  --edge: #474e52;
+  --yaw-base: -15deg;
+}
+.shelf-volume[data-medium="anime"] .shelf-item__object { aspect-ratio: 4 / 5; }
+
+
+/* A detachable admission stub under the poster. */
+.shelf-volume[data-medium="variety"] {
+  --depth: 3px;
+  --yaw-base: 12deg;
+  --edge: #b79b72;
+}
+.shelf-volume[data-medium="variety"] .shelf-item__object { aspect-ratio: 3 / 5; }
+
+
+/* One continuous front plate, shared with the shelf. The ornament follows
+   the printed area, leaving the hinge, sprockets and stub outside it. */
+@property --binding {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+.shelf-volume {
+  --binding: 1;
+  --rim: 1%;
+  --rim-x: var(--rim);
+  --rim-top: var(--rim);
+  --rim-bottom: var(--rim);
+}
+.shelf-volume .shelf-item__object[data-medium] {
+  --x: calc(var(--rim-x) * var(--binding));
+  --t: calc(var(--rim-top) * var(--binding));
+  --b: calc(var(--rim-bottom) * var(--binding));
+  padding: calc(var(--trim-y) + var(--t) * var(--ratio,1.5))
+           calc(var(--trim-x) + var(--x))
+           calc(var(--trim-y) + var(--b) * var(--ratio,1.5));
+  border-radius: var(--radius, 1px);
+  background: var(--finish, linear-gradient(transparent,transparent)), var(--stock, var(--edge));
+  box-shadow: inset 0 1px 1px #ffffff73, inset 0 -2px 3px #0008, inset 1px 0 2px #ffffff55;
+}
+.shelf-volume .shelf-item__object::before {
+  inset: var(--t) var(--x) var(--b);
+  background: var(--lines) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 0 #0009);
+  opacity: calc(1 - .16 * var(--binding));
+}
+.shelf-volume .shelf-volume__face { opacity: var(--binding); }
+.shelf-volume[data-medium="book"] { --rim-x: 2.5%; --ratio: 1.44; }
+.shelf-volume[data-medium="comic"] { --rim: .65%; --ratio: 1.57; --stock: #222a32; }
+.shelf-volume[data-medium="movie"] { --rim-x: 2.4%; --rim: 1%; --ratio: 1.333; translate: calc(-6% * var(--binding)) 0; }
+.shelf-volume[data-medium="movie"] .shelf-item__object { aspect-ratio: 3 / 4; }
+.shelf-volume[data-medium="movie"]::before {
+  right: -26%;
+  translate: calc(-31% * (1 - var(--binding))) 0;
+  opacity: var(--binding);
+}
+.shelf-volume[data-medium="book"]::after {
+  top: calc(91% + 8.8% * var(--binding));
+  opacity: var(--binding);
+}
+.shelf-volume[data-medium="anime"] {
+  --rim-x: 6.5%;
+  --ratio: 1.25;
+  --finish: linear-gradient(#e4d9bd 52%,transparent 52%) 1.7% 0 / calc(3.7% * var(--binding)) 5% repeat-y,
+            linear-gradient(#e4d9bd 52%,transparent 52%) 98.3% 0 / calc(3.7% * var(--binding)) 5% repeat-y;
+}
+.shelf-volume[data-medium="variety"] {
+  --rim-bottom: 11%;
+  --ratio: 1.667;
+  --stock: linear-gradient(#1b2931 89%,#e6ce9e 89%);
+}
+.shelf-volume[data-medium="variety"]::after {
+  content: "";
+  inset: 89% 0 0;
+  transform-origin: bottom;
+  transform: translateZ(1px) scaleY(var(--binding));
+  border-top: 2px dashed #806646;
+  background: repeating-linear-gradient(90deg,#322f29 0 1px, transparent 1px 4px,#322f29 4px 7px,transparent 7px 9px,#322f29 9px 11px,transparent 11px 12px) center / 82% 55% no-repeat #e6ce9e;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shelf-detail[open] .shelf-volume {
+    transition: transform 380ms ease-out, --binding 300ms cubic-bezier(.18,.78,.22,1);
+  }
+  @starting-style {
+    .shelf-detail[open] .shelf-volume { --binding: 0; transform: rotateX(0deg) rotateY(0deg); }
+  }
+  .shelf-detail[open].is-closing .shelf-volume {
+    --binding: 0;
+    transform: rotateX(0deg) rotateY(0deg);
+    transition: transform 275ms ease-out, --binding 290ms ease-out;
+  }
+  .shelf-detail[open] .is-turning .shelf-volume { transition-duration: 95ms, 300ms; }
+}
+
 
 .shelf-detail__kicker::after {
   content: "";
@@ -1556,7 +1742,7 @@ html:has(.shelf-detail[open]) {
     opacity: 0;
     translate: 24px 0;
   }
-  .shelf-detail.is-closing::backdrop { opacity: 0; }
+  .shelf-detail.is-closing::backdrop { opacity: 0; transition: opacity 320ms ease-out; }
 }
 
 @keyframes shelf-suspend {
@@ -2971,4 +3157,195 @@ html:has(.shelf-detail[open]) {
   .shelf-tabs__list { gap: 16px; }
   .shelf-tab { font-size: 16px; gap: 4px; }
   .shelf-tab__count { font-size: 12px; }
+}
+
+/* Print to the edge of the usable surface. The same ornament remains in
+   register when the jacket contracts back to the thumbnail. */
+.shelf-volume .shelf-item__object[data-medium] {
+  --margin-x: calc(var(--trim-x) * (1 - var(--binding)));
+  --margin-y: calc(var(--trim-y) * (1 - var(--binding)));
+  padding: calc(var(--margin-y) + var(--t) * var(--ratio,1.5))
+           calc(var(--margin-x) + var(--x))
+           calc(var(--margin-y) + var(--b) * var(--ratio,1.5));
+  isolation: isolate;
+}
+.shelf-volume .shelf-item__object::before {
+  background: var(--lines) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px .55px #141814a3);
+  opacity: calc(1 - var(--binding) * .33);
+  box-shadow: inset 0 0 0 1px #fff3;
+}
+.shelf-volume .shelf-item__object img {
+  box-shadow: none;
+  border-radius: var(--print-radius, 0);
+}
+.shelf-volume .shelf-item__object::after {
+  --glint: linear-gradient(112deg,transparent 35%,#fff2 46%,#fff1 49%,transparent 58%);
+  --edge-shade: linear-gradient(90deg,#06121e55,transparent 7% 94%,#06121e4d);
+  --falloff: linear-gradient(#020c164d,transparent 6% 91%,#020a174d);
+  background: var(--glint) var(--light,74%) 0 / 240% 100% no-repeat,
+              var(--grain,linear-gradient(transparent,transparent)),var(--edge-shade),var(--falloff);
+  box-shadow: inset 1px 1px 1px #fff5,inset -1px -1px 2px #0008;
+  opacity: var(--binding);
+}
+.shelf-detail__cover .shelf-volume .shelf-item__object::after {
+  background-position: var(--light,74%) 0,0 0,0 0,0 0;
+  transition: background-position 260ms ease-out;
+}
+.shelf-volume[data-medium="movie"] {
+  --rim-x: 1.6%;
+  --rim: .65%;
+}
+.shelf-volume[data-medium="movie"] .shelf-item__object::after {
+  --edge-shade: linear-gradient(90deg,#08121d88,#e3f7ff80 1.2%,#03152788 2.4%,#fefcff40 3%,transparent 5% 94%,#0e1c3066 98%,#d8eeff70 99%,#02152680);
+  --glint: linear-gradient(118deg,transparent 32%,#d6f0ff26 46%,#f3fcff12 47%,transparent 56%);
+}
+.shelf-volume[data-medium="book"] { --rim-x: .45%; --rim: .35%; }
+.shelf-volume[data-medium="book"] .shelf-item__object::after {
+  --grain: repeating-linear-gradient(90deg,#2b170b10 0 1px,transparent 1px 3px);
+  --edge-shade: linear-gradient(90deg,#110d0788,#fff1 2.4%,#170c0080 4.6%,#fff5 5.4%,transparent 8% 96%,#22120538 99%,#fff3);
+  --glint: linear-gradient(120deg,transparent 28%,#ffeec41f 49%,transparent 64%);
+}
+.shelf-volume:is([data-medium="book"],[data-medium="comic"],[data-medium="variety"]) .shelf-item__object::before {
+  filter: sepia(.8) saturate(1.4) drop-shadow(0 1px .6px #351b00c4);
+  opacity: calc(1 - var(--binding) * .28);
+}
+.shelf-volume[data-medium="comic"] { --rim: .2%; }
+.shelf-volume[data-medium="comic"] .shelf-item__object::after {
+  --edge-shade: linear-gradient(90deg,#27190c66,#fff7 1.5%,#250e0029 3%,transparent 6% 97%,#553b1d40);
+}
+.shelf-volume[data-medium="tv"] { --rim: .55%; }
+.shelf-volume[data-medium="anime"] { --rim-top: .5%; --rim-bottom: .5%; }
+.shelf-volume[data-medium="variety"] { --rim-x: .35%; --rim-top: .25%; }
+.shelf-volume[data-medium="variety"] .shelf-item__object::after {
+  --falloff: linear-gradient(#31190555,transparent 7% 79%,#e6ce9e75 88%,#e6ce9e 89%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf-detail__cover .shelf-volume .shelf-item__object::after { transition: none; }
+}
+.shelf-volume[data-medium="movie"] .shelf-item__object { aspect-ratio: 10 / 14.1; --ratio: 1.41; }
+.shelf-volume[data-medium="movie"] .shelf-item__object::before { opacity: calc(1 - .43 * var(--binding)); }
+.shelf-volume[data-medium="anime"] .shelf-item__object::before { opacity: calc(1 - .22 * var(--binding)); }
+
+/* The printed face runs to the shoulder. Grip ribs belong on the side walls. */
+.shelf-volume[data-medium="game"] {
+  --depth: clamp(13px, 1.95vw, 27px);
+  --rim-x: 2.25%;
+  --rim-top: 1.35%;
+  --rim-bottom: 6.25%;
+  --ratio: 1.55;
+  --radius: 2.1% 2.1% 1% 1%;
+  --print-radius: 1.4%;
+  --edge: linear-gradient(90deg,#0d171f,#34414a 14%,#222e38 45%,#101820 48% 53%,#394652 58%,#1c252c 89%,#64717a);
+  --stock: linear-gradient(115deg,#48555f,#202a33 20%,#121c24 68%,#33414b);
+  --finish: linear-gradient(90deg,#fff2,transparent 1.5% 98.5%,#060b1188),
+    linear-gradient(#ffffff26,transparent 1% 94%,#090f16aa 94.3%,#ffffff18 94.55%,transparent 95%);
+}
+.shelf-volume[data-medium="game"] .shelf-item__object { aspect-ratio: 20 / 31; }
+.shelf-volume[data-medium="game"] .shelf-volume__back { border-radius: var(--radius); }
+.shelf-volume[data-medium="game"] :is(.shelf-volume__left,.shelf-volume__right)::before {
+  content: "";
+  inset: 21% 9% 52%;
+  border: none;
+  background: repeating-linear-gradient(#03080e99 0 2px,#b9d4e44a 2px 3px,transparent 3px 7px);
+}
+.shelf-volume[data-medium="game"] .shelf-item__object::before {
+  border-radius: var(--print-radius);
+  box-shadow: inset 0 0 4px #05111c99,0 1px 1px #fff4,0 -1px 1px #04081099;
+  opacity: calc(1 - .48 * var(--binding));
+}
+.shelf-volume[data-medium="game"]::after {
+  content: "";
+  inset: 95.35% 20% 0;
+  border: clamp(1px,.18vw,3px) solid #091018;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(#050808b0,transparent 50%,#42260045),
+    linear-gradient(90deg,#101e24 0 23%,#a58046 23% 32%,#d4b877 32% 74%,#ad8241 74% 85%,#0e1a20 85%) 0 0 / 4% 100%;
+  box-shadow: 0 -1px 0 #71787b80;
+  transform-origin: bottom;
+  transform: translateZ(1px) scaleY(var(--binding));
+}
+
+/* Salvaged fittings. The front stays clear through the middle. */
+.shelf-volume {
+  --patina: url("../assets/shipwreck/verdigris.webp");
+  --water: url("../assets/shipwreck/refraction.webp");
+  --polish: linear-gradient(90deg,#f1c57988,#07283255 12%,#92fff166 26%,#00151766 58%,#ffe4a777 91%,#0a272caa);
+}
+.shelf-volume .shelf-item__object[data-medium] {
+  background: var(--finish,linear-gradient(transparent,transparent)),linear-gradient(132deg,#486160a6,#294149ee 11%,#1a303afb 33%,#10202afa 70%,#263c40eb 91%,#57534199),var(--patina) center / cover;
+  box-shadow: inset 1px 1px 1px #fff4bd88,inset -2px -1px 3px #00253199;
+}
+.shelf-detail__cover .shelf-volume .shelf-item__object::before {
+  filter: drop-shadow(0 1px 1px #031f2dd9);
+  opacity: calc(1 - .29 * var(--binding));
+  background: var(--lines) center / 100% 100% no-repeat,
+    radial-gradient(ellipse 74% 32% at 16% 0%,#7bfff41a,transparent),
+    radial-gradient(ellipse 46% 18% at 94% 100%,#05ccbe1e,transparent);
+  box-shadow: inset 0 0 0 1px #ffe6a34d,inset 0 0 10px #08293966;
+}
+.shelf-detail__cover .shelf-volume .shelf-item__object::after {
+  opacity: calc(.58 * var(--binding));
+  background:
+    var(--water) var(--light,var(--pool,55%)) 0 / 145% 100% no-repeat,
+    var(--glint) var(--light,74%) 0 / 240% 100% no-repeat,
+    var(--grain,linear-gradient(transparent,transparent)), var(--edge-shade),var(--falloff);
+  box-shadow: inset 1px 1px 2px #c9fffec9,inset -1px -1px 2px #112429bf;
+}
+.shelf-volume :is(.shelf-volume__left,.shelf-volume__right,.shelf-volume__top,.shelf-volume__bottom)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--polish),var(--patina) 58% 50% / auto 100%;
+  opacity: .36;
+  mask-image: linear-gradient(165deg,#000, #0005 20%,#0002 52%,#0004 82%,#000);
+  box-shadow: inset 0 0 0 1px #ffdf9f8c;
+}
+.shelf-volume :is(.shelf-volume__left,.shelf-volume__right)::before { z-index: 1; }
+.shelf-volume:is([data-medium="book"],[data-medium="comic"]) :is(.shelf-volume__right,.shelf-volume__top,.shelf-volume__bottom)::after {
+  background: linear-gradient(155deg,#4ec2ae99,#d5a24b22 26%,#9c672c33 72%,#18545388);
+}
+.shelf-volume[data-medium="tv"] :is(.shelf-volume__left,.shelf-volume__right,.shelf-volume__top)::after {
+  opacity: .23;
+}
+.shelf-volume[data-medium="movie"]::before {
+  filter: sepia(.22) hue-rotate(114deg) saturate(1.7);
+  box-shadow: 0 1px 2px #c8fff9,0 8px 26px #001e2b99;
+}
+.shelf-volume[data-medium="book"]::after {
+  background: linear-gradient(90deg,#096769,#53cec1 22%,#1b9394 77%,#0e5153);
+  border-inline: 1px solid #fad598;
+}
+.shelf-volume[data-medium="game"]::after {
+  border-color: #143738;
+  box-shadow: 0 -1px 0 #eedb8bbb,0 -3px 4px #0b2c37aa;
+}
+.shelf-volume[data-medium="anime"] .shelf-item__object[data-medium] {
+  background: var(--finish),linear-gradient(90deg,#183134e8,#10252ae8),var(--patina) center / cover;
+}
+.shelf-volume[data-medium="variety"]::after {
+  background-color: #e0c594;
+  border-color: #3d776d;
+  box-shadow: inset 0 -4px 12px #49766377;
+}
+.shelf-volume .shelf-volume__back {
+  box-shadow: -13px 30px 48px -12px #000b,0 0 45px #32d6c02e,0 0 110px #168e9d26;
+}
+.shelf-volume[data-medium="game"]::before {
+  content: "";
+  inset: 94.15% 3% .4% 82%;
+  background: url("../assets/shipwreck/conch.svg") center / contain no-repeat;
+  transform: translateZ(1px);
+  filter: drop-shadow(0 1px 1px #342310);
+  opacity: calc(.76 * var(--binding));
+}
+.shelf-volume[data-medium="movie"] { --pool: 18%; }
+.shelf-volume[data-medium="tv"] { --pool: 83%; }
+.shelf-volume[data-medium="anime"] { --pool: 34%; }
+.shelf-volume[data-medium="comic"] { --pool: 92%; }
+.shelf-volume[data-medium="variety"] { --pool: 8%; }
+.shelf-volume[data-medium="book"] { --pool: 68%; }
+.shelf-volume:is([data-medium="book"],[data-medium="comic"],[data-medium="variety"]) .shelf-item__object::after {
+  opacity: calc(.37 * var(--binding));
 }
