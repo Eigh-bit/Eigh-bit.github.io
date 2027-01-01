@@ -28,7 +28,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "手机"
  },
  {
   "title": "王者荣耀",
