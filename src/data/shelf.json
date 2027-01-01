@@ -1,5 +1,38 @@
 [
  {
+  "title": "洛克人10 来自宇宙的威胁！！",
+  "category": "game",
+  "year": 2010,
+  "aka": [
+   "ロックマン10 宇宙からの脅威!!",
+   "ロックマンテン うちゅうからのきょうい",
+   "Mega Man 10"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ACT"
+  ],
+  "source": "https://bgm.tv/subject/82768",
+  "tags": [],
+  "id": "bgm82768",
+  "cover": "media/shelf/bgm82768.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "洛克人9 野望的复活！！",
   "category": "game",
   "year": 2008,
