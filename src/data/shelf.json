@@ -1,5 +1,44 @@
 [
  {
+  "title": "无主之地 2",
+  "category": "game",
+  "year": 2012,
+  "aka": [
+   "Borderlands 2"
+  ],
+  "creators": [
+   "Gearbox Software",
+   "Aspyr (Mac)",
+   "Aspyr (Linux)"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "角色扮演"
+  ],
+  "source": "https://store.steampowered.com/app/49520/",
+  "tags": [
+   "无主之地",
+   "FPS"
+  ],
+  "id": "steam49520",
+  "cover": "media/shelf/steam49520.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "命运-冠位指定",
   "category": "game",
   "year": 2015,
@@ -5998,42 +6037,6 @@
    {
     "state": "wish",
     "start": "2026-08-16",
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-08-16"
- },
- {
-  "title": "无主之地 2",
-  "category": "game",
-  "year": 2012,
-  "aka": [
-   "Borderlands 2"
-  ],
-  "creators": [
-   "Gearbox Software",
-   "Aspyr (Mac)",
-   "Aspyr (Linux)"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "角色扮演"
-  ],
-  "source": "https://store.steampowered.com/app/49520/",
-  "tags": [],
-  "id": "steam49520",
-  "cover": "media/shelf/steam49520.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
     "end": null,
     "rating": null,
     "progress": null,
