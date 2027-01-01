@@ -1,18 +1,32 @@
 [
  {
   "title": "明星大侦探 第二季",
-  "category": "tv",
+  "category": "variety",
   "year": 2017,
-  "aka": [],
-  "creators": [],
-  "cast": [],
+  "aka": [
+   "Who's the Murderer?"
+  ],
+  "creators": [
+   "何忱"
+  ],
+  "cast": [
+   "何炅",
+   "撒贝宁",
+   "白敬亭",
+   "王嘉尔",
+   "吴映洁"
+  ],
   "press": null,
-  "length": null,
-  "genres": [],
+  "length": 15,
+  "genres": [
+   "悬疑",
+   "犯罪",
+   "真人秀"
+  ],
   "source": "https://movie.douban.com/subject/26821378/",
   "tags": [],
   "id": "db26821378",
-  "cover": null,
+  "cover": "media/shelf/db26821378.webp",
   "format": "series",
   "rounds": [
    {
@@ -91,7 +105,9 @@
    "真人秀"
   ],
   "source": "https://movie.douban.com/subject/26999861/",
-  "tags": [],
+  "tags": [
+   "明星大侦探"
+  ],
   "id": "db26999861",
   "cover": "media/shelf/db26999861.webp",
   "format": "series",
@@ -134,7 +150,9 @@
    "真人秀"
   ],
   "source": "https://movie.douban.com/subject/26737158/",
-  "tags": [],
+  "tags": [
+   "明星大侦探"
+  ],
   "id": "db26737158",
   "cover": "media/shelf/db26737158.webp",
   "format": "series",
