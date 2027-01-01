@@ -12908,7 +12908,9 @@
   "genres": [
    "科幻"
   ],
-  "tags": [],
+  "tags": [
+   "铠甲勇士"
+  ],
   "source": "https://movie.douban.com/subject/3636301",
   "cover": "media/shelf/db3636301.webp",
   "rounds": [
