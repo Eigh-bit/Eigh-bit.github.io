@@ -1,5 +1,41 @@
 [
  {
+  "title": "以撒的结合：重生",
+  "category": "game",
+  "year": 2014,
+  "aka": [
+   "The Binding of Isaac: Rebirth"
+  ],
+  "creators": [
+   "Nicalis, Inc.",
+   "Edmund McMillen"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作"
+  ],
+  "source": "https://store.steampowered.com/app/250900/",
+  "tags": [
+   "肉鸽"
+  ],
+  "id": "steam250900",
+  "cover": "media/shelf/steam250900.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "奥日与萤火意志",
   "category": "game",
   "year": 2020,
@@ -3082,40 +3118,6 @@
     "start": null,
     "end": "2026-12-25",
     "rating": 4.5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-12-25"
- },
- {
-  "title": "以撒的结合：重生",
-  "category": "game",
-  "year": 2014,
-  "aka": [
-   "The Binding of Isaac: Rebirth"
-  ],
-  "creators": [
-   "Nicalis, Inc.",
-   "Edmund McMillen"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作"
-  ],
-  "source": "https://store.steampowered.com/app/250900/",
-  "tags": [],
-  "id": "steam250900",
-  "cover": "media/shelf/steam250900.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
     "progress": null,
     "notes": []
    }
