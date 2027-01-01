@@ -1,5 +1,41 @@
 [
  {
+  "title": "弹丸论破 希望的学园和绝望高中生",
+  "category": "game",
+  "year": 2010,
+  "aka": [
+   "ダンガンロンパ 希望の学園と絶望の高校生",
+   "弹丸论破：希望的学园和绝望高中生",
+   "槍彈辯駁 希望學園與絕望高中生",
+   "DANGANRONPA: Trigger Happy Havoc"
+  ],
+  "creators": [
+   "Spike"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ハイスピード推理アクション"
+  ],
+  "source": "https://bgm.tv/subject/10336",
+  "tags": [],
+  "id": "bgm10336",
+  "cover": "media/shelf/bgm10336.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "逆转检察官1&2 御剑精选集",
   "category": "game",
   "year": 2024,
