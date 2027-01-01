@@ -179,7 +179,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "FC"
  },
  {
   "title": "洛克人5 布鲁斯的陷阱!?",
@@ -214,7 +216,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "FC"
  },
  {
   "title": "洛克人4 新的野心!!",
