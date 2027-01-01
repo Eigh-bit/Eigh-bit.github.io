@@ -1,5 +1,48 @@
 [
  {
+  "title": "后会友期",
+  "category": "variety",
+  "year": 2026,
+  "aka": [
+   "再见朋友",
+   "再见",
+   "朋友",
+   "I Miss You"
+  ],
+  "creators": [
+   "赵文海"
+  ],
+  "cast": [
+   "李维嘉",
+   "张泉灵",
+   "苏醒",
+   "周笔畅",
+   "喻丰",
+   "黄子弘凡"
+  ],
+  "press": null,
+  "length": 12,
+  "genres": [
+   "真人秀"
+  ],
+  "source": "https://movie.douban.com/subject/37100984/",
+  "tags": [],
+  "id": "db37100984",
+  "cover": "media/shelf/db37100984.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2027-01-01",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "V字仇杀队",
   "category": "movie",
   "year": 2006,
