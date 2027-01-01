@@ -1,5 +1,42 @@
 [
  {
+  "title": "逃离方块：悖论",
+  "category": "game",
+  "year": 2018,
+  "aka": [
+   "Cube Escape: Paradox"
+  ],
+  "creators": [
+   "Rusty Lake"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "免费开玩",
+   "独立"
+  ],
+  "source": "https://store.steampowered.com/app/909080/",
+  "tags": [
+   "锈湖"
+  ],
+  "id": "steam909080",
+  "cover": "media/shelf/steam909080.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "逃离方块合集",
   "category": "game",
   "year": 2020,
@@ -23769,41 +23806,6 @@
    }
   ],
   "updated": "2026-01-05"
- },
- {
-  "title": "逃离方块：悖论",
-  "category": "game",
-  "year": 2018,
-  "aka": [
-   "Cube Escape: Paradox"
-  ],
-  "creators": [
-   "Rusty Lake"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险",
-   "免费开玩",
-   "独立"
-  ],
-  "source": "https://store.steampowered.com/app/909080/",
-  "tags": [],
-  "id": "steam909080",
-  "cover": "media/shelf/steam909080.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-01"
  },
  {
   "title": "命运石之门：线形拘束的表征图",
