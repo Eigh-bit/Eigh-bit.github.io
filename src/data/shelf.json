@@ -65,7 +65,9 @@
    "真人秀"
   ],
   "source": "https://movie.douban.com/subject/30329046/",
-  "tags": [],
+  "tags": [
+   "明星大侦探"
+  ],
   "id": "db30329046",
   "cover": "media/shelf/db30329046.webp",
   "format": "series",
