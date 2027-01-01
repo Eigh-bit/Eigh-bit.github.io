@@ -1,5 +1,41 @@
 [
  {
+  "title": "女神异闻录5皇家版",
+  "category": "game",
+  "year": 2022,
+  "aka": [
+   "Persona 5 Royal"
+  ],
+  "creators": [
+   "ATLUS"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "角色扮演"
+  ],
+  "source": "https://store.steampowered.com/app/1687950/",
+  "tags": [
+   "JRPG",
+   "persona"
+  ],
+  "id": "steam1687950",
+  "cover": "media/shelf/steam1687950.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "兔子先生的魔术秀",
   "category": "game",
   "year": 2025,
@@ -24233,39 +24269,6 @@
    }
   ],
   "updated": "2024-01-11"
- },
- {
-  "title": "女神异闻录5皇家版",
-  "category": "game",
-  "year": 2022,
-  "aka": [
-   "Persona 5 Royal"
-  ],
-  "creators": [
-   "ATLUS"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "角色扮演"
-  ],
-  "source": "https://store.steampowered.com/app/1687950/",
-  "tags": [],
-  "id": "steam1687950",
-  "cover": "media/shelf/steam1687950.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2024-01-09"
  },
  {
   "title": "雨中冒险 2",
