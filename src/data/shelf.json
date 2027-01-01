@@ -325,7 +325,10 @@
    "ACT"
   ],
   "source": "https://bgm.tv/subject/82758",
-  "tags": [],
+  "tags": [
+   "冒险",
+   "洛克人"
+  ],
   "id": "bgm82758",
   "cover": "media/shelf/bgm82758.webp",
   "format": "game",
