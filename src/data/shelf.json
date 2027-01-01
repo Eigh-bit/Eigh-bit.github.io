@@ -23203,7 +23203,10 @@
    "悬疑",
    "恐怖"
   ],
-  "tags": [],
+  "tags": [
+   "九号秘事",
+   "悬疑"
+  ],
   "source": "https://movie.douban.com/subject/20452350/",
   "cover": "media/shelf/db20452350.webp",
   "rounds": [
@@ -23213,7 +23216,14 @@
     "end": "2026-01-13",
     "rating": 4.5,
     "progress": null,
-    "notes": []
+    "notes": [
+     {
+      "id": "nmyd6fr2di9r8",
+      "text": "·沙丁鱼游戏\n·静夜\n·汤姆和洁瑞\n·最后一口气\n·替角\n·地狱折磨",
+      "ref": null,
+      "date": "2027-01-01"
+     }
+    ]
    }
   ],
   "updated": "2026-01-13"
