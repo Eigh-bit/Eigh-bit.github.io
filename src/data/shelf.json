@@ -1,5 +1,38 @@
 [
  {
+  "title": "NEO蘑菇栽培",
+  "category": "game",
+  "year": 2014,
+  "aka": [
+   "NEO蘑菇栽培 おさわり探偵 NEOなめこ栽培キット"
+  ],
+  "creators": [
+   "BeeworksGames"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "模拟"
+  ],
+  "source": "https://www.douban.com/game/26392077/",
+  "tags": [],
+  "id": "db26392077",
+  "cover": "media/shelf/db26392077.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "菇菇栽培研究室 The World",
   "category": "game",
   "year": null,
