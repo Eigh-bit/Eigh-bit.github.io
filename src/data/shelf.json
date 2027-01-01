@@ -25,7 +25,10 @@
    "策略"
   ],
   "source": "https://www.douban.com/game/26347201/",
-  "tags": [],
+  "tags": [
+   "宝可梦",
+   "JRPG"
+  ],
   "id": "db26347201",
   "cover": "media/shelf/db26347201.webp",
   "format": "game",
@@ -39,7 +42,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "GBA"
  },
  {
   "title": "数码宝贝物语 网络侦探 骇客追忆",
