@@ -1,5 +1,40 @@
 [
  {
+  "title": "福尔摩斯：觉醒",
+  "category": "game",
+  "year": 2023,
+  "aka": [
+   "Sherlock Holmes The Awakened"
+  ],
+  "creators": [
+   "Frogwares"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险"
+  ],
+  "source": "https://store.steampowered.com/app/1949030/",
+  "tags": [
+   "福尔摩斯"
+  ],
+  "id": "steam1949030",
+  "cover": "media/shelf/steam1949030.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "福尔摩斯：罪与罚",
   "category": "game",
   "year": 2014,
@@ -6423,39 +6458,6 @@
    }
   ],
   "updated": "2026-08-30"
- },
- {
-  "title": "福尔摩斯：觉醒",
-  "category": "game",
-  "year": 2023,
-  "aka": [
-   "Sherlock Holmes The Awakened"
-  ],
-  "creators": [
-   "Frogwares"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险"
-  ],
-  "source": "https://store.steampowered.com/app/1949030/",
-  "tags": [],
-  "id": "steam1949030",
-  "cover": "media/shelf/steam1949030.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-08-29"
  },
  {
   "id": "db36524559",
