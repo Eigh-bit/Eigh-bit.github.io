@@ -5,7 +5,7 @@
 import type { CoverIndex, ShelfItem } from '../lib/shelf/types';
 import type { Op } from '../lib/shelf/ops';
 import { applyOps } from '../lib/shelf/ops';
-import { inState, orderGames, platform, platforms, statsFor } from '../lib/shelf/arcade';
+import { inState, orderGames, statsFor } from '../lib/shelf/arcade';
 import { sections } from '../lib/shelf/catalog';
 import steam from '../data/steam.json';
 import { steamLine, type SteamRecord, renderDetail, renderDetailInfo, renderItem, searchText, tabCounts, thumbSrc } from '../lib/shelf/render';
@@ -92,7 +92,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   let games = params.get('shelf') === 'game';
 
   const view: View = {
-    tab: games ? params.get('platform') || 'all' : params.get('shelf') || 'all',
+    tab: games ? 'all' : params.get('shelf') || 'all',
     state: states.find(s=>s.dataset.stateFilter===params.get('state'))?.dataset.stateFilter || 'done',
     tag: params.get('tag') ?? '',
     query: '',
@@ -112,11 +112,6 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   let tabs: HTMLButtonElement[] = [];
 
-  const platformId = (name: string) => 'custom-' + encodeURIComponent(name);
-  const gamePlatform = (item: ShelfItem) => {
-    const key = platform(item,records[item.id]);
-    return key === 'other' && item.platformName?.trim() ? platformId(item.platformName.trim()) : key;
-  };
   const eligible = (item: ShelfItem) => inState(item, games, view.state);
   const drawTabs = () => {
     page.classList.toggle('is-arcade', games);
@@ -138,13 +133,10 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     search.placeholder = games ? '游戏或开发商' : '作品或作者';
     const pool = items.filter(eligible);
     const counts = tabCounts(pool);
-    const custom = [...new Set(pool.filter(g => platform(g,records[g.id]) === 'other')
-      .map(g => g.platformName?.trim() || '').filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh'));
-    const categories = games ? [...Object.entries(platforms), ...custom.map(name=>[platformId(name),name])]
-      .map(([id,label])=>({id,label,title:label,count:pool.filter(g=>gamePlatform(g)===id).length}))
-      : sections.filter(section=>section.id!=='game' && counts[section.id]>0)
-
-      .map(section=>({...section,count:counts[section.id]}));
+    tabList.parentElement!.hidden = games;
+    const categories = games ? [] : sections
+      .filter(section => section.id !== 'game' && counts[section.id] > 0)
+      .map(section => ({ ...section, count: counts[section.id] }));
     const defs = [
       { id: 'all', label: '全部', title: 'Everything', count: counts.all },
       ...categories,
@@ -173,7 +165,15 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     });
     tabList.replaceChildren(...tabs, glow);
     const active = tabs.find((tab) => tab.dataset.tab === view.tab)!;
-    cabinet.setAttribute('aria-labelledby', active.id);
+    if (games) {
+      cabinet.setAttribute('role', 'region');
+      cabinet.removeAttribute('aria-labelledby');
+      cabinet.setAttribute('aria-label', '游戏馆');
+    } else {
+      cabinet.setAttribute('role', 'tabpanel');
+      cabinet.removeAttribute('aria-label');
+      cabinet.setAttribute('aria-labelledby', active.id);
+    }
     root.querySelector('[data-heading-label]')!.textContent = active.querySelector('.shelf-tab__label')!.textContent;
     root.querySelector('[data-heading-title]')!.textContent = active.dataset.title ?? '';
     placeGlow();
@@ -227,7 +227,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   const matching = () => {
     const matches = items.filter(item => eligible(item)
-      && (view.tab === 'all' || view.tab === (games ? gamePlatform(item) : item.category))
+      && (view.tab === 'all' || view.tab === item.category)
       && (!view.tag || item.tags.includes(view.tag))
       && (!view.query || searchText(item).includes(view.query)));
     return games ? orderGames(matches,records,'recent') : matches;
@@ -273,7 +273,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     const set = (key: string, value: string | null) => (value ? url.searchParams.set(key, value) : url.searchParams.delete(key));
     set('shelf', games ? 'game' : view.tab === 'all' ? null : view.tab);
     set('state',view.state === 'done' ? null : view.state);
-    set('platform',games && view.tab !== 'all' ? view.tab : null);
+    set('platform', null);
     for (const key of ['genre','award','order']) set(key,null);
 
     set('page', view.page === 0 ? null : String(view.page + 1));
@@ -336,7 +336,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     const id = ++renderId;
     for (const node of shown) node.getAnimations().forEach(a=>a.cancel());
     const fade = switching && !reduced();
-    activity.hidden = !games || activity.childElementCount < 2 || view.state === 'wish' || !['all','steam'].includes(view.tab);
+    activity.hidden = !games || activity.childElementCount < 2 || view.state === 'wish';
     const list = matching();
     const size = perPage();
     const total = Math.max(1, Math.ceil(list.length / size));
@@ -719,8 +719,11 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     (node?.isConnected ? node : null)?.focus({ preventScroll: true });
   });
   dialog.addEventListener('click', (event) => {
-    const target = event.target as Element;
-    if (target.closest('[data-close]') || !target.closest('.shelf-detail__info, .shelf-detail__cover')) close();
+    // Editing can replace the clicked control before the click reaches the dialog.
+    // Use the original event path so these clicks stay inside the detail panel.
+    const path = event.composedPath();
+    const matches = (selector: string) => path.some(node => node instanceof Element && node.matches(selector));
+    if (matches('[data-close]') || !matches('.shelf-detail__info, .shelf-detail__cover')) close();
   });
 
   const redraw = () => {
