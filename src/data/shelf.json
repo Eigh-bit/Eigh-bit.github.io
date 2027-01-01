@@ -16,7 +16,9 @@
    "ACT"
   ],
   "source": "https://bgm.tv/subject/82768",
-  "tags": [],
+  "tags": [
+   "洛克人"
+  ],
   "id": "bgm82768",
   "cover": "media/shelf/bgm82768.webp",
   "format": "game",
@@ -359,7 +361,8 @@
    }
   ],
   "updated": "2027-01-01",
-  "platform": "switch"
+  "platform": "other",
+  "platformName": "FC"
  },
  {
   "title": "铲子骑士：宝藏",
