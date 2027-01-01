@@ -14,7 +14,10 @@
    "桌面卡牌游戏"
   ],
   "source": "https://bgm.tv/subject/5472",
-  "tags": [],
+  "tags": [
+   "卡牌",
+   "竞技"
+  ],
   "id": "bgm5472",
   "cover": "media/shelf/bgm5472.webp",
   "format": "game",
