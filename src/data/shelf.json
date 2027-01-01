@@ -10,7 +10,9 @@
   "length": null,
   "genres": [],
   "source": "https://bgm.tv/subject/2731",
-  "tags": [],
+  "tags": [
+   "宝可梦"
+  ],
   "id": "bgm2731",
   "cover": "media/shelf/bgm2731.webp",
   "format": "game",
