@@ -1,5 +1,47 @@
 [
  {
+  "title": "萌学院3之魔法号令",
+  "category": "tv",
+  "year": 2011,
+  "aka": [
+   "萌学园3",
+   "萌学园 第三季",
+   "The M Riders3"
+  ],
+  "creators": [
+   "李明泽",
+   "李权峰"
+  ],
+  "cast": [
+   "博焱",
+   "曾子馀",
+   "蔡芷纭"
+  ],
+  "press": null,
+  "length": 26,
+  "genres": [
+   "喜剧",
+   "儿童",
+   "奇幻"
+  ],
+  "source": "https://movie.douban.com/subject/6852371/",
+  "tags": [],
+  "id": "db6852371",
+  "cover": "media/shelf/db6852371.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2027-01-02",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-02"
+ },
+ {
   "title": "萌学园之圣战再起",
   "category": "tv",
   "year": 2010,
