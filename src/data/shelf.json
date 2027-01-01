@@ -1,5 +1,48 @@
 [
  {
+  "title": "弹丸论破3 -The End of 希望之峰学园- 未来篇",
+  "category": "anime",
+  "year": 2016,
+  "aka": [
+   "ダンガンロンパ3 -The End of 希望ヶ峰学園- 未来編",
+   "枪弹辩驳3"
+  ],
+  "creators": [
+   "岸诚二"
+  ],
+  "cast": [
+   "绪方惠美",
+   "日笠阳子",
+   "斋藤千和",
+   "鳕子",
+   "水濑祈",
+   "江口拓也"
+  ],
+  "press": null,
+  "length": 12,
+  "genres": [
+   "剧情",
+   "动画",
+   "悬疑"
+  ],
+  "source": "https://movie.douban.com/subject/26677623/",
+  "tags": [],
+  "id": "db26677623",
+  "cover": "media/shelf/db26677623.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2027-01-01",
+    "rating": 3,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "弹丸论破 希望的学园和绝望高中生",
   "category": "anime",
   "year": 2013,
@@ -12029,33 +12072,6 @@
     "start": null,
     "end": "2026-01-16",
     "rating": 3.5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-16"
- },
- {
-  "id": "dbcus_696a0ae4d112de030d31d7c4",
-  "title": "弹丸论破3：希望篇",
-  "category": "anime",
-  "format": "series",
-  "year": null,
-  "aka": [],
-  "creators": [],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [],
-  "tags": [],
-  "source": "",
-  "cover": null,
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-01-16",
-    "rating": 3,
     "progress": null,
     "notes": []
    }
