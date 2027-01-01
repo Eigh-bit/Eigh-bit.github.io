@@ -180,43 +180,6 @@
   "updated": "2027-01-01"
  },
  {
-  "title": "双影奇境",
-  "category": "game",
-  "year": 2025,
-  "aka": [
-   "Split Fiction",
-   "スプリット・フィクション",
-   "幻裂奇境"
-  ],
-  "creators": [],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "AAVG"
-  ],
-  "source": "https://bgm.tv/subject/528272",
-  "tags": [
-   "合作",
-   "冒险"
-  ],
-  "id": "bgm528272",
-  "cover": null,
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": 4.5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2027-01-01",
-  "platform": "steam"
- },
- {
   "title": "双人成行",
   "category": "game",
   "year": 2021,
