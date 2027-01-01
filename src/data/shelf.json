@@ -1,5 +1,42 @@
 [
  {
+  "title": "命运石之门 哀心迷图的巴别塔",
+  "category": "comic",
+  "year": 2012,
+  "aka": [
+   "STEINS",
+   "GATE -哀心迷図のバベル-"
+  ],
+  "creators": [
+   "5pb.×Nitro"
+  ],
+  "cast": [],
+  "press": "集英社",
+  "length": 19,
+  "genres": [
+   "漫画",
+   "官方同人",
+   "命运石之门",
+   "成家慎一郎"
+  ],
+  "source": "https://bgm.tv/subject/103535",
+  "tags": [],
+  "id": "bgm103535",
+  "cover": "media/shelf/bgm103535.webp",
+  "format": "print",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2027-01-01",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "命运石之门：比翼恋理的爱人",
   "category": "game",
   "year": 2019,
