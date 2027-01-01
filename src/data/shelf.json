@@ -1,5 +1,34 @@
 [
  {
+  "title": "超级弹丸论破Another2 슈퍼 단간론파 어나더 2",
+  "category": "game",
+  "year": null,
+  "aka": [],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [],
+  "source": "https://www.douban.com/game/36857647/",
+  "tags": [
+   "弹丸论破"
+  ],
+  "id": "db36857647",
+  "cover": null,
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "弹丸论破 ANOTHER~另一个绝望学院~",
   "category": "game",
   "year": 2015,
