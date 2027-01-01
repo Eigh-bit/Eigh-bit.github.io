@@ -1,5 +1,40 @@
 [
  {
+  "title": "超级弹丸论破2 再见了绝望学园",
+  "category": "game",
+  "year": 2012,
+  "aka": [
+   "スーパーダンガンロンパ2 さよなら絶望学園",
+   "Danganronpa 2: Goodbye Despair",
+   "超級槍彈辯駁2 再見了絕望學園"
+  ],
+  "creators": [
+   "株式会社スパイク・チュンソフト"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ハイスピード推理アクション"
+  ],
+  "source": "https://bgm.tv/subject/39066",
+  "tags": [],
+  "id": "bgm39066",
+  "cover": null,
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "弹丸论破 希望的学园和绝望高中生",
   "category": "game",
   "year": 2010,
