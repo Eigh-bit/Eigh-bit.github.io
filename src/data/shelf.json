@@ -221,7 +221,9 @@
    "ACT"
   ],
   "source": "https://bgm.tv/subject/82761",
-  "tags": [],
+  "tags": [
+   "洛克人"
+  ],
   "id": "bgm82761",
   "cover": "media/shelf/bgm82761.webp",
   "format": "game",
@@ -254,7 +256,9 @@
    "ACT"
   ],
   "source": "https://bgm.tv/subject/56955",
-  "tags": [],
+  "tags": [
+   "洛克人"
+  ],
   "id": "bgm56955",
   "cover": "media/shelf/bgm56955.webp",
   "format": "game",
