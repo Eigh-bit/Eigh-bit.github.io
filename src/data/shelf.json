@@ -14660,7 +14660,10 @@
    "奇幻",
    "冒险"
   ],
-  "tags": [],
+  "tags": [
+   "恐怖",
+   "喜剧"
+  ],
   "source": "https://movie.douban.com/subject/5308265/",
   "cover": "media/shelf/db5308265.webp",
   "rounds": [
