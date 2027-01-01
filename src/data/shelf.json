@@ -19,9 +19,11 @@
    "MOBA"
   ],
   "source": "https://bgm.tv/subject/194792",
-  "tags": [],
+  "tags": [
+   "MOBA"
+  ],
   "id": "bgm194792",
-  "cover": null,
+  "cover": "media/shelf/bgm194792.webp",
   "format": "game",
   "rounds": [
    {
@@ -33,7 +35,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "手机"
  },
  {
   "title": "泰拉瑞亚",
