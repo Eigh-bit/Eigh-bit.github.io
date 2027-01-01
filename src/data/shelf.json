@@ -1,5 +1,42 @@
 [
  {
+  "title": "精灵宝可梦 红宝石",
+  "category": "game",
+  "year": 2002,
+  "aka": [
+   "ポケットモンスター ルビー",
+   "Pokémon Ruby",
+   "口袋妖怪 红宝石"
+  ],
+  "creators": [
+   "ディレクター：増田順一",
+   "エグゼクティブディレクター：田尻智",
+   "バトルディレクター：森本茂樹"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "RPG"
+  ],
+  "source": "https://bgm.tv/subject/704",
+  "tags": [],
+  "id": "bgm704",
+  "cover": "media/shelf/bgm704.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "宝可梦：火红/叶绿",
   "category": "game",
   "year": 2004,
