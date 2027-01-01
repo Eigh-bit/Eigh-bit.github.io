@@ -3,10 +3,11 @@
 
 import type { ShelfApp } from './shelf-app';
 import type { Op } from '../lib/shelf/ops';
-import type { ShelfItem, Unit } from '../lib/shelf/types';
+import type { Progress, ShelfItem, Unit } from '../lib/shelf/types';
 import { renderEditPanel, renderRound } from '../lib/shelf/render';
 import { applyOps } from '../lib/shelf/ops';
-import { current, newNoteId, setProgress } from '../lib/shelf/model';
+import { current, newNoteId, setState } from '../lib/shelf/model';
+import { clampProgress, progressBase, progressOps, stepProgress } from '../lib/shelf/progress-draft';
 import { AuthError, GitHubStore } from '../lib/shelf/github';
 import { CONFIRMED, readConfirmed, type Confirmed } from '../lib/shelf/confirmed';
 import { QUEUE_KEY, SaveQueue, type QueueFile, type SaveStatus, type ShelfStore } from '../lib/shelf/queue';
@@ -451,7 +452,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
 
   function updateSave(item: ShelfItem) {
     const save = detailBody.querySelector<HTMLButtonElement>('[data-edit="state-save"]')!;
-    save.disabled = !pending && pendingCleared === undefined && !collect(item, true).length;
+    save.disabled = !pending && pendingCleared === undefined && !progressOps(item, progressDraft, today()).length && !collect(item, true).length;
   }
 
   function redrawDraft(item: ShelfItem) {
@@ -459,11 +460,13 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     app.openDetail(item.id);
   }
   type State = ReturnType<typeof current>['state'];
-  let pending: { from: State; to: State; rounds: number; progress?: number } | null = null;
+  let pending: { from: State; to: State; rounds: number } | null = null;
+  let progressDraft: Progress | null = null;
   let pendingCleared: boolean | undefined;
 
   function resetDraft() {
     pending = null;
+    progressDraft = null;
     pendingCleared = undefined;
     tagChanges.clear();
     noteChanges.clear();
@@ -475,7 +478,10 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
 
   function syncStatus(item: ShelfItem) {
     const round = current(item);
-    if (pending && (pending.from !== round.state || pending.rounds !== item.rounds.length)) pending = null;
+    if (pending && (pending.from !== round.state || pending.rounds !== item.rounds.length)) {
+      pending = null;
+      progressDraft = null;
+    }
     if (pendingCleared === !!item.cleared) pendingCleared = undefined;
     const selected = pending?.to ?? round.state;
     detailBody.querySelectorAll<HTMLElement>('[data-edit="state"]').forEach(button => {
@@ -487,29 +493,35 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
       cleared.setAttribute('aria-pressed', String(checked));
       cleared.textContent = checked ? '✓ 已通关' : '标记通关';
     }
-    const range = detailBody.querySelector<HTMLInputElement>('[data-edit="progress"]');
-    const number = detailBody.querySelector<HTMLInputElement>('[data-edit="progress-number"]');
-    if (range && number) {
-      const value = pending?.progress ?? round.progress?.value ?? 0;
-      range.value = number.value = String(value);
-      range.closest<HTMLElement>('.shelf-edit__progress')?.style.setProperty('--progress', String(Math.min(1, value / (Number(range.max) || 1))));
-    }
+    syncProgress(item);
     updateSave(item);
   }
 
-  const progressTo = (item: ShelfItem, value: number) => {
+  function syncProgress(item: ShelfItem, keepNumber = false) {
+    const range = detailBody.querySelector<HTMLInputElement>('[data-edit="progress"]');
+    const number = detailBody.querySelector<HTMLInputElement>('[data-edit="progress-number"]');
+    if (!range || !number) return;
+    const progress = progressDraft ?? progressBase(item, today());
+    const step = progress.unit === '小时' ? '0.5' : '1';
+    range.max = String(progress.all ?? 1);
+    range.step = number.step = step;
+    range.disabled = !progress.all;
+    range.value = String(progress.value);
+    if (!keepNumber) number.value = String(progress.value);
+    const box = range.closest<HTMLElement>('.shelf-edit__progress')!;
+    box.style.setProperty('--progress', String(progress.all ? Math.min(1, progress.value / progress.all) : 0));
+    box.querySelector<HTMLButtonElement>('[data-edit="progress-step"][data-value="-1"]')!.disabled = progress.value <= 0;
+    box.querySelector<HTMLButtonElement>('[data-edit="progress-step"][data-value="1"]')!.disabled = !!progress.all && progress.value >= progress.all;
+    box.querySelector<HTMLInputElement>('[data-edit="total"]')!.value = progress.all ? String(progress.all) : '';
+    box.querySelector<HTMLSelectElement>('[data-edit="unit"]')!.value = progress.unit;
+  }
+
+  const progressTo = (item: ShelfItem, value: number, keepNumber = false) => {
     if (!Number.isFinite(value)) return;
-    const at = today();
-    const from = current(item).state;
-    const next = current(setProgress(item, value, at));
-    const rounds = item.rounds.length;
-    if (next.state !== from) {
-      pending = { from, to: next.state, rounds, progress: next.progress?.value ?? value };
-      redrawDraft(item);
-    } else {
-      if (pending?.progress !== undefined) pending = null;
-      emit({ kind: 'progress', id: item.id, value, rounds, at });
-    }
+    const base = progressDraft ?? progressBase(item, today());
+    progressDraft = { ...base, value: clampProgress(value, base.all) };
+    syncProgress(item, keepNumber);
+    updateSave(item);
   };
 
   // Drafts survive the redraw that follows every edit.
@@ -634,9 +646,15 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         pendingCleared = !(pendingCleared ?? item.cleared);
         syncStatus(item);
         break;
+      case 'progress-step': {
+        const base = progressDraft ?? progressBase(item, at);
+        progressTo(item, stepProgress(base, Number(target.dataset.value)));
+        break;
+      }
       case 'state': {
         const to = target.dataset.value as State;
         const from = current(item).state;
+        if (to !== (pending?.to ?? from) && !(from === 'doing' && (to === 'done' || to === 'doing'))) progressDraft = null;
         if (to === from) pending = null;
         else if (to !== pending?.to) pending = { from, to, rounds: item.rounds.length };
         if (to !== 'done') rating = undefined;
@@ -649,18 +667,22 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         const change = pending;
         const cleared = pendingCleared;
 
-        if (change) {
-          const { from, to, rounds, progress } = change;
-          if (progress === undefined) {
-            ops.push({ kind: 'state', id: item.id, from, to, rounds, at });
-          } else if (from === 'done' && item.format !== 'game') {
-            ops.push({ kind: 'state', id: item.id, from, to, rounds, at });
-            ops.push({ kind: 'progress', id: item.id, value: progress, rounds: rounds + 1, at });
-          } else {
-            ops.push({ kind: 'progress', id: item.id, value: progress, rounds, at });
-            if (to === 'done') showToast('《' + item.title + '》已归入已阅', () => emit({ kind: 'reopen', id: item.id, rounds, at: today() }));
+        // A manually selected completion can include progress edits from the same round.
+        const finishing = change?.from === 'doing' && change.to === 'done';
+        if (change && !finishing) {
+          const { from, to, rounds } = change;
+          ops.push({ kind: 'state', id: item.id, from, to, rounds, at });
+        }
+        const active = change && !finishing ? setState(item, change.to, at) : item;
+        if (current(active).state === 'doing') {
+          const edits = progressOps(active, progressDraft, at);
+          ops.push(...edits);
+          if (!finishing && edits.length && current(applyOps([active], edits)[0]).state === 'done') {
+            const rounds = active.rounds.length;
+            showToast('《' + item.title + '》已归入已阅', () => emit({ kind: 'reopen', id: item.id, rounds, at: today() }));
           }
         }
+        if (finishing && change) ops.push({ kind: 'state', id: item.id, from: change.from, to: change.to, rounds: change.rounds, at });
         if (cleared !== undefined) ops.push({ kind: 'details', id: item.id, patch: { cleared }, at });
         for (const op of collect(item, true)) {
           if (op.kind === 'note-add' && !op.noteId) op.noteId = newNoteId();
@@ -723,13 +745,23 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   detailBody.addEventListener('input', (event) => {
     const target = event.target as HTMLInputElement;
     switch (target.dataset.edit) {
-      case 'progress': {
-        // Live feedback while dragging; the edit is made on release.
-        const box = target.closest<HTMLElement>('.shelf-edit__progress');
-        const max = Number(target.max) || 1;
-        box?.style.setProperty('--progress', String(Math.min(1, Number(target.value) / max)));
-        const number = box?.querySelector<HTMLInputElement>('[data-edit="progress-number"]');
-        if (number) number.value = target.value;
+      case 'progress':
+      case 'progress-number': {
+        const item = openItem();
+        if (item && editing && target.value !== '') {
+          progressTo(item, Number(target.value), target.dataset.edit === 'progress-number');
+        }
+        break;
+      }
+      case 'total': {
+        const item = openItem();
+        if (item && editing) {
+          const base = progressDraft ?? progressBase(item, today());
+          const all = Number(target.value) > 0 && Number.isFinite(Number(target.value)) ? Number(target.value) : null;
+          // Keep the value while the user is typing (e.g. 1 → 12 → 120).
+          progressDraft = { ...base, all };
+          updateSave(item);
+        }
         break;
       }
       case 'inline-note': if (inline) inline.text = target.value; break;
@@ -751,19 +783,22 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     const target = event.target as HTMLInputElement;
     const item = openItem();
     if (!item || !editing) return;
-    const at = today();
     switch (target.dataset.edit) {
       case 'progress':
       case 'progress-number':
         if (target.value !== '') progressTo(item, Number(target.value));
+        else syncProgress(item);
         break;
       case 'total':
       case 'unit': {
         const box = target.closest<HTMLElement>('.shelf-edit__progress')!;
         const total = box.querySelector<HTMLInputElement>('[data-edit="total"]')!.value;
         const unit = box.querySelector<HTMLSelectElement>('[data-edit="unit"]')!.value as Unit;
-        if (pending?.progress !== undefined) pending = null;
-        emit({ kind: 'total', id: item.id, all: total ? Number(total) : null, unit, rounds: item.rounds.length, at });
+        const base = progressDraft ?? progressBase(item, today());
+        const all = Number(total) > 0 && Number.isFinite(Number(total)) ? Number(total) : null;
+        progressDraft = { all, unit, value: clampProgress(base.value, all) };
+        syncProgress(item);
+        updateSave(item);
         break;
       }
     }

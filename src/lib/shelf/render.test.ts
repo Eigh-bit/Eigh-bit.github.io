@@ -109,7 +109,7 @@ test('editing detail shows controls only when editing and matches state rules', 
   const editDoing = new FakeElement('div');
   renderDetail(fakeDocument, editDoing as unknown as HTMLElement, doingItem(12), { base: '/', editing: true, allTags: ['治愈'] });
   const doingKinds = new Set(editDoing.findAll((el) => 'edit' in el.dataset).map((el) => el.dataset.edit));
-  for (const kind of ['state', 'progress', 'total', 'unit', 'tag-input', 'note-text', 'note-ref', 'note-add', 'note-edit', 'note-delete', 'delete-item']) {
+  for (const kind of ['state', 'progress', 'progress-step', 'total', 'unit', 'tag-input', 'note-text', 'note-ref', 'note-add', 'note-edit', 'note-delete', 'delete-item']) {
     assert.ok(doingKinds.has(kind), `missing ${kind}`);
   }
   assert.equal(doingKinds.has('rating'), false, 'doing should not allow rating');
@@ -159,6 +159,10 @@ test('progress range disabled without total', () => {
   assert.equal(live.disabled, false);
   assert.equal(live.getAttribute('max'), '12');
   assert.equal(live.value, '2');
+  const steps = set.findAll(el => el.dataset.edit === 'progress-step');
+  assert.deepEqual(steps.map(el => el.dataset.value), ['-1', '1']);
+  assert.equal(steps.every(el => !el.disabled), true);
+  assert.equal(root.findAll(el => el.dataset.edit === 'progress-step').every(el => !el.disabled), true);
 });
 
 const covers = { 'media/shelf/db1.webp': { v: 'abc12345', ph: 'data:image/webp;base64,PH' } };

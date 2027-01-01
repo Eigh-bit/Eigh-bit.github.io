@@ -387,13 +387,22 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
     range.setAttribute('aria-label', '进度');
     range.value = String(progress.value);
     range.disabled = !progress.all;
-    box.append(range);
+    const slider = el(doc, 'div', 'shelf-edit__slider');
+    const minus = action(doc, 'progress-step', '−', 'shelf-edit__step', '-1');
+    minus.setAttribute('aria-label', '减少进度');
+    minus.disabled = progress.value <= 0;
+    const plus = action(doc, 'progress-step', '+', 'shelf-edit__step', '1');
+    plus.setAttribute('aria-label', '增加进度');
+    plus.disabled = !!progress.all && progress.value >= progress.all;
+    slider.append(minus, range, plus);
+    box.append(slider);
 
     const numbers = el(doc, 'div', 'shelf-edit__numbers');
     const value = el(doc, 'input', 'shelf-edit__number');
     value.type = 'number';
     value.dataset.edit = 'progress-number';
     value.setAttribute('min', '0');
+    value.setAttribute('step', progress.unit === '小时' ? '0.5' : '1');
     value.setAttribute('aria-label', '当前进度');
     value.value = String(progress.value);
     const total = el(doc, 'input', 'shelf-edit__number');
