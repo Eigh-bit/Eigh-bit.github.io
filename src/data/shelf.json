@@ -1,5 +1,41 @@
 [
  {
+  "title": "阴阳师",
+  "category": "game",
+  "year": 2016,
+  "aka": [
+   "陰陽師",
+   "Onmyoji",
+   "음양사"
+  ],
+  "creators": [
+   "互娱事业群海神事业部→Zen事业部"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "卡牌",
+   "角色扮演"
+  ],
+  "source": "https://bgm.tv/subject/192010",
+  "tags": [],
+  "id": "bgm192010",
+  "cover": "media/shelf/bgm192010.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "少女前线",
   "category": "game",
   "year": 2016,
