@@ -14544,48 +14544,6 @@
   "updated": "2026-01-16"
  },
  {
-  "id": "db1292225",
-  "title": "闪灵",
-  "category": "movie",
-  "format": "film",
-  "year": 2026,
-  "aka": [
-   "鬼店(台)",
-   "幻觉",
-   "幽光"
-  ],
-  "creators": [
-   "斯坦利·库布里克"
-  ],
-  "cast": [
-   "杰克·尼科尔森",
-   "谢莉·杜瓦尔",
-   "丹尼·劳埃德",
-   "斯加特曼·克罗索斯",
-   "巴瑞·尼尔森",
-   "菲利普·斯通"
-  ],
-  "press": null,
-  "length": null,
-  "genres": [
-   "恐怖"
-  ],
-  "tags": [],
-  "source": "https://movie.douban.com/subject/1292225/",
-  "cover": null,
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-01-16",
-    "rating": 4.5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-16"
- },
- {
   "id": "db1292224",
   "title": "飞越疯人院",
   "category": "movie",
