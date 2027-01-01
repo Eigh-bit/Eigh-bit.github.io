@@ -1,5 +1,49 @@
 [
  {
+  "title": "奔跑吧兄弟 第一季",
+  "category": "variety",
+  "year": 2014,
+  "aka": [
+   "跑男",
+   "奔跑吧！兄弟",
+   "跑起来！好兄弟",
+   "Running Man"
+  ],
+  "creators": [
+   "陆皓",
+   "岑俊义"
+  ],
+  "cast": [
+   "邓超",
+   "王祖蓝",
+   "王宝强",
+   "陈赫",
+   "郑恺",
+   "杨颖"
+  ],
+  "press": null,
+  "length": 16,
+  "genres": [
+   "真人秀"
+  ],
+  "source": "https://movie.douban.com/subject/25899362/",
+  "tags": [],
+  "id": "db25899362",
+  "cover": "media/shelf/db25899362.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2027-01-02",
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-02"
+ },
+ {
   "title": "明星大侦探 第二季",
   "category": "variety",
   "year": 2017,
