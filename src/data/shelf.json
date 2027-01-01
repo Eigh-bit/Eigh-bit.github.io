@@ -1,5 +1,47 @@
 [
  {
+  "title": "命运-冠位指定",
+  "category": "game",
+  "year": 2015,
+  "aka": [
+   "Fate/Grand Order",
+   "Fate",
+   "GO",
+   "Feito",
+   "Gurando Ōdā",
+   "命运",
+   "冠位指定",
+   "フェイト",
+   "グランドオーダー",
+   "FGO"
+  ],
+  "creators": [
+   "DELiGHTWORKS（2015年7月30日至2022年2月1日） → LASENGLE（2022年2月1日至今）"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "FateRPG"
+  ],
+  "source": "https://bgm.tv/subject/109378",
+  "tags": [],
+  "id": "bgm109378",
+  "cover": "media/shelf/bgm109378.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "阴阳师",
   "category": "game",
   "year": 2016,
