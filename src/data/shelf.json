@@ -1,5 +1,43 @@
 [
  {
+  "title": "杀戮尖塔",
+  "category": "game",
+  "year": 2019,
+  "aka": [
+   "Slay the Spire"
+  ],
+  "creators": [
+   "Mega Crit"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "独立",
+   "策略"
+  ],
+  "source": "https://store.steampowered.com/app/646570/",
+  "tags": [
+   "杀戮尖塔",
+   "肉鸽",
+   "卡牌"
+  ],
+  "id": "steam646570",
+  "cover": "media/shelf/steam646570.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "莫塔之子",
   "category": "game",
   "year": 2019,
@@ -8474,40 +8512,6 @@
    }
   ],
   "updated": "2026-03-11"
- },
- {
-  "title": "杀戮尖塔",
-  "category": "game",
-  "year": 2019,
-  "aka": [
-   "Slay the Spire"
-  ],
-  "creators": [
-   "Mega Crit"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "独立",
-   "策略"
-  ],
-  "source": "https://store.steampowered.com/app/646570/",
-  "tags": [],
-  "id": "steam646570",
-  "cover": "media/shelf/steam646570.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-03-09"
  },
  {
   "title": "女神异闻录３ Reload",
