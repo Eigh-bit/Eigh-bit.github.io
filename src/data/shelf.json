@@ -14788,7 +14788,9 @@
    "歌舞",
    "传记"
   ],
-  "tags": [],
+  "tags": [
+   "歌舞"
+  ],
   "source": "https://movie.douban.com/subject/3914513",
   "cover": "media/shelf/db3914513.webp",
   "rounds": [
