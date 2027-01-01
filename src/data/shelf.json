@@ -1,5 +1,47 @@
 [
  {
+  "title": "宝可梦：火红/叶绿",
+  "category": "game",
+  "year": 2004,
+  "aka": [
+   "宝可梦：火红/叶绿 Pokémon FireRed/LeafGreen",
+   "Pocket Monsters FireRed/LeafGreen",
+   "Pokemon FireRed/LeafGreen",
+   "口袋妖怪火红",
+   "口袋妖怪叶绿",
+   "宝可梦火红",
+   "宝可梦叶绿"
+  ],
+  "creators": [
+   "Game Freak",
+   "Inc.",
+   "Creatures"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "角色扮演",
+   "策略"
+  ],
+  "source": "https://www.douban.com/game/26347201/",
+  "tags": [],
+  "id": "db26347201",
+  "cover": "media/shelf/db26347201.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "数码宝贝物语 网络侦探 骇客追忆",
   "category": "game",
   "year": 2019,
