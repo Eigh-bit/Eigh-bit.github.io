@@ -24151,7 +24151,9 @@
    "剧情",
    "传记"
   ],
-  "tags": [],
+  "tags": [
+   "传记"
+  ],
   "source": "https://movie.douban.com/subject/1306029/",
   "cover": "media/shelf/db1306029.webp",
   "rounds": [
