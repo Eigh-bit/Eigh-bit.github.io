@@ -14574,7 +14574,9 @@
    "惊悚",
    "恐怖"
   ],
-  "tags": [],
+  "tags": [
+   "恐怖"
+  ],
   "source": "https://movie.douban.com/subject/4017146/",
   "cover": "media/shelf/db4017146.webp",
   "rounds": [
