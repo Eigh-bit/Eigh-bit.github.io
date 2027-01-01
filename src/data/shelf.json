@@ -67,7 +67,9 @@
    "奇幻"
   ],
   "source": "https://movie.douban.com/subject/5446196/",
-  "tags": [],
+  "tags": [
+   "萌学园"
+  ],
   "id": "db5446196",
   "cover": "media/shelf/db5446196.webp",
   "format": "series",
