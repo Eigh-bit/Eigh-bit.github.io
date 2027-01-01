@@ -27,7 +27,9 @@
    "恐怖"
   ],
   "source": "https://movie.douban.com/subject/1292225/",
-  "tags": [],
+  "tags": [
+   "恐怖"
+  ],
   "id": "db1292225",
   "cover": "media/shelf/db1292225.webp",
   "format": "film",
