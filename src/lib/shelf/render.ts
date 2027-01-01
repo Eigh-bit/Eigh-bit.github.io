@@ -359,22 +359,48 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
   }
   panel.append(states);
   if (item.format === 'game') {
-    const group = el(doc,'div','arc-edit');
-    for (const [key,label] of Object.entries(platforms)) {
-      const b = action(doc, 'platform', label, 'shelf-edit__button', key);
-      b.setAttribute('aria-pressed', String(platform(item,record) === key));
-      group.append(b);
-    }
-    if (platform(item,record) === 'other') {
-      const field = el(doc,'div','platform-name');
-      const input = el(doc,'input','shelf-edit__text');
-      input.placeholder = '具体平台，如 PS5、Xbox';
-      input.setAttribute('aria-label','具体平台');
-      input.maxLength = 32;
-      input.value = item.platformName ?? '';
-      input.dataset.edit = 'platform-name';
-      field.append(input, action(doc,'platform-save','保存平台'));
-      group.append(field);
+    const group = el(doc, 'div', 'arc-edit');
+    const selected = platform(item, record);
+    for (const [key, label] of Object.entries(platforms)) {
+      const custom = key === 'other';
+      const name = custom && selected === key ? item.platformName?.trim() : '';
+      const button = action(doc, custom ? 'platform-edit' : 'platform', name || label, 'shelf-edit__button', key);
+      button.setAttribute('aria-pressed', String(selected === key));
+      if (custom) {
+        button.title = name ? `修改平台：${name}` : '设置其他平台';
+        button.style.setProperty('max-width', 'min(12em, 100%)');
+        button.style.setProperty('overflow', 'hidden');
+        button.style.setProperty('text-overflow', 'ellipsis');
+        button.onclick = () => {
+          // Swap the controls in place. Only the existing save action writes a change.
+          const controls = Array.from(group.children);
+          const field = el(doc, 'div', 'platform-name');
+          const input = el(doc, 'input', 'shelf-edit__text');
+          input.placeholder = '如 PS5、Xbox';
+          input.setAttribute('aria-label', '其他平台名称');
+          input.maxLength = 32;
+          input.value = item.platformName ?? '';
+          input.dataset.edit = 'platform-name';
+          const cancel = action(doc, 'platform-cancel', '取消');
+          const restore = () => {
+            group.replaceChildren(...controls);
+            button.focus();
+          };
+          cancel.onclick = restore;
+          field.onkeydown = event => {
+            if (event.key === 'Escape' && !event.isComposing) {
+              event.preventDefault();
+              event.stopPropagation();
+              restore();
+            }
+          };
+          field.append(input, cancel, action(doc, 'platform-save', '保存'));
+          group.replaceChildren(field);
+          input.focus();
+          input.select();
+        };
+      }
+      group.append(button);
     }
     const cleared = action(doc, 'cleared', item.cleared ? '✓ 已通关' : '标记通关');
     cleared.setAttribute('aria-pressed', String(!!item.cleared));
