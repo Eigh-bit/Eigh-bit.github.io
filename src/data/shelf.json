@@ -1,5 +1,37 @@
 [
  {
+  "title": "精灵宝可梦 白2",
+  "category": "game",
+  "year": 2012,
+  "aka": [
+   "ポケットモンスターホワイト２",
+   "口袋妖怪 白2"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "RPG"
+  ],
+  "source": "https://bgm.tv/subject/35655",
+  "tags": [],
+  "id": "bgm35655",
+  "cover": "media/shelf/bgm35655.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "宝可梦 珍珠",
   "category": "game",
   "year": 2006,
