@@ -1,5 +1,42 @@
 [
  {
+  "title": "轮回的房间",
+  "category": "game",
+  "year": 2020,
+  "aka": [
+   "Samsara Room"
+  ],
+  "creators": [
+   "Rusty Lake"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "免费开玩",
+   "独立"
+  ],
+  "source": "https://store.steampowered.com/app/1281800/",
+  "tags": [
+   "锈湖"
+  ],
+  "id": "steam1281800",
+  "cover": "media/shelf/steam1281800.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "锈湖：旅馆",
   "category": "game",
   "year": 2016,
@@ -23758,41 +23795,6 @@
    }
   ],
   "updated": "2025-12-27"
- },
- {
-  "title": "轮回的房间",
-  "category": "game",
-  "year": 2020,
-  "aka": [
-   "Samsara Room"
-  ],
-  "creators": [
-   "Rusty Lake"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险",
-   "免费开玩",
-   "独立"
-  ],
-  "source": "https://store.steampowered.com/app/1281800/",
-  "tags": [],
-  "id": "steam1281800",
-  "cover": "media/shelf/steam1281800.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2025-12-22"
  },
  {
   "title": "命运石之门：线形拘束的表征图",
