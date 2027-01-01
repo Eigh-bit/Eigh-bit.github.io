@@ -15,7 +15,9 @@
    "RPG"
   ],
   "source": "https://bgm.tv/subject/35655",
-  "tags": [],
+  "tags": [
+   "宝可梦"
+  ],
   "id": "bgm35655",
   "cover": "media/shelf/bgm35655.webp",
   "format": "game",
@@ -29,7 +31,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "NDS"
  },
  {
   "title": "宝可梦 珍珠",
