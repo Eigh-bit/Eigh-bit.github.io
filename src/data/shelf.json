@@ -67,7 +67,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "Wii"
  },
  {
   "title": "洛克人8 钢铁英雄们",
@@ -109,7 +111,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "PS1"
  },
  {
   "title": "洛克人7 宿命的对决！",
