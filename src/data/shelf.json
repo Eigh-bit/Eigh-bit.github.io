@@ -1,5 +1,48 @@
 [
  {
+  "title": "假面骑士艾克赛德 额外结局2 假面骑士悖论&假面骑士波比",
+  "category": "movie",
+  "year": 2018,
+  "aka": [
+   "仮面ライダーパラドクスwithポッピー",
+   "EX-AID三部曲"
+  ],
+  "creators": [
+   "铃村展弘"
+  ],
+  "cast": [
+   "甲斐翔真",
+   "松田流花",
+   "饭岛宽骑",
+   "小野塚勇人",
+   "町井祥真",
+   "宇野祥平"
+  ],
+  "press": null,
+  "length": 53,
+  "genres": [
+   "剧情",
+   "动作",
+   "科幻"
+  ],
+  "source": "https://movie.douban.com/subject/27124863/",
+  "tags": [],
+  "id": "db27124863",
+  "cover": "media/shelf/db27124863.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2027-01-02",
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-02"
+ },
+ {
   "title": "假面骑士EX-AID [秘技]假面骑士Lazer",
   "category": "tv",
   "year": 2017,
