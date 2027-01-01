@@ -1,5 +1,41 @@
 [
  {
+  "title": "茶杯头",
+  "category": "game",
+  "year": 2017,
+  "aka": [
+   "Cuphead"
+  ],
+  "creators": [
+   "Studio MDHR Entertainment Inc."
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "独立"
+  ],
+  "source": "https://store.steampowered.com/app/268910/",
+  "tags": [
+   "冒险"
+  ],
+  "id": "steam268910",
+  "cover": "media/shelf/steam268910.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "城堡破坏者",
   "category": "game",
   "year": 2012,
@@ -4078,40 +4114,6 @@
     "start": null,
     "end": "2026-12-25",
     "rating": 4.5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-12-25"
- },
- {
-  "title": "茶杯头",
-  "category": "game",
-  "year": 2017,
-  "aka": [
-   "Cuphead"
-  ],
-  "creators": [
-   "Studio MDHR Entertainment Inc."
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "独立"
-  ],
-  "source": "https://store.steampowered.com/app/268910/",
-  "tags": [],
-  "id": "steam268910",
-  "cover": "media/shelf/steam268910.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
     "progress": null,
     "notes": []
    }
