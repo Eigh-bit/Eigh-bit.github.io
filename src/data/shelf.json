@@ -20,7 +20,9 @@
    "RPG"
   ],
   "source": "https://bgm.tv/subject/704",
-  "tags": [],
+  "tags": [
+   "宝可梦"
+  ],
   "id": "bgm704",
   "cover": "media/shelf/bgm704.webp",
   "format": "game",
@@ -34,7 +36,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "GBA"
  },
  {
   "title": "宝可梦：火红/叶绿",
