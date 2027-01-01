@@ -1,5 +1,43 @@
 [
  {
+  "title": "空洞骑士",
+  "category": "game",
+  "year": 2017,
+  "aka": [
+   "Hollow Knight"
+  ],
+  "creators": [
+   "Team Cherry"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "冒险",
+   "独立"
+  ],
+  "source": "https://store.steampowered.com/app/367520/",
+  "tags": [
+   "类银河恶魔城",
+   "空洞骑士"
+  ],
+  "id": "steam367520",
+  "cover": "media/shelf/steam367520.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "进化之地：传奇版",
   "category": "game",
   "year": 2019,
@@ -4214,41 +4252,6 @@
     "start": null,
     "end": "2026-09-11",
     "rating": 4.5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-09-11"
- },
- {
-  "title": "空洞骑士",
-  "category": "game",
-  "year": 2017,
-  "aka": [
-   "Hollow Knight"
-  ],
-  "creators": [
-   "Team Cherry"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "冒险",
-   "独立"
-  ],
-  "source": "https://store.steampowered.com/app/367520/",
-  "tags": [],
-  "id": "steam367520",
-  "cover": "media/shelf/steam367520.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
     "progress": null,
     "notes": []
    }
