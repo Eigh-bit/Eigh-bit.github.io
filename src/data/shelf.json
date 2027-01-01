@@ -1,5 +1,38 @@
 [
  {
+  "title": "洛克人7 宿命的对决！",
+  "category": "game",
+  "year": 1995,
+  "aka": [
+   "ロックマン7 宿命の対決!",
+   "ロックマンセブン しゅくめいのたいけつ",
+   "Mega Man 7"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ACT"
+  ],
+  "source": "https://bgm.tv/subject/82764",
+  "tags": [],
+  "id": "bgm82764",
+  "cover": "media/shelf/bgm82764.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "洛克人6 史上最大的决战!!",
   "category": "game",
   "year": 1993,
