@@ -26,7 +26,9 @@
    "悬疑"
   ],
   "source": "https://movie.douban.com/subject/26677623/",
-  "tags": [],
+  "tags": [
+   "弹丸论破"
+  ],
   "id": "db26677623",
   "cover": "media/shelf/db26677623.webp",
   "format": "series",
