@@ -129,3 +129,42 @@ const states = [
 
 <script type="application/json" id="shelf-data" set:html={JSON.stringify(shelf).replaceAll('<', '\\u003c')} />
 <script type="application/json" id="shelf-covers" set:html={JSON.stringify(covers).replaceAll('<', '\\u003c')} />
+
+<dialog class="tag-picker" aria-labelledby="tag-picker-heading">
+  <header>
+    <h2 id="tag-picker-heading">按标签筛选</h2>
+    <form method="dialog"><button aria-label="关闭">×</button></form>
+  </header>
+  <div class="tag-picker__list"></div>
+</dialog>
+
+<style is:global>
+  .tag-picker {
+    box-sizing: border-box; width: min(680px, 92vw); padding: 0;
+    margin: auto; border: 1px solid #9ed6d43d; border-radius: 20px;
+    color: #e0f4f2; background: linear-gradient(145deg,#142f42,#0b192a);
+    box-shadow: 0 22px 80px #0007; font: 15px/1.5 var(--shelf-ui, sans-serif);
+  }
+  .tag-picker::backdrop { background: #020914aa; backdrop-filter: blur(6px); }
+  .tag-picker header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px 12px 24px; border-bottom: 1px solid #aedfdf20;
+  }
+  .tag-picker h2 { margin: 0; font-size: 18px; letter-spacing: .06em; }
+  .tag-picker__list {
+    display: flex; flex-wrap: wrap; gap: 10px; padding: 20px;
+    max-height: 58dvh; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-color: #478084 transparent;
+  }
+  .tag-picker button {
+    font: inherit; color: #c2dfdf; padding: 8px 14px; cursor: pointer;
+    border-radius: 24px; background: #92d8d009; border: 1px solid #9dd6d433;
+    overflow-wrap: anywhere;
+  }
+  .tag-picker header button { font-size: 24px; padding: 0; width: 38px; border-color: transparent; }
+  .tag-picker button:hover { background: #91e2d324; border-color: #9ce1d8; }
+  .tag-picker button[aria-pressed="true"] { background: #a0e2d6; color: #092b35; }
+  .tag-picker button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+  .tag-picker small { margin-left: 8px; opacity: .75; }
+  body:has(.tag-picker[open]) { overflow: hidden; }
+</style>
