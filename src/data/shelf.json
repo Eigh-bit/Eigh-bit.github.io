@@ -1,5 +1,36 @@
 [
  {
+  "title": "三国杀",
+  "category": "game",
+  "year": 2008,
+  "aka": [],
+  "creators": [
+   "游卡桌游（游卡网络）"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "桌面卡牌游戏"
+  ],
+  "source": "https://bgm.tv/subject/5472",
+  "tags": [],
+  "id": "bgm5472",
+  "cover": "media/shelf/bgm5472.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "荒野乱斗",
   "category": "game",
   "year": 2017,
