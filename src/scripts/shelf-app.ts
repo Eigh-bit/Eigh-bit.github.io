@@ -213,7 +213,11 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     for (const item of items.filter(eligible)) for (const tag of item.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
     if (view.tag && !counts.has(view.tag)) view.tag = '';
     const options = [new Option('全部标签', '')];
-    for (const [tag, count] of [...counts].sort((a, b) => b[1] - a[1])) options.push(new Option(`# ${tag}  ${count}`, tag));
+    for (const [tag, count] of [...counts].sort((a, b) => b[1] - a[1])) {
+      const option = new Option(`# ${tag}  ${count}`, tag);
+      option.dataset.count = String(count);
+      options.push(option);
+    }
     tagFilter.replaceChildren(...options);
     tagFilter.value = view.tag;
     tagFilter.closest<HTMLElement>('.shelf-tagfilter')!.hidden = counts.size === 0;
@@ -472,6 +476,40 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     updateMenu();
     view.page = 0;
     render();
+  });
+
+  const picker = document.querySelector<HTMLDialogElement>('.tag-picker')!;
+  const choices = picker.querySelector<HTMLElement>('.tag-picker__list')!;
+  optionsMenu.querySelector('summary')!.addEventListener('click', event => {
+    if (games) return;
+    event.preventDefault();
+    choices.replaceChildren(...Array.from(tagFilter.options, option => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.value = option.value;
+      button.textContent = option.value || '全部标签';
+      button.setAttribute('aria-pressed', String(option.selected));
+      if (option.value) {
+        const count = document.createElement('small');
+        count.textContent = option.dataset.count ?? '';
+        button.append(count);
+      }
+      return button;
+    }));
+    picker.showModal();
+    choices.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
+  });
+  picker.addEventListener('click', event => {
+    const button = (event.target as Element).closest('button');
+    if (button && choices.contains(button)) {
+      tagFilter.value = button.value;
+      picker.close();
+      tagFilter.dispatchEvent(new Event('change'));
+    } else if (event.target === picker) {
+      const rect = picker.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) picker.close();
+    }
   });
 
   tagFilter.addEventListener('change', () => {
