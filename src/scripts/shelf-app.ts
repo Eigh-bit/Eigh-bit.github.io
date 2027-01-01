@@ -92,7 +92,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   let games = params.get('shelf') === 'game';
 
   const view: View = {
-    tab: games ? params.get('platform') || 'steam' : params.get('shelf') || 'all',
+    tab: games ? params.get('platform') || 'all' : params.get('shelf') || 'all',
     state: states.find(s=>s.dataset.stateFilter===params.get('state'))?.dataset.stateFilter || 'done',
     tag: params.get('tag') ?? '',
     query: '',
@@ -134,18 +134,20 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     const pool = items.filter(eligible);
     const counts = tabCounts(pool);
     tabList.style.justifyContent = games ? 'space-evenly' : '';
-    const defs = games
+    tabList.style.columnGap = games ? 'clamp(6px, calc(12vw - 40px), 48px)' : '';
+    const categories = games
       ? Object.entries(platforms).map(([id, label]) => ({
           id, label, title: id === 'other' ? 'Other' : '',
           count: pool.filter(item => platform(item, records[item.id]) === id).length,
         }))
-      : [
-          { id: 'all', label: '全部', title: 'Everything', count: counts.all },
-          ...sections.filter(section => section.id !== 'game' && counts[section.id] > 0)
-            .map(section => ({ ...section, count: counts[section.id] })),
-        ];
+      : sections.filter(section => section.id !== 'game' && counts[section.id] > 0)
+          .map(section => ({ ...section, count: counts[section.id] }));
+    const defs = [
+      { id: 'all', label: '全部', title: 'Everything', count: counts.all },
+      ...categories,
+    ];
     if (!defs.some(def => def.id === view.tab)) {
-      view.tab = games ? (view.tab.startsWith('custom-') ? 'other' : 'steam') : 'all';
+      view.tab = games && view.tab.startsWith('custom-') ? 'other' : 'all';
     }
     tabs = defs.map((def) => {
       const tab = document.createElement('button');
@@ -224,7 +226,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   const matching = () => {
     const matches = items.filter(item => eligible(item)
-      && (games ? platform(item, records[item.id]) === view.tab : view.tab === 'all' || view.tab === item.category)
+      && (view.tab === 'all' || view.tab === (games ? platform(item, records[item.id]) : item.category))
       && (!view.tag || item.tags.includes(view.tag))
       && (!view.query || searchText(item).includes(view.query)));
     return games ? orderGames(matches,records,'recent') : matches;
@@ -270,7 +272,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     const set = (key: string, value: string | null) => (value ? url.searchParams.set(key, value) : url.searchParams.delete(key));
     set('shelf', games ? 'game' : view.tab === 'all' ? null : view.tab);
     set('state',view.state === 'done' ? null : view.state);
-    set('platform', games ? view.tab : null);
+    set('platform', games && view.tab !== 'all' ? view.tab : null);
     for (const key of ['genre','award','order']) set(key,null);
 
     set('page', view.page === 0 ? null : String(view.page + 1));
@@ -333,7 +335,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     const id = ++renderId;
     for (const node of shown) node.getAnimations().forEach(a=>a.cancel());
     const fade = switching && !reduced();
-    activity.hidden = !games || view.tab !== 'steam' || activity.childElementCount < 2 || view.state === 'wish';
+    activity.hidden = !games || !['all', 'steam'].includes(view.tab) || activity.childElementCount < 2 || view.state === 'wish';
     const list = matching();
     const size = perPage();
     const total = Math.max(1, Math.ceil(list.length / size));
@@ -443,7 +445,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
     games = next;
     const prior = saved.get(games);
-    Object.assign(view,prior?.view ?? {tab:games ? 'steam' : 'all',state:'done',query:'',tag:'',page:0});
+    Object.assign(view,prior?.view ?? {tab:'all',state:'done',query:'',tag:'',page:0});
 
     search.value = prior?.search ?? '';
 
