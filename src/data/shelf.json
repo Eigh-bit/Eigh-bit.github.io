@@ -1,5 +1,40 @@
 [
  {
+  "title": "命运石之门：比翼恋理的爱人",
+  "category": "game",
+  "year": 2019,
+  "aka": [
+   "STEINS;GATE: My Darling's Embrace"
+  ],
+  "creators": [
+   "MAGES. Inc."
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险"
+  ],
+  "source": "https://store.steampowered.com/app/970560/",
+  "tags": [
+   "命运石之门"
+  ],
+  "id": "steam970560",
+  "cover": "media/shelf/steam970560.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 3.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "命运石之门 0",
   "category": "game",
   "year": 2018,
@@ -21835,39 +21870,6 @@
    }
   ],
   "updated": "2025-07-12"
- },
- {
-  "title": "命运石之门：比翼恋理的爱人",
-  "category": "game",
-  "year": 2019,
-  "aka": [
-   "STEINS;GATE: My Darling's Embrace"
-  ],
-  "creators": [
-   "MAGES. Inc."
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险"
-  ],
-  "source": "https://store.steampowered.com/app/970560/",
-  "tags": [],
-  "id": "steam970560",
-  "cover": "media/shelf/steam970560.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2025-06-25"
  },
  {
   "title": "饥荒联机版",
