@@ -1,5 +1,42 @@
 [
  {
+  "title": "艾迪芬奇的记忆",
+  "category": "game",
+  "year": 2017,
+  "aka": [
+   "What Remains of Edith Finch"
+  ],
+  "creators": [
+   "Giant Sparrow"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "独立"
+  ],
+  "source": "https://store.steampowered.com/app/501300/",
+  "tags": [
+   "解密",
+   "剧情向"
+  ],
+  "id": "steam501300",
+  "cover": "media/shelf/steam501300.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 3.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "请出示文件",
   "category": "game",
   "year": 2013,
@@ -23906,40 +23943,6 @@
   "tags": [],
   "id": "steam241260",
   "cover": "media/shelf/steam241260.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2024-12-18"
- },
- {
-  "title": "艾迪芬奇的记忆",
-  "category": "game",
-  "year": 2017,
-  "aka": [
-   "What Remains of Edith Finch"
-  ],
-  "creators": [
-   "Giant Sparrow"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险",
-   "独立"
-  ],
-  "source": "https://store.steampowered.com/app/501300/",
-  "tags": [],
-  "id": "steam501300",
-  "cover": "media/shelf/steam501300.webp",
   "format": "game",
   "rounds": [
    {
