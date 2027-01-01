@@ -1,5 +1,43 @@
 [
  {
+  "title": "死亡细胞",
+  "category": "game",
+  "year": 2018,
+  "aka": [
+   "Dead Cells"
+  ],
+  "creators": [
+   "Motion Twin"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "冒险",
+   "独立"
+  ],
+  "source": "https://store.steampowered.com/app/588650/",
+  "tags": [
+   "肉鸽",
+   "类银河恶魔城"
+  ],
+  "id": "steam588650",
+  "cover": "media/shelf/steam588650.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "挺进地牢",
   "category": "game",
   "year": 2016,
@@ -6847,41 +6885,6 @@
    }
   ],
   "updated": "2026-06-18"
- },
- {
-  "title": "死亡细胞",
-  "category": "game",
-  "year": 2018,
-  "aka": [
-   "Dead Cells"
-  ],
-  "creators": [
-   "Motion Twin"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "冒险",
-   "独立"
-  ],
-  "source": "https://store.steampowered.com/app/588650/",
-  "tags": [],
-  "id": "steam588650",
-  "cover": "media/shelf/steam588650.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-06-14"
  },
  {
   "id": "db5683891",
