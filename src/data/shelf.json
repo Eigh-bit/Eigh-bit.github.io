@@ -45,18 +45,32 @@
  },
  {
   "title": "奔跑吧兄弟 第四季",
-  "category": "tv",
+  "category": "variety",
   "year": 2016,
-  "aka": [],
-  "creators": [],
-  "cast": [],
+  "aka": [
+   "跑男4",
+   "Running Man Season 4"
+  ],
+  "creators": [
+   "蒋敏昊"
+  ],
+  "cast": [
+   "邓超",
+   "杨颖",
+   "李晨",
+   "郑恺",
+   "王祖蓝",
+   "陈赫"
+  ],
   "press": null,
-  "length": null,
-  "genres": [],
+  "length": 12,
+  "genres": [
+   "真人秀"
+  ],
   "source": "https://movie.douban.com/subject/26710402/",
   "tags": [],
   "id": "db26710402",
-  "cover": null,
+  "cover": "media/shelf/db26710402.webp",
   "format": "series",
   "rounds": [
    {
