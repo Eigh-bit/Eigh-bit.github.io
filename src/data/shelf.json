@@ -33,7 +33,8 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "steam"
  },
  {
   "title": "双人成行",
@@ -68,7 +69,7 @@
    }
   ],
   "updated": "2027-01-01",
-  "platform": "switch"
+  "platform": "steam"
  },
  {
   "title": "AI：梦境档案",
