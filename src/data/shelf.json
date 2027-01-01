@@ -1,5 +1,40 @@
 [
  {
+  "title": "新枪弹辩驳V3 大家自相残杀的新学期",
+  "category": "game",
+  "year": 2017,
+  "aka": [
+   "Danganronpa V3: Killing Harmony"
+  ],
+  "creators": [
+   "Spike Chunsoft Co., Ltd."
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险"
+  ],
+  "source": "https://store.steampowered.com/app/567640/",
+  "tags": [
+   "弹丸论破"
+  ],
+  "id": "steam567640",
+  "cover": "media/shelf/steam567640.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "超级弹丸论破2 再见了绝望学园",
   "category": "game",
   "year": 2012,
@@ -21845,39 +21880,6 @@
   "tags": [],
   "id": "steam1020470",
   "cover": "media/shelf/steam1020470.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2024-12-18"
- },
- {
-  "title": "新枪弹辩驳V3 大家自相残杀的新学期",
-  "category": "game",
-  "year": 2017,
-  "aka": [
-   "Danganronpa V3: Killing Harmony"
-  ],
-  "creators": [
-   "Spike Chunsoft Co., Ltd."
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险"
-  ],
-  "source": "https://store.steampowered.com/app/567640/",
-  "tags": [],
-  "id": "steam567640",
-  "cover": "media/shelf/steam567640.webp",
   "format": "game",
   "rounds": [
    {
