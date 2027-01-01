@@ -16,7 +16,10 @@
    "FTG"
   ],
   "source": "https://bgm.tv/subject/38501",
-  "tags": [],
+  "tags": [
+   "拳皇",
+   "格斗"
+  ],
   "id": "bgm38501",
   "cover": "media/shelf/bgm38501.webp",
   "format": "game",
