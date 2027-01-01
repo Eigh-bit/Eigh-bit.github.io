@@ -1,5 +1,45 @@
 [
  {
+  "title": "洛克人8 钢铁英雄们",
+  "category": "game",
+  "year": 1996,
+  "aka": [
+   "洛克人8 钢铁英雄们 ロックマン8 メタルヒーローズ",
+   "Mega Man 8 Anniversary Edition",
+   "RockMan 8: Metal Heroes",
+   "洛克人8 金屬英雄們",
+   "Mega Man 8",
+   "Rockman 8"
+  ],
+  "creators": [
+   "Z-Axis",
+   "Ltd."
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "平台跳跃"
+  ],
+  "source": "https://www.douban.com/game/26973887/",
+  "tags": [],
+  "id": "db26973887",
+  "cover": "media/shelf/db26973887.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "洛克人7 宿命的对决！",
   "category": "game",
   "year": 1995,
