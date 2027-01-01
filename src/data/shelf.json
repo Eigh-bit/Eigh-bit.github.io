@@ -13519,7 +13519,9 @@
    "喜剧",
    "运动"
   ],
-  "tags": [],
+  "tags": [
+   "喜剧"
+  ],
   "source": "https://movie.douban.com/subject/36369452/",
   "cover": "media/shelf/db36369452.webp",
   "rounds": [
