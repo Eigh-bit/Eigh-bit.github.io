@@ -1,5 +1,38 @@
 [
  {
+  "title": "洛克人4 新的野心!!",
+  "category": "game",
+  "year": 1991,
+  "aka": [
+   "ロックマン4 新たなる野望!!",
+   "ロックマンフォー あらたなるやぼう",
+   "Mega Man 4"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ACT"
+  ],
+  "source": "https://bgm.tv/subject/82761",
+  "tags": [],
+  "id": "bgm82761",
+  "cover": "media/shelf/bgm82761.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "洛克人3 威利博士的末日!?",
   "category": "game",
   "year": 1990,
