@@ -1,5 +1,51 @@
 [
  {
+  "title": "弹丸论破 希望的学园和绝望高中生",
+  "category": "anime",
+  "year": 2013,
+  "aka": [
+   "ダンガンロンパ 希望の学園と絶望の高校生",
+   "弹丸论破：希望的学园和绝望高中生",
+   "弹丸轮舞",
+   "弹丸轮舞 希望的学园和绝望高中生"
+  ],
+  "creators": [
+   "岸诚二",
+   "木村真一郎"
+  ],
+  "cast": [
+   "绪方惠美",
+   "大本真基子",
+   "樱井孝宏",
+   "日笠阳子",
+   "石田彰",
+   "山口胜平"
+  ],
+  "press": null,
+  "length": 13,
+  "genres": [
+   "剧情",
+   "动画",
+   "悬疑"
+  ],
+  "source": "https://movie.douban.com/subject/20438714/",
+  "tags": [],
+  "id": "db20438714",
+  "cover": "media/shelf/db20438714.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2027-01-01",
+    "rating": 3,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "新枪弹辩驳V3 大家自相残杀的新学期",
   "category": "game",
   "year": 2017,
