@@ -14317,7 +14317,9 @@
    "喜剧",
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "哪吒"
+  ],
   "source": "https://movie.douban.com/subject/26794435/",
   "cover": "media/shelf/db26794435.webp",
   "rounds": [
