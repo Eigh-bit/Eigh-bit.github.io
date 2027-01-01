@@ -1,5 +1,41 @@
 [
  {
+  "title": "王者荣耀",
+  "category": "game",
+  "year": 2015,
+  "aka": [
+   "Honor of Kings",
+   "King of Glory",
+   "英雄战迹",
+   "王者联盟"
+  ],
+  "creators": [
+   "天美工作室群"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "MOBA"
+  ],
+  "source": "https://bgm.tv/subject/194792",
+  "tags": [],
+  "id": "bgm194792",
+  "cover": null,
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "泰拉瑞亚",
   "category": "game",
   "year": 2011,
