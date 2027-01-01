@@ -1,5 +1,41 @@
 [
  {
+  "title": "数码宝贝物语 网络侦探 骇客追忆",
+  "category": "game",
+  "year": 2019,
+  "aka": [
+   "Digimon Story Cyber Sleuth: Complete Edition"
+  ],
+  "creators": [
+   "h.a.n.d., Inc.",
+   "Media.Vision Inc."
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "角色扮演"
+  ],
+  "source": "https://store.steampowered.com/app/1042550/",
+  "tags": [
+   "JRPG"
+  ],
+  "id": "steam1042550",
+  "cover": "media/shelf/steam1042550.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 3.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "女神异闻录３ Reload",
   "category": "game",
   "year": 2024,
@@ -23994,40 +24030,6 @@
    }
   ],
   "updated": "2025-02-05"
- },
- {
-  "title": "数码宝贝物语 网络侦探 骇客追忆",
-  "category": "game",
-  "year": 2019,
-  "aka": [
-   "Digimon Story Cyber Sleuth: Complete Edition"
-  ],
-  "creators": [
-   "h.a.n.d., Inc.",
-   "Media.Vision Inc."
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "角色扮演"
-  ],
-  "source": "https://store.steampowered.com/app/1042550/",
-  "tags": [],
-  "id": "steam1042550",
-  "cover": "media/shelf/steam1042550.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2024-12-18"
  },
  {
   "title": "美少女万华镜 -理与迷宫的少女-",
