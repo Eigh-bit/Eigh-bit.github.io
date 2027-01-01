@@ -1,5 +1,42 @@
 [
  {
+  "title": "星露谷物语",
+  "category": "game",
+  "year": 2016,
+  "aka": [
+   "Stardew Valley"
+  ],
+  "creators": [
+   "ConcernedApe"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "独立",
+   "角色扮演",
+   "模拟"
+  ],
+  "source": "https://store.steampowered.com/app/413150/",
+  "tags": [
+   "模拟经营"
+  ],
+  "id": "steam413150",
+  "cover": "media/shelf/steam413150.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "雀魂麻将",
   "category": "game",
   "year": 2020,
@@ -4064,41 +4101,6 @@
   "rounds": [
    {
     "state": "wish",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-12-24"
- },
- {
-  "title": "星露谷物语",
-  "category": "game",
-  "year": 2016,
-  "aka": [
-   "Stardew Valley"
-  ],
-  "creators": [
-   "ConcernedApe"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "独立",
-   "角色扮演",
-   "模拟"
-  ],
-  "source": "https://store.steampowered.com/app/413150/",
-  "tags": [],
-  "id": "steam413150",
-  "cover": "media/shelf/steam413150.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
     "start": null,
     "end": null,
     "rating": null,
