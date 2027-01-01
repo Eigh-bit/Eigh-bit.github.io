@@ -16,7 +16,9 @@
    "模拟"
   ],
   "source": "https://www.douban.com/game/26392077/",
-  "tags": [],
+  "tags": [
+   "菇菇栽培"
+  ],
   "id": "db26392077",
   "cover": "media/shelf/db26392077.webp",
   "format": "game",
@@ -30,7 +32,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "手机"
  },
  {
   "title": "菇菇栽培研究室 The World",
