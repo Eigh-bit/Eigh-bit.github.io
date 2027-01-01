@@ -1,5 +1,49 @@
 [
  {
+  "title": "闪灵",
+  "category": "movie",
+  "year": 1980,
+  "aka": [
+   "The Shining",
+   "鬼店(台)",
+   "幻觉",
+   "幽光"
+  ],
+  "creators": [
+   "斯坦利·库布里克"
+  ],
+  "cast": [
+   "杰克·尼科尔森",
+   "谢莉·杜瓦尔",
+   "丹尼·劳埃德",
+   "斯加特曼·克罗索斯",
+   "巴瑞·尼尔森",
+   "菲利普·斯通"
+  ],
+  "press": null,
+  "length": 119,
+  "genres": [
+   "剧情",
+   "恐怖"
+  ],
+  "source": "https://movie.douban.com/subject/1292225/",
+  "tags": [],
+  "id": "db1292225",
+  "cover": "media/shelf/db1292225.webp",
+  "format": "film",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2027-01-01",
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "宝可梦 究极之月",
   "category": "game",
   "year": 2017,
