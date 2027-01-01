@@ -10,7 +10,10 @@
   "length": null,
   "genres": [],
   "source": "https://bgm.tv/subject/45486",
-  "tags": [],
+  "tags": [
+   "恐怖",
+   "政治"
+  ],
   "id": "bgm45486",
   "cover": "media/shelf/bgm45486.webp",
   "format": "film",
