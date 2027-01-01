@@ -26,7 +26,9 @@
    "科幻"
   ],
   "source": "https://movie.douban.com/subject/27124863/",
-  "tags": [],
+  "tags": [
+   "假面骑士"
+  ],
   "id": "db27124863",
   "cover": "media/shelf/db27124863.webp",
   "format": "film",
