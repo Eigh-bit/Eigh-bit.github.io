@@ -14530,7 +14530,9 @@
    "喜剧",
    "科幻"
   ],
-  "tags": [],
+  "tags": [
+   "喜剧"
+  ],
   "source": "https://movie.douban.com/subject/1961963/",
   "cover": "media/shelf/db1961963.webp",
   "rounds": [
