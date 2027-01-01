@@ -1,5 +1,38 @@
 [
  {
+  "title": "洛克人9 野望的复活！！",
+  "category": "game",
+  "year": 2008,
+  "aka": [
+   "ロックマン9 野望の復活!!",
+   "ロックマンナイン やぼうのふっかつ",
+   "Mega Man 9"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ACT"
+  ],
+  "source": "https://bgm.tv/subject/82767",
+  "tags": [],
+  "id": "bgm82767",
+  "cover": "media/shelf/bgm82767.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "洛克人8 钢铁英雄们",
   "category": "game",
   "year": 1996,
