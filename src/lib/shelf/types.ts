@@ -33,6 +33,7 @@ export interface Round {
 }
 
 export interface ShelfItem {
+  platformName?: string;
   platform?: 'steam' | 'switch' | 'other';
   cleared?: boolean;
   id: string;

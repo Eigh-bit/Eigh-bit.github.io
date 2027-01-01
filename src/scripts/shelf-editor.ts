@@ -638,6 +638,13 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         }
         break;
       }
+      case 'platform-save': {
+        const field = detailBody.querySelector<HTMLInputElement>('[data-edit="platform-name"]');
+        if (item.format === 'game' && field) {
+          emit({ kind: 'details', id: item.id, patch: { platform: 'other', platformName: field.value.trim() }, at });
+        }
+        break;
+      }
       case 'platform':
         if (item.format === 'game') emit({ kind: 'details', id: item.id, patch: { platform: target.dataset.value }, at });
         break;
@@ -808,6 +815,11 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     const target = event.target as HTMLInputElement;
     const item = openItem();
     if (!item || !editing) return;
+    if (target.dataset.edit === 'platform-name' && event.key === 'Enter' && !event.isComposing) {
+      event.preventDefault();
+      detailBody.querySelector<HTMLButtonElement>('[data-edit="platform-save"]')?.click();
+      return;
+    }
     if (target.dataset.edit === 'tag-input' && (event.key === 'Enter' || event.key === ',' || event.key === '，')) {
       if (event.isComposing) return;
       event.preventDefault();

@@ -151,7 +151,7 @@ export function setTags(item: ShelfItem, tags: string[], _today: string): ShelfI
 }
 
 export type DetailsPatch = Partial<Pick<ShelfItem,
-  'title' | 'category' | 'format' | 'year' | 'aka' | 'creators' | 'cast' | 'press' | 'length' | 'genres' | 'source' | 'cover' | 'platform' | 'cleared'>>;
+  'title' | 'category' | 'format' | 'year' | 'aka' | 'creators' | 'cast' | 'press' | 'length' | 'genres' | 'source' | 'cover' | 'platform' | 'platformName' | 'cleared'>>;
 
 export function updateDetails(item: ShelfItem, patch: DetailsPatch, _today: string): ShelfItem {
   const next = { ...item, ...patch };

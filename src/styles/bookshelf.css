@@ -3372,3 +3372,23 @@ html:has(.shelf-detail[open]) { overflow: hidden; }
 .shelf-volume:is([data-medium="book"],[data-medium="comic"],[data-medium="variety"]) .shelf-item__object::after {
   opacity: calc(.37 * var(--binding));
 }
+
+.shelf-detail__chips { gap: 9px; }
+.shelf-detail__chip--mine, .shelf-edit__tags .shelf-edit__tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px 5px 15px; border-radius: 4px 9px 9px 4px;
+  background: linear-gradient(105deg,#255562,#1a3a49);
+  color: #c0f2e9; font-size: 14px; line-height: 1.5;
+  clip-path: polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.shelf-detail__chip--mine::before, .shelf-edit__tags .shelf-edit__tag::before {
+  content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%;
+  background: #0d2232; box-shadow: 0 0 0 1px #8dd7cc99;
+}
+.platform-name { display: flex; gap: 8px; flex: 1 0 100%; order: 2; min-width: 0; }
+.platform-name input {
+  flex: 1; min-width: 0; padding: 7px 10px; font: inherit; color: inherit;
+  border: 1px solid #9dd6d455; background: #07192388; border-radius: 8px;
+}
+.platform-name input::placeholder { color: #a0b9c4; }

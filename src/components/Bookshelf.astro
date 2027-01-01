@@ -47,27 +47,12 @@ const states = [
           ))}
         </div>
         <details class="shelf-options">
-          <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h8m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg><span>全部标签</span></summary>
+          <summary aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h8m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg><span>全部标签</span></summary>
           <div class="shelf-options__panel">
             <label class="shelf-tagfilter" hidden>
               <span class="filter-label">标签</span>
               <select data-tag-filter></select>
             </label>
-            <div class="arc-filters" data-arc-filters hidden>
-              <label>类型<select aria-label="游戏类型" data-genre></select></label>
-              <label>记录<select aria-label="游戏筛选" data-award>
-                <option value="">全部记录</option>
-                <option value="perfect">全成就</option>
-                <option value="cleared">已通关</option>
-              </select></label>
-              <label>排序<select aria-label="游戏排序" data-order>
-                <option value="recent">最近游玩</option>
-                <option value="hours">游玩时长</option>
-                <option value="ratio">成就完成率</option>
-                <option value="rating">个人评分</option>
-                <option value="year">发行年份</option>
-              </select></label>
-            </div>
           </div>
         </details>
         <label class="shelf-search">

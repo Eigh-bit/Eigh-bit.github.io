@@ -5,7 +5,7 @@
 import type { CoverIndex, ShelfItem } from '../lib/shelf/types';
 import type { Op } from '../lib/shelf/ops';
 import { applyOps } from '../lib/shelf/ops';
-import { inState, orderGames, platform, platforms, ratio, statsFor } from '../lib/shelf/arcade';
+import { inState, orderGames, platform, platforms, statsFor } from '../lib/shelf/arcade';
 import { sections } from '../lib/shelf/catalog';
 import steam from '../data/steam.json';
 import { steamLine, type SteamRecord, renderDetail, renderDetailInfo, renderItem, searchText, tabCounts, thumbSrc } from '../lib/shelf/render';
@@ -86,19 +86,11 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   const params = new URLSearchParams(location.search);
   const page = root.closest<HTMLElement>('.shelf-page')!;
   const stats = page.querySelector<HTMLElement>('.shelf-masthead__stat')!;
-  const tools = root.querySelector<HTMLElement>('[data-arc-filters]')!;
-  const genre = root.querySelector<HTMLSelectElement>('[data-genre]')!;
-  const award = root.querySelector<HTMLSelectElement>('[data-award]')!;
-  const order = root.querySelector<HTMLSelectElement>('[data-order]')!;
+
   const rooms = [...root.querySelectorAll<HTMLButtonElement>('[data-room]')];
   const states = [...root.querySelectorAll<HTMLButtonElement>('[data-state-filter]')];
   let games = params.get('shelf') === 'game';
-  if (games) {
-    award.value = params.get('award') || '';
-    order.value = params.get('order') || 'recent';
-    if (!order.value) order.value = 'recent';
-  }
-  let initialGenre = games ? params.get('genre') : null;
+
   const view: View = {
     tab: games ? params.get('platform') || 'all' : params.get('shelf') || 'all',
     state: states.find(s=>s.dataset.stateFilter===params.get('state'))?.dataset.stateFilter || 'done',
@@ -120,6 +112,11 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   let tabs: HTMLButtonElement[] = [];
 
+  const platformId = (name: string) => 'custom-' + encodeURIComponent(name);
+  const gamePlatform = (item: ShelfItem) => {
+    const key = platform(item,records[item.id]);
+    return key === 'other' && item.platformName?.trim() ? platformId(item.platformName.trim()) : key;
+  };
   const eligible = (item: ShelfItem) => inState(item, games, view.state);
   const drawTabs = () => {
     page.classList.toggle('is-arcade', games);
@@ -137,23 +134,16 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       span.append(number,label);
       return span;
     }));
-    tools.hidden = !games;
-    award.hidden = view.state === 'wish';
-    award.closest('label')!.hidden = award.hidden;
-    if (award.hidden) award.value = '';
+
     search.placeholder = games ? '游戏或开发商' : '作品或作者';
     const pool = items.filter(eligible);
     const counts = tabCounts(pool);
-    if (games) {
-      const chosen = initialGenre || genre.value;
-      initialGenre = null;
-      const genres = [...new Set(pool.flatMap(g=>g.genres))].sort((a,b)=>a.localeCompare(b,'zh'));
-      genre.replaceChildren(new Option('全部类型',''), ...genres.map(g=>new Option(g,g)));
-      genre.value = genres.includes(chosen) ? chosen : '';
-    }
-    const categories = games ? Object.entries(platforms).map(([id,label])=>({
-      id,label,title:id,count:pool.filter(g=>platform(g,records[g.id])===id).length
-    })) : sections.filter(section=>section.id!=='game' && counts[section.id]>0)
+    const custom = [...new Set(pool.filter(g => platform(g,records[g.id]) === 'other')
+      .map(g => g.platformName?.trim() || '').filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh'));
+    const categories = games ? [...Object.entries(platforms), ...custom.map(name=>[platformId(name),name])]
+      .map(([id,label])=>({id,label,title:label,count:pool.filter(g=>gamePlatform(g)===id).length}))
+      : sections.filter(section=>section.id!=='game' && counts[section.id]>0)
+
       .map(section=>({...section,count:counts[section.id]}));
     const defs = [
       { id: 'all', label: '全部', title: 'Everything', count: counts.all },
@@ -192,9 +182,9 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   const optionsMenu = root.querySelector<HTMLDetailsElement>('.shelf-options')!;
   const menuLabel = optionsMenu.querySelector<HTMLElement>('summary span')!;
   const updateMenu = () => {
-    const active = !!(genre.value || award.value || order.value !== 'recent');
-    menuLabel.textContent = games ? '筛选排序' : view.tag || '全部标签';
-    optionsMenu.classList.toggle('has-filter', !!view.tag || (games && active));
+    menuLabel.textContent = view.tag || '全部标签';
+    optionsMenu.classList.toggle('has-filter', !!view.tag);
+
   };
   document.addEventListener('pointerdown', event => {
     if (!optionsMenu.contains(event.target as Node)) optionsMenu.open = false;
@@ -237,13 +227,11 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   const matching = () => {
     const matches = items.filter(item => eligible(item)
-      && (view.tab === 'all' || view.tab === (games ? platform(item,records[item.id]) : item.category))
+      && (view.tab === 'all' || view.tab === (games ? gamePlatform(item) : item.category))
       && (!view.tag || item.tags.includes(view.tag))
-      && (!view.query || searchText(item).includes(view.query))
-      && (!games || ((!genre.value || item.genres.includes(genre.value))
-        && (award.value !== 'perfect' || ratio(records[item.id]) === 1)
-        && (award.value !== 'cleared' || item.cleared))));
-    return games ? orderGames(matches,records,order.value) : matches;
+      && (!view.query || searchText(item).includes(view.query)));
+    return games ? orderGames(matches,records,'recent') : matches;
+
   };
 
   let shown: HTMLButtonElement[] = [];
@@ -286,9 +274,8 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     set('shelf', games ? 'game' : view.tab === 'all' ? null : view.tab);
     set('state',view.state === 'done' ? null : view.state);
     set('platform',games && view.tab !== 'all' ? view.tab : null);
-    set('genre',games ? genre.value : null);
-    set('award',games ? award.value : null);
-    set('order',games && order.value !== 'recent' ? order.value : null);
+    for (const key of ['genre','award','order']) set(key,null);
+
     set('page', view.page === 0 ? null : String(view.page + 1));
     set('tag', view.tag || null);
     history.replaceState(history.state, '', url);
@@ -377,7 +364,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     for (const node of shown) node.classList.toggle('is-held', dialog.open && node.dataset.id === openId);
     empty.hidden = shown.length > 0;
     if (!shown.length) {
-      empty.textContent = view.query || view.tag || (games && (genre.value || award.value)) ? '没有找到符合条件的作品。' : '这一层还空着。';
+      empty.textContent = view.query || view.tag ? '没有找到符合条件的作品。' : '这一层还空着。';
     }
     renderPager(list.length);
     syncUrl();
@@ -450,21 +437,19 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     });
   }
 
-  const saved = new Map<boolean,{view:View;genre:string;award:string;order:string;search:string;scroll:number}>();
+  const saved = new Map<boolean,{view:View;search:string;scroll:number}>();
   for (const button of rooms) button.addEventListener('click', () => {
     const next = button.dataset.room === 'arcade';
     if (games === next) return;
     window.clearTimeout(typing);
-    saved.set(games,{view:{...view,query:search.value.trim().toLowerCase()},genre:genre.value,
-      award:award.value,order:order.value,search:search.value,scroll:tabList.parentElement!.scrollLeft});
+    saved.set(games,{view:{...view,query:search.value.trim().toLowerCase()},search:search.value,scroll:tabList.parentElement!.scrollLeft});
+
     games = next;
     const prior = saved.get(games);
     Object.assign(view,prior?.view ?? {tab:'all',state:'done',query:'',tag:'',page:0});
-    initialGenre = prior?.genre ?? '';
-    genre.value = '';
-    award.value = prior?.award ?? '';
+
     search.value = prior?.search ?? '';
-    order.value = prior?.order ?? 'recent';
+
     optionsMenu.open = false;
     activity.open = false;
     drawTabs();
@@ -472,16 +457,11 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     tabList.parentElement!.scrollLeft = prior?.scroll ?? 0;
     render({direction:games ? 1 : -1, switching:true});
   });
-  for (const filter of [genre,order,award]) filter.addEventListener('change',()=>{
-    updateMenu();
-    view.page = 0;
-    render();
-  });
 
   const picker = document.querySelector<HTMLDialogElement>('.tag-picker')!;
   const choices = picker.querySelector<HTMLElement>('.tag-picker__list')!;
   optionsMenu.querySelector('summary')!.addEventListener('click', event => {
-    if (games) return;
+
     event.preventDefault();
     choices.replaceChildren(...Array.from(tagFilter.options, option => {
       const button = document.createElement('button');
@@ -496,6 +476,11 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
       }
       return button;
     }));
+    if (tagFilter.options.length === 1) {
+      const hint = document.createElement('p');
+      hint.textContent = '还没有标签，可在作品详情中添加。';
+      choices.append(hint);
+    }
     picker.showModal();
     choices.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
   });
@@ -666,7 +651,6 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     dialog.style.setProperty('--light', `${50 - x * 28}%`);
   });
   dialog.addEventListener('pointerleave', () => { if (!drag) resetTilt(); });
-
 
   const openDetail = (id: string) => {
     if (dialog.classList.contains('is-closing') || !items.some(item => item.id === id)) return;

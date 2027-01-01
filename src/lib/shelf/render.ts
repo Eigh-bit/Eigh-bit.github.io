@@ -275,7 +275,7 @@ export function renderDetailInfo(doc: Doc, item: ShelfItem, ctx: DetailContext):
 
   if (item.format === 'game') {
     const meta = el(doc, 'dl', 'shelf-detail__meta');
-    meta.append(el(doc, 'dt', '', '平台'), el(doc, 'dd', '', platforms[platform(item, ctx.steam)] + (item.cleared ? '  ·  已通关' : '')));
+    meta.append(el(doc, 'dt', '', '平台'), el(doc, 'dd', '', (platform(item, ctx.steam) === 'other' && item.platformName?.trim() || platforms[platform(item, ctx.steam)]) + (item.cleared ? '  ·  已通关' : '')));
     info.append(meta);
   }
 
@@ -364,6 +364,17 @@ export function renderEditPanel(doc: Doc, item: ShelfItem, allTags: string[], re
       const b = action(doc, 'platform', label, 'shelf-edit__button', key);
       b.setAttribute('aria-pressed', String(platform(item,record) === key));
       group.append(b);
+    }
+    if (platform(item,record) === 'other') {
+      const field = el(doc,'div','platform-name');
+      const input = el(doc,'input','shelf-edit__text');
+      input.placeholder = '具体平台，如 PS5、Xbox';
+      input.setAttribute('aria-label','具体平台');
+      input.maxLength = 32;
+      input.value = item.platformName ?? '';
+      input.dataset.edit = 'platform-name';
+      field.append(input, action(doc,'platform-save','保存平台'));
+      group.append(field);
     }
     const cleared = action(doc, 'cleared', item.cleared ? '✓ 已通关' : '标记通关');
     cleared.setAttribute('aria-pressed', String(!!item.cleared));
