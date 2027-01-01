@@ -1,5 +1,42 @@
 [
  {
+  "title": "我的世界",
+  "category": "game",
+  "year": 2011,
+  "aka": [
+   "Minecraft",
+   "当个创世神",
+   "挖矿争霸",
+   "麦块",
+   "矿世创艺"
+  ],
+  "creators": [
+   "Mojang Studios"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "沙盒"
+  ],
+  "source": "https://bgm.tv/subject/12596",
+  "tags": [],
+  "id": "bgm12596",
+  "cover": "media/shelf/bgm12596.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "守望先锋",
   "category": "game",
   "year": 2016,
