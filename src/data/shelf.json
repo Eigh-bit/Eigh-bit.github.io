@@ -13438,7 +13438,9 @@
   "genres": [
    "喜剧"
   ],
-  "tags": [],
+  "tags": [
+   "喜剧"
+  ],
   "source": "https://movie.douban.com/subject/27605698/",
   "cover": "media/shelf/db27605698.webp",
   "rounds": [
