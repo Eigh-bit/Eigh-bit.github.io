@@ -21600,7 +21600,9 @@
   "genres": [
    "奇幻"
   ],
-  "tags": [],
+  "tags": [
+   "假面骑士"
+  ],
   "source": "https://movie.douban.com/subject/21339384/",
   "cover": "media/shelf/db21339384.webp",
   "rounds": [
