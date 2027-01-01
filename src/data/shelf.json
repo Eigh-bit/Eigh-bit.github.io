@@ -13563,7 +13563,9 @@
    "喜剧",
    "奇幻"
   ],
-  "tags": [],
+  "tags": [
+   "喜剧"
+  ],
   "source": "https://movie.douban.com/subject/27038183/",
   "cover": "media/shelf/db27038183.webp",
   "rounds": [
