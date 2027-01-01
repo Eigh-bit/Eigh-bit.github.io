@@ -1,5 +1,41 @@
 [
  {
+  "title": "洛克人",
+  "category": "game",
+  "year": 1987,
+  "aka": [
+   "ロックマン",
+   "洛克人1",
+   "Mega Man",
+   "ROCKMAN"
+  ],
+  "creators": [
+   "北村玲"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ACT"
+  ],
+  "source": "https://bgm.tv/subject/82758",
+  "tags": [],
+  "id": "bgm82758",
+  "cover": "media/shelf/bgm82758.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "铲子骑士：宝藏",
   "category": "game",
   "year": 2014,
