@@ -1,5 +1,42 @@
 [
  {
+  "title": "人狼村之谜",
+  "category": "game",
+  "year": 2017,
+  "aka": [
+   "Raging Loop"
+  ],
+  "creators": [
+   "KEMCO"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "独立"
+  ],
+  "source": "https://store.steampowered.com/app/648100/",
+  "tags": [
+   "悬疑",
+   "文字冒险"
+  ],
+  "id": "steam648100",
+  "cover": "media/shelf/steam648100.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "命运石之门 哀心迷图的巴别塔",
   "category": "comic",
   "year": 2012,
@@ -22930,40 +22967,6 @@
    }
   ],
   "updated": "2023-01-21"
- },
- {
-  "title": "人狼村之谜",
-  "category": "game",
-  "year": 2017,
-  "aka": [
-   "Raging Loop"
-  ],
-  "creators": [
-   "KEMCO"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险",
-   "独立"
-  ],
-  "source": "https://store.steampowered.com/app/648100/",
-  "tags": [],
-  "id": "steam648100",
-  "cover": "media/shelf/steam648100.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2022-12-24"
  },
  {
   "title": "拳皇 2002 无限对决",
