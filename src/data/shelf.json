@@ -10653,7 +10653,9 @@
    "剧情",
    "科幻"
   ],
-  "tags": [],
+  "tags": [
+   "假面骑士"
+  ],
   "source": "https://movie.douban.com/subject/27124526/",
   "cover": "media/shelf/db27124526.webp",
   "rounds": [
