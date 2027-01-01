@@ -1,5 +1,42 @@
 [
  {
+  "title": "空洞骑士：丝之歌",
+  "category": "game",
+  "year": 2025,
+  "aka": [
+   "Hollow Knight: Silksong"
+  ],
+  "creators": [
+   "Team Cherry"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "冒险",
+   "独立"
+  ],
+  "source": "https://store.steampowered.com/app/1030300/",
+  "tags": [
+   "空洞骑士"
+  ],
+  "id": "steam1030300",
+  "cover": "media/shelf/steam1030300.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "空洞骑士",
   "category": "game",
   "year": 2017,
@@ -3464,41 +3501,6 @@
    }
   ],
   "updated": "2026-12-16"
- },
- {
-  "title": "空洞骑士：丝之歌",
-  "category": "game",
-  "year": 2025,
-  "aka": [
-   "Hollow Knight: Silksong"
-  ],
-  "creators": [
-   "Team Cherry"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "冒险",
-   "独立"
-  ],
-  "source": "https://store.steampowered.com/app/1030300/",
-  "tags": [],
-  "id": "steam1030300",
-  "cover": "media/shelf/steam1030300.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-12-14"
  },
  {
   "title": "大逆转裁判1＆2 成步堂龙之介的冒险与觉悟",
