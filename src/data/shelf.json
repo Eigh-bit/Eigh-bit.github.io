@@ -12027,7 +12027,9 @@
   "genres": [
    "动作"
   ],
-  "tags": [],
+  "tags": [
+   "假面骑士"
+  ],
   "source": "https://movie.douban.com/subject/11598830/",
   "cover": "media/shelf/db11598830.webp",
   "rounds": [
