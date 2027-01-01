@@ -14701,7 +14701,10 @@
    "爱情",
    "歌舞"
   ],
-  "tags": [],
+  "tags": [
+   "歌舞",
+   "喜剧"
+  ],
   "source": "https://movie.douban.com/subject/3793023",
   "cover": "media/shelf/db3793023.webp",
   "rounds": [
