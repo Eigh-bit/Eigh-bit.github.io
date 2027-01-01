@@ -13883,7 +13883,9 @@
    "喜剧",
    "爱情"
   ],
-  "tags": [],
+  "tags": [
+   "悬疑"
+  ],
   "source": "https://movie.douban.com/subject/1300613/",
   "cover": "media/shelf/db1300613.webp",
   "rounds": [
@@ -14017,7 +14019,9 @@
    "惊悚",
    "犯罪"
   ],
-  "tags": [],
+  "tags": [
+   "悬疑"
+  ],
   "source": "https://movie.douban.com/subject/36700709/",
   "cover": "media/shelf/db36700709.webp",
   "rounds": [
