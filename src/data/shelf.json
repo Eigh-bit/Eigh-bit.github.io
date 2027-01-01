@@ -1,5 +1,38 @@
 [
  {
+  "title": "拳皇98 梦之战斗未结束",
+  "category": "game",
+  "year": 1998,
+  "aka": [
+   "THE KING OF FIGHTERS '98 -DREAM MATCH NEVER ENDS-",
+   "格斗之王98",
+   "KOF98"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "FTG"
+  ],
+  "source": "https://bgm.tv/subject/38501",
+  "tags": [],
+  "id": "bgm38501",
+  "cover": "media/shelf/bgm38501.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "洛克人10 来自宇宙的威胁！！",
   "category": "game",
   "year": 2010,
