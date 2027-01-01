@@ -23,7 +23,9 @@
    "角色扮演"
   ],
   "source": "https://www.douban.com/game/27064049/",
-  "tags": [],
+  "tags": [
+   "宝可梦"
+  ],
   "id": "db27064049",
   "cover": "media/shelf/db27064049.webp",
   "format": "game",
@@ -37,7 +39,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "3DS"
  },
  {
   "title": "精灵宝可梦 魂银",
