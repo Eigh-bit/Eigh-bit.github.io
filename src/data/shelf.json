@@ -12115,7 +12115,9 @@
   "genres": [
    "短片"
   ],
-  "tags": [],
+  "tags": [
+   "假面骑士"
+  ],
   "source": "https://movie.douban.com/subject/26434812/",
   "cover": "media/shelf/db26434812.webp",
   "rounds": [
