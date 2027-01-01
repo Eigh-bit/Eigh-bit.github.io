@@ -14229,7 +14229,9 @@
    "动画",
    "奇幻"
   ],
-  "tags": [],
+  "tags": [
+   "哪吒"
+  ],
   "source": "https://movie.douban.com/subject/25907124/",
   "cover": "media/shelf/db25907124.webp",
   "rounds": [
