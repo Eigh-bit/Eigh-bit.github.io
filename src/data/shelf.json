@@ -1,5 +1,38 @@
 [
  {
+  "title": "假面骑士EX-AID [秘技]假面骑士Lazer",
+  "category": "tv",
+  "year": 2017,
+  "aka": [
+   "仮面ライダーエグゼイド[裏技] 仮面ライダーレーザー"
+  ],
+  "creators": [
+   "鈴村展弘"
+  ],
+  "cast": [],
+  "press": null,
+  "length": 1,
+  "genres": [
+   "特摄"
+  ],
+  "source": "https://bgm.tv/subject/219210",
+  "tags": [],
+  "id": "bgm219210",
+  "cover": "media/shelf/bgm219210.webp",
+  "format": "series",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": "2027-01-02",
+    "rating": 3.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-02"
+ },
+ {
   "title": "极限挑战 第一季",
   "category": "variety",
   "year": 2015,
