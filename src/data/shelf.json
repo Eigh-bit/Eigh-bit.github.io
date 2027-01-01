@@ -1,18 +1,32 @@
 [
  {
-  "title": "宝可梦 珍珠 ポケットモンスター パール",
+  "title": "宝可梦 珍珠",
   "category": "game",
-  "year": null,
-  "aka": [],
-  "creators": [],
+  "year": 2006,
+  "aka": [
+   "宝可梦 珍珠 ポケットモンスター パール",
+   "精灵宝可梦 珍珠",
+   "Pokémon Pearl Version",
+   "口袋妖怪 珍珠",
+   "Pokémon Pearl",
+   "Pokemon Pearl"
+  ],
+  "creators": [
+   "Game Freak",
+   "Inc."
+  ],
   "cast": [],
   "press": null,
   "length": null,
-  "genres": [],
+  "genres": [
+   "角色扮演"
+  ],
   "source": "https://www.douban.com/game/26723021/",
-  "tags": [],
+  "tags": [
+   "宝可梦"
+  ],
   "id": "db26723021",
-  "cover": null,
+  "cover": "media/shelf/db26723021.webp",
   "format": "game",
   "rounds": [
    {
