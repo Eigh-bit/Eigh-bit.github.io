@@ -2348,26 +2348,16 @@ html:has(.shelf-detail[open]) { overflow: hidden; }
   gap: 8px;
 }
 
-.shelf-edit__tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 4px 3px 11px;
-  border-radius: 6px;
-  background: rgb(240 216 160 / 11%);
-  color: var(--shelf-gold);
-  font-size: 12.5px;
-  letter-spacing: .08em;
-}
 
 .shelf-edit__tag-remove {
   display: grid;
+  flex: none;
   width: 20px;
   height: 20px;
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 50%;
   background: none;
   color: inherit;
   font-size: 15px;
@@ -2376,7 +2366,7 @@ html:has(.shelf-detail[open]) { overflow: hidden; }
   cursor: pointer;
 }
 
-.shelf-edit__tag-remove:is(:hover, :focus-visible) { background: rgb(240 216 160 / 16%); opacity: 1; }
+.shelf-edit__tag-remove:is(:hover, :focus-visible) { background: rgb(139 222 210 / 16%); opacity: 1; }
 
 .shelf-edit__tag-input { flex: 1 1 140px; min-width: 0; }
 
@@ -3374,7 +3364,8 @@ html:has(.shelf-detail[open]) { overflow: hidden; }
 }
 
 .shelf-detail__chips { gap: 8px; }
-.shelf-detail__chip--mine {
+.shelf-detail__chip--mine,
+.shelf-edit__tag {
   box-sizing: border-box;
   max-width: 100%;
   padding: 4px 11px;
@@ -3389,17 +3380,11 @@ html:has(.shelf-detail[open]) { overflow: hidden; }
 }
 .shelf-detail__chip--mine::first-letter { color: #7ec8be; }
 
-.shelf-edit__tags .shelf-edit__tag {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 5px 12px 5px 15px; border-radius: 4px 9px 9px 4px;
-  background: linear-gradient(105deg,#255562,#1a3a49);
-  color: #c0f2e9; font-size: 14px; line-height: 1.5;
-  clip-path: polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);
-  max-width: 100%; overflow-wrap: anywhere;
-}
-.shelf-edit__tags .shelf-edit__tag::before {
-  content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%;
-  background: #0d2232; box-shadow: 0 0 0 1px #8dd7cc99;
+.shelf-edit__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 5px;
 }
 .platform-name { display: flex; gap: 8px; flex: 1 0 100%; order: 2; min-width: 0; }
 .platform-name input {
