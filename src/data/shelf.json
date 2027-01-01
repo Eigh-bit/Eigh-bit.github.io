@@ -10,7 +10,9 @@
   "length": null,
   "genres": [],
   "source": "https://bgm.tv/subject/663032",
-  "tags": [],
+  "tags": [
+   "跑男"
+  ],
   "id": "bgm663032",
   "cover": "media/shelf/bgm663032.webp",
   "format": "series",
