@@ -1,5 +1,42 @@
 [
  {
+  "title": "兔子先生的魔术秀",
+  "category": "game",
+  "year": 2025,
+  "aka": [
+   "The Mr. Rabbit Magic Show"
+  ],
+  "creators": [
+   "Rusty Lake"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "独立",
+   "免费开玩"
+  ],
+  "source": "https://store.steampowered.com/app/3472550/",
+  "tags": [
+   "锈湖"
+  ],
+  "id": "steam3472550",
+  "cover": "media/shelf/steam3472550.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "地铁繁花",
   "category": "game",
   "year": 2023,
@@ -7487,41 +7524,6 @@
     "start": null,
     "end": "2026-08-18",
     "rating": 3,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-08-18"
- },
- {
-  "title": "兔子先生的魔术秀",
-  "category": "game",
-  "year": 2025,
-  "aka": [
-   "The Mr. Rabbit Magic Show"
-  ],
-  "creators": [
-   "Rusty Lake"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险",
-   "独立",
-   "免费开玩"
-  ],
-  "source": "https://store.steampowered.com/app/3472550/",
-  "tags": [],
-  "id": "steam3472550",
-  "cover": "media/shelf/steam3472550.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
     "progress": null,
     "notes": []
    }
