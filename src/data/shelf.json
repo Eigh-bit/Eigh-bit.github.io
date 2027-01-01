@@ -1,5 +1,42 @@
 [
  {
+  "title": "锈湖：根源",
+  "category": "game",
+  "year": 2016,
+  "aka": [
+   "Rusty Lake: Roots"
+  ],
+  "creators": [
+   "Rusty Lake"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "独立"
+  ],
+  "source": "https://store.steampowered.com/app/532110/",
+  "tags": [
+   "解密",
+   "锈湖"
+  ],
+  "id": "steam532110",
+  "cover": "media/shelf/steam532110.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "双影奇境",
   "category": "game",
   "year": 2025,
@@ -23752,40 +23789,6 @@
    }
   ],
   "updated": "2025-12-22"
- },
- {
-  "title": "锈湖：根源",
-  "category": "game",
-  "year": 2016,
-  "aka": [
-   "Rusty Lake: Roots"
-  ],
-  "creators": [
-   "Rusty Lake"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险",
-   "独立"
-  ],
-  "source": "https://store.steampowered.com/app/532110/",
-  "tags": [],
-  "id": "steam532110",
-  "cover": "media/shelf/steam532110.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2025-12-21"
  },
  {
   "title": "命运石之门：线形拘束的表征图",
