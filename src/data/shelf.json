@@ -22826,7 +22826,9 @@
    "冒险"
   ],
   "source": "https://store.steampowered.com/app/311240/",
-  "tags": [],
+  "tags": [
+   "极限脱出"
+  ],
   "id": "steam311240",
   "cover": "media/shelf/steam311240.webp",
   "format": "game",
