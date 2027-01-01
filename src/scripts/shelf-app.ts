@@ -5,7 +5,7 @@
 import type { CoverIndex, ShelfItem } from '../lib/shelf/types';
 import type { Op } from '../lib/shelf/ops';
 import { applyOps } from '../lib/shelf/ops';
-import { inState, orderGames, statsFor } from '../lib/shelf/arcade';
+import { inState, orderGames, platform, platforms, statsFor } from '../lib/shelf/arcade';
 import { sections } from '../lib/shelf/catalog';
 import steam from '../data/steam.json';
 import { steamLine, type SteamRecord, renderDetail, renderDetailInfo, renderItem, searchText, tabCounts, thumbSrc } from '../lib/shelf/render';
@@ -92,7 +92,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   let games = params.get('shelf') === 'game';
 
   const view: View = {
-    tab: games ? 'all' : params.get('shelf') || 'all',
+    tab: games ? params.get('platform') || 'steam' : params.get('shelf') || 'all',
     state: states.find(s=>s.dataset.stateFilter===params.get('state'))?.dataset.stateFilter || 'done',
     tag: params.get('tag') ?? '',
     query: '',
@@ -133,15 +133,20 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     search.placeholder = games ? '游戏或开发商' : '作品或作者';
     const pool = items.filter(eligible);
     const counts = tabCounts(pool);
-    tabList.parentElement!.hidden = games;
-    const categories = games ? [] : sections
-      .filter(section => section.id !== 'game' && counts[section.id] > 0)
-      .map(section => ({ ...section, count: counts[section.id] }));
-    const defs = [
-      { id: 'all', label: '全部', title: 'Everything', count: counts.all },
-      ...categories,
-    ];
-    if (!defs.some((def) => def.id === view.tab)) view.tab = 'all';
+    tabList.style.justifyContent = games ? 'space-evenly' : '';
+    const defs = games
+      ? Object.entries(platforms).map(([id, label]) => ({
+          id, label, title: id === 'other' ? 'Other' : '',
+          count: pool.filter(item => platform(item, records[item.id]) === id).length,
+        }))
+      : [
+          { id: 'all', label: '全部', title: 'Everything', count: counts.all },
+          ...sections.filter(section => section.id !== 'game' && counts[section.id] > 0)
+            .map(section => ({ ...section, count: counts[section.id] })),
+        ];
+    if (!defs.some(def => def.id === view.tab)) {
+      view.tab = games ? (view.tab.startsWith('custom-') ? 'other' : 'steam') : 'all';
+    }
     tabs = defs.map((def) => {
       const tab = document.createElement('button');
       tab.type = 'button';
@@ -165,15 +170,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     });
     tabList.replaceChildren(...tabs, glow);
     const active = tabs.find((tab) => tab.dataset.tab === view.tab)!;
-    if (games) {
-      cabinet.setAttribute('role', 'region');
-      cabinet.removeAttribute('aria-labelledby');
-      cabinet.setAttribute('aria-label', '游戏馆');
-    } else {
-      cabinet.setAttribute('role', 'tabpanel');
-      cabinet.removeAttribute('aria-label');
-      cabinet.setAttribute('aria-labelledby', active.id);
-    }
+    cabinet.setAttribute('aria-labelledby', active.id);
     root.querySelector('[data-heading-label]')!.textContent = active.querySelector('.shelf-tab__label')!.textContent;
     root.querySelector('[data-heading-title]')!.textContent = active.dataset.title ?? '';
     placeGlow();
@@ -227,7 +224,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   const matching = () => {
     const matches = items.filter(item => eligible(item)
-      && (view.tab === 'all' || view.tab === item.category)
+      && (games ? platform(item, records[item.id]) === view.tab : view.tab === 'all' || view.tab === item.category)
       && (!view.tag || item.tags.includes(view.tag))
       && (!view.query || searchText(item).includes(view.query)));
     return games ? orderGames(matches,records,'recent') : matches;
@@ -273,7 +270,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     const set = (key: string, value: string | null) => (value ? url.searchParams.set(key, value) : url.searchParams.delete(key));
     set('shelf', games ? 'game' : view.tab === 'all' ? null : view.tab);
     set('state',view.state === 'done' ? null : view.state);
-    set('platform', null);
+    set('platform', games ? view.tab : null);
     for (const key of ['genre','award','order']) set(key,null);
 
     set('page', view.page === 0 ? null : String(view.page + 1));
@@ -336,7 +333,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     const id = ++renderId;
     for (const node of shown) node.getAnimations().forEach(a=>a.cancel());
     const fade = switching && !reduced();
-    activity.hidden = !games || activity.childElementCount < 2 || view.state === 'wish';
+    activity.hidden = !games || view.tab !== 'steam' || activity.childElementCount < 2 || view.state === 'wish';
     const list = matching();
     const size = perPage();
     const total = Math.max(1, Math.ceil(list.length / size));
@@ -446,7 +443,7 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
     games = next;
     const prior = saved.get(games);
-    Object.assign(view,prior?.view ?? {tab:'all',state:'done',query:'',tag:'',page:0});
+    Object.assign(view,prior?.view ?? {tab:games ? 'steam' : 'all',state:'done',query:'',tag:'',page:0});
 
     search.value = prior?.search ?? '';
 
