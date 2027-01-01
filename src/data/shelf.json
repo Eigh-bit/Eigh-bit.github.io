@@ -1,5 +1,41 @@
 [
  {
+  "title": "崩坏：星穹铁道",
+  "category": "game",
+  "year": 2023,
+  "aka": [
+   "Honkai: Star Rail",
+   "崩壞: 星穹鐵道",
+   "崩壊：スターレイル",
+   "붕괴: 스타레일"
+  ],
+  "creators": [
+   "米哈游"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "回合制RPG（银河冒险策略）"
+  ],
+  "source": "https://bgm.tv/subject/360097",
+  "tags": [],
+  "id": "bgm360097",
+  "cover": "media/shelf/bgm360097.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "杀戮尖塔 2",
   "category": "game",
   "year": 2026,
