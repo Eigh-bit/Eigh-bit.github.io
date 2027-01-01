@@ -1,5 +1,44 @@
 [
  {
+  "title": "去月球",
+  "category": "game",
+  "year": 2012,
+  "aka": [
+   "To the Moon《去月球》",
+   "To the Moon"
+  ],
+  "creators": [
+   "Freebird Games"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "独立",
+   "角色扮演"
+  ],
+  "source": "https://store.steampowered.com/app/206440/",
+  "tags": [
+   "剧情向",
+   "去月球"
+  ],
+  "id": "steam206440",
+  "cover": "media/shelf/steam206440.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "寻找天堂",
   "category": "game",
   "year": 2017,
@@ -22377,42 +22416,6 @@
   "tags": [],
   "id": "steam204360",
   "cover": "media/shelf/steam204360.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2024-12-18"
- },
- {
-  "title": "去月球",
-  "category": "game",
-  "year": 2012,
-  "aka": [
-   "To the Moon《去月球》",
-   "To the Moon"
-  ],
-  "creators": [
-   "Freebird Games"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险",
-   "独立",
-   "角色扮演"
-  ],
-  "source": "https://store.steampowered.com/app/206440/",
-  "tags": [],
-  "id": "steam206440",
-  "cover": "media/shelf/steam206440.webp",
   "format": "game",
   "rounds": [
    {
