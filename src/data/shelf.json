@@ -12116,7 +12116,10 @@
   "genres": [
    "动画"
   ],
-  "tags": [],
+  "tags": [
+   "命运石之门",
+   "剧场版"
+  ],
   "source": "https://movie.douban.com/subject/6844861",
   "cover": "media/shelf/db6844861.webp",
   "rounds": [
