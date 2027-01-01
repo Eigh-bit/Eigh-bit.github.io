@@ -1,5 +1,44 @@
 [
  {
+  "title": "进化之地：传奇版",
+  "category": "game",
+  "year": 2019,
+  "aka": [
+   "Evoland Legendary Edition"
+  ],
+  "creators": [
+   "Shiro Games"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "冒险",
+   "休闲",
+   "独立",
+   "角色扮演"
+  ],
+  "source": "https://store.steampowered.com/app/1020470/",
+  "tags": [
+   "JRPG"
+  ],
+  "id": "steam1020470",
+  "cover": "media/shelf/steam1020470.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "亚托莉 -我挚爱的时光-",
   "category": "game",
   "year": 2020,
@@ -22279,43 +22318,6 @@
   "tags": [],
   "id": "steam1042550",
   "cover": "media/shelf/steam1042550.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2024-12-18"
- },
- {
-  "title": "进化之地：传奇版",
-  "category": "game",
-  "year": 2019,
-  "aka": [
-   "Evoland Legendary Edition"
-  ],
-  "creators": [
-   "Shiro Games"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "冒险",
-   "休闲",
-   "独立",
-   "角色扮演"
-  ],
-  "source": "https://store.steampowered.com/app/1020470/",
-  "tags": [],
-  "id": "steam1020470",
-  "cover": "media/shelf/steam1020470.webp",
   "format": "game",
   "rounds": [
    {
