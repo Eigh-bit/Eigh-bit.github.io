@@ -1,5 +1,41 @@
 [
  {
+  "title": "菇菇栽培研究室 The World",
+  "category": "game",
+  "year": null,
+  "aka": [
+   "なめこ栽培キット ザ・ワールド"
+  ],
+  "creators": [
+   "BeeworksGames"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "日本",
+   "iOS",
+   "游戏",
+   "手遊"
+  ],
+  "source": "https://bgm.tv/subject/327747",
+  "tags": [],
+  "id": "bgm327747",
+  "cover": "media/shelf/bgm327747.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "三国杀",
   "category": "game",
   "year": 2008,
