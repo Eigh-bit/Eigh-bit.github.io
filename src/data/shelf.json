@@ -14395,7 +14395,10 @@
   "genres": [
    "剧情"
   ],
-  "tags": [],
+  "tags": [
+   "喜剧",
+   "教育"
+  ],
   "source": "https://movie.douban.com/subject/30282387/",
   "cover": "media/shelf/db30282387.webp",
   "rounds": [
