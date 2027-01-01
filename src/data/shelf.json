@@ -13323,7 +13323,9 @@
   "genres": [
    "真人秀"
   ],
-  "tags": [],
+  "tags": [
+   "最强大脑"
+  ],
   "source": "https://movie.douban.com/subject/25806500",
   "cover": "media/shelf/db25806500.webp",
   "rounds": [
