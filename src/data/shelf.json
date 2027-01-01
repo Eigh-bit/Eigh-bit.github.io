@@ -24124,7 +24124,9 @@
    "传记",
    "历史"
   ],
-  "tags": [],
+  "tags": [
+   "传记"
+  ],
   "source": "https://movie.douban.com/subject/35593344/",
   "cover": "media/shelf/db35593344.webp",
   "rounds": [
