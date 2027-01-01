@@ -1,5 +1,32 @@
 [
  {
+  "title": "弹丸论破 ANOTHER~另一个绝望学院~ 단간론파 어나더 ~ 또하나의 절망학원 ~",
+  "category": "game",
+  "year": null,
+  "aka": [],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [],
+  "source": "https://www.douban.com/game/36708055/",
+  "tags": [],
+  "id": "db36708055",
+  "cover": null,
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "弹丸论破3 -The End of 希望之峰学园- 未来篇",
   "category": "anime",
   "year": 2016,
@@ -74,7 +101,9 @@
    "悬疑"
   ],
   "source": "https://movie.douban.com/subject/20438714/",
-  "tags": [],
+  "tags": [
+   "弹丸论破"
+  ],
   "id": "db20438714",
   "cover": "media/shelf/db20438714.webp",
   "format": "series",
