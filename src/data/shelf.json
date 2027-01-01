@@ -1,5 +1,41 @@
 [
  {
+  "title": "公主连结 Re:Dive",
+  "category": "game",
+  "year": 2018,
+  "aka": [
+   "プリンセスコネクト！Re:Dive",
+   "Princess Connect! Re:Dive",
+   "公主连接！Re:Dive",
+   "公主链接",
+   "超異域公主連結 Re:Dive",
+   "PCR"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "アニメRPG"
+  ],
+  "source": "https://bgm.tv/subject/219588",
+  "tags": [],
+  "id": "bgm219588",
+  "cover": "media/shelf/bgm219588.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "崩坏：星穹铁道",
   "category": "game",
   "year": 2023,
