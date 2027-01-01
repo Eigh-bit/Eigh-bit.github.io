@@ -1,5 +1,38 @@
 [
  {
+  "title": "洛克人5 布鲁斯的陷阱!?",
+  "category": "game",
+  "year": 1992,
+  "aka": [
+   "ロックマン5 ブルースの罠!?",
+   "ロックマンファイブ ブルースのわな",
+   "Mega Man 5"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ACT"
+  ],
+  "source": "https://bgm.tv/subject/82762",
+  "tags": [],
+  "id": "bgm82762",
+  "cover": "media/shelf/bgm82762.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "洛克人4 新的野心!!",
   "category": "game",
   "year": 1991,
