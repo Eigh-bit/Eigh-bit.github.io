@@ -1,5 +1,42 @@
 [
  {
+  "title": "少女前线",
+  "category": "game",
+  "year": 2016,
+  "aka": [
+   "少女前线：继承版",
+   "少女前線",
+   "Girls' Frontline",
+   "소녀전선",
+   "ドールズフロントライン"
+  ],
+  "creators": [
+   "散爆网络"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "战术策略养成"
+  ],
+  "source": "https://bgm.tv/subject/136802",
+  "tags": [],
+  "id": "bgm136802",
+  "cover": "media/shelf/bgm136802.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "公主连结 Re:Dive",
   "category": "game",
   "year": 2018,
