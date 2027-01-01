@@ -1,5 +1,40 @@
 [
  {
+  "title": "女神异闻录４ 黄金版",
+  "category": "game",
+  "year": 2020,
+  "aka": [
+   "Persona 4 Golden"
+  ],
+  "creators": [
+   "ATLUS"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "角色扮演"
+  ],
+  "source": "https://store.steampowered.com/app/1113000/",
+  "tags": [
+   "persona"
+  ],
+  "id": "steam1113000",
+  "cover": "media/shelf/steam1113000.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "女神异闻录5皇家版",
   "category": "game",
   "year": 2022,
@@ -23957,39 +23992,6 @@
    }
   ],
   "updated": "2025-02-05"
- },
- {
-  "title": "女神异闻录４ 黄金版",
-  "category": "game",
-  "year": 2020,
-  "aka": [
-   "Persona 4 Golden"
-  ],
-  "creators": [
-   "ATLUS"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "角色扮演"
-  ],
-  "source": "https://store.steampowered.com/app/1113000/",
-  "tags": [],
-  "id": "steam1113000",
-  "cover": "media/shelf/steam1113000.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2024-12-18"
  },
  {
   "title": "数码宝贝物语 网络侦探 骇客追忆",
