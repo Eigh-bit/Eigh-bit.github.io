@@ -1,20 +1,29 @@
 [
  {
-  "title": "超级弹丸论破Another2 슈퍼 단간론파 어나더 2",
+  "title": "超级弹丸论破Another2",
   "category": "game",
-  "year": null,
-  "aka": [],
+  "year": 2020,
+  "aka": [
+   "超级弹丸论破Another2 슈퍼 단간론파 어나더 2",
+   "黑魂论破",
+   "超级弹丸论破ANOTHER2 ~希望的月亮和绝望的太阳~",
+   "슈퍼 단간론파 어나더 2 ~ 희망의 달과 절망의 태양 ~"
+  ],
   "creators": [],
   "cast": [],
   "press": null,
   "length": null,
-  "genres": [],
+  "genres": [
+   "冒险",
+   "解谜",
+   "视觉小说/文字冒险"
+  ],
   "source": "https://www.douban.com/game/36857647/",
   "tags": [
    "弹丸论破"
   ],
   "id": "db36857647",
-  "cover": null,
+  "cover": "media/shelf/db36857647.webp",
   "format": "game",
   "rounds": [
    {
