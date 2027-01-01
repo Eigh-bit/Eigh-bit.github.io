@@ -10,7 +10,9 @@
   "length": null,
   "genres": [],
   "source": "https://movie.douban.com/subject/26878480/",
-  "tags": [],
+  "tags": [
+   "恋综"
+  ],
   "id": "db26878480",
   "cover": null,
   "format": "series",
