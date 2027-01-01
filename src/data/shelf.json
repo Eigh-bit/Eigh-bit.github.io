@@ -5126,7 +5126,9 @@
    "动作"
   ],
   "source": "https://store.steampowered.com/app/222940/",
-  "tags": [],
+  "tags": [
+   "拳皇"
+  ],
   "id": "steam222940",
   "cover": "media/shelf/steam222940.webp",
   "format": "game",
