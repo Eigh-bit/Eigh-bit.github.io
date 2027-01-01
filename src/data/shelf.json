@@ -1,5 +1,40 @@
 [
  {
+  "title": "洛克人2 威利博士之谜",
+  "category": "game",
+  "year": 1988,
+  "aka": [
+   "ロックマン2 Dr.ワイリーの謎",
+   "Mega Man 2",
+   "ロックマンツー ドクターワイリーのなぞ"
+  ],
+  "creators": [
+   "北村玲"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ACT"
+  ],
+  "source": "https://bgm.tv/subject/82760",
+  "tags": [],
+  "id": "bgm82760",
+  "cover": "media/shelf/bgm82760.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "洛克人",
   "category": "game",
   "year": 1987,
