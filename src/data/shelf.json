@@ -21820,7 +21820,9 @@
    "冒险"
   ],
   "source": "https://store.steampowered.com/app/930910/",
-  "tags": [],
+  "tags": [
+   "命运石之门"
+  ],
   "id": "steam930910",
   "cover": "media/shelf/steam930910.webp",
   "format": "game",
