@@ -1,5 +1,43 @@
 [
  {
+  "title": "泰拉瑞亚",
+  "category": "game",
+  "year": 2011,
+  "aka": [
+   "Terraria"
+  ],
+  "creators": [
+   "Re-Logic"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "冒险",
+   "独立",
+   "角色扮演"
+  ],
+  "source": "https://store.steampowered.com/app/105600/",
+  "tags": [
+   "沙盒"
+  ],
+  "id": "steam105600",
+  "cover": "media/shelf/steam105600.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "我的世界",
   "category": "game",
   "year": 2011,
@@ -20,7 +58,9 @@
    "沙盒"
   ],
   "source": "https://bgm.tv/subject/12596",
-  "tags": [],
+  "tags": [
+   "沙盒"
+  ],
   "id": "bgm12596",
   "cover": "media/shelf/bgm12596.webp",
   "format": "game",
@@ -34,7 +74,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "MC"
  },
  {
   "title": "守望先锋",
@@ -22496,42 +22538,6 @@
    }
   ],
   "updated": "2025-12-21"
- },
- {
-  "title": "泰拉瑞亚",
-  "category": "game",
-  "year": 2011,
-  "aka": [
-   "Terraria"
-  ],
-  "creators": [
-   "Re-Logic"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "冒险",
-   "独立",
-   "角色扮演"
-  ],
-  "source": "https://store.steampowered.com/app/105600/",
-  "tags": [],
-  "id": "steam105600",
-  "cover": "media/shelf/steam105600.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2025-11-10"
  },
  {
   "title": "WILL：美好世界",
