@@ -1,5 +1,38 @@
 [
  {
+  "title": "洛克人3 威利博士的末日!?",
+  "category": "game",
+  "year": 1990,
+  "aka": [
+   "ロックマン3 Dr.ワイリーの最期!?",
+   "洛克人3 威利博士的末期!?",
+   "Mega Man 3"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ACT"
+  ],
+  "source": "https://bgm.tv/subject/56955",
+  "tags": [],
+  "id": "bgm56955",
+  "cover": "media/shelf/bgm56955.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "洛克人2 威利博士之谜",
   "category": "game",
   "year": 1988,
