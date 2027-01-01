@@ -1,5 +1,42 @@
 [
  {
+  "title": "渎神",
+  "category": "game",
+  "year": 2019,
+  "aka": [
+   "Blasphemous"
+  ],
+  "creators": [
+   "The Game Kitchen"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "冒险",
+   "独立"
+  ],
+  "source": "https://store.steampowered.com/app/774361/",
+  "tags": [
+   "类银河恶魔城"
+  ],
+  "id": "steam774361",
+  "cover": "media/shelf/steam774361.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "空洞骑士：丝之歌",
   "category": "game",
   "year": 2025,
@@ -22786,41 +22823,6 @@
    }
   ],
   "updated": "2024-01-30"
- },
- {
-  "title": "渎神",
-  "category": "game",
-  "year": 2019,
-  "aka": [
-   "Blasphemous"
-  ],
-  "creators": [
-   "The Game Kitchen"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "冒险",
-   "独立"
-  ],
-  "source": "https://store.steampowered.com/app/774361/",
-  "tags": [],
-  "id": "steam774361",
-  "cover": "media/shelf/steam774361.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2024-01-18"
  },
  {
   "title": "赤痕：夜之仪式",
