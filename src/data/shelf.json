@@ -54,7 +54,9 @@
    "喜剧"
   ],
   "source": "https://movie.douban.com/subject/26274910/",
-  "tags": [],
+  "tags": [
+   "跑男"
+  ],
   "id": "db26274910",
   "cover": "media/shelf/db26274910.webp",
   "format": "film",
