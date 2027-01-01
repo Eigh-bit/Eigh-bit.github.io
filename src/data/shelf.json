@@ -1,5 +1,40 @@
 [
  {
+  "title": "宝可梦 阿尔法蓝宝石",
+  "category": "game",
+  "year": 2014,
+  "aka": [
+   "ポケットモンスター アルファサファイア",
+   "精灵宝可梦 始源蓝宝石",
+   "口袋妖怪 始源蓝宝石",
+   "神奇宝贝 始源蓝宝石",
+   "Pokémon Alpha Sapphire"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "RPG"
+  ],
+  "source": "https://bgm.tv/subject/103678",
+  "tags": [],
+  "id": "bgm103678",
+  "cover": "media/shelf/bgm103678.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "精灵宝可梦 红宝石",
   "category": "game",
   "year": 2002,
