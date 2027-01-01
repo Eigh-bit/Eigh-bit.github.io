@@ -1,5 +1,42 @@
 [
  {
+  "title": "雀魂麻将",
+  "category": "game",
+  "year": 2020,
+  "aka": [
+   "雀魂麻将(MahjongSoul)"
+  ],
+  "creators": [
+   "Catfood Studio"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "麻将",
+   "策略",
+   "休闲"
+  ],
+  "source": "https://store.steampowered.com/app/1329410/",
+  "tags": [
+   "竞技"
+  ],
+  "id": "steam1329410",
+  "cover": "media/shelf/steam1329410.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 2,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "冰与火之舞",
   "category": "game",
   "year": 2019,
@@ -4454,41 +4491,6 @@
    }
   ],
   "updated": "2026-12-14"
- },
- {
-  "title": "雀魂麻将",
-  "category": "game",
-  "year": 2020,
-  "aka": [
-   "雀魂麻将(MahjongSoul)"
-  ],
-  "creators": [
-   "Catfood Studio"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "麻将",
-   "策略",
-   "休闲"
-  ],
-  "source": "https://store.steampowered.com/app/1329410/",
-  "tags": [],
-  "id": "steam1329410",
-  "cover": "media/shelf/steam1329410.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-11-21"
  },
  {
   "id": "db34938005",
