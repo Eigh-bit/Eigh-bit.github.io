@@ -1,5 +1,38 @@
 [
  {
+  "title": "洛克人6 史上最大的决战!!",
+  "category": "game",
+  "year": 1993,
+  "aka": [
+   "ロックマン6 史上最大の戦い!!",
+   "ロックマンシックス しじょうさいだいのたたかい",
+   "Mega Man 6"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "ACT"
+  ],
+  "source": "https://bgm.tv/subject/82763",
+  "tags": [],
+  "id": "bgm82763",
+  "cover": "media/shelf/bgm82763.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "洛克人5 布鲁斯的陷阱!?",
   "category": "game",
   "year": 1992,
