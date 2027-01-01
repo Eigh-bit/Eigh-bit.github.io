@@ -1,5 +1,45 @@
 [
  {
+  "title": "城堡破坏者",
+  "category": "game",
+  "year": 2012,
+  "aka": [
+   "Castle Crashers®",
+   "Castle Crashers"
+  ],
+  "creators": [
+   "The Behemoth"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "冒险",
+   "休闲",
+   "独立",
+   "角色扮演"
+  ],
+  "source": "https://store.steampowered.com/app/204360/",
+  "tags": [
+   "冒险"
+  ],
+  "id": "steam204360",
+  "cover": "media/shelf/steam204360.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "星露谷物语",
   "category": "game",
   "year": 2016,
@@ -23105,44 +23145,6 @@
   "tags": [],
   "id": "steam948740",
   "cover": "media/shelf/steam948740.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2024-12-18"
- },
- {
-  "title": "城堡破坏者",
-  "category": "game",
-  "year": 2012,
-  "aka": [
-   "Castle Crashers®",
-   "Castle Crashers"
-  ],
-  "creators": [
-   "The Behemoth"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "冒险",
-   "休闲",
-   "独立",
-   "角色扮演"
-  ],
-  "source": "https://store.steampowered.com/app/204360/",
-  "tags": [],
-  "id": "steam204360",
-  "cover": "media/shelf/steam204360.webp",
   "format": "game",
   "rounds": [
    {
