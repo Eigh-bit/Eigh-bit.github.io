@@ -249,7 +249,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "FC"
  },
  {
   "title": "洛克人3 威利博士的末日!?",
@@ -284,7 +286,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "FC"
  },
  {
   "title": "洛克人2 威利博士之谜",
