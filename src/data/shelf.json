@@ -14587,7 +14587,9 @@
    "剧情",
    "喜剧"
   ],
-  "tags": [],
+  "tags": [
+   "喜剧"
+  ],
   "source": "https://movie.douban.com/subject/26985127/",
   "cover": "media/shelf/db26985127.webp",
   "rounds": [
