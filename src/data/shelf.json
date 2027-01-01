@@ -12059,35 +12059,6 @@
   "updated": "2026-01-16"
  },
  {
-  "id": "db21350369",
-  "title": "STEINS;GATE 哀心迷図のバベル 1",
-  "category": "book",
-  "format": "print",
-  "year": 2012,
-  "aka": [],
-  "creators": [
-   "成家 慎一郎"
-  ],
-  "cast": [],
-  "press": null,
-  "length": 224,
-  "genres": [],
-  "tags": [],
-  "source": "https://book.douban.com/subject/21350369",
-  "cover": "media/shelf/db21350369.webp",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": "2026-01-16",
-    "rating": 5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-16"
- },
- {
   "id": "db6844861",
   "title": "命运石之门剧场版：负荷领域的既视感",
   "category": "anime",
