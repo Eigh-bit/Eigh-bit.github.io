@@ -1,5 +1,42 @@
 [
  {
+  "title": "女神异闻录３ Reload",
+  "category": "game",
+  "year": 2024,
+  "aka": [
+   "Persona 3 Reload"
+  ],
+  "creators": [
+   "ATLUS"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "角色扮演",
+   "策略"
+  ],
+  "source": "https://store.steampowered.com/app/2161700/",
+  "tags": [
+   "persona"
+  ],
+  "id": "steam2161700",
+  "cover": "media/shelf/steam2161700.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "女神异闻录４ 黄金版",
   "category": "game",
   "year": 2020,
@@ -10453,41 +10490,6 @@
    }
   ],
   "updated": "2026-03-11"
- },
- {
-  "title": "女神异闻录３ Reload",
-  "category": "game",
-  "year": 2024,
-  "aka": [
-   "Persona 3 Reload"
-  ],
-  "creators": [
-   "ATLUS"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险",
-   "角色扮演",
-   "策略"
-  ],
-  "source": "https://store.steampowered.com/app/2161700/",
-  "tags": [],
-  "id": "steam2161700",
-  "cover": "media/shelf/steam2161700.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-03-06"
  },
  {
   "title": "蔚蓝",
