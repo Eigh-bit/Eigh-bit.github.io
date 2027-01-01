@@ -1,5 +1,38 @@
 [
  {
+  "title": "双影奇境",
+  "category": "game",
+  "year": 2025,
+  "aka": [
+   "Split Fiction",
+   "スプリット・フィクション",
+   "幻裂奇境"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "AAVG"
+  ],
+  "source": "https://bgm.tv/subject/528272",
+  "tags": [],
+  "id": "bgm528272",
+  "cover": "media/shelf/bgm528272.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "阿加莎·克里斯蒂 - 赫尔克里·波洛：最初的案件",
   "category": "game",
   "year": 2021,
