@@ -52,7 +52,10 @@
    "手遊"
   ],
   "source": "https://bgm.tv/subject/327747",
-  "tags": [],
+  "tags": [
+   "养成",
+   "菇菇栽培"
+  ],
   "id": "bgm327747",
   "cover": "media/shelf/bgm327747.webp",
   "format": "game",
@@ -66,7 +69,9 @@
     "notes": []
    }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-01",
+  "platform": "other",
+  "platformName": "手机"
  },
  {
   "title": "三国杀",
