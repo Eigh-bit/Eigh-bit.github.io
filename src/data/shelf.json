@@ -1,5 +1,69 @@
 [
  {
+  "title": "双影奇境",
+  "category": "game",
+  "year": 2025,
+  "aka": [
+   "Split Fiction",
+   "スプリット・フィクション",
+   "幻裂奇境"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "AAVG"
+  ],
+  "source": "https://bgm.tv/subject/528272",
+  "tags": [],
+  "id": "bgm528272",
+  "cover": null,
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
+  "title": "双人成行",
+  "category": "game",
+  "year": 2021,
+  "aka": [
+   "It Takes Two"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "Platformer"
+  ],
+  "source": "https://bgm.tv/subject/308947",
+  "tags": [],
+  "id": "bgm308947",
+  "cover": "media/shelf/bgm308947.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "AI：梦境档案",
   "category": "game",
   "year": 2019,
