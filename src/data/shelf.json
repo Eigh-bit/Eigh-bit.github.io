@@ -136,7 +136,9 @@
    "真人秀"
   ],
   "source": "https://movie.douban.com/subject/26438888/",
-  "tags": [],
+  "tags": [
+   "跑男"
+  ],
   "id": "db26438888",
   "cover": "media/shelf/db26438888.webp",
   "format": "series",
