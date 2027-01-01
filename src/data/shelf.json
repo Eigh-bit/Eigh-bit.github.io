@@ -19,7 +19,9 @@
    "MMOFPS"
   ],
   "source": "https://bgm.tv/subject/117206",
-  "tags": [],
+  "tags": [
+   "FPS"
+  ],
   "id": "bgm117206",
   "cover": "media/shelf/bgm117206.webp",
   "format": "game",
