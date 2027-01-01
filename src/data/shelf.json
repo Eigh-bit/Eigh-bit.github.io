@@ -1,20 +1,28 @@
 [
  {
-  "title": "弹丸论破 ANOTHER~另一个绝望学院~ 단간론파 어나더 ~ 또하나의 절망학원 ~",
+  "title": "弹丸论破 ANOTHER~另一个绝望学院~",
   "category": "game",
-  "year": null,
-  "aka": [],
-  "creators": [],
+  "year": 2015,
+  "aka": [
+   "弹丸论破 ANOTHER~另一个绝望学院~ 단간론파 어나더 ~ 또하나의 절망학원 ~"
+  ],
+  "creators": [
+   "LINUJ"
+  ],
   "cast": [],
   "press": null,
   "length": null,
-  "genres": [],
+  "genres": [
+   "冒险",
+   "解谜",
+   "视觉小说/文字冒险"
+  ],
   "source": "https://www.douban.com/game/36708055/",
   "tags": [
    "弹丸论破"
   ],
   "id": "db36708055",
-  "cover": null,
+  "cover": "media/shelf/db36708055.webp",
   "format": "game",
   "rounds": [
    {
