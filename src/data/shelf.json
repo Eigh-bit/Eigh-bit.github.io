@@ -1,5 +1,36 @@
 [
  {
+  "title": "荒野乱斗",
+  "category": "game",
+  "year": 2017,
+  "aka": [
+   "Brawl Stars"
+  ],
+  "creators": [],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "实时战略"
+  ],
+  "source": "https://bgm.tv/subject/269242",
+  "tags": [],
+  "id": "bgm269242",
+  "cover": "media/shelf/bgm269242.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "王者荣耀",
   "category": "game",
   "year": 2015,
