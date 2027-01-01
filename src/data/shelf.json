@@ -1,5 +1,42 @@
 [
  {
+  "title": "亚托莉 -我挚爱的时光-",
+  "category": "game",
+  "year": 2020,
+  "aka": [
+   "ATRI -My Dear Moments-"
+  ],
+  "creators": [
+   "Frontwing",
+   "枕"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "冒险",
+   "休闲"
+  ],
+  "source": "https://store.steampowered.com/app/1230140/",
+  "tags": [
+   "文字冒险"
+  ],
+  "id": "steam1230140",
+  "cover": "media/shelf/steam1230140.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 3.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "极限脱出：九人游戏",
   "category": "game",
   "year": 2017,
@@ -9089,41 +9126,6 @@
     "start": null,
     "end": "2026-01-29",
     "rating": 3.5,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2026-01-29"
- },
- {
-  "title": "亚托莉 -我挚爱的时光-",
-  "category": "game",
-  "year": 2020,
-  "aka": [
-   "ATRI -My Dear Moments-"
-  ],
-  "creators": [
-   "Frontwing",
-   "枕"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "冒险",
-   "休闲"
-  ],
-  "source": "https://store.steampowered.com/app/1230140/",
-  "tags": [],
-  "id": "steam1230140",
-  "cover": "media/shelf/steam1230140.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
     "progress": null,
     "notes": []
    }
