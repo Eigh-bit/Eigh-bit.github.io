@@ -1,5 +1,42 @@
 [
  {
+  "title": "哈迪斯 II",
+  "category": "game",
+  "year": 2025,
+  "aka": [
+   "Hades II"
+  ],
+  "creators": [
+   "Supergiant Games"
+  ],
+  "cast": [],
+  "press": null,
+  "length": null,
+  "genres": [
+   "动作",
+   "独立",
+   "角色扮演"
+  ],
+  "source": "https://store.steampowered.com/app/1145350/",
+  "tags": [
+   "哈迪斯"
+  ],
+  "id": "steam1145350",
+  "cover": "media/shelf/steam1145350.webp",
+  "format": "game",
+  "rounds": [
+   {
+    "state": "done",
+    "start": null,
+    "end": null,
+    "rating": 4.5,
+    "progress": null,
+    "notes": []
+   }
+  ],
+  "updated": "2027-01-01"
+ },
+ {
   "title": "死亡细胞",
   "category": "game",
   "year": 2018,
@@ -22170,41 +22207,6 @@
    }
   ],
   "updated": "2025-11-10"
- },
- {
-  "title": "哈迪斯 II",
-  "category": "game",
-  "year": 2025,
-  "aka": [
-   "Hades II"
-  ],
-  "creators": [
-   "Supergiant Games"
-  ],
-  "cast": [],
-  "press": null,
-  "length": null,
-  "genres": [
-   "动作",
-   "独立",
-   "角色扮演"
-  ],
-  "source": "https://store.steampowered.com/app/1145350/",
-  "tags": [],
-  "id": "steam1145350",
-  "cover": "media/shelf/steam1145350.webp",
-  "format": "game",
-  "rounds": [
-   {
-    "state": "done",
-    "start": null,
-    "end": null,
-    "rating": null,
-    "progress": null,
-    "notes": []
-   }
-  ],
-  "updated": "2025-11-09"
  },
  {
   "title": "命运石之门：线形拘束的表征图",
