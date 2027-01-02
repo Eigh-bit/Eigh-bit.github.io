@@ -46,6 +46,12 @@ const states = [
             </button>
           ))}
         </div>
+        <button type="button" class="shelf-steam-sync" data-steam-sync aria-label="同步 Steam 进度">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6L16.5 7.3M16.5 3.5v3.8h-3.8" />
+          </svg>
+          <span data-steam-sync-label>同步 Steam</span>
+        </button>
         <details class="shelf-options">
           <summary aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h8m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg><span>全部标签</span></summary>
           <div class="shelf-options__panel">

@@ -245,6 +245,7 @@ interface RateLimit { limit(options: { key: string }): Promise<{ success: boolea
 export interface Env {
   EDITOR_PASSWORD?: string;
   GITHUB_TOKEN?: string;
+  STEAM_API_KEY?: string;
   LOGIN_LIMIT?: RateLimit;
   LOGIN_LIMIT_ALL?: RateLimit;
 }
@@ -350,6 +351,201 @@ async function relay(request: Request, url: URL, env: Env, origin: string, fetch
   });
 }
 
+// ---------- live Steam sync ----------
+
+const STEAM_ID = '76561198261346191';
+const STEAM_APPS: Record<string, number> = {
+  bgm368119: 1875580,
+  bgm415363: 813230,
+  db35151783: 2651280,
+  bgm584744: 3751230,
+  bgm437526: 4115450,
+};
+// Stay comfortably under Cloudflare Workers' 50-subrequest free-tier limit (2 library calls + up to 35 achievement calls).
+const MAX_ACHIEVEMENT_CALLS = 35;
+
+interface SteamSyncGameInput {
+  id: string;
+  appId?: number;
+  title: string;
+  aka?: string[];
+}
+
+interface SteamRecordPayload {
+  id: number;
+  hours?: number;
+  earned?: number;
+  total?: number;
+  last?: number;
+  date?: string;
+}
+
+interface SteamOwnedEntry {
+  id: number;
+  name: string;
+  hours?: number;
+  last?: number;
+}
+
+function matchSteamGame(work: SteamSyncGameInput, games: SteamOwnedEntry[]): number | undefined {
+  const names = [work.title, ...(work.aka ?? [])].filter(Boolean).map((s) => s.trim().toLowerCase());
+  const matches = games.filter((g) => names.includes(g.name.trim().toLowerCase()));
+  return matches.length === 1 ? matches[0].id : undefined;
+}
+
+async function steamApiCall<T>(fetchImpl: typeof fetch, key: string, method: string, params: Record<string, string>): Promise<T | null> {
+  const url = new URL(`https://api.steampowered.com/${method}/`);
+  url.search = new URLSearchParams({ steamid: STEAM_ID, ...params }).toString();
+  try {
+    const res = await fetchImpl(url.href, {
+      headers: { 'x-webapi-key': key },
+      redirect: 'error',
+    });
+    if (res.ok) return (await res.json()) as T;
+  } catch { /* Never echo API credentials or raw upstream errors. */ }
+  return null;
+}
+
+async function syncSteam(request: Request, env: Env, origin: string, fetchImpl: typeof fetch, now: number): Promise<Response> {
+  if (request.method !== 'POST') return json({ error: 'method' }, 405, origin);
+  if (!(await validSession(request, env, now))) return json({ error: 'session' }, 401, origin);
+  const key = env.STEAM_API_KEY?.trim();
+  if (!key) return json({ error: 'steam-not-configured' }, 503, origin);
+
+  const body = await request.json().catch(() => null) as {
+    games?: unknown;
+    previous?: Record<string, SteamRecordPayload>;
+  } | null;
+  if (!body || !Array.isArray(body.games)) return json({ error: 'params' }, 400, origin);
+
+  const games: SteamSyncGameInput[] = body.games
+    .slice(0, 500)
+    .filter((g): g is SteamSyncGameInput => Boolean(g && typeof g === 'object' && typeof (g as SteamSyncGameInput).id === 'string' && typeof (g as SteamSyncGameInput).title === 'string'));
+  const previous = body.previous && typeof body.previous === 'object' ? body.previous : {};
+
+  type RawGame = { appid?: number; name?: string; playtime_forever?: number; rtime_last_played?: number };
+  const [ownedPayload, recentPayload] = await Promise.all([
+    steamApiCall<{ response?: { games?: RawGame[] } }>(fetchImpl, key, 'IPlayerService/GetOwnedGames/v1', {
+      skip_unvetted_apps: '0',
+      include_appinfo: '1',
+      include_played_free_games: '1',
+      format: 'json',
+    }),
+    steamApiCall<{ response?: { games?: RawGame[] } }>(fetchImpl, key, 'IPlayerService/GetRecentlyPlayedGames/v1', {
+      count: '0',
+    }),
+  ]);
+
+  const ownedGames = ownedPayload?.response?.games;
+  if (!Array.isArray(ownedGames) || !ownedGames.length) {
+    return json({ error: 'steam-unavailable' }, 502, origin);
+  }
+  const recentGames = Array.isArray(recentPayload?.response?.games) ? recentPayload.response.games : [];
+
+  const owned = new Map<number, SteamOwnedEntry>();
+  for (const game of [...ownedGames, ...recentGames]) {
+    const appid = game.appid;
+    const name = game.name;
+    const minutes = game.playtime_forever;
+    if (!Number.isSafeInteger(appid) || !appid || appid <= 0 || typeof name !== 'string') continue;
+    const hours = typeof minutes === 'number' && Number.isFinite(minutes) && minutes >= 0
+      ? Math.round(minutes / 6) / 10
+      : undefined;
+    const existing = owned.get(appid);
+    owned.set(appid, {
+      id: appid,
+      name,
+      hours: hours ?? existing?.hours,
+      last: game.rtime_last_played || existing?.last,
+    });
+  }
+
+  const ownedList = [...owned.values()];
+  const matched = new Map<string, number>();
+  for (const work of games) {
+    const appId = STEAM_APPS[work.id]
+      || (Number.isSafeInteger(work.appId) && (work.appId ?? 0) > 0 ? work.appId : undefined)
+      || matchSteamGame(work, ownedList)
+      || previous[work.id]?.id;
+    if (Number.isSafeInteger(appId) && (appId ?? 0) > 0) matched.set(work.id, appId!);
+  }
+
+  const recentRows = recentGames
+    .filter((g): g is RawGame & { appid: number; name: string } => Number.isSafeInteger(g.appid) && (g.appid ?? 0) > 0 && typeof g.name === 'string')
+    .slice(0, 3)
+    .map((g) => {
+      const info = owned.get(g.appid);
+      return { id: g.appid, name: g.name.slice(0, 120), ...(info?.hours != null ? { hours: info.hours } : {}) };
+    });
+
+  // Prioritize achievement lookups: recent games, then games whose playtime/last-played changed, then missing totals.
+  const toFetch: number[] = [];
+  const queued = new Set<number>();
+  const enqueue = (appId: number) => {
+    if (queued.has(appId) || !owned.has(appId) || toFetch.length >= MAX_ACHIEVEMENT_CALLS) return;
+    queued.add(appId);
+    toFetch.push(appId);
+  };
+
+  for (const row of recentRows) enqueue(row.id);
+
+  const changedIds: number[] = [];
+  const missingIds: { appId: number; last: number }[] = [];
+  for (const [workId, appId] of matched) {
+    const fresh = owned.get(appId);
+    if (!fresh) continue;
+    const old = previous[workId];
+    const hoursChanged = fresh.hours != null && fresh.hours !== old?.hours;
+    const lastChanged = fresh.last != null && fresh.last !== old?.last;
+    if (hoursChanged || lastChanged) changedIds.push(appId);
+    else if (!old || old.id !== appId || old.total == null) missingIds.push({ appId, last: fresh.last ?? 0 });
+  }
+  for (const appId of changedIds) enqueue(appId);
+  missingIds.sort((a, b) => b.last - a.last);
+  for (const entry of missingIds) enqueue(entry.appId);
+
+  const achievementMap = new Map<number, { earned: number; total: number }>();
+  await Promise.all(toFetch.map(async (appId) => {
+    const result = await steamApiCall<{
+      playerstats?: { success?: boolean; steamID?: string; achievements?: { achieved?: number }[] };
+    }>(fetchImpl, key, 'ISteamUserStats/GetPlayerAchievements/v1', { appid: String(appId) });
+    const stats = result?.playerstats;
+    const list = stats?.achievements;
+    if (!stats?.success || String(stats.steamID) !== STEAM_ID || !Array.isArray(list) || !list.length) return;
+    if (!list.every((a) => a?.achieved === 0 || a?.achieved === 1)) return;
+    achievementMap.set(appId, { total: list.length, earned: list.filter((a) => a.achieved === 1).length });
+  }));
+
+  const day = new Date(now).toISOString().slice(0, 10);
+  const recent = recentRows.map((row) => ({
+    ...row,
+    ...(achievementMap.get(row.id) ?? {}),
+  }));
+
+  const items: Record<string, SteamRecordPayload> = {};
+  for (const [workId, appId] of matched) {
+    const old = previous[workId];
+    const fresh = owned.get(appId);
+    const ach = achievementMap.get(appId);
+    const base = old?.id === appId ? old : undefined;
+    const hours = fresh?.hours ?? base?.hours;
+    const total = ach?.total ?? base?.total;
+    const earned = ach?.earned ?? base?.earned;
+    const last = fresh?.last ?? base?.last;
+    if (hours == null && total == null) continue;
+    items[workId] = {
+      ...(base ?? {}),
+      id: appId,
+      ...(hours != null ? { hours } : {}),
+      ...(earned != null && total != null ? { earned, total } : {}),
+      ...(last ? { last } : {}),
+      date: day,
+    };
+  }
+
+  return json({ date: day, recent, items }, 200, origin, { 'cache-control': 'no-store' });
+}
+
 // ---------- entry ----------
 
 export async function handle(request: Request, fetchImpl: typeof fetch = fetch, env: Env = {}, now = Date.now()): Promise<Response> {
@@ -359,6 +555,7 @@ export async function handle(request: Request, fetchImpl: typeof fetch = fetch, 
 
   const owner = new URL(request.url);
   if (owner.pathname === '/auth/login') return login(request, env, origin, now);
+  if (owner.pathname === '/steam/sync') return syncSteam(request, env, origin, fetchImpl, now);
   if (owner.pathname.startsWith('/github/')) {
     try {
       return await relay(request, owner, env, origin, fetchImpl, now);

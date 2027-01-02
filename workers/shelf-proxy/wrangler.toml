@@ -3,6 +3,7 @@
 #   GITHUB_TOKEN     fine-grained token for Eigh-bit/Eigh-bit.github.io only
 #                    (Contents: read and write; Actions: read)
 #   EDITOR_PASSWORD  the editing password (12 characters or more)
+#   STEAM_API_KEY    Steam Web API key for live game hours & achievements sync
 name = "shelf-proxy"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"

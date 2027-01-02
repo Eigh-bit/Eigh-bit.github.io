@@ -273,3 +273,102 @@ test('preflight allows the editor calls', async () => {
   assert.match(response.headers.get('access-control-allow-methods') ?? '', /PATCH/);
   assert.match(response.headers.get('access-control-allow-headers') ?? '', /authorization/i);
 });
+
+// ---------- live Steam sync ----------
+
+const steamEnv = { ...env, STEAM_API_KEY: 'steam_secret_key' };
+
+test('steam sync requires valid owner session and STEAM_API_KEY secret', async () => {
+  const token = await session();
+  const unauth = await handle(post('/steam/sync', { games: [] }), fetchWith(() => new Response('')), steamEnv, NOW);
+  assert.equal(unauth.status, 401);
+
+  const missingKey = await handle(
+    post('/steam/sync', { games: [] }, { authorization: `Bearer ${token}` }),
+    fetchWith(() => new Response('')),
+    env,
+    NOW,
+  );
+  assert.equal(missingKey.status, 503);
+  assert.deepEqual(await missingKey.json(), { error: 'steam-not-configured' });
+});
+
+test('steam sync refreshes changed and recent achievements while preserving unchanged games', async () => {
+  const token = await session();
+  const seen: { url: string; key: string | null }[] = [];
+  const upstream = fetchWith((url, init) => {
+    seen.push({ url, key: new Headers(init?.headers).get('x-webapi-key') });
+    if (url.includes('GetOwnedGames')) {
+      return Response.json({
+        response: {
+          games: [
+            { appid: 268910, name: 'Cuphead', playtime_forever: 2040, rtime_last_played: 1700000500 },
+            { appid: 250900, name: 'The Binding of Isaac: Rebirth', playtime_forever: 28380, rtime_last_played: 1690000000 },
+            { appid: 413150, name: 'Stardew Valley', playtime_forever: 9000, rtime_last_played: 1700000900 },
+          ],
+        },
+      });
+    }
+    if (url.includes('GetRecentlyPlayedGames')) {
+      return Response.json({
+        response: {
+          games: [{ appid: 268910, name: 'Cuphead', playtime_forever: 2040, rtime_last_played: 1700000500 }],
+        },
+      });
+    }
+    if (url.includes('GetPlayerAchievements')) {
+      const appid = new URL(url).searchParams.get('appid');
+      if (appid === '268910') {
+        return Response.json({
+          playerstats: {
+            success: true,
+            steamID: '76561198261346191',
+            achievements: [{ achieved: 1 }, { achieved: 1 }, { achieved: 0 }],
+          },
+        });
+      }
+      if (appid === '413150') {
+        return Response.json({
+          playerstats: {
+            success: true,
+            steamID: '76561198261346191',
+            achievements: [{ achieved: 1 }, { achieved: 1 }],
+          },
+        });
+      }
+    }
+    return new Response('not found', { status: 404 });
+  });
+
+  const response = await handle(
+    post('/steam/sync', {
+      games: [
+        { id: 'steam268910', appId: 268910, title: '茶杯头', aka: ['Cuphead'] },
+        { id: 'steam250900', appId: 250900, title: '以撒的结合' },
+        { id: 'g-stardew', title: '星露谷物语', aka: ['Stardew Valley'] },
+      ],
+      previous: {
+        steam268910: { id: 268910, hours: 33, earned: 1, total: 3, last: 1700000100 },
+        steam250900: { id: 250900, hours: 473, earned: 641, total: 641, last: 1690000000 },
+      },
+    }, { authorization: `Bearer ${token}` }),
+    upstream,
+    steamEnv,
+    NOW,
+  );
+
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(data.date, '2026-12-14');
+  assert.deepEqual(data.recent, [{ id: 268910, name: 'Cuphead', hours: 34, earned: 2, total: 3 }]);
+  assert.deepEqual(data.items.steam268910, { id: 268910, hours: 34, earned: 2, total: 3, last: 1700000500, date: '2026-12-14' });
+  // Unchanged Isaac keeps previous achievements without making an achievement subrequest.
+  assert.deepEqual(data.items.steam250900, { id: 250900, hours: 473, earned: 641, total: 641, last: 1690000000, date: '2026-12-14' });
+  // Missing Stardew matched by aka gets achievements fetched.
+  assert.deepEqual(data.items['g-stardew'], { id: 413150, hours: 150, earned: 2, total: 2, last: 1700000900, date: '2026-12-14' });
+
+  // API key only travels in header, never in URLs, and unchanged Isaac was skipped.
+  assert.ok(seen.every((call) => call.key === 'steam_secret_key' && !call.url.includes('steam_secret_key')));
+  const achCalls = seen.filter((call) => call.url.includes('GetPlayerAchievements')).map((call) => new URL(call.url).searchParams.get('appid'));
+  assert.deepEqual(achCalls.sort(), ['268910', '413150']);
+});

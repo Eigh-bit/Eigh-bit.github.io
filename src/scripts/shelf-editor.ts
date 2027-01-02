@@ -12,6 +12,7 @@ import { AuthError, GitHubStore } from '../lib/shelf/github';
 import { CONFIRMED, readConfirmed, type Confirmed } from '../lib/shelf/confirmed';
 import { QUEUE_KEY, SaveQueue, type QueueFile, type SaveStatus, type ShelfStore } from '../lib/shelf/queue';
 import { warmProxy } from '../lib/shelf/route';
+import { clearCachedSteam, readCachedSteam, STEAM_CACHE_KEY, syncSteam, writeCachedSteam } from '../lib/shelf/steam-sync';
 import { logIn, logOut, savedSession } from '../lib/editor-access';
 
 /** Removes what the old token login left in this browser (a plain or an encrypted GitHub token). */
@@ -95,7 +96,11 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   };
 
   const password = login.querySelector<HTMLInputElement>('[data-login-password]')!;
+  const steamSyncButton = document.querySelector<HTMLButtonElement>('[data-steam-sync]');
+  const steamSyncLabel = steamSyncButton?.querySelector<HTMLElement>('[data-steam-sync-label]') ?? null;
   let activeStore: ShelfStore | null = null;
+  let activeSession: string | null = null;
+  let syncingSteam = false;
   let editing = false;
   let queue: SaveQueue | null = null;
   let status: SaveStatus = 'idle';
@@ -125,6 +130,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
   };
   const published = (items: ShelfItem[], next: number) => {
     if (confirmed && !sameItems(items, confirmed.items) && Date.now() - confirmed.saved < 180000) return false;
+    if (next > revision) clearCachedSteam(localStorage);
     revision = next;
     publicItems = items;
     remember(items);
@@ -223,6 +229,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     showMenu(false);
     queue?.stop();
     activeStore = null;
+    activeSession = null;
     editing = false;
     resetDraft();
     queue = null;
@@ -304,6 +311,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     const store = await storeFor(session);
     queue?.stop();
     activeStore = store;
+    activeSession = session;
     const activeQueue = makeQueue(store);
     queue = activeQueue;
     const startCommits = commits;
@@ -556,9 +564,7 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
         i === preview.rounds.length - 1 ? {
           ...round,
           state: pending!.to,
-          progress: pending!.progress !== undefined && round.progress
-            ? { ...round.progress, value: pending!.progress }
-            : (newRound(item) ? null : round.progress),
+          progress: progressDraft ?? (newRound(item) ? null : round.progress),
           rating: pending!.to === 'done' ? (rating !== undefined ? rating : (newRound(item) ? null : round.rating)) : null,
         } : round) } : preview;
       const tags = [...new Set(app.items().flatMap(entry => entry.tags))];
@@ -896,11 +902,50 @@ export function mountEditor(app: ShelfApp): ShelfEditor {
     app.replace(cached.items);
     showPublication();
   };
+  const restoreSteam = () => {
+    if (fakeMode) return;
+    const cached = readCachedSteam(localStorage, revision);
+    if (cached) app.setSteam(cached);
+  };
+
+  steamSyncButton?.addEventListener('click', async () => {
+    if (!editing || syncingSteam) return;
+    const session = activeSession ?? sessionOnDevice();
+    if (!session) {
+      openLogin();
+      return;
+    }
+    syncingSteam = true;
+    steamSyncButton.disabled = true;
+    steamSyncButton.classList.add('is-syncing');
+    if (steamSyncLabel) steamSyncLabel.textContent = '同步中…';
+    try {
+      const next = await syncSteam(session, app.items(), app.steam().items);
+      app.setSteam(next);
+      if (!fakeMode) writeCachedSteam(localStorage, next, revision);
+      showToast(`已同步 Steam 进度 · ${Object.keys(next.items).length} 款游戏`);
+    } catch (error) {
+      if (error instanceof AuthError) {
+        setStatus('auth');
+        showToast('登录已过期，请重新登录');
+      } else {
+        showToast(`Steam 同步失败：${(error as Error).message}`);
+      }
+    } finally {
+      syncingSteam = false;
+      steamSyncButton.disabled = false;
+      steamSyncButton.classList.remove('is-syncing');
+      if (steamSyncLabel) steamSyncLabel.textContent = '同步 Steam';
+    }
+  });
+
   window.addEventListener('storage', event => {
     if (event.key === CONFIRMED) restoreConfirmed();
+    if (event.key === STEAM_CACHE_KEY) restoreSteam();
     if (event.key === QUEUE_KEY && !event.newValue && !editing && !queue?.size) showPublication();
   });
   restoreConfirmed();
+  restoreSteam();
   if (sessionOnDevice()) warmProxy();
   void resume();
   return {

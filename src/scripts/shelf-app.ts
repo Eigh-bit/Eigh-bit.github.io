@@ -9,15 +9,15 @@ import { inState, orderGames, platform, platforms, statsFor } from '../lib/shelf
 import { sections } from '../lib/shelf/catalog';
 import steam from '../data/steam.json';
 import { steamLine, type SteamRecord, renderDetail, renderDetailInfo, renderItem, searchText, tabCounts, thumbSrc } from '../lib/shelf/render';
+import type { SteamSnapshot } from '../lib/shelf/steam-sync';
 
-export interface SteamSnapshot {
-  items: Record<string,SteamRecord>;
-  recent: (SteamRecord & {name:string})[];
-  date: string;
-}
+export type { SteamSnapshot };
 
 export interface ShelfApp {
   items(): ShelfItem[];
+  steam(): SteamSnapshot;
+  /** Replace the active Steam snapshot and redraw cards, stats and open details. */
+  setSteam(next: SteamSnapshot): void;
   /** Swap in a new list and redraw, keeping tab, page and filters. */
   replace(items: ShelfItem[], nextCovers?: CoverIndex, clearLocal?: boolean, nextSteam?: SteamSnapshot): void;
   /** Apply an edit locally and redraw. */
@@ -59,18 +59,21 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
   };
   cabinet.addEventListener('animationend', settle);
   cabinet.addEventListener('animationcancel', settle);
+  let currentSteam: SteamSnapshot = steam;
   let records: Record<string, SteamRecord> = steam.items;
   const activity = document.createElement('details');
   activity.className = 'shelf-steam';
   activity.hidden = true;
   const summary = document.createElement('summary');
   const updateActivity = (snapshot: SteamSnapshot) => {
+    currentSteam = snapshot;
     records = snapshot.items;
     summary.textContent = 'Steam 近期游玩 · ' + snapshot.date;
     activity.replaceChildren(summary, ...snapshot.recent.map(game => steamLine(document, game, game.name)));
   };
   updateActivity(steam);
   cabinet.append(activity);
+  const steamSyncButton = root.querySelector<HTMLButtonElement>('[data-steam-sync]');
   const planks = root.querySelector<HTMLElement>('[data-planks]')!;
   const tabList = root.querySelector<HTMLElement>('[role="tablist"]')!;
   const glow = root.querySelector<HTMLElement>('.shelf-tabs__glow')!;
@@ -335,7 +338,9 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
     const id = ++renderId;
     for (const node of shown) node.getAnimations().forEach(a=>a.cancel());
     const fade = switching && !reduced();
-    activity.hidden = !games || !['all', 'steam'].includes(view.tab) || activity.childElementCount < 2 || view.state === 'wish';
+    const showSteam = games && ['all', 'steam'].includes(view.tab);
+    if (steamSyncButton) steamSyncButton.hidden = !showSteam;
+    activity.hidden = !showSteam || activity.childElementCount < 2 || view.state === 'wish';
     const list = matching();
     const size = perPage();
     const total = Math.max(1, Math.ceil(list.length / size));
@@ -741,6 +746,12 @@ export function mountShelf(root: HTMLElement, initial: ShelfItem[], opts: { base
 
   return {
     items: () => items,
+    steam: () => currentSteam,
+    setSteam(next) {
+      updateActivity(next);
+      nodes.clear();
+      redraw();
+    },
     replace(next, nextCovers, clearLocal, nextSteam) {
       if (nextSteam) {
         updateActivity(nextSteam);

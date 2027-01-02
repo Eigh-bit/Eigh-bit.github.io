@@ -2958,6 +2958,45 @@ html:has(.shelf-detail[open]) { overflow: hidden; }
 }
 
 /* Keep Steam activity independent of the shelf's status and manual progress. */
+.shelf-steam-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(143 214 245 / 12%);
+  box-shadow: inset 0 0 0 1px rgb(143 214 245 / 28%);
+  color: var(--shelf-soft);
+  font: 500 13px/1 var(--shelf-ui);
+  letter-spacing: .06em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+.shelf-steam-sync svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.shelf-steam-sync:is(:hover, :focus-visible) {
+  background: rgb(240 216 160 / 16%);
+  box-shadow: inset 0 0 0 1px rgb(240 216 160 / 42%);
+  color: var(--shelf-gold);
+}
+.shelf-steam-sync:focus-visible { outline: 2px solid var(--shelf-glow); outline-offset: 2px; }
+.shelf-steam-sync:disabled { opacity: .72; cursor: progress; }
+.shelf-steam-sync.is-syncing svg { animation: shelf-spin 900ms linear infinite; }
+@keyframes shelf-spin { to { rotate: 360deg; } }
+.shelf-steam-sync[hidden],
+.shelf-page:not(.is-arcade) .shelf-steam-sync,
+.shelf-page:not(.is-editing) .shelf-steam-sync { display: none; }
+
 .shelf-steam {
   position: relative;
   z-index: 1;
